@@ -1,0 +1,30 @@
+{
+  "status": "predeclared_before_prediction_outcomes",
+  "version": 1,
+  "model": "Boltz2 package 2.2.1",
+  "writer_source_sha256": "65b7fd13f6fdd0d06c0f241a9b717529cf1bbe5e2d5fb70e1aa068400ac2f815",
+  "input_chains": {
+    "A": "protein",
+    "B": "RNA"
+  },
+  "exact_input_sequence_roundtrip_required": true,
+  "all_required_backbone_atoms_present_required": true,
+  "finite_positive_occupancy_coordinates_required": true,
+  "protein_residue_mean_plddt_minimum": 0.7,
+  "rna_residue_mean_plddt_minimum": 0.6,
+  "protein_rna_pair_iptm_minimum": 0.6,
+  "pair_iptm_rule": "minimum of directed pair_chains_iptm[0][1] and [1][0]; fail if either missing",
+  "contact_minimum_heavy_atom_distance_angstrom_maximum": 4.5,
+  "minimum_distinct_protein_RNA_residue_contact_pairs": 5,
+  "plddt_aggregation": "one value per residue; never atom-weighted; output scale and chain indexing must match audited pinned writer",
+  "model_rank": 0,
+  "prediction_seed": 17,
+  "outcome_dependent_reranking_or_threshold_changes": false,
+  "missing_confidence_or_invalid_schema": "fail_closed",
+  "zero_qualifying_predictions": "retain all failures; do not relax thresholds",
+  "monomer_quality_only": "report separately; never treat interface as correct",
+  "interpretation": "heuristic pseudo-label inclusion gate, not calibrated binding or experimental structural accuracy",
+  "native_context_control": "Separate bounded native RT+RNA+DNA prediction control when feasible; binary failure may reflect omitted product DNA/effector context. Do not tune thresholds on structural-transfer targets.",
+  "maximum_interchain_heavy_atom_pairs_below_1p5A": 0,
+  "severe_interchain_clash_rule": "Reject any nonhydrogen protein-RNA atom pair closer than1.5angstrom; fixed before prediction outcomes"
+}

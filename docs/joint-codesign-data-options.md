@@ -1,0 +1,69 @@
+# Retron structural data for joint sequence–structure work
+
+Snapshot: 2 December 2026. These are data options and fixed exclusions, not evidence that a joint generator has learned retron recognition. The execution contract is [joint-codesign-protocol.md](joint-codesign-protocol.md). Coordinate data are cached under ignored `data/structure_reference`; public papers are retained under sibling `gspa/retron-literature/joint-codesign/structure-papers`.
+
+## What is actually available
+
+A reproducible RCSB full-text query for `retron` returned **52 entries**. Entry and polymer-entity metadata were retrieved for all 52; 50 coordinate files were retrieved, including five deliberately retained false-positive records. Entity chemistry and actual coordinate records identify **38 RT–RNA–DNA-containing complexes**, **15 distinct deposited RT sequences**, and **19 distinct deposited RNA sequences**. These are not 38 independent training systems. There are eight RT homology components, reduced to **seven combined RT/RNA components**. The other 14 entries have no genuine retron RT: five are group-II intron maturases and nine are effector-only or related structures.
+
+Neither RNA-only RT complexes nor genuine nucleic-acid-free retron RT structures were found in this search. This is a scoped inventory, not a proof that no unindexed or unreleased structures exist. The search and all raw files have URL, size, and SHA256 records in `download_manifest.json`.
+
+**Biological state requires paper curation.** RNA and DNA being present together is a composition observation, not sufficient evidence of a mature substrate state. The inventory script therefore records composition and leaves state interpretation separate. In the directly reviewed Eco1/Ec86, Eco2, Eco7/ATPase-associated, Eco8 and Kva2 papers, the structural context is a processed msrRNA–msdDNA defense complex, not an intact native precursor-recognition complex. Kva2 is explicitly described in a termination state. The 9E8Z pilot is curated as processed msrRNA in the Ec83 mature defense complex. Less-described entries, especially unpublished 9XFP, remain provisional and are not used as primary representatives.
+
+| System group | Representative | Useful observed material | Scope caution |
+|---|---|---|---|
+| Ec83 / Septu | 9E8Z | RT 306 residues; RNA 38 nucleotides | Development pilot; mature product |
+| Eco1 / Ec86 | 7V9U or 7XJG | RT; msrRNA and separate short RNA chain | msrRNA has an internal unresolved segment |
+| Eco2 / Ec67 | 9LM3 or 9I2F | RT–TOPRIM fusion and RNA | Fusion has an unresolved internal loop |
+| Eco7 / Ec78 | 9KJX | Contiguous RT 308 residues; RNA 41 nucleotides | RNA is a resolved fragment of a longer deposit |
+| Eco8 | 9P4J | Contiguous RT 368 residues; RNA 65 nucleotides | “Apo” still includes RNA and DNA |
+| ATPase-associated I-A | 9N69 | Contiguous RT 308 residues; RNA 41 nucleotides | Related effectors and DNA are omitted from binary inputs |
+| Kva2 / type IX | 36HT | Complete deposited RT 327 residues; RNA 37 nucleotides | Only 37 of 173 deposited RNA nucleotides resolved in selected chain |
+
+Primary papers: [Ec86](https://doi.org/10.1038/s41564-022-01197-7), [Ec83](https://doi.org/10.1126/science.adv3344), [Eco2 oligomerization](https://doi.org/10.1038/s41421-025-00823-y), [Eco2 mechanism](https://doi.org/10.1038/s41594-026-01754-2), [Eco7](https://doi.org/10.1038/s41467-025-66589-9), [ATPase-associated RT](https://doi.org/10.1038/s41467-025-63285-6), [Eco8](https://doi.org/10.1016/j.molcel.2025.10.007), [Kva2 preprint](https://doi.org/10.64898/2026.07.11.737809). Kva2 is a preprint and its atomic model used predictive models and a resequenced Ec86 RNA model as starting points before fitting experimental density; deposited coordinates are experimentally refined models, not direct measurements of every atom.
+
+## Annotation traps and coordinate labels
+
+The five entries 5HHJ/5HHK/5HHL/5IRF/5IRG say “retron-type reverse transcriptase” at entity level but their primary paper and structure titles identify **group-II intron maturases**. They are excluded from retron targets. [Primary paper](https://doi.org/10.1038/nsmb.3224).
+
+9P4J and 9X94 say “apo” in their titles but contain both RNA and DNA polymer entities. They cannot be used as apo-RT examples. RNA entity descriptions also sometimes disagree with deposited sequence lengths: use canonical entity sequence plus explicit coordinate coverage, not the human-readable “N-mer” description.
+
+Machine-readable outputs are `entries.jsonl`, `entities.jsonl`, `chains.jsonl`, `rna_rt_contacts.jsonl` and `deposited_connections.jsonl`. Chains preserve label and author identifiers, full deposited sequences, observed residue positions, and backbone masks. Deposited covalent links remain separate from proximity contacts. DNA, RNA and mixed-polymer types are not interchangeable; DNA bases are never changed to RNA to manufacture a target.
+
+The initial contact audit found **10,335 RT–RNA residue-pair contacts across all 38 entries and all copies** using a minimum positive-occupancy heavy-atom distance of 4.5 Å. These are redundant geometric labels, not binding measurements. Only the first deposited model and its asymmetric-unit coordinates are analyzed; biological-assembly symmetry is not expanded. Missing coordinates are unknown labels, not noncontacts. All alternate-location and occupancy choices must remain explicit when preparing a concrete input.
+
+Protein backbone frames, RNA backbone/base coordinates, distance bins, and contact masks can be derived from observed atoms. Any model-specific discrete structure tokens must identify the tokenizer/checkpoint and missing-residue mask. A covariance model's secondary structure is a sequence/secondary-structure prior, never an experimentally measured protein–RNA 3D complex. Predicted coordinates must live in a separate evidence tier.
+
+## Approved real scaffold
+
+`data/structure_reference/pilot_9e8z/input.pdb` has canonical chain **A** containing the contiguous observed RT segment corresponding to original chain C, residues 4–309, and chain **B** containing original RNA chain E, residues 1–38. Both are renumbered from 1, with an exact residue/atom mapping in `residue_mapping.jsonl` and hashes in `manifest.json`. The 306-residue RT segment is not the full 312-residue deposited protein. The 38-nucleotide RNA is the deposited processed fragment, not a verified complete precursor.
+
+All required protein backbone atoms and all canonical RNA heavy atoms are present at positive occupancy. There are no internal residue gaps or alternate-location exclusions. **Fifteen protein side chains are incompletely modeled**, with exact missing atoms listed; no atoms are invented. Model preprocessing must prove that its handling of these missing atoms is valid before partial diffusion. The parent independently checked all 3,222 copied atom coordinates and all 344 residue mappings against the original CIF.
+
+The extracted binary pose has 117 residue contacts under the same 4.5 Å rule. Original DNA, ATPase, nuclease and other context are omitted from the generator input but retained in the full-source coordinate file. The pose does not establish that the isolated binary complex is autonomous. Both sequences and coordinates may be redesigned under a shared template-conditioned protocol. The native input is exposed: reconstruction or novelty relative to it is a redesign diagnostic, not an independent withheld-target result. This system stays development-only.
+
+## Overlap and structural-transfer partition
+
+Structure sequences were searched exhaustively against the frozen 1,415 model pairs, original 180 development references, and reserved external references using MMseqs2 with the existing rules: RT at least 70% identity and 80% bidirectional coverage; RNA at least 80% identity and 80% bidirectional coverage; additional RT fragment guard at least 70% identity, 80% shorter coverage, 100 amino acids; RNA fragment guard at least 90% identity, 90% shorter coverage, 60 nucleotides. RNA searches include both strands as a conservative contamination check. Raw alignments and qualifying edges are retained under `overlap/`.
+
+No full deposited structural RT sequence exactly matches a frozen model RT. Homology/fragment guards flag **four main pairs, all in the old training partition**, with zero old validation/test overlap. This does not make the old test fresh: its performance has already been inspected.
+
+Crucially, **none of the seven combined structural system groups overlaps the actual 33 selected pseudo-label training cases or 16 selected validation cases under these rules**. Thus, after reserving Ec83 development-only, six groups remain possible experimental **structural-transfer diagnostics** for the new adaptation. Freeze one representative and its observable residue mask per group before evaluating outputs; all conformers, alternate assemblies and homologs stay in the same group. Missing-loop systems can be used as masked experimental targets; do not turn them into contiguous inputs by deleting internal gaps. Do not bootstrap atomic contacts, symmetric copies or generated samples as independent systems.
+
+Prior sequence exposure and foundation training are separate flags. Ec83's RT matches a prior development protein exactly. Kva2's 173-nucleotide deposited RNA exactly matches a prior development RNA, and its full RT contains the prior 205-amino-acid RT reference region at 100% identity. Kva2 is consequently **not an unseen-sequence test**. Its PDB release was 12 August 2026, after the RFD3NA paper's stated December 2024 structural deposition cutoff; checkpoint 1190's actual data and distillation sources must still be checked. A late release alone does not certify exclusion from all foundation pretraining. Ec86 structures from 2022 and 2024 are plainly pre-cutoff. [RFD3NA paper](https://doi.org/10.1126/science.aeh2982).
+
+The existing-model benchmark must compare unchanged RFD3NA, retron adaptation, and any feasible independent joint model on identical cases, sequence lengths, native information, constraints, seeds and sampling budget. Separate template-conditioned redesign from sequence-conditioned refolding and unconditional joint generation. For experimental target accuracy, withhold the native coordinates from the prediction being tested and compare only the observable mapped residues. A scaffold supplied as input cannot simultaneously be described as a withheld target.
+
+## Natural-pair pseudo-structure panel
+
+`data/structure_reference/boltz_panel_v1` contains **33 old-train cases across 17 RNA families** and **16 old-validation cases across 16 families**. Per family, select up to two distinct frozen evaluation groups in train and one in validation. Ranking is the ascending SHA256 of `17:pair_id`; combined RT/RNA length must not exceed 768. This cap excluded 61 available training/validation rows; selected cases have at most 751 combined residues/nucleotides. One family has only one train group and no validation group. Missing slots and exclusions are retained. No old test rows or prediction outcomes enter selection.
+
+Inputs are single-sequence Boltz2 protein/RNA complexes with protein MSA explicitly `empty`, chain A protein and chain B RNA. This is **predicted-complete CDS plus CM-matched RNA region**, not an accession-proven complete protein or full native RNA precursor. Input sequences, source pair/split hashes, family/group metadata and per-input hashes are preserved. Predictions will remain pseudo-labels, even when confident; they are not experimental complexes.
+
+Before inspecting predictions, the proposed joint-quality gate is exact sequence roundtrip, finite complete required coordinates, mean protein pLDDT at least 0.70, mean RNA pLDDT at least 0.60, protein–RNA pair ipTM at least 0.60, at least five distinct residue contacts within 4.5 Å, and zero protein–RNA heavy-atom pairs closer than 1.5 Å. These are heuristic feasibility thresholds, not validated binding probabilities. Output fields/scales and chain indexing must be verified against the pinned Boltz implementation. Preserve every failed case and do not relax thresholds to obtain enough training examples. Monomer-quality and interface-quality evidence remain separate. Native experimental calibration is reported separately, without tuning the thresholds on structural-transfer targets.
+
+## Reproduction, rights and access gaps
+
+Run `scripts/fetch_retron_structures.py --coordinates`, then `scripts/audit_retron_structure_reference.py` with Biopython 1.86 and NumPy. Regenerate overlap inputs and parse the saved TSVs with `python scripts/audit_retron_structure_overlap.py`; add `--run-alignments` only when those alignments are absent. Its receipt pins all input/output hashes, the MMseqs executable/version and exact commands, and verifies existing frozen artifacts without overwriting them. Scaffold preparation is `scripts/prepare_retron_structure_scaffold.py`; panel preparation is `python -m retro_gan.data.structure_panel`. Work is local CPU metadata/geometry processing; this inventory did not launch cluster prediction jobs.
+
+[PDB archive files are CC0](https://www.wwpdb.org/about/usage-policies); retain PDB IDs, citations, versions and hashes. Paper licenses are independent. Five existing verified primary PDFs were copied into the structural-paper folder with DOI/hash records. Europe PMC returned HTTP 500 for 13 available-PMC fulltext requests; six citations had no PMC fulltext indexed. Additional Kva2/Ec83 download routes returned rate limits or non-article error responses; these are explicitly marked access gaps and are not counted as downloaded papers. Useful primary text was read through publisher/PMC pages, but inaccessible full texts are not fabricated. Original paper records and the larger existing retron literature collection remain available.

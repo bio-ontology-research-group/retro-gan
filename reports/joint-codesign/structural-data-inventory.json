@@ -1,0 +1,105 @@
+{
+  "task": "joint_retron_structural_data_inventory",
+  "date": "2026-12-02",
+  "experimental_snapshot": {
+    "entries": 52,
+    "category_counts": {
+      "RT_RNA_DNA_complex_composition": 38,
+      "no_retron_RT": 14
+    },
+    "unique_RT_sequences": 15,
+    "unique_RNA_sequences": 19,
+    "RNA_RT_residue_contacts_across_all_conformers": 10335,
+    "entries_with_RNA_RT_contacts": 38,
+    "contact_cutoff_angstrom": 4.5,
+    "software": {
+      "biopython": "1.86",
+      "numpy": "2.5.5"
+    },
+    "limitations": [
+      "Conformers and symmetry copies are not independent examples.",
+      "Only first model and deposited asymmetric-unit coordinates; no biological-assembly symmetry expansion.",
+      "Missing/unresolved residues are not negative contacts.",
+      "DNA entities are not RNA and are excluded from RNA contact targets.",
+      "No precursor-state identity inferred from an RNA label or a complete deposited sequence."
+    ]
+  },
+  "source_download_manifest_sha256": "416558effd8dabf886ea4c53e6f33812e42967f92add59b1f68036466bdd89eb",
+  "overlap_with_previous_model_pairs": {
+    "main_unique_pairs_any_overlap": 4,
+    "main_pairs_by_split": {
+      "train": 4,
+      "validation": 0,
+      "test": 0
+    },
+    "main_pairs_by_kind": {
+      "rt": 2,
+      "rna": 4
+    },
+    "source_overlap_records": 19,
+    "structure_entities_overlapping_main": [
+      "22ET_3",
+      "22ET_4",
+      "22EU_1",
+      "22EU_5",
+      "9I2F_2",
+      "9I2F_3",
+      "9I2G_1",
+      "9I2G_2",
+      "9KJX_4",
+      "9KJY_4",
+      "9KJZ_4",
+      "9KK1_4",
+      "9KK2_4",
+      "9L7P_4",
+      "9LM3_1",
+      "9LM3_3",
+      "9NNB_5",
+      "9NNH_5",
+      "9S1F_1",
+      "9S1F_2",
+      "9VHE_4",
+      "9VHL_5"
+    ],
+    "policy": "RT70identity80bidirectionalcoverage;RNA80identity80bidirectionalcoverage;extraRTfragment70identity80shortercoverage100aa and RNA90identity90shortercoverage60nt. Both RNA strands. Source contamination guard, not target transfer."
+  },
+  "combined_experimental_groups": 7,
+  "structural_transfer_groups_after_Ec83_development_exclusion": 6,
+  "actual33adaptation_training_overlap_groups": 0,
+  "prior_sequence_exposure": "Ec83 and Kva2, among others, match prior 180 references; these are not unseen-sequence holdouts.",
+  "structure_panel": {
+    "path": "data/structure_reference/transfer_panel_v1/manifest.json",
+    "sha256": "b1636a9b8a39410edd0e3b049c2096952321753f5985b29e62c52466d63a5fdd"
+  },
+  "pseudo_structure_panel": {
+    "path": "data/structure_reference/boltz_panel_v1/manifest.json",
+    "sha256": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae",
+    "counts": {
+      "train": 33,
+      "validation": 16
+    }
+  },
+  "predeclared_quality_policy": {
+    "path": "configs/joint_codesign/boltz_quality_filter_v1.json",
+    "sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324"
+  },
+  "pilot_scaffold": {
+    "path": "data/structure_reference/pilot_9e8z/manifest.json",
+    "sha256": "7fd7e77a1bf8e33339e2d26b4ba30d2a1fd3c066949fe86133e8b11199e06d97",
+    "protein_residues": 306,
+    "RNA_nucleotides": 38,
+    "incomplete_protein_sidechains": 15,
+    "native_geometry": {
+      "contacts": 117,
+      "severe_interchain_clashes": 0,
+      "checked_backbone_bond_outliers": 0
+    }
+  },
+  "limitations": [
+    "Experimental complexes contain RNA and DNA; biological state requires primary-paper curation.",
+    "Processed RNA segments and complete precursors are separate targets.",
+    "Copied structure residues are not independent biological samples.",
+    "Foundation 1190 pretraining/distillation exclusion is not confirmed for post-cutoff structures.",
+    "Pseudo-structure confidence thresholds are heuristic and fixed before outcomes."
+  ]
+}
