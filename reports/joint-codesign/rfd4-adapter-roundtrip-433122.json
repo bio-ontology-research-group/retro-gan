@@ -1,0 +1,124 @@
+{
+  "both_polymer_gradient_audit": {
+    "protein": {
+      "gradient_l2": 2.9926683584834786,
+      "native_modality_losses": {
+        "bb_ca": 2.759437084197998,
+        "local_latents": 47.45723342895508
+      },
+      "scope": "Per-polymer gradients are diagnostic, not extra optimized terms"
+    },
+    "rna": {
+      "gradient_l2": 15.157038040910715,
+      "native_modality_losses": {
+        "bb_ca": 3.3718037605285645,
+        "local_latents": 55.03925323486328
+      },
+      "scope": "Per-polymer gradients are diagnostic, not extra optimized terms"
+    }
+  },
+  "checkpoint_receipt_sha256": "9ac2e1dc868a53bf9e086a605f1a92ab4f6f682bd43ffd143a6dfaf4354e9eed",
+  "development_preflight_sha256": "4e0be34260b6c1976c87867c9bc72b67920765517fcb48eee3bd3dace255cf1e",
+  "distinct_logical_updates": 2,
+  "effective_batch": 4,
+  "elapsed_seconds": 83.77387510798872,
+  "exact_resume_adapter_optimizer_rng_sampler_and_loss_equality": true,
+  "exported_adapter_update": 1,
+  "first_update": {
+    "gradient_norm": 2.2167398929595947,
+    "microbatch_losses": [
+      55.31539535522461,
+      38.14747619628906,
+      52.656497955322266,
+      38.418861389160156
+    ],
+    "optimized_terms": [
+      "bb_ca",
+      "local_latents",
+      "insertion_prediction",
+      "sequence_prediction",
+      "signed_volume"
+    ]
+  },
+  "first_update_adapter_state_sha256": "903bebcd7e0f969e16dd0e6dab05dd71d93f5efb51f99cf5d472e61d504f50f5",
+  "fixed_forward_native_loss": 60.28742599487305,
+  "fixed_forward_noise_seed": 1729,
+  "fixed_forward_noise_time": 0.5,
+  "fixed_forward_output_tensor_count": 6,
+  "frozen_base_and_AE_parameter_sha256": "6969789db364b1fed427e51496ca2f89d3eaaa6f39a304a510c90cdc4b9e2c32",
+  "frozen_parameters_unchanged": true,
+  "generated_designs": 0,
+  "initial_adapter_state_sha256": "577885397c50106117d3eb7abe310cba987533e1efe9bec9bb56d678b6d2b637",
+  "learning_rate": 1e-05,
+  "nn_backend_overrides": {
+    "attention_type": "torch",
+    "tri_mult_backend": "torch"
+  },
+  "no_validation_selection_performed": true,
+  "optimizer_step_calls": 3,
+  "physical_batch": 1,
+  "precision": "CPU FP32; GPU/BF16 backward remains untested",
+  "production_eligible": false,
+  "protocol": {
+    "alpha": 16,
+    "crop": "none; full confidence-qualified complexes",
+    "dropout": 0.0,
+    "effective_batch": 4,
+    "gradient_clip_norm": 1.0,
+    "learning_rates": [
+      1e-05,
+      3e-05
+    ],
+    "max_updates": 200,
+    "patience_checks": 3,
+    "physical_batch": 1,
+    "rank": 8,
+    "recycles_train_and_validation": 1,
+    "seed": 17,
+    "selection": "lowest fixed-noise native joint validation loss; no transfer/test selection",
+    "target_modules": [
+      "to_qkv",
+      "to_out_node"
+    ],
+    "validation_interval": 25,
+    "validation_time_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "weight_decay": 0.01
+  },
+  "qualified_training_dataset": false,
+  "repeat_update_is_resume_equality_test": true,
+  "scope": "Software validation on exposed development scaffold only; no scientific training or model selection",
+  "second_update_adapter_state_sha256": "c2b866e7ecc7ea371dbdbc127f35cfab005823f3bad01b7b50d26f2499f0599b",
+  "smoke_implementation_sha256": "32c47719f75cb11f5173a3ac477cbe37029cc8127e92e6e541cc09dec30af0a3",
+  "software": {
+    "atomworks": "3.0.4",
+    "peft": "0.21.3",
+    "torch": "2.11.0+cu128"
+  },
+  "software_adapter_config_sha256": "4ea8a18d8ff6372aae9a19261e8d2eacc80fc0dcbf59318a9c34eca6a9068bce",
+  "software_adapter_file_sha256": "9e464ff9dcca7d8b34deaf9ce1c0d8776dae58c7e78833969caed178118a5efe",
+  "source": {
+    "bundle_sha256": {
+      "config.json": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+      "model.safetensors": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0"
+    },
+    "code_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "commit": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+    "model_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "model_repository": "https://huggingface.co/nvidia/RFD4-Proteina",
+    "model_revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+    "repository": "https://github.com/RosettaCommons/RFD4-Proteina"
+  },
+  "status": "passed",
+  "strict_official_reload_tensor_and_forward_equality": true,
+  "training_implementation_sha256": "773cc1b72063f017c8cf27cf2257975a785786523d9de3ffc1113aa34eaf3274"
+}

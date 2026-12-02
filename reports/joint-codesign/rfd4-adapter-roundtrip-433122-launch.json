@@ -1,0 +1,38 @@
+{
+  "scope": "CPU software validation only; exposed development scaffold, not scientific training or selection",
+  "job": 433122,
+  "host": "orix",
+  "state": "COMPLETED",
+  "resources": {
+    "cpus": 8,
+    "memory_gib": 16,
+    "time_minutes": 20,
+    "gpus": 0
+  },
+  "launcher": "scripts/hpc/orix_rfd4_adapter_roundtrip.sbatch",
+  "launcher_sha256": "ef540b3266710eab540c4f034d78f38785b7ea3113c47c6087b25e8c24b24015",
+  "snapshot": "outputs/source-audit/rfd4-adapter-roundtrip-32c47719",
+  "snapshot_files": {
+    "smoke_joint_rfd4_adapter_roundtrip.py": "32c47719f75cb11f5173a3ac477cbe37029cc8127e92e6e541cc09dec30af0a3",
+    "retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+    "retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+    "retro_gan/models/joint_rfd4.py": "35dccaa30f5f0bbdb5eda86650d8e8b821ad0102faa28f731dd7556bba82899d",
+    "retro_gan/models/joint_rfd4_invariance.py": "54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65",
+    "retro_gan/models/__init__.py": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+    "retro_gan/models/joint_rfd4_training.py": "773cc1b72063f017c8cf27cf2257975a785786523d9de3ffc1113aa34eaf3274"
+  },
+  "output": "outputs/software-validation/rfd4-adapter-roundtrip-433122",
+  "prepared": "outputs/joint-rfd4-preflight-432730",
+  "production_eligible": false,
+  "queued_gpu_pilots_unchanged": true,
+  "exit_code": "0:0",
+  "elapsed_seconds": 128,
+  "artifacts_retrieved": true,
+  "independent_parent_audit": {
+    "adapter_tensors_verified_from_safetensors_bytes": 56,
+    "adapter_state_sha256": "903bebcd7e0f969e16dd0e6dab05dd71d93f5efb51f99cf5d472e61d504f50f5",
+    "export_file_config_checkpoint_and_implementation_hashes_match": true,
+    "scope": "Artifact/source binding and independent tensor hash; no repeat of the native training run",
+    "production_eligible": false
+  }
+}
