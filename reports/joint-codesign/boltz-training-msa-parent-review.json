@@ -1,0 +1,13 @@
+{
+  "status": "independently_verified_training_only_alignment",
+  "source_training_RT_count": 988,
+  "nonquery_donor_count": 441,
+  "alignment_rows_including_query": 442,
+  "query_length": 586,
+  "validation_test_donors": 0,
+  "all_backtraces_recover_exact_query_and_donor_intervals": true,
+  "all_A3M_rows_preserve_donor_sequence_and_query_column_count": true,
+  "A3M_sha256": "63d4d94fd7a2bd835ff66718bb6a6a6ae2af9343f01c8bbb0ab089da3da09893",
+  "alignment_manifest_sha256": "49841bd79c85a71720087dc5c098b58badfe684efb9a713c400b564219e61c47",
+  "limitations": "Local alignment and donor-split audit only; native Boltz MSA loading and prediction quality not yet assessed."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "CPU_preparation_independently_verified",
+  "prepared_sha256": "fbffbe3046f3deb35197709a5e985efefec0d2951d09444b9e93f7901eec5576",
+  "source_config_and_official_file_hashes_match_local_pinned_source": true,
+  "only_MSA_paths_rebased_in_official_input": true,
+  "actual_resolved_settings_match_declared_defaults": true,
+  "native_parser": {
+    "msa_paths": {
+      "A": "/ibex/project/c2014/retro-gan/outputs/tools/foundry-1acc43ad/models/rf3/tests/data/msas/5vht_A.a3m",
+      "B": "/ibex/project/c2014/retro-gan/outputs/tools/foundry-1acc43ad/models/rf3/tests/data/msas/5vht_A.a3m"
+    },
+    "chain_residues": {
+      "A": 99,
+      "B": 99
+    },
+    "PBF_residues": 2,
+    "templates": false
+  },
+  "scope": "CPU preparation only; installation pTM criterion not yet evaluated"
+}

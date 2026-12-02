@@ -1,0 +1,20 @@
+{
+  "status": "submitted",
+  "job_id": 56955045,
+  "submission_utc": "2026-12-02T19:02:20.534249+00:00",
+  "plan": "configs/hpc/matched-joint-input-preparation-v1.json",
+  "plan_sha256": "dd533f9e6c28feafe6634c80390563cfd054bd43931e0be55b181927022825b7",
+  "launcher_sha256": "d879012cf10b39e686b7f87dc4b3463c58a2bcca6eb7a73f6a66ffb546592cf8",
+  "resources": "CPUonlyarray0-7%1,8CPU24GiB20min/task",
+  "counts": {
+    "cases": 8,
+    "model_mode_case_mappings": 48,
+    "unique_tasks": 46,
+    "reused": 6,
+    "new": 40
+  },
+  "source_snapshot": "outputs/source-audit/matched-input-prep-v1",
+  "no_sampling_or_benchmark_GPU_authorization": true,
+  "submission_login_delay": "pyenv rehash lock warning, singleoriginalcall completedsuccessfully; no duplicate",
+  "initial_state": "PENDING Priority, array0-7%1"
+}

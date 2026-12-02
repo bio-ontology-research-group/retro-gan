@@ -1,0 +1,72 @@
+{
+  "status": "CPU_alignment_completed_native_CPU_gate_pending_GPU_not_submitted",
+  "condition": "posthoc_TRAIN-only_protein-MSA_calibration_separate_from_v1",
+  "case_id": "train_a9d3ec82f5a81610",
+  "train_pair_rows": 990,
+  "unique_train_RT_donors": 988,
+  "validation_or_test_donors": 0,
+  "frozen_pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+  "frozen_split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+  "input_directory": "data/structure_reference/boltz_train_msa_calibration_v1",
+  "policy": {
+    "max_evalue": 0.001,
+    "minimum_query_coverage": 0.5,
+    "iterations": 1,
+    "neff_identity": 0.8,
+    "neff_minimum_shared_query_fraction": 0.5,
+    "neff_definition": "sum_i 1/n_i; n_i includes self and rows with identity>=0.80 on shared nongap query columns AND shared coverage>=0.50 of full query. No donor removal by this weighting.",
+    "no_external_uploads": true,
+    "donor_split": "train",
+    "sequence_order": "ascending full RT SHA256",
+    "query_first": true,
+    "one_local_alignment_per_donor": true,
+    "A3M_semantics": "uppercase/gap at each query position; lowercase target insertions where query alignment is gap; unaligned query ends padded with gaps. Unaligned donor flanks excluded, never invented."
+  },
+  "alignment_manifest_sha256": "49841bd79c85a71720087dc5c098b58badfe684efb9a713c400b564219e61c47",
+  "native_input_sha256": "51144b6d29689fd750b83bd4b89ec51da8cd7499c64887e219b98190314c7315",
+  "A3M_sha256": "63d4d94fd7a2bd835ff66718bb6a6a6ae2af9343f01c8bbb0ab089da3da09893",
+  "alignment_summary": {
+    "raw_depth": 442,
+    "Neff": 431.0,
+    "min_occupied_query_coverage": 0.43686006825938567,
+    "column_depth_min": 4,
+    "column_depth_max": 442
+  },
+  "source_snapshot": "outputs/source/boltz-training-msa-v1",
+  "snapshot_manifest_sha256": "b10724cb81d6af390994d1acbc8dabfc4bdb3537663d4f8110fe4655ebcf1365",
+  "source_files": {
+    "src/retro_gan/data/training_msa.py": "19838b0c99105cb994af19fb9b5aa5e46a04df8925ca4cce998170876c2a78ed",
+    "scripts/run_boltz_msa_calibration.py": "babdcda3456766bfd0d898843970a78708474053eecdb4c93b8de28afd1ca567",
+    "scripts/hpc/orix_boltz_training_msa_prepare.sbatch": "33c27863854d814533ef2f9ffabd896832b8b7ae8bf07abc6a28a790b7d3b1c0",
+    "scripts/hpc/ibex_boltz_training_msa_pilot.sbatch": "838064a30216164a74827d8d40d1cf1618aebc1aaafc36351fde2e51a3777e11",
+    "tests/test_data_training_msa.py": "a0c11503d1d12524db549b3bc3cf6b3693b8a69bef4ec233243a79baa0e7f0f4",
+    "docs/boltz-training-msa-calibration.md": "a1380ef7796b9843a7a14d9b2a4a3452766619915ea654a1f8ea9af1264d6b55"
+  },
+  "native_noMSA_baseline_execution": "outputs/joint-boltz-panel-cli-v2/cases/train_a9d3ec82f5a81610/execution.json",
+  "native_noMSA_baseline_execution_sha256": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+  "settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+  "quality_policy_sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+  "GPU_resource_cap": {
+    "A100": 1,
+    "CPUs": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 30
+  },
+  "CPU_native_gate_cap": {
+    "GPUs": 0,
+    "CPUs": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 20
+  },
+  "native_gate_requirements": [
+    "Correct proteinchainA MSA link, unchanged RNAchainB with MSAid-1",
+    "Exactquery586 columns and allnative residuetokens agree with A3M",
+    "Native dedup count and insertion/deletion arrays explicitlyaudited",
+    "Stored processedNPZ equals directlyparsednative arrays",
+    "Same native model/checkpoint, sampling command byte-for-byteequal against original worker"
+  ],
+  "GPU_review_required_before_submission": true,
+  "full49_MSA_not_authorized": true,
+  "v1_unchanged": true,
+  "threshold_or_split_relaxation": false
+}
