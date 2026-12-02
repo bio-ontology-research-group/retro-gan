@@ -1,0 +1,111 @@
+{
+  "status": "all7assessed_verified",
+  "array_job": 56951821,
+  "assessment_job": 56951822,
+  "plan_sha256": "fd9204bdec44e1d02f28e4aa8c46c072c319f21d5da7ae5410396a67b5c1da07",
+  "summary_sha256": "53196dfa9592479f3286a41385807a9632611662ddc7b422cb93a80499bed4e7",
+  "denominator": 7,
+  "new_predictions": 6,
+  "reused_Ec83_GPU": true,
+  "cases": [
+    {
+      "case": "Ec83_development",
+      "role": "development",
+      "rna_rmsd_after_protein_fit_angstrom": 28.315633734908197,
+      "native_contacts": 117,
+      "shared_contacts": 1,
+      "contact_recall": 0.008547008547008548,
+      "contact_precision": 0.00847457627118644,
+      "exact_input_sequences": true,
+      "primary_accuracy_eligible": true,
+      "assessment_sha256": "9c25ea810b8a78355f30916aff47378d701752d542534d2ec78b5b8fe6a67c94"
+    },
+    {
+      "case": "Eco1_Ec86",
+      "role": "structural_transfer",
+      "rna_rmsd_after_protein_fit_angstrom": 35.11971425054329,
+      "native_contacts": 106,
+      "shared_contacts": 8,
+      "contact_recall": 0.07547169811320754,
+      "contact_precision": 0.08421052631578947,
+      "exact_input_sequences": true,
+      "primary_accuracy_eligible": true,
+      "assessment_sha256": "1ed4bdb9e38d70b63d40a83aa217ecb902155f0260cd16b050980fc81ad48b9e"
+    },
+    {
+      "case": "Eco2_Ec67",
+      "role": "structural_transfer",
+      "rna_rmsd_after_protein_fit_angstrom": 54.43844973467161,
+      "native_contacts": 129,
+      "shared_contacts": 0,
+      "contact_recall": 0.0,
+      "contact_precision": 0.0,
+      "exact_input_sequences": true,
+      "primary_accuracy_eligible": true,
+      "assessment_sha256": "439686ce3585f146fa7138506151a90187d737f22479250b99b5a1b4f55cfaaa"
+    },
+    {
+      "case": "Eco7_Ec78",
+      "role": "structural_transfer",
+      "rna_rmsd_after_protein_fit_angstrom": 28.102834309480635,
+      "native_contacts": 129,
+      "shared_contacts": 0,
+      "contact_recall": 0.0,
+      "contact_precision": 0.0,
+      "exact_input_sequences": true,
+      "primary_accuracy_eligible": true,
+      "assessment_sha256": "71cd3790cd9e177441babb5620f60691bfca30db677e0b8381c2ebbfdc9818fb"
+    },
+    {
+      "case": "Eco8",
+      "role": "structural_transfer",
+      "rna_rmsd_after_protein_fit_angstrom": 42.46690082877244,
+      "native_contacts": 95,
+      "shared_contacts": 6,
+      "contact_recall": 0.06315789473684211,
+      "contact_precision": 0.0594059405940594,
+      "exact_input_sequences": true,
+      "primary_accuracy_eligible": true,
+      "assessment_sha256": "da231117360ce5bf1d487ca7f255d027a40fc8fd3dfc42b01b2da64bd02747cf"
+    },
+    {
+      "case": "ATPase_associated_IA",
+      "role": "structural_transfer",
+      "rna_rmsd_after_protein_fit_angstrom": 36.36337386558114,
+      "native_contacts": 95,
+      "shared_contacts": 4,
+      "contact_recall": 0.042105263157894736,
+      "contact_precision": 0.0851063829787234,
+      "exact_input_sequences": true,
+      "primary_accuracy_eligible": true,
+      "assessment_sha256": "96578af7429c2ce3bdaa4503e71b2f7eff94e49c40bdedf6648ded6cd4066f11"
+    },
+    {
+      "case": "Kva2_IX",
+      "role": "structural_transfer",
+      "rna_rmsd_after_protein_fit_angstrom": 50.49708445762855,
+      "native_contacts": 94,
+      "shared_contacts": 3,
+      "contact_recall": 0.031914893617021274,
+      "contact_precision": 0.06818181818181818,
+      "exact_input_sequences": true,
+      "primary_accuracy_eligible": true,
+      "assessment_sha256": "e0915a489c447d3fe600d7d833acd8d7644e8b9964660257f8d26904e093192f"
+    }
+  ],
+  "scope": "Native experimental controls, retaining development versus structural-transfer labels. Binary single-sequence predictions omit experimental assembly context; no adaptation selection.",
+  "scheduler": {
+    "array_all6": "COMPLETED0:0",
+    "per_case_elapsed_seconds": [
+      69,
+      128,
+      80,
+      79,
+      59,
+      89
+    ],
+    "assessment": "COMPLETED0:0",
+    "assessment_elapsed_seconds": 7,
+    "assessment_max_rss_kib": 236132
+  }
+}

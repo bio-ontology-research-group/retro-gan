@@ -1,0 +1,49 @@
+{
+  "adapted": false,
+  "adapter_binding": null,
+  "command": [
+    "/ibex/scratch/projects/c2014/retro-gan/outputs/envs/rfd4-cached-v2/.pixi/envs/default/bin/python",
+    "-m",
+    "retro_gan.models.joint_rfd4_run",
+    "_native",
+    "--source",
+    "/ibex/project/c2014/retro-gan/outputs/tools/rfd4-db115afc",
+    "--overrides",
+    "/ibex/project/c2014/retro-gan/outputs/joint-rfd4-pilot-56952610/design/native_overrides.json",
+    "--runtime-output",
+    "/ibex/project/c2014/retro-gan/outputs/joint-rfd4-pilot-56952610/design/resolved_runtime.json"
+  ],
+  "elapsed_seconds": 49.58251666650176,
+  "exit_code": 0,
+  "expected_polymers": {
+    "protein": 80,
+    "rna": 38
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_total_bytes": 85095874560,
+  "implementation_sha256": "40e097c8df143aa5a5e5b62518dcd95baaef06563a1e162ecdb0d543cca67e51",
+  "input_sha256": "19b8316168e092539797e1e46d6ad19a99fa0efe99e3de22281a4f273b95bb49",
+  "mode": "joint",
+  "prepared_receipt_sha256": "4e0be34260b6c1976c87867c9bc72b67920765517fcb48eee3bd3dace255cf1e",
+  "release": {
+    "bundle_sha256": {
+      "config.json": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+      "model.safetensors": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0"
+    },
+    "code_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "commit": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+    "model_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "model_repository": "https://huggingface.co/nvidia/RFD4-Proteina",
+    "model_revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+    "repository": "https://github.com/RosettaCommons/RFD4-Proteina"
+  },
+  "samples": 1,
+  "seed": 17,
+  "software": {
+    "atomworks": "3.0.4",
+    "peft": "0.21.3",
+    "torch": "2.11.0+cu128"
+  },
+  "started_utc": "2026-12-02T18:26:55.570914+00:00",
+  "task": "unchanged_joint_foundation_baseline"
+}

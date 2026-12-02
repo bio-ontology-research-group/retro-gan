@@ -1,0 +1,26 @@
+{
+  "status": "native_joint_GPU_generation_independently_verified",
+  "input_structure_sha256": "19b8316168e092539797e1e46d6ad19a99fa0efe99e3de22281a4f273b95bb49",
+  "generated_structure_sha256": "ba1312a7f35244eb8cba229e246d151baa14aecb5e86feebfcff9be0dbb48946",
+  "expected_lengths": {
+    "protein": 80,
+    "RNA": 38
+  },
+  "actual_sequence_substitutions_vs_hidden_fixture": {
+    "protein": 72,
+    "RNA": 29
+  },
+  "complete_required_backbones": true,
+  "backbone_bond_outliers": {
+    "A": 0,
+    "B": 0
+  },
+  "interchain_residue_contacts_within4p5A": 19,
+  "severe_interchain_atom_clashes_below1p5A": 0,
+  "actual_native_condition_fields_all_unconditioned": true,
+  "full_simulation_calls": 1,
+  "partial_simulation_calls": 0,
+  "steps": 60,
+  "precision": "bf16-mixed",
+  "scope": "Synthetic development output from unchanged RFD4; both protein and RNA sequences and coordinates generated. No RT identity, binding, activity, full-size resource or matched-benchmark claim."
+}

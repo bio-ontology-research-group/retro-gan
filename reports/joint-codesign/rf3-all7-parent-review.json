@@ -1,0 +1,153 @@
+{
+  "status": "all_seven_independently_recomputed",
+  "method": "Existing CIF reader only; independent sequence/mapping checks, NumPy proper protein-only Kabsch alignment, and per-atom distance calculation on the identical observed reference mask. No comparison/geometry functions reused.",
+  "audit_script_sha256": "1295c22ec81d35dd78c485febf439f3dd0fa14579c774c3cf6272003ec08fe53",
+  "panel_sha256": "b1636a9b8a39410edd0e3b049c2096952321753f5985b29e62c52466d63a5fdd",
+  "planned_denominator": 7,
+  "cases": [
+    {
+      "case_id": "Ec83_development",
+      "role": "development",
+      "assessment_sha256": "9c25ea810b8a78355f30916aff47378d701752d542534d2ec78b5b8fe6a67c94",
+      "artifact_hashes_verified": 7,
+      "exact_sequences": true,
+      "all_observed_atom_residue_mappings_match": true,
+      "mapped_observed_atoms": 3222,
+      "missing_observed_atoms": [],
+      "observed_anchors": {
+        "A": 306,
+        "B": 38
+      },
+      "native_contacts": 117,
+      "predicted_contacts": 118,
+      "recovered_contacts": 1,
+      "recall": 0.008547008547008548,
+      "RNA_RMSD_after_protein_fit_angstrom": 28.315633734908147
+    },
+    {
+      "case_id": "Eco1_Ec86",
+      "role": "structural_transfer",
+      "assessment_sha256": "1ed4bdb9e38d70b63d40a83aa217ecb902155f0260cd16b050980fc81ad48b9e",
+      "artifact_hashes_verified": 7,
+      "exact_sequences": true,
+      "all_observed_atom_residue_mappings_match": true,
+      "mapped_observed_atoms": 3743,
+      "missing_observed_atoms": [],
+      "observed_anchors": {
+        "A": 314,
+        "B": 58
+      },
+      "native_contacts": 106,
+      "predicted_contacts": 95,
+      "recovered_contacts": 8,
+      "recall": 0.07547169811320754,
+      "RNA_RMSD_after_protein_fit_angstrom": 35.11971425054329
+    },
+    {
+      "case_id": "Eco2_Ec67",
+      "role": "structural_transfer",
+      "assessment_sha256": "439686ce3585f146fa7138506151a90187d737f22479250b99b5a1b4f55cfaaa",
+      "artifact_hashes_verified": 7,
+      "exact_sequences": true,
+      "all_observed_atom_residue_mappings_match": true,
+      "mapped_observed_atoms": 5927,
+      "missing_observed_atoms": [],
+      "observed_anchors": {
+        "A": 583,
+        "B": 57
+      },
+      "native_contacts": 129,
+      "predicted_contacts": 89,
+      "recovered_contacts": 0,
+      "recall": 0.0,
+      "RNA_RMSD_after_protein_fit_angstrom": 54.43844973467142
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "role": "structural_transfer",
+      "assessment_sha256": "71cd3790cd9e177441babb5620f60691bfca30db677e0b8381c2ebbfdc9818fb",
+      "artifact_hashes_verified": 7,
+      "exact_sequences": true,
+      "all_observed_atom_residue_mappings_match": true,
+      "mapped_observed_atoms": 3342,
+      "missing_observed_atoms": [],
+      "observed_anchors": {
+        "A": 308,
+        "B": 41
+      },
+      "native_contacts": 129,
+      "predicted_contacts": 34,
+      "recovered_contacts": 0,
+      "recall": 0.0,
+      "RNA_RMSD_after_protein_fit_angstrom": 28.1028343094806
+    },
+    {
+      "case_id": "Eco8",
+      "role": "structural_transfer",
+      "assessment_sha256": "da231117360ce5bf1d487ca7f255d027a40fc8fd3dfc42b01b2da64bd02747cf",
+      "artifact_hashes_verified": 7,
+      "exact_sequences": true,
+      "all_observed_atom_residue_mappings_match": true,
+      "mapped_observed_atoms": 4372,
+      "missing_observed_atoms": [],
+      "observed_anchors": {
+        "A": 368,
+        "B": 65
+      },
+      "native_contacts": 95,
+      "predicted_contacts": 101,
+      "recovered_contacts": 6,
+      "recall": 0.06315789473684211,
+      "RNA_RMSD_after_protein_fit_angstrom": 42.46690082877241
+    },
+    {
+      "case_id": "ATPase_associated_IA",
+      "role": "structural_transfer",
+      "assessment_sha256": "96578af7429c2ce3bdaa4503e71b2f7eff94e49c40bdedf6648ded6cd4066f11",
+      "artifact_hashes_verified": 7,
+      "exact_sequences": true,
+      "all_observed_atom_residue_mappings_match": true,
+      "mapped_observed_atoms": 3270,
+      "missing_observed_atoms": [],
+      "observed_anchors": {
+        "A": 308,
+        "B": 41
+      },
+      "native_contacts": 95,
+      "predicted_contacts": 47,
+      "recovered_contacts": 4,
+      "recall": 0.042105263157894736,
+      "RNA_RMSD_after_protein_fit_angstrom": 36.363373865580996
+    },
+    {
+      "case_id": "Kva2_IX",
+      "role": "structural_transfer",
+      "assessment_sha256": "e0915a489c447d3fe600d7d833acd8d7644e8b9964660257f8d26904e093192f",
+      "artifact_hashes_verified": 7,
+      "exact_sequences": true,
+      "all_observed_atom_residue_mappings_match": true,
+      "mapped_observed_atoms": 3431,
+      "missing_observed_atoms": [
+        [
+          "A",
+          327,
+          "OXT"
+        ]
+      ],
+      "observed_anchors": {
+        "A": 327,
+        "B": 37
+      },
+      "native_contacts": 94,
+      "predicted_contacts": 44,
+      "recovered_contacts": 3,
+      "recall": 0.031914893617021274,
+      "RNA_RMSD_after_protein_fit_angstrom": 50.4970844576286
+    }
+  ],
+  "limitations": [
+    "One exposed development case and six structural-transfer groups; not seven unseen sequences.",
+    "Sequence-only binary inputs omit native assembly partners and MSAs.",
+    "These are prediction accuracy diagnostics, not measured binding or generator outputs."
+  ]
+}

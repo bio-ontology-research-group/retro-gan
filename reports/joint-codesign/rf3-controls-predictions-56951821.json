@@ -1,0 +1,48 @@
+{
+  "all6execution_artifact_hashes_verified": true,
+  "cases": [
+    {
+      "case": "ATPase_associated_IA",
+      "seconds": 38.49304070696235,
+      "gpu_peak_allocated_bytes": 6721538560,
+      "gpu_peak_reserved_bytes": 7738490880,
+      "execution_sha256": "0a2688a9f756134169dda18ba16dede6e741c1790f04405aa447b44dfe92c6d6"
+    },
+    {
+      "case": "Eco1_Ec86",
+      "seconds": 45.623385176062584,
+      "gpu_peak_allocated_bytes": 7830175744,
+      "gpu_peak_reserved_bytes": 9133096960,
+      "execution_sha256": "e829a43a25e72f7b84041861c6da1c68f43e2128757b89016e32aaededae2be4"
+    },
+    {
+      "case": "Eco2_Ec67",
+      "seconds": 103.68806560337543,
+      "gpu_peak_allocated_bytes": 21163840000,
+      "gpu_peak_reserved_bytes": 25589448704,
+      "execution_sha256": "4f98f75750c8e29b32d38b3c40d349be13e5bc1feb5ec210aa89b06c49ec7441"
+    },
+    {
+      "case": "Eco7_Ec78",
+      "seconds": 56.38371440768242,
+      "gpu_peak_allocated_bytes": 9942274048,
+      "gpu_peak_reserved_bytes": 11605639168,
+      "execution_sha256": "5fe7f6f958d8b4a2a95518bad1f08e01799b61c25923a17f097eee660d458fa4"
+    },
+    {
+      "case": "Eco8",
+      "seconds": 53.88212275877595,
+      "gpu_peak_allocated_bytes": 9677495296,
+      "gpu_peak_reserved_bytes": 12058624000,
+      "execution_sha256": "ae33782ed168c99553dbfa2d4fe0d198678b17641ba5d30f1a72171c6c205b0a"
+    },
+    {
+      "case": "Kva2_IX",
+      "seconds": 65.01975833252072,
+      "gpu_peak_allocated_bytes": 11363950592,
+      "gpu_peak_reserved_bytes": 13511950336,
+      "execution_sha256": "4a23c157ff89aaf846f5e983d8ec0c1e5b080951b89e019a1cc5846d89f8409f"
+    }
+  ],
+  "assessment_pending": true
+}

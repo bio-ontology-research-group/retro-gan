@@ -1,0 +1,62 @@
+{
+  "status": "GPU_and_afterany_CPU_assessment_submitted",
+  "recorded_utc": "2026-12-02T18:32:53.170267+00:00",
+  "host": "ibex",
+  "GPU_job": {
+    "job_id": 56952881,
+    "state": "PENDING",
+    "reason": "Priority",
+    "start": "Unknown",
+    "resources": {
+      "A100_GPUs": 1,
+      "minimum_actual_GPU_GB": 35,
+      "CPUs": 8,
+      "memory_GiB": 32,
+      "wall_minutes": 120
+    }
+  },
+  "CPU_assessment_job": {
+    "job_id": 56952885,
+    "state": "PENDING",
+    "reason": "Dependency",
+    "dependency": "afterany:56952881",
+    "resources": {
+      "GPUs": 0,
+      "CPUs": 4,
+      "memory_GiB": 8,
+      "wall_minutes": 30
+    }
+  },
+  "plan_path": "configs/joint_codesign/boltz_full49_execution_v1.json",
+  "plan_sha256": "892b07e53978361ae85710b89dbe42cb425bc2cc7cc4aa9683ae26745ceee668",
+  "frozen_files": {
+    "scripts/hpc/ibex_boltz_full49.sbatch": "1233f2a6fbc32ff71fed70715bb1e22e7671df02e219bfbb561618a9bbc31476",
+    "scripts/hpc/ibex_boltz_full49_assess.sbatch": "c24f611f7805ee8c59de2635d7aea5fbed1b5fb05c63303ec3046f5455c4738e",
+    "scripts/report_boltz_panel_outcomes.py": "02939ac76f0f3467113521943859e8f33af69fac1238c9e97c6a3de1b1fef0c0",
+    "tests/test_boltz_panel_outcomes.py": "2e62a455db8b13dcdaa93871101f6ba1bdda47b1114d83766c515eb5eede8c03"
+  },
+  "source_snapshot_manifest_sha256": "ccb59e4a62d829a37adad7c1b2e85ff3272e4b1aeef687a868db96945e9c9e58",
+  "presubmission_verification": {
+    "all49_prepared_receipts_and245_processed_files_verified_on_IBEX": true,
+    "all_snapshot_source_files_verified": true,
+    "launchers_and_reporter_verified": true,
+    "pilot_execution_and_assessment_byte_identical": true,
+    "current_prediction_counts": {
+      "completed": 1,
+      "not_started": 48
+    },
+    "current_qualified_counts": {
+      "train": 0,
+      "validation": 0
+    },
+    "private_cache_manifest_stats_and_pinned_checkpoint_identity_verified": true,
+    "verification_script": "outputs/boltz-preparation/pre_full49_check.py",
+    "verification_script_sha256": "51381893e451e1be3afacc9ed1d0a26c7e3b8eb10ee96099363e27db24c642c7"
+  },
+  "output_root": "outputs/joint-boltz-panel-cli-v2",
+  "no_pilot_rerun": true,
+  "no_training_authorized_before_reviewed_qualified_train_and_validation_manifests": true,
+  "sample_budget_or_threshold_changes": false,
+  "previous_failed_root_preserved": true,
+  "transfer_note": "Some rsync/SFTP attempts failed because intermittent IBEX login-shell output disrupted protocol. Final source files uploaded via successful SFTP/tar over SSH and every hash checked before submission. No shared-shell/environment changes."
+}

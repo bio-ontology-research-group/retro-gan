@@ -1,0 +1,834 @@
+{
+  "actual_batch_condition_audits": [
+    {
+      "ChainCentroid": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424,
+          3
+        ]
+      },
+      "CoordinateGroup": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "InternalCoordinate": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424,
+          3
+        ]
+      },
+      "cath-label": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "coordinate": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424,
+          3
+        ]
+      },
+      "hbond": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "hotspot": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "na-ss-state": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "rasa-binned": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "secondary-structure": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-A": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-ALA": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-ARG": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-ASN": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-ASP": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-C": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-CYS": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-DA": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-DC": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-DG": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-DT": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-G": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-GLN": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-GLU": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-GLY": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-HIS": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-ILE": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-LEU": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-LYS": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-MET": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-PHE": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-PRO": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-SER": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-THR": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-TRP": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-TYR": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-U": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      },
+      "sequence-probability-VAL": {
+        "equals_unconditioned_default": true,
+        "shape": [
+          1424
+        ]
+      }
+    }
+  ],
+  "checkpoint_resolution_policy": "Pinned native generate.main_hydra HF-bundle diagnostic exclusions; embedded model and AE loaded from verified local bundle",
+  "cuda_peak_allocated_bytes": 1909072896,
+  "cuda_peak_reserved_bytes": 2061500416,
+  "full_simulation_calls": 1,
+  "initialization": "native full_simulation -> sample_noise; clean encoded template is not the initial state",
+  "load_time_nn_overrides": {
+    "attention_type": "torch"
+  },
+  "loaded_model_config": {
+    "autoencoder_ckpt_path": null,
+    "autoencoder_config": {
+      "nn_ae": {
+        "allow_oxt": true,
+        "decoder": {
+          "abs_coors": false,
+          "dim_cond": 128,
+          "feats_cond_seq": null,
+          "feats_pair_repr": [
+            "token_bond_path_length",
+            "canonical_polymer_ordering",
+            "molecule_idx_pair",
+            "ca_coors_nm_pair_dists"
+          ],
+          "feats_seq": [
+            "ca_coors_nm",
+            "z_latent_seq",
+            "token_type",
+            "cond_residue_type"
+          ],
+          "idx_emb_dim": 128,
+          "latent_z_dim": 32,
+          "n_residue_types": 147,
+          "nheads": 12,
+          "nlayers": 12,
+          "pair_repr_dim": 256,
+          "parallel_mha_transition": false,
+          "seq_sep_dim": 64,
+          "strict_feats": false,
+          "token_dim": 768,
+          "token_type_emb_dim": 32,
+          "update_pair_repr": false,
+          "update_pair_repr_every_n": 3,
+          "use_attn_pair_bias": false,
+          "use_qkln": true,
+          "use_tri_mult": false
+        },
+        "encoder": {
+          "charge_emb_dim": 16,
+          "dim_cond": 128,
+          "feats_cond_seq": null,
+          "feats_pair_repr": [
+            "token_bond_path_length",
+            "canonical_polymer_ordering",
+            "molecule_idx_pair",
+            "x1_bb_pair_dists_nm"
+          ],
+          "feats_seq": [
+            "token_type",
+            "x1_a37coors_nm",
+            "x1_a37coors_nm_rel",
+            "chain_idx_seq",
+            "incident_bond_type_counts",
+            "atom37_element_charge_embedding"
+          ],
+          "idx_emb_dim": 128,
+          "latent_z_dim": 32,
+          "n_residue_types": 147,
+          "nheads": 12,
+          "nlayers": 12,
+          "normalize_latent": false,
+          "pair_repr_dim": 256,
+          "parallel_mha_transition": false,
+          "seq_sep_dim": 64,
+          "strict_feats": false,
+          "token_dim": 768,
+          "token_type_emb_dim": 32,
+          "update_pair_repr": false,
+          "update_pair_repr_every_n": 3,
+          "use_attn_pair_bias": false,
+          "use_qkln": true,
+          "use_tri_mult": false
+        },
+        "latent_z_dim": 32,
+        "n_residue_types": 147,
+        "name": "transformer_ae_aa_rna_dna_glycan_ncaa",
+        "torch_compile_fullgraph": false,
+        "use_torch_compile": false
+      }
+    },
+    "datasets": {
+      "train": {},
+      "val": {}
+    },
+    "log": {
+      "step_log_frequency": 100
+    },
+    "loss": {
+      "sequence_prediction": {
+        "enabled": true,
+        "t_max": 1.0,
+        "t_min": 0.0
+      },
+      "signed_volume_weight": 2.5,
+      "t_distribution": {
+        "bb_ca": {
+          "name": "mix_unif_beta",
+          "p1": 1.9,
+          "p2": 1.0,
+          "p3": 0.02
+        },
+        "local_latents": {
+          "name": "mix_unif_beta",
+          "p1": 1.0,
+          "p2": 1.5,
+          "p3": 0.2
+        },
+        "shared_groups": null
+      }
+    },
+    "metrics": null,
+    "nn": {
+      "attention_type": "torch",
+      "cath_emb_dim": 32,
+      "checkpointing": "none",
+      "dim_cond": 256,
+      "feats_cond_seq": [
+        "time_emb_bb_ca",
+        "time_emb_local_latents",
+        "cath_code",
+        "recycle_remaining"
+      ],
+      "feats_pair_cond": [
+        "time_emb_bb_ca",
+        "time_emb_local_latents"
+      ],
+      "feats_pair_repr": [
+        "xt_bb_ca_pair_dists",
+        "bond_mask",
+        "bond_order",
+        "is_aromatic",
+        "index_group_pair",
+        "molecule_idx_pair",
+        "molecule_entity_pair",
+        "token_bond_path_length",
+        "canonical_polymer_ordering",
+        "na_ss_pair"
+      ],
+      "feats_seq": [
+        "xt_bb_ca",
+        "xt_local_latents",
+        "token_type",
+        "sequence_probabilities",
+        "cond_a37coors_nm",
+        "cond_a37coors_internal_nm",
+        "rasa_binned",
+        "secondary_structure",
+        "hbond_modernized",
+        "pistack",
+        "pication",
+        "saltbridge",
+        "hydrophobic",
+        "metal_coord",
+        "na_ss_state",
+        "hotspot",
+        "atom_charge",
+        "atomic_element",
+        "coord_group_seq",
+        "chirality",
+        "chain_centroid_xyz"
+      ],
+      "idx_emb_dim": 256,
+      "name": "local_latents_transformer",
+      "nheads": 12,
+      "nlayers": 14,
+      "noise_align_chirality": true,
+      "noise_align_chirality_translate": false,
+      "noise_align_internal_coords": false,
+      "noise_align_internal_coords_translate": false,
+      "norm_type": "rmsnorm_torch_fused",
+      "output_parameterization": {
+        "bb_ca": "v",
+        "local_latents": "v"
+      },
+      "pair_repr_dim": 384,
+      "pair_write": "hadamard",
+      "parallel_mha_transition": false,
+      "recycle": {
+        "condition_probability": 0.5,
+        "enabled": true,
+        "grad": "last",
+        "training_max_recycles": 9
+      },
+      "seq_sep_dim": 64,
+      "sequence_readout": {
+        "detach": true,
+        "enabled": true,
+        "num_classes": 147
+      },
+      "strict_feats": false,
+      "t_emb_dim": 256,
+      "token_dim": 768,
+      "token_type_emb_dim": 32,
+      "tri_mult_backend": "cuequivariance",
+      "tri_mult_bias": false,
+      "tri_mult_c": 256,
+      "update_pair_repr": true,
+      "update_pair_repr_every_n": 2,
+      "use_atom37_factory": true,
+      "use_qkln": true,
+      "use_torch_compile": false,
+      "use_tri_mult": true,
+      "xt_pair_dist_dim": 30,
+      "xt_pair_dist_max": 3,
+      "xt_pair_dist_min": 0.1
+    },
+    "opt": {
+      "accumulate_grad_batches": 2,
+      "adam_warmup_steps": 10000,
+      "compute_val_loss": false,
+      "coordinate_descent_tuning": false,
+      "dist_strategy": "ddp",
+      "foldseek_timeout_minutes": 25,
+      "gradient_clip_val": 1.0,
+      "lr": 5e-05,
+      "max_epochs": 10000000,
+      "muon_adjust_lr_fn": "match_rms_adamw",
+      "muon_exclude_param_patterns": [
+        "_factory\\.",
+        "^nn\\.(local_latents_linear|ca_linear|insertion_q_proj|insertion_k_proj)\\.",
+        "^nn\\.sequence_readout\\."
+      ],
+      "muon_grouped": true,
+      "muon_warmup_steps": 0,
+      "num_sanity_val_steps": 2,
+      "steps_per_epoch": 1000,
+      "val_every_n_epochs": 5,
+      "val_start_epoch": 0
+    },
+    "path_length_search_cutoffs": [
+      64
+    ],
+    "precision": "32",
+    "product_flowmatcher": {
+      "bb_ca": {
+        "dim": 3,
+        "guidance_enabled": true,
+        "stochastic_centering_group_keys": [
+          "molecule_iid"
+        ],
+        "stochastic_centering_mode": "x_0",
+        "stochastic_centering_scale": 0.2,
+        "stochastic_centering_scope": "per_group",
+        "zero_com_noise": true
+      },
+      "local_latents": {
+        "dim": 32,
+        "guidance_enabled": true,
+        "stochastic_centering_mode": "none",
+        "stochastic_centering_scale": null,
+        "zero_com_noise": false
+      }
+    },
+    "run_name_": "pretrained",
+    "training": {
+      "exploration_k": 4,
+      "exploration_losses": [
+        "bb_ca",
+        "local_latents"
+      ],
+      "motif_conditioning": false,
+      "n_recycle_lambda": 3.0,
+      "n_recycle_max": 9,
+      "n_recycle_sampler": "poisson",
+      "n_recycle_sync": true,
+      "n_recycle_val_loss": 3
+    }
+  },
+  "parameter_dtypes": [
+    "torch.float32"
+  ],
+  "partial_simulation_calls": 0,
+  "resolved_inference_config": {
+    "adapter_path": null,
+    "batch_size": 1,
+    "bioir": {
+      "attention_backend": null,
+      "cuda_graph": true,
+      "cuda_graph_max_tokens": 511,
+      "dtype": "bfloat16",
+      "match_reference_rng": false,
+      "max_graphs": null
+    },
+    "compile_lengths": null,
+    "compress_outputs": false,
+    "delete_failing_pre_oracle": false,
+    "eval_njobs": 1,
+    "gen_njobs": 1,
+    "generation": {
+      "args": {
+        "bb_ca_only_trajectories": true,
+        "condition_decoder_on_sequence_prediction": true,
+        "couple_partial_t": false,
+        "dump_noisy_trajectories": false,
+        "guidance_w": 1.0,
+        "inverse_folding": false,
+        "inverse_folding_method": "resampled_forward_marginal",
+        "nsteps": 60,
+        "partial_t_backbone": null,
+        "partial_t_latent": null,
+        "partial_trajectory_fraction_steps": null,
+        "save_trajectory_every": 0
+      },
+      "condition_on_recycle_remaining": true,
+      "dataset": {
+        "num_replicates": 1,
+        "transform": {
+          "metrics_tags": []
+        }
+      },
+      "model": {
+        "bb_ca": {
+          "gt": {
+            "clamp_val": null,
+            "mode": "1/t",
+            "p": 1.0
+          },
+          "schedule": {
+            "mode": "log",
+            "p": 2.0,
+            "tail_step_multiplier": 2,
+            "tail_steps": 10
+          },
+          "simulation_step_params": {
+            "center_every_step": false,
+            "sampling_mode": "vf_tsr",
+            "sc_scale_noise": 1.0,
+            "t_lim_ode": 0.95,
+            "t_lim_ode_below": 0.02,
+            "tsr_k": 16.0,
+            "tsr_sigma": 3.0
+          }
+        },
+        "local_latents": {
+          "gt": {
+            "clamp_val": null,
+            "mode": "tan",
+            "p": 1.0
+          },
+          "schedule": {
+            "mode": "power",
+            "p": 2.0,
+            "tail_step_multiplier": 2,
+            "tail_steps": 10
+          },
+          "simulation_step_params": {
+            "center_every_step": false,
+            "sampling_mode": "vf_tsr",
+            "sc_scale_noise": 1.0,
+            "t_lim_ode": 0.95,
+            "t_lim_ode_below": 0.02,
+            "tsr_k": 4.0,
+            "tsr_sigma": 12.0
+          }
+        }
+      },
+      "n_recycle": 0,
+      "n_recycle_schedule": [
+        [
+          5,
+          6
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          10,
+          1
+        ]
+      ],
+      "val_set_name_override": "/ibex/project/c2014/retro-gan/outputs/joint-rfd4-preflight-432730/input.cif"
+    },
+    "global_prefix": null,
+    "hardware": {
+      "accelerator": "gpu",
+      "ngpus_per_node_": 1,
+      "nnodes_": 1
+    },
+    "hf_ckpt_path": "/ibex/project/c2014/retro-gan/checkpoints/joint-codesign/rfd4",
+    "hf_ckpt_revision": null,
+    "inference_backend": "native",
+    "inputs": "/ibex/project/c2014/retro-gan/outputs/joint-rfd4-preflight-432730/input.cif",
+    "job_id": null,
+    "metrics_tags": [],
+    "ncpus_": 24,
+    "nn": {
+      "attention_type": null,
+      "torch_compile_fullgraph": null,
+      "torch_compile_mode": null,
+      "tri_mult_backend": null
+    },
+    "num_replicates": 1,
+    "num_workers": 2,
+    "out_dir": "/ibex/project/c2014/retro-gan/outputs/joint-rfd4-pilot-56952610/design/native",
+    "precision": "bf16-mixed",
+    "prevalidate_inputs": true,
+    "run_name_": "inference",
+    "save_chain_of_interest": false,
+    "search": {
+      "checkpoints": null,
+      "resume_from": null,
+      "resume_seed": null,
+      "save_states": false
+    },
+    "seed": 17,
+    "skip_existing": false,
+    "subset_to_examples": null,
+    "torch_deterministic": false,
+    "verbose": false
+  },
+  "unresolved_inference_config": {
+    "adapter_path": null,
+    "autoencoder_ckpt_path": "${oc.env:DATA_PATH}/ae_checkpoints/rfd4-proteina-ae-release-2026-10-19.ckpt",
+    "batch_size": 1,
+    "bioir": {
+      "attention_backend": null,
+      "cuda_graph": true,
+      "cuda_graph_max_tokens": 511,
+      "dtype": "bfloat16",
+      "match_reference_rng": false,
+      "max_graphs": null
+    },
+    "ckpt_name": "rfd4-proteina-flow-release-2026-10-19.ckpt",
+    "ckpt_path": "${oc.env:DATA_PATH}/flow_checkpoints",
+    "compile_lengths": null,
+    "compress_outputs": false,
+    "delete_failing_pre_oracle": false,
+    "eval_njobs": 1,
+    "gen_njobs": 1,
+    "generation": {
+      "args": {
+        "bb_ca_only_trajectories": true,
+        "condition_decoder_on_sequence_prediction": true,
+        "couple_partial_t": false,
+        "dump_noisy_trajectories": false,
+        "guidance_w": 1.0,
+        "inverse_folding": false,
+        "inverse_folding_method": "resampled_forward_marginal",
+        "nsteps": 60,
+        "partial_t_backbone": null,
+        "partial_t_latent": null,
+        "partial_trajectory_fraction_steps": null,
+        "save_trajectory_every": 0
+      },
+      "condition_on_recycle_remaining": true,
+      "dataset": {
+        "num_replicates": "${num_replicates}",
+        "transform": {
+          "metrics_tags": "${metrics_tags}"
+        }
+      },
+      "model": {
+        "bb_ca": {
+          "gt": {
+            "clamp_val": null,
+            "mode": "1/t",
+            "p": 1.0
+          },
+          "schedule": {
+            "mode": "log",
+            "p": 2.0,
+            "tail_step_multiplier": 2,
+            "tail_steps": 10
+          },
+          "simulation_step_params": {
+            "center_every_step": false,
+            "sampling_mode": "vf_tsr",
+            "sc_scale_noise": 1.0,
+            "t_lim_ode": 0.95,
+            "t_lim_ode_below": 0.02,
+            "tsr_k": 16.0,
+            "tsr_sigma": 3.0
+          }
+        },
+        "local_latents": {
+          "gt": {
+            "clamp_val": null,
+            "mode": "tan",
+            "p": 1.0
+          },
+          "schedule": {
+            "mode": "power",
+            "p": 2.0,
+            "tail_step_multiplier": 2,
+            "tail_steps": 10
+          },
+          "simulation_step_params": {
+            "center_every_step": false,
+            "sampling_mode": "vf_tsr",
+            "sc_scale_noise": 1.0,
+            "t_lim_ode": 0.95,
+            "t_lim_ode_below": 0.02,
+            "tsr_k": 4.0,
+            "tsr_sigma": 12.0
+          }
+        }
+      },
+      "n_recycle": 0,
+      "n_recycle_schedule": [
+        [
+          5,
+          6
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          10,
+          1
+        ]
+      ],
+      "val_set_name_override": "${inputs}"
+    },
+    "global_prefix": null,
+    "hardware": {
+      "accelerator": "gpu",
+      "ngpus_per_node_": 1,
+      "nnodes_": 1
+    },
+    "hf_ckpt_path": "/ibex/project/c2014/retro-gan/checkpoints/joint-codesign/rfd4",
+    "hf_ckpt_revision": null,
+    "inference_backend": "native",
+    "inputs": "/ibex/project/c2014/retro-gan/outputs/joint-rfd4-preflight-432730/input.cif",
+    "job_id": null,
+    "metrics_tags": [],
+    "ncpus_": 24,
+    "nn": {
+      "attention_type": null,
+      "torch_compile_fullgraph": null,
+      "torch_compile_mode": null,
+      "tri_mult_backend": null
+    },
+    "num_replicates": 1,
+    "num_workers": 2,
+    "out_dir": "/ibex/project/c2014/retro-gan/outputs/joint-rfd4-pilot-56952610/design/native",
+    "precision": "bf16-mixed",
+    "prevalidate_inputs": true,
+    "run_name_": "inference",
+    "save_chain_of_interest": false,
+    "search": {
+      "checkpoints": null,
+      "resume_from": null,
+      "resume_seed": null,
+      "save_states": false
+    },
+    "seed": 17,
+    "skip_existing": false,
+    "subset_to_examples": null,
+    "torch_deterministic": false,
+    "verbose": false
+  },
+  "unused_legacy_checkpoint_fields": {
+    "autoencoder_ckpt_path": "${oc.env:DATA_PATH}/ae_checkpoints/rfd4-proteina-ae-release-2026-10-19.ckpt",
+    "ckpt_name": "rfd4-proteina-flow-release-2026-10-19.ckpt",
+    "ckpt_path": "${oc.env:DATA_PATH}/flow_checkpoints"
+  }
+}

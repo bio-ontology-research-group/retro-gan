@@ -1,5 +1,5 @@
 {
-  "status": "six_input_gates_verified_GPU_array_and_CPU_assessment_submitted",
+  "status": "all7assessed_outputs_verified",
   "snapshot": "outputs/source-audit/rf3-transfer-controls-54e03bfd",
   "snapshot_manifest_sha256": "ad5710a509aca3b2f4555548398af7775ae172bc5942d610584aaf44aa14c43a",
   "launchers": {
@@ -48,5 +48,6 @@
   "initial_scheduler_states": {
     "56951821": "PENDING Priority; ArrayTaskThrottle=1; preparation afterok satisfied and cleared by scheduler",
     "56951822": "PENDING Dependency; afterany:56951821_*(unfulfilled)"
-  }
+  },
+  "result_report": "reports/joint-codesign/rf3-controls-final-56951822.json"
 }

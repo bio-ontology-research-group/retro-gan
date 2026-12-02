@@ -1,0 +1,34 @@
+{
+  "status": "submitted",
+  "launcher": "scripts/hpc/ibex_rfd4_full_pilot.sbatch",
+  "launcher_sha256": "cfe9dbc5c314db71aabdb1f007ef170eb1d5452c5623c962da1b2f7e686c2f55",
+  "prepared": "outputs/joint-benchmark-inputs-56941647/joint",
+  "prepared_receipt_sha256": "6bc53b1147ba0c6829eeb12f07100c99bd387403ba3e3733623eeca4f82f3cd8",
+  "input_sha256": "aeb71c630c3f5cc4157137abc71a9b7a1ab485d907c5b72684e21989539af551",
+  "resources": "onegenericA100>=40GB8CPU64GiB30min",
+  "native_settings": {
+    "protein_residues": 585,
+    "rna_residues": 129,
+    "steps": 60,
+    "trunk_passes": 180,
+    "seed": 17,
+    "samples": 1
+  },
+  "snapshot": "outputs/source-audit/rfd4-corrected-baseline-v2",
+  "runner_sha256": "40e097c8df143aa5a5e5b62518dcd95baaef06563a1e162ecdb0d543cca67e51",
+  "helper_sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+  "cpu_gate_reused": 56941647,
+  "previous_gpu_pilot": 56952610,
+  "interpretation": "Full-size unconditional resource/development pilot. Physical parser fixture contains beta-galactosidase/RNA atoms with identities and coordinates hidden; not RT/function evidence.",
+  "no_gpu_or_boltz_jobs_changed": true,
+  "remote_gate": "passed exact frozen-source, full-input, receipt and encoder-invariance checks onIBEX; no weights reload",
+  "job_id": 56953435,
+  "submission_utc": "2026-12-02T18:40:00.745353+00:00",
+  "initial_state": "PENDING Priority",
+  "latest_check": {
+    "utc": "2026-12-02T18:55:25.206129+00:00",
+    "state": "PENDING Priority",
+    "execution_json_present": false,
+    "design_verification_present": false
+  }
+}
