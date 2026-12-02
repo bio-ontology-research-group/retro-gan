@@ -1,0 +1,17 @@
+{
+  "status": "approved_same_case_corrected_GPU_pilot",
+  "readiness_receipt_sha256": "1bb52f57b69ad8f619a422b8190f94bf315297edde13483e2fb8f25863d78641",
+  "parent_independent_checks": {
+    "fresh_case_count": 49,
+    "processed_file_checksums_verified": 245,
+    "every_staged_input_matches_frozen_panel": true,
+    "every_prepared_receipt_matches_current_worker_and_fixed_settings": true,
+    "all_preparation_processes_completed_successfully": true,
+    "all_readiness_evidence_file_hashes_verified": true,
+    "new_output_root_contains_no_prior_inference": true,
+    "reviewed_launcher_hash_verified": true
+  },
+  "scientific_settings_or_quality_policy_changed": false,
+  "old_failed_attempt_preserved": 56941639,
+  "restriction": "One actual largest-case resource pilot first; full panel launch requires its measured completion. No claim of successful model prediction from preparation or parser validation."
+}

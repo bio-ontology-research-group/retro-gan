@@ -1,5 +1,5 @@
 {
-  "status": "prepared_for_parent_review_not_submitted",
+  "status": "CPU_preparation_submitted_GPU_not_submitted",
   "snapshot": "outputs/source-audit/rf3-transfer-controls-54e03bfd",
   "snapshot_manifest_sha256": "ad5710a509aca3b2f4555548398af7775ae172bc5942d610584aaf44aa14c43a",
   "launchers": {
@@ -33,5 +33,10 @@
     "forecast": "2026-12-06T04:50:16",
     "node": "gpu203-23-l",
     "action": "No submission or routing change"
-  }
+  },
+  "preparation_job_id": 56951362,
+  "gpu_job_id": null,
+  "assessment_job_id": null,
+  "submission_utc": "2026-12-02T18:03:21.340036+00:00",
+  "submission_gate": "GPU array only after all six actual prepared receipts and completed successful CPU job verified"
 }
