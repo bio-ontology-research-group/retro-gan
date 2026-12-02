@@ -1,0 +1,91 @@
+{
+  "job": 56941639,
+  "host": "ibex",
+  "scheduler_state": "COMPLETED",
+  "scheduler_exit_code": "0:0",
+  "scheduler_elapsed_seconds": 16,
+  "slurm_max_rss_kib": 2494540,
+  "actual_prediction_status": "failed",
+  "actual_worker_returncode": 1,
+  "native_failure": "NoSuchOption('No such option: --preprocessing_threads')",
+  "model_execution_observed": false,
+  "qualified_counts": {
+    "train": 0,
+    "validation": 0
+  },
+  "artifacts_retrieved": "outputs/joint-boltz-panel-offline-v1",
+  "execution": {
+    "status": "failed",
+    "input_sha256": "66891ebdb760a988ed77d9cabe3b14883e793d46c4808ab5734d6e656f252fcd",
+    "settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+    "prepared_receipt_sha256": "ade5750a7784f76c56560274f3c94ee87b271899e601d59355cda8f94766b9b7",
+    "cache": {
+      "manifest_sha256": "e5a116a77451b67e9cf7d419cc203e5400598cfa0c271587089374634b3c58ad",
+      "cpu_verification_sha256": "e46eabb87f91b21073f2171189de7b672290bb05faaa57464213582020343127",
+      "checkpoint_sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1",
+      "runtime_policy": "CPU verifies all SHA256; inference checks manifest SHA and exact file size/mtime against private verified cache"
+    },
+    "source_sha256": {
+      "boltz.main": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3",
+      "offline_runner": "d83fd1fadd1f8c44668457e32d8dd4aeb4fbf2b1b3cf18b9aa1b87b26d4e9847"
+    },
+    "command": [
+      "predict",
+      "outputs/joint-boltz-panel-offline-v1/inputs/train_a9d3ec82f5a81610.yaml",
+      "--cache",
+      "checkpoints/boltz2",
+      "--out_dir",
+      "outputs/joint-boltz-panel-offline-v1/cases/train_a9d3ec82f5a81610",
+      "--model",
+      "boltz2",
+      "--accelerator",
+      "gpu",
+      "--devices",
+      "1",
+      "--seed",
+      "17",
+      "--recycling_steps",
+      "3",
+      "--sampling_steps",
+      "200",
+      "--diffusion_samples",
+      "1",
+      "--max_parallel_samples",
+      "1",
+      "--step_scale",
+      "1.5",
+      "--num_workers",
+      "2",
+      "--preprocessing_threads",
+      "1",
+      "--output_format",
+      "mmcif",
+      "--no_kernels"
+    ],
+    "gpu": {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_bytes": 85095874560,
+      "uuid": "8e85c9ee-67e4-9526-5620-6294685d1abe"
+    },
+    "software": {
+      "boltz": "2.2.1",
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "biopython": "1.84",
+      "rdkit": "2026.3.3",
+      "pytorch-lightning": "2.5.0"
+    },
+    "slurm_job_id": "56941639",
+    "seed": 17,
+    "sample_rank": 0,
+    "precision_configured_by_audited_upstream": "bf16-mixed",
+    "precision_runtime_observed": false,
+    "core_model_modified": false,
+    "error": "NoSuchOption('No such option: --preprocessing_threads')",
+    "elapsed_seconds": 0.012328725308179855,
+    "peak_gpu_allocated_bytes": 0,
+    "peak_gpu_reserved_bytes": 0
+  },
+  "full49_launch_supported": false,
+  "failure_scope": "CLI option validation before model execution; no scientific score observed"
+}
