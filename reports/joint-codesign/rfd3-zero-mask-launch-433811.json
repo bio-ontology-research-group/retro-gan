@@ -1,0 +1,35 @@
+{
+  "status": "submitted",
+  "source_manifest_sha256": "660c16f5aec07f67ae43263ec0396e4b3f3b255c0e252af2f32cac8edcbacf3e",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/rfd3-zero-mask-cpu-v1/scripts/hpc/orix_rfd3_zero_mask_smoke.sbatch",
+    "660c16f5aec07f67ae43263ec0396e4b3f3b255c0e252af2f32cac8edcbacf3e"
+  ],
+  "GPU_requested": false,
+  "sampler_requested": false,
+  "returncode": 0,
+  "stdout": "433811\n",
+  "stderr": "",
+  "job_id": 433811,
+  "retrieved_submission_sha256": "e069304b73953acdc62e70d21d382aab1b5448012c5d0b898917c1bd45ebeeb7",
+  "source_files_sha256": {
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/case.json": "5c7f8ea611b4393597e5ea071e435650c14eeb023b5af0e9e1062dab39082c0d",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/input.json": "c996007a3d3591361ed3c8f1c557836f98202f3031dbd399407cc4ea1366b813",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/manifest.json": "ee5c38b35518e8a22278d56ddb60b9b4edd6dec1831b64ef0a67277b6d4149be",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/parser_template.pdb": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95",
+    "scripts/hpc/orix_rfd3_zero_mask_smoke.sbatch": "412221661bc87645348b1289e7f139c44ba3c99f6d200162961d884416bb5877",
+    "scripts/smoke_rfd3_zero_mask.py": "8ca6c43d002f6930c143efe0ea9c4732baef9d6fc212614eac0fc9fb34a02fdc",
+    "src/retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+    "src/retro_gan/models/__init__.py": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+    "src/retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+    "src/retro_gan/models/rfd3_zero_mask.py": "4a4125fa2d4cd8f8331ed2698d1bae34bcddd6817da438c79ceafb5fc120b44d",
+    "tests/test_rfd3_zero_mask.py": "14d249e78c6d6e7d6192500607b50bd2cfec5c7d9e69ba0e995d03d0715881c1"
+  },
+  "retrieved_artifacts_sha256": {
+    "outputs/software-validation/rfd3-zero-mask-433811/validation/receipt.json": "d4c118bee79b071e5d78780ff37d54b4dfa7cafde25b8f6b74d0270e69471fe1",
+    "outputs/software-validation/rfd3-zero-mask-433811/resource-time.txt": "41f532218beaae1cf1b9e3d528049262165004855e20402728decb6452c48596",
+    "logs/rfd3-zero-mask-433811.log": "eb41f8187914ca60f853f11a9f432d2b2ab7e8a6e2359b61e99f66ba1c478a2d"
+  }
+}

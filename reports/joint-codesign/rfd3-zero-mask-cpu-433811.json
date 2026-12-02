@@ -1,0 +1,235 @@
+{
+  "actual_ema_shadow_used": true,
+  "actual_feature_audit": {
+    "atom_count": 2040,
+    "fixed_coordinate_atoms": 0,
+    "fixed_sequence_atoms": 0,
+    "motif_annotation_counts": {
+      "is_motif_atom_unindexed": 0,
+      "is_motif_atom_unindexed_motif_breakpoint": 0,
+      "is_motif_atom_with_fixed_coord": 0,
+      "is_motif_atom_with_fixed_seq": 0
+    },
+    "motif_positions_finite_exact_zero": true
+  },
+  "blocks_sha256": "0d46006a53adf7b5e6d01fca4b704365f0448dcd092ab095a9ebf9aeee3b7244",
+  "checkpoint": {
+    "bytes": 2690139762,
+    "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license": "BSD-3-Clause",
+    "pristine_baseline": true,
+    "sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+    "slurm_job_id": "432628",
+    "source_url": "https://files.ipd.uw.edu/pub/rfdiffusion3na/rfd3na-1190.ckpt",
+    "upstream_checksum_available": false
+  },
+  "elapsed_seconds": 34.87525155104231,
+  "encoders_sha256": "32b33529a7391d2831f08d645d858f952ab6f82c7e52b23f7a407ae8ddb50469",
+  "fabric_precision_class": "Precision",
+  "helper_sha256": "4a4125fa2d4cd8f8331ed2698d1bae34bcddd6817da438c79ceafb5fc120b44d",
+  "implementation_sha256": "8ca6c43d002f6930c143efe0ea9c4732baef9d6fc212614eac0fc9fb34a02fdc",
+  "low_memory_mode": false,
+  "model_state_sha256_after": "6ab1dcca144758c0e3c93ebea9efdbb8d2c33589750113e11daaf76977a90a27",
+  "model_state_sha256_before": "6ab1dcca144758c0e3c93ebea9efdbb8d2c33589750113e11daaf76977a90a27",
+  "model_weights_unchanged": true,
+  "normal_and_exception_restoration_verified": true,
+  "optimizer_steps": 0,
+  "parameter_dtypes": [
+    "torch.float32"
+  ],
+  "precision_comparisons": [
+    {
+      "both_passes_downstream_calls": {
+        "process_pll": 2,
+        "project_pll": 2
+      },
+      "original_downstream_calls": {
+        "process_pll": 1,
+        "project_pll": 1
+      },
+      "outputs": {
+        "C_L": {
+          "dtype": "torch.float32",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            2040,
+            128
+          ]
+        },
+        "P_LL": {
+          "dtype": "torch.float32",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            2040,
+            2040,
+            16
+          ]
+        },
+        "Q_L_init": {
+          "dtype": "torch.float32",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            2040,
+            128
+          ]
+        },
+        "S_I": {
+          "dtype": "torch.float32",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            120,
+            384
+          ]
+        },
+        "Z_II": {
+          "dtype": "torch.float32",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            120,
+            120,
+            128
+          ]
+        }
+      },
+      "precision": "fp32",
+      "shortcut": {
+        "blocks_sha256": "0d46006a53adf7b5e6d01fca4b704365f0448dcd092ab095a9ebf9aeee3b7244",
+        "dense_downstream_operations_changed": false,
+        "encoders_sha256": "32b33529a7391d2831f08d645d858f952ab6f82c7e52b23f7a407ae8ddb50469",
+        "fallback_calls": 0,
+        "fallback_reasons": {},
+        "fast_calls": 1,
+        "low_memory_mode_enabled": false,
+        "optimization": "exact_zero_coordinate_all_false_boolean_mask",
+        "output_dtypes": [
+          "torch.float32"
+        ],
+        "output_shapes": [
+          [
+            2040,
+            2040,
+            16
+          ]
+        ],
+        "source": {
+          "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+          "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+          "repository": "https://github.com/RosettaCommons/foundry"
+        }
+      },
+      "torch_RNG_unchanged": true
+    },
+    {
+      "both_passes_downstream_calls": {
+        "process_pll": 2,
+        "project_pll": 2
+      },
+      "original_downstream_calls": {
+        "process_pll": 1,
+        "project_pll": 1
+      },
+      "outputs": {
+        "C_L": {
+          "dtype": "torch.bfloat16",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            2040,
+            128
+          ]
+        },
+        "P_LL": {
+          "dtype": "torch.bfloat16",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            2040,
+            2040,
+            16
+          ]
+        },
+        "Q_L_init": {
+          "dtype": "torch.bfloat16",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            2040,
+            128
+          ]
+        },
+        "S_I": {
+          "dtype": "torch.bfloat16",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            120,
+            384
+          ]
+        },
+        "Z_II": {
+          "dtype": "torch.bfloat16",
+          "exactly_equal": true,
+          "max_absolute_difference": 0.0,
+          "shape": [
+            120,
+            120,
+            128
+          ]
+        }
+      },
+      "precision": "bf16-autocast",
+      "shortcut": {
+        "blocks_sha256": "0d46006a53adf7b5e6d01fca4b704365f0448dcd092ab095a9ebf9aeee3b7244",
+        "dense_downstream_operations_changed": false,
+        "encoders_sha256": "32b33529a7391d2831f08d645d858f952ab6f82c7e52b23f7a407ae8ddb50469",
+        "fallback_calls": 0,
+        "fallback_reasons": {},
+        "fast_calls": 1,
+        "low_memory_mode_enabled": false,
+        "optimization": "exact_zero_coordinate_all_false_boolean_mask",
+        "output_dtypes": [
+          "torch.bfloat16"
+        ],
+        "output_shapes": [
+          [
+            2040,
+            2040,
+            16
+          ]
+        ],
+        "source": {
+          "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+          "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+          "repository": "https://github.com/RosettaCommons/foundry"
+        }
+      },
+      "torch_RNG_unchanged": true
+    }
+  ],
+  "preexisting_forward_override_rejected": true,
+  "prepared_manifest": {
+    "case_sha256": "5c7f8ea611b4393597e5ea071e435650c14eeb023b5af0e9e1062dab39082c0d",
+    "input_sha256": "c996007a3d3591361ed3c8f1c557836f98202f3031dbd399407cc4ea1366b813"
+  },
+  "sampler_calls": 0,
+  "saved_models": false,
+  "scope": "CPU initializer-equivalence software validation only; no full sampling or capacity claim",
+  "slurm_job_id": "433811",
+  "source": {
+    "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+    "repository": "https://github.com/RosettaCommons/foundry"
+  },
+  "status": "passed",
+  "torch_version": "2.11.0+cu128",
+  "unchanged_source_after": {
+    "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+    "repository": "https://github.com/RosettaCommons/foundry"
+  }
+}

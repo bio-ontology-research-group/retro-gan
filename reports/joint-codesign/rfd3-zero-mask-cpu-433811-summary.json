@@ -1,0 +1,20 @@
+{
+  "status": "CPU_checkpoint_initializer_equivalence_passed",
+  "job_id": 433811,
+  "slurm_exit": "0:0",
+  "slurm_seconds": 38,
+  "max_RSS_KiB": 4515404,
+  "receipt_sha256": "d4c118bee79b071e5d78780ff37d54b4dfa7cafde25b8f6b74d0270e69471fe1",
+  "precision_checks": [
+    "FP32",
+    "CPU BF16 autocast"
+  ],
+  "native_atoms": 2040,
+  "actual_ema_weights": true,
+  "dense_downstream_preserved": true,
+  "all_initializer_tensors_exactly_equal": true,
+  "weights_and_torch_RNG_unchanged": true,
+  "production_changed": false,
+  "GPU_memory_measured": false,
+  "scope": "Motif SinusoidalDistEmbed only; no full-size or GPU equivalence/capacity claim"
+}

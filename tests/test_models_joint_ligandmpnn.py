@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from retro_gan.models.joint_ligandmpnn import scaffold_atoms,verify_scaffold,write_exact_pdb,validate_parent_identity,RFD3_WEIGHT_SHA,run
-from retro_gan.models.joint_benchmark import digest
+from retro_gan.models.joint_ligandmpnn import scaffold_atoms,verify_scaffold,write_exact_pdb,validate_parent_identity,RFD3_WEIGHT_SHA,run,validate_main_plan
+from retro_gan.models.joint_benchmark import digest,build_plan,COMMON_FROZEN_STATUS
 from retro_gan.models.joint_diffusion import file_sha,FOUNDRY_COMMIT,CHECKPOINT_URL,CHECKPOINT_BYTES,PARSER_FIXTURE_SHA
 
 
@@ -16,6 +16,33 @@ def atom(residue,name,xyz):
 
 
 class LigandMPNNScaffoldContract(unittest.TestCase):
+    def test_current_common_plan_requires_successful_RFD3_resource_gate(self):
+        root=Path(__file__).resolve().parents[1];scratch=root/'outputs/test-cascade-common';scratch.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+            temp=Path(directory);execution=temp/'execution.json';runtime=temp/'runtime.json'
+            protocol=json.loads((root/'configs/joint_codesign/matched_benchmark_v1.proposal.json').read_text())
+            protocol['status']=COMMON_FROZEN_STATUS
+            source={'commit':FOUNDRY_COMMIT}
+            e={'exit_code':0,'adapted':False,'seed':17,'samples':1,'case':{'expected_polymers':{'protein':585,'rna':129}},
+               'source':source,'checkpoint':{'sha256':RFD3_WEIGHT_SHA}}
+            execution.write_text(json.dumps(e))
+            runtime.write_text(json.dumps({'resolved_inference_config':{'seed':17,'diffusion_batch_size':1,'n_batches':1,
+                'read_sequence_from_sequence_head':False,'inference_sampler':{'num_timesteps':200}}}))
+            gate={'status':'passed','execution':{'path':str(execution),'sha256':file_sha(execution)},
+                  'runtime':{'path':str(runtime),'sha256':file_sha(runtime)},
+                  'source_identity':{'source':source,'checkpoint_sha256':RFD3_WEIGHT_SHA},
+                  'project_implementation_sha256':file_sha(root/'src/retro_gan/models/joint_diffusion.py')}
+            protocol['backend_resource_gates']={'rfd3na':gate}
+            plan=build_plan(protocol);self.assertEqual(validate_main_plan(plan)['attempts'],plan['attempts'])
+            for missing in (True,False):
+                changed=copy.deepcopy(plan)
+                if missing:del changed['protocol']['backend_resource_gates']['rfd3na']
+                else:changed['protocol']['backend_resource_gates']['rfd3na']['status']='failed'
+                with self.subTest(missing=missing),self.assertRaisesRegex(ValueError,'resource gate is unavailable'):
+                    validate_main_plan(changed)
+            e['exit_code']=1;execution.write_text(json.dumps(e));gate['execution']['sha256']=file_sha(execution)
+            with self.assertRaisesRegex(ValueError,'lacks successful'):validate_main_plan(build_plan(protocol))
+
     def setUp(self):
         self.parent={'protein_chain':'B','protein_residue_offset':0,'rt_length':1}
         self.atoms={('B',1,name):atom('ALA',name,[float(i),1.,2.]) for i,name in enumerate(['N','CA','C','O','CB','OXT'])}

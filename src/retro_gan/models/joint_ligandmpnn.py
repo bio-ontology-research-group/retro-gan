@@ -12,7 +12,7 @@ import sys
 import time
 
 from .joint_diffusion import AA,RNA,file_sha,fresh,write_json,FOUNDRY_COMMIT,CHECKPOINT_URL,CHECKPOINT_BYTES,validate_case
-from .joint_benchmark import CASCADE_METHOD,build_plan,digest,empty_record,audit_sequence_lengths
+from .joint_benchmark import CASCADE_METHOD,build_plan,digest,empty_record,audit_sequence_lengths,require_backend_resource
 from .joint_cascade_policy import LIGANDMPNN_STAGE_POLICY,WEIGHT_URL
 
 REVISION=LIGANDMPNN_STAGE_POLICY['source_revision']
@@ -24,6 +24,14 @@ RFD3_WEIGHT_SHA='e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039
 
 
 def record_sha(row):return digest(json.dumps(row,sort_keys=True,separators=(',',':')))
+
+
+def validate_main_plan(plan):
+    expected=build_plan(plan['protocol'])
+    if any(plan[k]!=expected[k] for k in ['attempts','monomer_attempts']):raise ValueError('Deterministic plan mismatch')
+    # Redesign of an existing parent is not authorization for another diffusion draw.
+    require_backend_resource(plan['protocol'],'rfd3na')
+    return expected
 
 
 def validate_parent_identity(parent,expected,plan_sha,expected_steps=None):
@@ -240,9 +248,7 @@ def run(args):
         planned,parent=development_parent(args.development_run);plan_sha=None;parent_expected={};expected_steps=None
     else:
         if not all([args.planned,args.attempt_id,args.parent_records]):raise ValueError('Frozen plan, downstream attempt and parent records required')
-        plan=json.loads(args.planned.read_text());expected=build_plan(plan['protocol']);plan_sha=file_sha(args.planned)
-        if any(plan[k]!=expected[k] for k in ['attempts','monomer_attempts']):raise ValueError('Deterministic plan mismatch')
-        if plan['protocol']['status']!='frozen_after_full_size_resource_gate':raise ValueError('Main benchmark is not frozen for execution')
+        plan=json.loads(args.planned.read_text());expected=validate_main_plan(plan);plan_sha=file_sha(args.planned)
         planned=next((r for r in plan['attempts']+plan['monomer_attempts'] if r['design_id']==args.attempt_id),None)
         if planned is None or planned['generator']!=CASCADE_METHOD or planned['mode'] not in {'joint_redesign','protein_only_redesign'}:
             raise ValueError('Only predeclared downstream protein-redesign attempts may run')
