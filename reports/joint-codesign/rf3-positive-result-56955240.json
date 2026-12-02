@@ -1,0 +1,54 @@
+{
+  "status": "completed_positive_control_passed",
+  "job_id": 56955240,
+  "recorded_utc": "2026-12-02T19:43:25.328622+00:00",
+  "slurm": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 55,
+    "node": "gpu110-16"
+  },
+  "native_execution_status": "completed",
+  "native_elapsed_seconds": 42.14162182435393,
+  "saved_sample_count": 5,
+  "outcome": {
+    "ptm": 0.9058930277824402,
+    "criterion": "official top-ranked output pTM > 0.8",
+    "passed": true,
+    "interpretation": "Installation positive control only; not retron accuracy, binding, or a training label.",
+    "structure_present": true
+  },
+  "settings": {
+    "n_recycles": 10,
+    "diffusion_batch_size": 5,
+    "num_steps": 50,
+    "early_stopping_plddt_threshold": 0.5,
+    "triangle_attention_backend": "auto",
+    "dense_attention_backend": "auto",
+    "fallback_conformer_to_input_coords": true,
+    "template_selection": null,
+    "ground_truth_conformer_selection": null,
+    "seed": 17,
+    "skip_existing": false
+  },
+  "source_snapshot": "outputs/source-audit/rf3-positive-20fc3c71",
+  "execution_sha256": "575f8f8c4d96f4c01f5af48835afb8e2cefe33f6bfd017160f72d345e7b4d203",
+  "retrieval_manifest_sha256": "4152ea8e7a789b090f45ea358c2de0c028c0fdd1bd9e58d4e46fb009af54764d",
+  "verified_remote_files": 29,
+  "all_execution_artifact_hashes_verified": true,
+  "prepared_hash_binding_verified": true,
+  "resources": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "driver": "570.86.15",
+    "max_rss_KiB": 5678656,
+    "telemetry_samples": 24,
+    "telemetry_interval_seconds": 2,
+    "gpu_utilization_mean_percent": 15.541666666666666,
+    "gpu_utilization_max_percent": 96,
+    "gpu_utilization_samples_at_least_75_percent": 3,
+    "observed_device_memory_peak_MiB": 5245,
+    "memory_note": "nvidia-smi observed device memory; not PyTorch allocator peak"
+  },
+  "output_root": "outputs/rf3-positive-5vht-v1",
+  "interpretation": "Official installation positive control passed; not evidence of retron interface accuracy or binding. All five fixed samples retained; no rerun."
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Independent installation-positive-control audit; not retron accuracy or binding",
+  "execution_sha256": "575f8f8c4d96f4c01f5af48835afb8e2cefe33f6bfd017160f72d345e7b4d203",
+  "source_files_verified": 155,
+  "native_output_files_hash_verified": 19,
+  "all_five_samples_retained": true,
+  "top_native_ptm": 0.9058930277824402,
+  "predeclared_threshold_strictly_greater_than": 0.8,
+  "passed": true,
+  "chain_lengths": {
+    "A": 99,
+    "B": 99
+  },
+  "exact_official_residue_chemistry": true,
+  "PBF_positions": {
+    "A": 72,
+    "B": 72
+  },
+  "only_input_change": "bundled MSA path rebasing",
+  "MSA_condition": "official bundled MSA supplied; not a no-MSA test",
+  "settings": {
+    "n_recycles": 10,
+    "diffusion_batch_size": 5,
+    "num_steps": 50,
+    "early_stopping_plddt_threshold": 0.5,
+    "triangle_attention_backend": "auto",
+    "dense_attention_backend": "auto",
+    "fallback_conformer_to_input_coords": true,
+    "template_selection": null,
+    "ground_truth_conformer_selection": null,
+    "seed": 17,
+    "skip_existing": false
+  },
+  "limitations": "Confidence criterion only; no independent experimental structural accuracy evaluated here."
+}

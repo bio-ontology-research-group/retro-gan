@@ -1,0 +1,57 @@
+{
+  "status": "parent_independently_verified",
+  "execution_sha256": "575f8f8c4d96f4c01f5af48835afb8e2cefe33f6bfd017160f72d345e7b4d203",
+  "verified_artifacts": 19,
+  "top_ranked_ptm": 0.9058930277824402,
+  "predeclared_minimum_exclusive": 0.8,
+  "native_selected_sample": "seed-17_sample-2",
+  "top_ranked_atom_records_equal_selected_sample": true,
+  "samples": [
+    {
+      "sample": "seed-17_sample-0",
+      "residues_per_chain": {
+        "A": 99,
+        "B": 99
+      },
+      "PBF_residues": 2,
+      "ptm": 0.9057060480117798
+    },
+    {
+      "sample": "seed-17_sample-1",
+      "residues_per_chain": {
+        "A": 99,
+        "B": 99
+      },
+      "PBF_residues": 2,
+      "ptm": 0.9056851863861084
+    },
+    {
+      "sample": "seed-17_sample-2",
+      "residues_per_chain": {
+        "A": 99,
+        "B": 99
+      },
+      "PBF_residues": 2,
+      "ptm": 0.9058930277824402
+    },
+    {
+      "sample": "seed-17_sample-3",
+      "residues_per_chain": {
+        "A": 99,
+        "B": 99
+      },
+      "PBF_residues": 2,
+      "ptm": 0.9055812358856201
+    },
+    {
+      "sample": "seed-17_sample-4",
+      "residues_per_chain": {
+        "A": 99,
+        "B": 99
+      },
+      "PBF_residues": 2,
+      "ptm": 0.9057703018188477
+    }
+  ],
+  "scope": "Installation positive control only; no experimental structure accuracy test or retron-specific validation. Unchanged retron predictor controls remain poor."
+}
