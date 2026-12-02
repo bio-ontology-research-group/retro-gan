@@ -1,0 +1,69 @@
+{
+  "status": "prepared_for_parent_review_no_native_jobs_submitted",
+  "final_plan_sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812",
+  "all_attempt_counts": {
+    "paired": 200,
+    "monomer_components": 56,
+    "fixed_refolds": 104
+  },
+  "refold_counts": {
+    "existing_prediction_registered_no_new_attempt": 1,
+    "ready_for_native_CPU_preparation": 10,
+    "unavailable_sequences": 93
+  },
+  "ready_sources": {
+    "new_native_genomic_controls": 8,
+    "new_original_RFD3": 1,
+    "new_RFD3_LigandMPNN": 1,
+    "existing_RFD4_prediction_reused": 1
+  },
+  "index_manifest": {
+    "path": "outputs/joint-rf3-fixed104-partial-v2/index/design_index_manifest.json",
+    "sha256": "9668b8a7849e5df38a07abafd34db201e140e79d9aba7f6e28c9e5a66837e2c3"
+  },
+  "ledger": {
+    "path": "outputs/joint-rf3-fixed104-partial-v2/refold_ledger.json",
+    "sha256": "fb7cf3c32a63f09a0dd9ffc304e0c0a4f87bd6de46257efe8eac4a32893b0992"
+  },
+  "manifest": {
+    "path": "outputs/joint-rf3-fixed104-partial-v2/manifest.json",
+    "sha256": "19dd0a5bc503b0b2594c89b74a2d65b2b1526f2d35853af83ad035491cf5f025"
+  },
+  "builder": {
+    "path": "scripts/prepare_joint_rf3_panel.py",
+    "sha256": "64170d97d60e6b7d63b9023defc22f85c3d0db7258d3ff4f721714e3d83319e9"
+  },
+  "CPU_launcher": {
+    "path": "scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+    "sha256": "0715ad1d0f23e7274e44be5f990d548ff5c446c07e001075346c654499e52884"
+  },
+  "reuse_registry": {
+    "path": "configs/joint_codesign/rf3_existing_predictions_v1.json",
+    "sha256": "da3ac0b3c1ddbc02e1966bd5c94d16bb65f8c86b3fc71a9813d3e5c4967fae9c"
+  },
+  "source_snapshot": {
+    "path": "outputs/source/rf3-fixed104-preparation-v1/SHA256SUMS",
+    "sha256": "45df81ea90768cd63758182ed5e245559213664af7cb3bdc19d8c53b12a923ed"
+  },
+  "exact_bound_portable_parent_preserved": true,
+  "tests": "6 focused tests passed, including omitted-reuse rejection, duplicate/missing IDs, exact parent lineage and assessment-only reference separation.",
+  "CPU_proposal": {
+    "host": "IBEX",
+    "CPUs": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 20,
+    "new_native_preparations": 10,
+    "GPU_count": 0,
+    "runtime": "outputs/envs/rfd3na-cached-v2/.pixi/envs/default/bin/python",
+    "checkpoint_location": "checkpoints/joint-codesign/rf3",
+    "submission_authorized": false
+  },
+  "stable_prediction_root": "outputs/joint-rf3-fixed104-predictions-v1",
+  "existing_GPU_reuse": "56959892",
+  "limitations": [
+    "93 fixed selected attempts currently lack complete canonical sequences and remain unavailable.",
+    "Only real joint scaffolds receive self-consistency references; no artificial joint orientation for independent/swapped pairs.",
+    "Eight native genomic controls have no experimental structural target.",
+    "No CPU native preparation or new inference submitted."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Existing fixed-subset RF3 attempts must be reused, never redrawn by later ledger versions.",
+  "attempts": [
+    {
+      "design_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+      "input": {
+        "path": "data/structure_reference/rf3_rfd4_seed17_final_v1/sequence_input.json",
+        "sha256": "7b8ef2656a5794966a1dfc2e0d0a959ff4f1f0616bb2dc0e903c7ff7506e0579"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-rfd4-seed17-v1/prepared.json",
+        "sha256": "3299ee4bf23ec5f9841439a12b51629b800a82ca324b1e0bd06495a8f3c45f2e"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-rfd4-seed17-GPU-launch-56959892.json",
+        "sha256": "42abc8e27c1e6cad0ed3ca82e7b90d3cc7154d30a8b9e3ced9f4aa8268fc5820"
+      },
+      "output": "outputs/joint-rf3-rfd4-seed17-v1",
+      "GPU_job_id": "56959892",
+      "CPU_job_id": "56959893"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "recorded_utc": "2026-12-02T20:58:21.623286+00:00",
+  "scope": "Bounded read-only no-MSA array throttle diagnosis",
+  "array": "56955402",
+  "remaining_tasks": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "remaining_state": "PENDING",
+  "reported_reason": "JobArrayTaskLimit",
+  "configured_ArrayTaskThrottle": 1,
+  "squeue_all_states_expanded": "Only pending tasks4\u20137; no RUNNING or COMPLETING member",
+  "prior_tasks": {
+    "0": {
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "end_cluster_local": "2026-12-02T22:43:04"
+    },
+    "1": {
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "end_cluster_local": "2026-12-02T23:08:05"
+    },
+    "2": {
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "end_cluster_local": "2026-12-02T23:24:16"
+    },
+    "3": {
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "end_cluster_local": "2026-12-02T23:35:08"
+    }
+  },
+  "all_prior_batch_and_extern_steps": "COMPLETED0:0 with matching task end times",
+  "scontrol_previous_task": "Job56955402_3 not found",
+  "remaining_EligibleTime_cluster_local": "2026-12-02T23:35:10",
+  "remaining_LastSchedEval_cluster_local": "2026-12-02T23:57:27",
+  "remaining_Dependency": null,
+  "remaining_NodeList": null,
+  "interpretation": "No visible live or completing array element explains the remaining JobArrayTaskLimit reason. Could reflect scheduler-side state/reason bookkeeping; accessible records do not prove a stuck throttle or provide its internal counter. No resubmission, throttle update, hold/release, requeue or cancellation performed.",
+  "commands": [
+    "squeue -r -h -j56955402 -t all",
+    "scontrol show job56955402",
+    "scontrol show job56955402_3",
+    "sacct -j56955402 including batch/extern steps",
+    "squeue -uhohndor -tRUNNING,COMPLETING"
+  ],
+  "followup_refresh_guard": {
+    "recorded_utc": "2026-12-02T21:00:58.829294+00:00",
+    "authorized_action": "One reapplication of existing ArrayTaskThrottle=1 only if remaining4\u20137 all pending and no live element",
+    "precheck_commands": [
+      "squeue -r -h -j 56955402 -t all -o %i|%T|%R",
+      "scontrol show job 56955402"
+    ],
+    "precheck_returncode": 0,
+    "precheck_state": {
+      "task4": "RUNNING",
+      "task4_job_id": "56961974",
+      "node": "gpu108-09-l",
+      "task4_start_cluster_local": "2026-12-03T00:00:25",
+      "task4_LastSchedEval_cluster_local": "2026-12-03T00:00:25",
+      "task4_scheduler": "Backfill",
+      "tasks5_7": "PENDING JobArrayTaskLimit",
+      "ArrayTaskThrottle": 1
+    },
+    "refresh_command_executed": false,
+    "refresh_returncode": null,
+    "reason": "Fresh precheck found live task4; required guard not satisfied. Ordinary scheduler started the next task without intervention.",
+    "after_state": "Same read-only precheck snapshot; no update applied and no repeated poll."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T21:01:26.436676+00:00",
+  "manifest_sha256": "19dd0a5bc503b0b2594c89b74a2d65b2b1526f2d35853af83ad035491cf5f025",
+  "snapshot_sha256": "45df81ea90768cd63758182ed5e245559213664af7cb3bdc19d8c53b12a923ed",
+  "launcher_sha256": "0715ad1d0f23e7274e44be5f990d548ff5c446c07e001075346c654499e52884",
+  "verified_inputs": 11,
+  "new_native_preparations": 10,
+  "existing_prediction_reused": 1,
+  "absent_sequences": 93,
+  "all_new_outputs_absent": true,
+  "GPU_submission": false,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source/rf3-fixed104-preparation-v1/scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+    "outputs/joint-rf3-fixed104-partial-v2/manifest.json",
+    "19dd0a5bc503b0b2594c89b74a2d65b2b1526f2d35853af83ad035491cf5f025",
+    "45df81ea90768cd63758182ed5e245559213664af7cb3bdc19d8c53b12a923ed"
+  ],
+  "returncode": 0,
+  "stdout": "56962041\n",
+  "stderr": "",
+  "slurm_job_id": "56962041",
+  "source_receipt": {
+    "path": "outputs/joint-rf3-fixed104-partial-v2/CPU_submission.json",
+    "sha256": "2764c2ec9ab3ce0425e7942fc3eeecec1a7568f634b2064de750a71cd265ed05"
+  },
+  "scope": "CPU native parsing/checkpoint verification only; no RF3 prediction. Each resulting preparation receipt must pass independently before GPU readiness.",
+  "resources": {
+    "CPUs": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 20,
+    "GPUs": 0
+  }
+}
