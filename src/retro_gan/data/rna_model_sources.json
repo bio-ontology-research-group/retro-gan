@@ -1,0 +1,271 @@
+{
+  "repository": "https://github.com/padlocbio/padloc-db",
+  "commit": "9e380165633a8d6aef93b5a164cea0f3359bd33f",
+  "retrieved_at": "2026-12-02T07:45:13.049132+00:00",
+  "files": [
+    {
+      "path": "cm/Ec107_like.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/Ec107_like.cm",
+      "sha256": "810b94057c587b5e4dc1caaf901ea6c1eb9633692f265ce0fefeda3fa71e79c9",
+      "bytes": 114547
+    },
+    {
+      "path": "cm/OutgroupA.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/OutgroupA.cm",
+      "sha256": "d893e905908fc29f86d1c220fcedcbe03237014f302aa1fbba9689affe6c0228",
+      "bytes": 87809
+    },
+    {
+      "path": "cm/OutgroupB.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/OutgroupB.cm",
+      "sha256": "9eea7d805f3bea85e8002104f86b727a13e650b60e40b6fc7ad402e78fda744b",
+      "bytes": 92807
+    },
+    {
+      "path": "cm/TypeIA_IIAI.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIA_IIAI.cm",
+      "sha256": "761b7f4b560c3aad3d77d3cbe62e44b71e36df06100d7b59abea791adaa25e74",
+      "bytes": 100079
+    },
+    {
+      "path": "cm/TypeIB1.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIB1.cm",
+      "sha256": "619f31963786b9d73a13d6efc6a116078800a410be7d28e75c6144bdd7272851",
+      "bytes": 101592
+    },
+    {
+      "path": "cm/TypeIB2.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIB2.cm",
+      "sha256": "aa46c7078d29d1b4c2f0949b8ef0e67de7888864a2f46413e7829509d9c4eda3",
+      "bytes": 119941
+    },
+    {
+      "path": "cm/TypeIB2_firmi.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIB2_firmi.cm",
+      "sha256": "01b77ac2c4966368afcddd1893bbeed7a97e0be8cbbecb00b12e7a2be21c1119",
+      "bytes": 107098
+    },
+    {
+      "path": "cm/TypeIC1_IC2.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIC1_IC2.cm",
+      "sha256": "bd45dee47e6923f56e3f79f7cdd26f58bf270b1837a1ca976aeb4421607d758a",
+      "bytes": 86724
+    },
+    {
+      "path": "cm/TypeIIA2.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIIA2.cm",
+      "sha256": "4baa3f917e1cb068d9a39d72b417795ea0f094c0f1a9bb55305acc9491a3b14b",
+      "bytes": 113024
+    },
+    {
+      "path": "cm/TypeIIA3_firmi.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIIA3_firmi.cm",
+      "sha256": "c0a61a04c2c081c08ec536fe0f099498d9109c74ab103204d06040da383e0774",
+      "bytes": 129699
+    },
+    {
+      "path": "cm/TypeIIA3_proteo.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIIA3_proteo.cm",
+      "sha256": "f7bc55a65a04a83e5a2b41122a6d30d9fcbd5c6ee4f5e541de0e02e91e40a932",
+      "bytes": 103366
+    },
+    {
+      "path": "cm/TypeIIIA1.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIIIA1.cm",
+      "sha256": "b84c2da38b1011671a0368d6037cd8ba861bb96ed33c5d5fe0d073cbfbdbb832",
+      "bytes": 94139
+    },
+    {
+      "path": "cm/TypeIIIA2.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIIIA2.cm",
+      "sha256": "a13e44bae15c8dc14d1733d279ed463d2d5b172356f549c94cfbfc26ee9df489",
+      "bytes": 148561
+    },
+    {
+      "path": "cm/TypeIIIA3.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIIIA3.cm",
+      "sha256": "c254e1880b11a0a16f9abdf8b9f80e015e4d1e9326b8c3c7c44fd391cae92eca",
+      "bytes": 168911
+    },
+    {
+      "path": "cm/TypeIV.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIV.cm",
+      "sha256": "e8a2ce7d663427d2dbda038b0ca1044f22e57667c9b18ab8f3358bbf59a4dcb7",
+      "bytes": 62456
+    },
+    {
+      "path": "cm/TypeIX.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeIX.cm",
+      "sha256": "a5adf3cbb7f4aaaec188b4784b8d2966d4c8f50bed93b2ddb29c061b53853718",
+      "bytes": 91769
+    },
+    {
+      "path": "cm/TypeV.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeV.cm",
+      "sha256": "20af45bb9779a0b4a6f438b1ca86c7d2798f47a9d45254eb704e705ffa341042",
+      "bytes": 127928
+    },
+    {
+      "path": "cm/TypeXIIIA_firmi.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeXIIIA_firmi.cm",
+      "sha256": "f7c42297b6385e3582e742775381f097c5d3d749a1e71cc581080b942583ee85",
+      "bytes": 130482
+    },
+    {
+      "path": "cm/TypeXIIIB_Ne144.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeXIIIB_Ne144.cm",
+      "sha256": "0d06f7396e41cf9e1dfbb7103c87e7c4ad6d110111d714c6b5cddc4f673f79f5",
+      "bytes": 149709
+    },
+    {
+      "path": "cm/TypeXIIIC_Mx162.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeXIIIC_Mx162.cm",
+      "sha256": "8fc5a4443ee37c088f01a60e1d11ba4ac68a61862afff8262ec22f3afe2bae82",
+      "bytes": 168729
+    },
+    {
+      "path": "cm/TypeXIII_Mx65.cm",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm/TypeXIII_Mx65.cm",
+      "sha256": "c4403c6a8cd28ed532c1ab0423dcf02dec5a3468cb9332029258ebcc04e511cf",
+      "bytes": 100447
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/LICENSE",
+      "sha256": "423fe867ccdb9084f10f05d732217efde28987d4815815bba438feb9b1e0d756",
+      "bytes": 1071
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/README.md",
+      "sha256": "ba4025492d40545342088f5be9edf7c37d53a82c622797c54148247d764918d9",
+      "bytes": 7805
+    },
+    {
+      "path": "sys/retron_Ec107-like.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_Ec107-like.yaml",
+      "sha256": "9982e3e04dd7e0d00d6198f661768ac5936c740a5853ffdc6c79f01647a828dc",
+      "bytes": 179
+    },
+    {
+      "path": "sys/retron_I-A.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_I-A.yaml",
+      "sha256": "189c51e0f61e226708115f7deac83d72c8c742fff163a571df7f02e433db7228",
+      "bytes": 199
+    },
+    {
+      "path": "sys/retron_I-B.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_I-B.yaml",
+      "sha256": "cb22e595b7d4789625d475ce4018a48e3a2bb4de48f1105ab6fb3af174e8b2f6",
+      "bytes": 194
+    },
+    {
+      "path": "sys/retron_I-C.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_I-C.yaml",
+      "sha256": "e9917534b42435932f872eea0f7c17f1c56cc7c888fdb2950dcf2e78afb07422",
+      "bytes": 179
+    },
+    {
+      "path": "sys/retron_II-A.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_II-A.yaml",
+      "sha256": "b5362df0aabd8cd60147ee08e1cd6c7d58a981b2aeb23c63c84f7c70338fc02e",
+      "bytes": 186
+    },
+    {
+      "path": "sys/retron_III-A.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_III-A.yaml",
+      "sha256": "8fb002190752bf05aee7345199c74081bd1582e0e58d7d6299104a2c6d5f427d",
+      "bytes": 204
+    },
+    {
+      "path": "sys/retron_IV.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_IV.yaml",
+      "sha256": "703d1910f04932b20d51ecfc975cee20da97326753ad830d35b3072af102d53f",
+      "bytes": 182
+    },
+    {
+      "path": "sys/retron_IX.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_IX.yaml",
+      "sha256": "7b1cbea75b129d61755245bf615b5a0e254b6ae93c74f17aae5205986e109f4d",
+      "bytes": 194
+    },
+    {
+      "path": "sys/retron_V.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_V.yaml",
+      "sha256": "048ad4fc2f4d59e80839f334ae90dce13043a836af78fddc4bfd989a81c52259",
+      "bytes": 180
+    },
+    {
+      "path": "sys/retron_VI.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_VI.yaml",
+      "sha256": "bb4369a4566df7658bf02c3da7d942c7f2bf8bed3d5a72d7a381342c2a58e4e0",
+      "bytes": 192
+    },
+    {
+      "path": "sys/retron_VII-A1.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_VII-A1.yaml",
+      "sha256": "beb93ce55e03e48bc44c71f4b644ffb12c1f1dd75d2db1b3bf0f9978198c2d3b",
+      "bytes": 192
+    },
+    {
+      "path": "sys/retron_VII-A2.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_VII-A2.yaml",
+      "sha256": "2a12ee66464b4ad14349d083b7ea34c9aa0f8c55099ba0f0d23052bb2f66b077",
+      "bytes": 191
+    },
+    {
+      "path": "sys/retron_VIII.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_VIII.yaml",
+      "sha256": "de8e2d3d4bdac0cf0facc3cbd98b1a01fc437c09679a0003f7879bddc05c694d",
+      "bytes": 189
+    },
+    {
+      "path": "sys/retron_X.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_X.yaml",
+      "sha256": "47f730424bfe644106b23cc121083135f4a457759d294acb760e2a6360dd7e22",
+      "bytes": 184
+    },
+    {
+      "path": "sys/retron_XI.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_XI.yaml",
+      "sha256": "fb3c2f420f5c447d24557630a928d0a6515c852a17b3ce172e7bd7ccfee126ed",
+      "bytes": 180
+    },
+    {
+      "path": "sys/retron_XII.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_XII.yaml",
+      "sha256": "a009a94e69c5800e8cf161fda3b35178dbcaad84fd4123a884f403f2e6bb6de5",
+      "bytes": 176
+    },
+    {
+      "path": "sys/retron_XIII.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_XIII.yaml",
+      "sha256": "7f0fb5a8492ab8fe98dfbf16e382d9696de6d52e71eb9ce1f4cd921652abb6d3",
+      "bytes": 218
+    },
+    {
+      "path": "sys/retron_outgroup.yaml",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/sys/retron_outgroup.yaml",
+      "sha256": "e7bd4ddf6d8a7697f16a75dca513d3b420fc9a1dd1d10c18e07daeb693caf241",
+      "bytes": 177
+    },
+    {
+      "path": "cm_meta.txt",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/cm_meta.txt",
+      "sha256": "193b290cd99b348eaeaa2f025f65b8abb1bf3a3b00278907d4153bd6d1309be7",
+      "bytes": 1645
+    },
+    {
+      "path": "system_info.md",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/system_info.md",
+      "sha256": "e9941a65b71f2300e5be3507ffd13a23522715aebfccea9b19ec12fbfd2f8336",
+      "bytes": 132890
+    },
+    {
+      "path": "RELEASE.md",
+      "url": "https://raw.githubusercontent.com/padlocbio/padloc-db/9e380165633a8d6aef93b5a164cea0f3359bd33f/RELEASE.md",
+      "sha256": "a25e99bd56bcdb6ef0bee5145c976b157645c0220f17c58f43534577b232f6bf",
+      "bytes": 2960
+    }
+  ]
+}

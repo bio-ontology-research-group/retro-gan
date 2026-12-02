@@ -1,0 +1,113 @@
+# Cluster and catalog inventory
+
+Observed 2 December 2026 using read-only metadata inspection. Earlier skill notes contain stale partition/GPU labels; the values below were read live.
+
+## Shaheen III
+
+SSH alias `shaheen` works through the existing master connection. Account `k10018` can submit jobs; a `sbatch --test-only` shared-partition request succeeded. Current scratch usage is 5.60 TiB of 11 TiB and 346,167 of 1,024,000 files. No previous project files were modified.
+
+`shared` supports jobs up to 24 hours with 1,024 MB maximum memory per CPU. The first request used **16 CPUs, 16 GiB and one hour**, but its pending reason revealed an additional shared-QoS limit of **eight CPUs per job** that `sbatch --test-only` did not catch. An eight-CPU/eight-GiB request is needed for this partition; current job adjustment is recorded below. No runtime estimate is claimed. A local 1,928-reference calibration took 2.4 seconds on four CPUs, but is too small to extrapolate confidently to the complete catalog. `workq` allocates an entire 192-core node and is unnecessary for one profile scan.
+
+The available HMMER implementation is **pyhmmer 0.12.3**, mounted read-only using:
+
+```
+/project/k10018/sw/sqsh/with-sqsh /project/k10018/sw/envs/pyhmmer/bin/python
+```
+
+These software directories appear empty before the SquashFS mount wrapper runs. The first wrapper invocation may take about a minute. Do not install packages into the frozen shared environment. The project uses only pyhmmer and standard-library Python for this scan.
+
+### Sequence and provenance inputs
+
+- v9.1 frozen release: `/scratch/project/k10018/gspa-v3/gspa-v9.1/release/`. Contains predictions/reports, not the sequence FASTA.
+- Deployment representative FASTA: `/scratch/project/k10018/gspa-v3/gspa-v9.0/work/cohorts/v90_plan_reps_target.faa`, 479 MB. IDs are protein family IDs, not genomic gene IDs. This is the representative set used for v9.0/v9.1 deployment, not all v8 planetary families.
+- Target family table: same directory, `v90_plan_target_fams.parquet` and `.txt`.
+- Deployment genomes: `/scratch/project/k10018/gspa-v3/gspa-v9.0/work/plan_deploy_in/v90_plan_genomes_meta.tsv`.
+- Gene membership and coordinates: `/scratch/project/k10018/gspa-v3/gspa-v8.0/work/all_v8_genes/*.parquet`. Schema includes `gene_uid, genome_id, source_db, fam_id, contig_id, start_bp, end_bp, strand, aa_len, match_fident`, taxonomy and cohort flags. Six GTDB/EQ tables form the deployment subset; additional SPIRE, MGnify and ATB tables extend discovery beyond it. The full index receipt reports 1.472 billion genes across 476,338 genomes, so do not materialize it on a login node.
+- Genome metadata: `/scratch/project/k10018/gspa-v3/gspa-v8.0/release/v80_genome_catalog.parquet`.
+- Original representative protein sources: `/scratch/project/k10018/gspa-v3/gspa-v8.0/work/ref_db/gspa_ref_10M.faa` and `work/planetary_novel_P_reps.faa.gz`.
+- SPIRE nucleotide archive: `/scratch/project/k10018/gspa-v3/family-evidence-spacedust68/work/step15_gtdb_spire/spire_representative_genomes.tar`, 81 GB, confirmed present.
+- Other nucleotide-source paths are documented in existing extraction code: MGnify blobs at `gspa-v8.0/mgnify_all18/blobs`; EQ dereplicated MAGs at `/project/k10018/empty-quarter/data/catalog/mags/dereplicated`; EQ refined bin archive at `/project/k10018/empty-quarter/data/mobilome/tars/refined_bins_all.tar`; ATB archives at `/project/k10018/allthebacteria/archives`. These paths were read from code; their full availability was not tested.
+
+### Existing retron candidates are not confirmed RNA pairs
+
+`/scratch/project/k10018/gspa-v3/gspa-v8.0/work/stage6_context/v80_retron_tripartite_rna_targets.parquet` contains **688 candidate entries, 181 RT families, 685 unique RNA strings and 686 genomes**. The paired RT-effector table contains 1,508 family-pair associations and 313 RT families according to its saved report. These are different units and must not be summed.
+
+The prior method starts from generic RT-family annotations, looks for adjacent genes with an intergenic spacer, extracts a DNA segment and scores inverted repeats. Therefore non-retron RTs and unrelated spacers may be included. It is not a covariance-model RNA annotation. The retained table has RNA source genome but drops exact contig/coordinates and does not retain the exact locus RT protein. It must be treated as candidate evidence, excluded from positive pair training until revalidated and remapped. The underlying gene index retains locus coordinates for recovery.
+
+Source code reviewed: `/scratch/project/k10018/gspa-v3/gspa-v8.0/code/v80_step6a_planetary_context_and_retrons.py`.
+
+## ORIX
+
+Current partitions: `pi-hohndor` permits account/QoS `pi-hohndor`, contains H200 GPUs and has a 72-hour limit. Shared `batch-h100`/`batch-h200` have 24-hour limits; `freecycle-h100`/`freecycle-h200` also 24 hours. Actual GPU types are `nvidia_h200` and `nvidia_h100_80gb_hbm3`, not the older short names in skill notes.
+
+A working existing environment is:
+
+```
+$HOME/.pixi/bin/pixi run --manifest-path $HOME/pixi-envs/gspa-glm/pixi.toml python
+```
+
+Current unrelated v9.2 inference jobs use account/partition/QoS `pi-hohndor`, `--gres=gpu:nvidia_h200:1`, eight CPUs and 64 GiB. Four such GPU jobs were running at inspection time; none was changed or cancelled. Their exact installed Torch/package versions should be checked before selecting this environment for retron embeddings.
+
+Suggested first GPU pilot resources: one H200, eight CPUs, 64 GiB, **15 minutes**, with all weights/data downloaded before allocation. Measure utilization on the allocated GPU during useful work. Do not submit a long ORIX run unless every requested GPU sustains at least 75% utilization. Do not pad a small task with artificial compute. CPU download/preparation can use `cpu-only` (three-hour limit) or local/Shaheen resources; it must not hold a GPU.
+
+## Scan validation and proposed launch
+
+`scan_retron_rt.py` was tested with pyhmmer 0.12.3 on all 1,928 released Mestre references. Results reproduce the pipeline README exactly: all 1,928 pass E-value 1e-10, 1,733 pass 160 bits, and 195 remain significant below 160 bits. Profile and reference SHA-256 values match the published README. Duplicate FASTA identifiers are rejected; inclusive E-value/score boundary tests pass. Every retained hit has domain coordinates and source checksums; no hit is a binding label.
+
+Proposed deployment root: `/scratch/project/k10018/retro-gan`. Copy project source to `code/`, the two released profile/reference files to `data/reference/`, and create `logs/` before submission. First use the same sbatch with `--time=00:10:00` and the 1,928 reference FASTA; inspect its summary, then run the full catalog:
+
+```
+sbatch --parsable scripts/hpc/shaheen_rt_scan.sbatch \
+  /scratch/project/k10018/retro-gan/code \
+  /scratch/project/k10018/retro-gan/data/reference/general_retron_RT.hmm \
+  /scratch/project/k10018/gspa-v3/gspa-v9.0/work/cohorts/v90_plan_reps_target.faa \
+  /scratch/project/k10018/retro-gan/runs/v91_rt_scan_20261202
+```
+
+This command must be issued from the deployed project code root. A successful scan still requires member recovery, exact RT sequence recovery and RNA boundary detection before its candidates become training pairs.
+
+### Submitted run
+
+With parent review approval, job **16385145** was submitted on 2 December 2026 to `shared`, using the exact catalog command above, 16 CPUs and 16 GiB. Released HMM/reference checksums were verified after staging. Local source/script checksums and submission details are in `configs/hpc/launch-20261202.json`. The raw internal 688-row candidate table and provenance are saved under ignored `data/raw/internal_v80/`.
+
+Submission initially remained pending with `QOSMaxCpuPerJobLimit`. `sacctmgr show qos shared` reports `MaxTRES=cpu=8`; test-only submission is insufficient to detect this scheduling restriction.
+
+The same pending job was updated with `scontrol update JobId=16385145 NumCPUs=8 CPUsPerTask=8 MinMemoryNode=8192`; scripts/config now request eight CPUs/eight GiB. No other jobs were changed.
+
+### Startup diagnosis and corrected launch
+
+Job 16385145 terminated with signal 9 before Python scanning started. Accounting recorded only 18 MB batch / 9 MB task RSS; this does not establish an OOM cause. The shared wrapper had attempted to mount 33 unrelated software/data images. A project-local mounts list containing only `pyhmmer.sqsh` was then used via `EQ_SQSH_DIR`; no shared software was changed. Calibration job **16385522 completed successfully** in 16 seconds and reproduced all reference counts. Corrected full-catalog job **16385587** uses that one-image setup and a fresh output directory ending `_selective`.
+
+### Bounded SPIRE locus recovery
+
+The four SPIRE gene-index shards total 4,060,291,750 bytes (about 3.78 GiB). The proposed next job projects and filters each shard independently with DuckDB, saving all candidate family memberships and per-shard counts while limiting actual nucleotide recovery to the first 100 loci in deterministic genomic order. This shortlist is a biased pipeline test, not a diversity sample. The raw archive is uncompressed tar containing gzipped per-genome FASTA; unwanted members are skipped by seeking rather than decompressing all genomes. All archive access runs under Slurm.
+
+Source gene producer `v80_step3b_extract_and_linclust.py` saves `Pyrodigal Gene.begin` and `.end` directly; [Pyrodigal's primary documentation](https://pyrodigal.readthedocs.io/en/stable/api/genes.html#pyrodigal.Gene) defines these as one-based, end-inclusive. Recovery uses that convention, strands and full DNA IUPAC complements. CDS translation assumes bacterial table 11, preserves uncertainty for partial calls and flags missing starts/stops, internal stops, ambiguous translation and length mismatch against the index. Each recovered locus includes 10,000 bases of genomic context on each side where available, exact coordinates, checksums and source tar member. **RNA sequence and binding labels remain null** until independent annotation. Exact locus RTs must be rescored rather than inheriting a representative's HMM score as their own.
+
+Full scan job 16385587 completed in 69 seconds total walltime (Python scan 5.3 seconds): 1,767,314 representatives, 313 significant hits, 82 at 160 bits and 231 below. Locus recovery job **16385746** was submitted after parent review against those 82 families, with the bounded 100-locus SPIRE scope described above.
+
+### Locus recovery outcome and failure accounting
+
+Job 16385746 completed the member join (5,518 SPIRE gene members across four shards), then received SIGKILL during the second extraction step. An empty extraction JSONL had already been created: Python had started, so the cause cannot be assigned solely to wrapper startup. Memory accounting reported zero RSS for these short tasks and gives no useful OOM evidence. The first extraction retry, job 16385952, then failed cleanly because the previous empty output directory existed; the script intentionally refuses overwrites. Subsequent retries use unique job-suffixed output directories.
+
+Extraction-only job **16386021 completed** in 42 seconds with one wrapper invocation: all **100 loci from 93 genomes and 38 RT families** were recovered. The contexts contain 1,926,739 nucleotides in total. Two calls are marked as contig-edge/partial-status uncertain, one lacks a terminal stop and one has a nonstandard start. No internal-stop, ambiguous-translation or index-length-mismatch flags occurred. These remain candidate contexts with null RNA/binding labels. Results are copied to ignored `data/results/spire_loci_pilot100_20261202/`.
+
+### Infernal availability and next-stage convention
+
+Infernal **1.1.5** was verified with `cmsearch -h` at `/project/k10018/sw/envs/rakpr/annotation/bin/cmsearch`, using a selective `rakpr.sqsh` mount. The RNA job mounts only the pyhmmer and rakpr images. `cmsearch` defaults were checked: reporting E-value 10 and inclusion E-value 0.01. The planned command makes both explicit and follows the published PADLOC wrapper's `-Z 10 --FZ 500 --acc --noali` convention, with all recovered contexts in one FASTA. Model hashes and exact genomic coordinate conversions are retained. An included CM hit is an RNA region, not a complete transcript or verified RT partner. The exact locus proteins are rescored afterwards using the original 1,767,314-protein statistical database size.
+
+After seven RNA-stage tests and real preparation of all 100 contexts against 21 manifest-verified models passed, **CM annotation plus exact-RT rescoring job 16386675** was submitted (eight CPUs, eight GiB, one-hour limit). Exact command parameters and source hashes are recorded in `configs/hpc/rna-stage-20261202.json`. No CM regions are automatically accepted as training positives.
+
+### Completed RNA annotation and exact-RT pilot
+
+Job **16386675 completed successfully** (`0:0`) in 2 minutes 7 seconds. All raw Infernal outputs, model hashes, context mappings, RNA-region records and exact RT rescoring outputs are saved under ignored `data/results/spire_rna_pilot100_20261202/`; final tracked counts are in `configs/hpc/pilot-results-20261202.json` and launch provenance in `configs/hpc/rna-stage-20261202.json`. All 100 recovered proteins pass the RT E-value cutoff using the original catalog database size; 95 pass 160 bits and five remain significant below it.
+
+The 21 covariance models reported 85 regions, of which 70 met the explicit 0.01 inclusion threshold in 60 contexts. Among included hits, one is opposite-strand, 12 overlap the candidate RT CDS, and none is marked truncated (these categories can overlap). Filtering descriptively to included, same-strand, non-CDS-overlapping, nontruncated regions and independently high-scoring exact RTs leaves **57 RNA regions in 50 contexts**. Of those contexts, 43 contain one qualifying region and seven contain two. No known extra pilot RT neighbor or overlapping-context duplication is flagged in this subset, but the full nearby RT inventory is incomplete for every locus: absence of a flagged pilot neighbor is not evidence of a unique partner.
+
+These counts demonstrate practical recovery of RNA-supported candidate loci, not confirmed binding pairs, complete RNA transcripts, or an unbiased yield estimate. No records have been promoted automatically to training positives. No further cluster jobs were submitted after this pilot.
+
+### Full harvest of the identified SPIRE members
+
+After the successful pilot, a reviewed bounded extension was submitted: **16387440** exports all 5,518 already identified SPIRE members from the four completed small parquet files and extracts their loci in one archive pass; **16387450** waits for successful extraction (`afterok:16387440`) and then annotates all contexts plus independently rescores exact RTs. Each job requests eight CPUs, eight GiB and a one-hour limit. This does not repeat family discovery or expand beyond the 4,950 genomes/81 families already identified. New output roots are `runs/spire_full5518_20261202` and `runs/spire_full5518_rna_20261202`.
+
+The larger CM search uses automatic statistical search space `max(10, 2 × context bases / 1,000,000)` Mb, accounting for both strands; the actual bases and selected value are recorded before search. Thus marginal hits are not inflated by retaining the pilot's fixed 10 Mb on a much larger sequence collection. Filter search space remains 500 Mb; exact RT rescoring retains Z=1,767,314. Source hashes, resource requests and job IDs are saved in `configs/hpc/full-harvest-20261202.json`. Existing pilot outputs remain unchanged. Candidates remain evidence-bearing regions and proteins, not automatically accepted binding pairs.

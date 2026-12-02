@@ -1,0 +1,252 @@
+{
+  "retrieved_at": "2026-12-02T07:51:08.545781+00:00",
+  "source_release": "PADLOC RefSeq209 results,25October2023",
+  "files": [
+    {
+      "path": "53bdc69910b8f4178ec216a8b88ce947a33ae041cd1436c0df854d017341d931.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/53bdc69910b8f4178ec216a8b88ce947a33ae041cd1436c0df854d017341d931",
+      "sha256": "36b669c4c58cb1566a99391a22fda09c5ad11d3c95d0742482b561d71cab1fc0",
+      "bytes": 25560
+    },
+    {
+      "path": "53bdc69910b8f4178ec216a8b88ce947a33ae041cd1436c0df854d017341d931.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/53bdc69910b8f4178ec216a8b88ce947a33ae041cd1436c0df854d017341d931_padloc.csv",
+      "sha256": "4464baa05f5a14559fbcbd00cd28947902eb63a3231ebf04decec6fa9f7f6e08",
+      "bytes": 36941
+    },
+    {
+      "path": "WP_000659976.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_000659976.1&rettype=fasta&retmode=text",
+      "sha256": "94b7f935a4bf0001ee98aa61be0f8825059b9430fe423adf0cb8daa24e85d0af",
+      "bytes": 470
+    },
+    {
+      "path": "NZ_JACXKF010000018.1_69886_70039.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_JACXKF010000018.1&seq_start=69886&seq_stop=70039&strand=1&rettype=fasta&retmode=text",
+      "sha256": "76f14cacc33639b6b04d6f65efaa0de7c24a9199ddde38df132392e470c940a0",
+      "bytes": 283
+    },
+    {
+      "path": "WP_000422112.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_000422112.1&rettype=fasta&retmode=text",
+      "sha256": "28a7f7c7d24742457a923fba54504e4e051a1cf98a2a4590ab9ee3929ca5bed7",
+      "bytes": 414
+    },
+    {
+      "path": "NZ_JACXKF010000019.1_73307_73475.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_JACXKF010000019.1&seq_start=73307&seq_stop=73475&strand=1&rettype=fasta&retmode=text",
+      "sha256": "debccaecca2ed99d9e4b990cf1553a3a90dc167abbfecfe504cb230d4c899610",
+      "bytes": 298
+    },
+    {
+      "path": "3de8022da862a2abdf0920b112f4ef3e73ce281d53a1a6668bcd26be0c964f97.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/3de8022da862a2abdf0920b112f4ef3e73ce281d53a1a6668bcd26be0c964f97",
+      "sha256": "11c71a76690048aaea6d631acd25559a886253c9608e5dcc72496e5f02d10297",
+      "bytes": 25559
+    },
+    {
+      "path": "3de8022da862a2abdf0920b112f4ef3e73ce281d53a1a6668bcd26be0c964f97.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/3de8022da862a2abdf0920b112f4ef3e73ce281d53a1a6668bcd26be0c964f97_padloc.csv",
+      "sha256": "42355c014491d80018c8e1fe139322f4ae27b810b3d82b3967bf82ad93f61f79",
+      "bytes": 38837
+    },
+    {
+      "path": "WP_183737992.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_183737992.1&rettype=fasta&retmode=text",
+      "sha256": "4dc3d3e79f713ae988aa1e3d4ae05ac84ccd6510fae1c8330f4e4b8daab97446",
+      "bytes": 413
+    },
+    {
+      "path": "NZ_JACHCI010000003.1_250126_250294.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_JACHCI010000003.1&seq_start=250126&seq_stop=250294&strand=1&rettype=fasta&retmode=text",
+      "sha256": "8d51df5fd25d6448b29ce01990a245921c22a21daac4edc0416f52954548beef",
+      "bytes": 284
+    },
+    {
+      "path": "d7f2c5aaa7432748dd91f848fe9fd857c8de287d2654943120616b1f1afa990f.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/d7f2c5aaa7432748dd91f848fe9fd857c8de287d2654943120616b1f1afa990f",
+      "sha256": "b2df1cc253b56aded2903632e13f2a3ef342e8ad8476b5fa20d89121d4e0ee2a",
+      "bytes": 25536
+    },
+    {
+      "path": "d7f2c5aaa7432748dd91f848fe9fd857c8de287d2654943120616b1f1afa990f.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/d7f2c5aaa7432748dd91f848fe9fd857c8de287d2654943120616b1f1afa990f_padloc.csv",
+      "sha256": "51630f72d2d5ee5c80abed00dc069f75abed69793c6a039964570b1fafb0de32",
+      "bytes": 33954
+    },
+    {
+      "path": "WP_073664286.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_073664286.1&rettype=fasta&retmode=text",
+      "sha256": "5cb20456372154323c4016794baadc0e199e01e77b17db66dcf091370228695f",
+      "bytes": 411
+    },
+    {
+      "path": "NZ_FRUF01000011.1_37833_38000.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_FRUF01000011.1&seq_start=37833&seq_stop=38000&strand=1&rettype=fasta&retmode=text",
+      "sha256": "4652a2092613d156ae34c32ff8e57450d43aa91b170c4a718e93d3c2b9c2bc42",
+      "bytes": 261
+    },
+    {
+      "path": "ff70855d8cddec94519fcc16cf665a73e276478dd0c98d7ba1830267ffeaee2a.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/ff70855d8cddec94519fcc16cf665a73e276478dd0c98d7ba1830267ffeaee2a",
+      "sha256": "3b27ccce679bf3f45e7b73bfd23a168a9359740f9fbeb70fb42e4c6cbcc6fca0",
+      "bytes": 25565
+    },
+    {
+      "path": "ff70855d8cddec94519fcc16cf665a73e276478dd0c98d7ba1830267ffeaee2a.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/ff70855d8cddec94519fcc16cf665a73e276478dd0c98d7ba1830267ffeaee2a_padloc.csv",
+      "sha256": "1369c27bef39fcbb063e88be2f5d96c6c50891512618a67e95bd437b5a1f9cd1",
+      "bytes": 47177
+    },
+    {
+      "path": "WP_226221208.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_226221208.1&rettype=fasta&retmode=text",
+      "sha256": "72c4076b118523bfde01d0d570fb1fef547f3f5cc6cc6d4ed1823018dec2251c",
+      "bytes": 422
+    },
+    {
+      "path": "NZ_JAIZPW010000002.1_497331_497491.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_JAIZPW010000002.1&seq_start=497331&seq_stop=497491&strand=1&rettype=fasta&retmode=text",
+      "sha256": "3cd480e504c09f62d7fea2289c5f7fdd0192366a946f9fd02eccbdd313f8c457",
+      "bytes": 299
+    },
+    {
+      "path": "WP_226223398.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_226223398.1&rettype=fasta&retmode=text",
+      "sha256": "59ddcdde7df6d851b9238ea4800c74ae9759caef055773656c46767224b7efb1",
+      "bytes": 555
+    },
+    {
+      "path": "NZ_JAIZPW010000007.1_42903_43024.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_JAIZPW010000007.1&seq_start=42903&seq_stop=43024&strand=1&rettype=fasta&retmode=text",
+      "sha256": "d49d9c4aed6aec0fdd0d2b5c6dff36b6c47c07f6e78c9c76100c6804d85f11d6",
+      "bytes": 257
+    },
+    {
+      "path": "825bb92bf6d9faa5826b3b7641782106a6590321b770d01c13097bc49ae6631e.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/825bb92bf6d9faa5826b3b7641782106a6590321b770d01c13097bc49ae6631e",
+      "sha256": "c4be2e3a4aed24d4c5c8d730fa532ceee2fcce516ef8f54cb3c8f18b109293b2",
+      "bytes": 25555
+    },
+    {
+      "path": "825bb92bf6d9faa5826b3b7641782106a6590321b770d01c13097bc49ae6631e.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/825bb92bf6d9faa5826b3b7641782106a6590321b770d01c13097bc49ae6631e_padloc.csv",
+      "sha256": "6410cdadd548f18792dbba87eb0c881ac92c424197baff50ccf0a810844a9e72",
+      "bytes": 57856
+    },
+    {
+      "path": "WP_072021597.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_072021597.1&rettype=fasta&retmode=text",
+      "sha256": "0f9632cac6f6c339026810a55b4c2694e7d0e4160deb37a742babf6fc4197412",
+      "bytes": 402
+    },
+    {
+      "path": "NZ_CP047688.1_71002_71168.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_CP047688.1&seq_start=71002&seq_stop=71168&strand=1&rettype=fasta&retmode=text",
+      "sha256": "e7908e7f16cab2632267699c936ef18e5898c479bc34e0f76823f5a2cb5c5493",
+      "bytes": 259
+    },
+    {
+      "path": "ad69ad8fea4c192fa66cfc2356dbf7b985221e5ca1f4914dc775a9fb1dc5d7c5.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/ad69ad8fea4c192fa66cfc2356dbf7b985221e5ca1f4914dc775a9fb1dc5d7c5",
+      "sha256": "dab7e83d64f74817694986737e07b456536764672a20423f603f2883b9b03d5a",
+      "bytes": 25558
+    },
+    {
+      "path": "ad69ad8fea4c192fa66cfc2356dbf7b985221e5ca1f4914dc775a9fb1dc5d7c5.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/ad69ad8fea4c192fa66cfc2356dbf7b985221e5ca1f4914dc775a9fb1dc5d7c5_padloc.csv",
+      "sha256": "32148935cb594c3c3812408784ef25000616b0d4859d0db2c6fec0861379f8ee",
+      "bytes": 54589
+    },
+    {
+      "path": "NZ_NLRX01000019.1_73285_73453.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_NLRX01000019.1&seq_start=73285&seq_stop=73453&strand=1&rettype=fasta&retmode=text",
+      "sha256": "366276fe6d4d11193f862054870ba5421d19e622b7858bb577bfedad774270c1",
+      "bytes": 303
+    },
+    {
+      "path": "ae7b04bc5301e5e550d41af0752d428228527c075470086833c9fa32a4adeff8.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/ae7b04bc5301e5e550d41af0752d428228527c075470086833c9fa32a4adeff8",
+      "sha256": "94e9635df5c0c41f8faf653fa6d87cdfbdcee8e6e6f7b880f44abcb8677c5f2a",
+      "bytes": 25599
+    },
+    {
+      "path": "ae7b04bc5301e5e550d41af0752d428228527c075470086833c9fa32a4adeff8.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/ae7b04bc5301e5e550d41af0752d428228527c075470086833c9fa32a4adeff8_padloc.csv",
+      "sha256": "89fcab5de07dd4903441590e2d2afd77ce5d0f9c0c68070bb7cef3a4ebfbc4ed",
+      "bytes": 50155
+    },
+    {
+      "path": "WP_000353754.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_000353754.1&rettype=fasta&retmode=text",
+      "sha256": "66fd4e9e63ff7c7e07bb86a6202199215e4657ddaf7bbebdd95f1e5b9e56b18a",
+      "bytes": 407
+    },
+    {
+      "path": "NZ_CP061049.1_4893341_4893498.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_CP061049.1&seq_start=4893341&seq_stop=4893498&strand=1&rettype=fasta&retmode=text",
+      "sha256": "73ee3be324d2448265800b89e21f6ac3bf669df0574766aa18d81ed16557b221",
+      "bytes": 295
+    },
+    {
+      "path": "cf108191c7220728b753a368103034242760fe2f9105673e7874323d2cb2a70e.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/cf108191c7220728b753a368103034242760fe2f9105673e7874323d2cb2a70e",
+      "sha256": "84aa136841dd44c292eee6fb715b4c222e478a891e59250fc620a7df57a6ec32",
+      "bytes": 25589
+    },
+    {
+      "path": "cf108191c7220728b753a368103034242760fe2f9105673e7874323d2cb2a70e.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/cf108191c7220728b753a368103034242760fe2f9105673e7874323d2cb2a70e_padloc.csv",
+      "sha256": "5dde953ef970a30baa7820de94f90c93e6d974334adefab6cb6d0ac5d24af950",
+      "bytes": 25263
+    },
+    {
+      "path": "NZ_QDML01000024.1_32915_33072.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_QDML01000024.1&seq_start=32915&seq_stop=33072&strand=1&rettype=fasta&retmode=text",
+      "sha256": "934b8c8e7ba2b5341441c5f634ee958af54efa9a9818f7fd0df6b6164c40e89b",
+      "bytes": 316
+    },
+    {
+      "path": "89683ce81b29372b53481ceb09420c3bf0e1d901b95ad9d5cadbecb0f9bebb6b.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/89683ce81b29372b53481ceb09420c3bf0e1d901b95ad9d5cadbecb0f9bebb6b",
+      "sha256": "20a33d0b43b2b58dd6d048268975fbcc1fa5c2d6774de8a5764f07e992079849",
+      "bytes": 25548
+    },
+    {
+      "path": "89683ce81b29372b53481ceb09420c3bf0e1d901b95ad9d5cadbecb0f9bebb6b.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/89683ce81b29372b53481ceb09420c3bf0e1d901b95ad9d5cadbecb0f9bebb6b_padloc.csv",
+      "sha256": "74feea333337c5cccbe2e1d15355884ee0d11fb49aa8d9c1fd6e6df4e11e3cb7",
+      "bytes": 54802
+    },
+    {
+      "path": "NZ_OEUT01000019.1_48940_49097.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_OEUT01000019.1&seq_start=48940&seq_stop=49097&strand=1&rettype=fasta&retmode=text",
+      "sha256": "6a33524c004b05913fc7b5c40fc90ad624489ff04f933acb69b3948e2bfe5e95",
+      "bytes": 251
+    },
+    {
+      "path": "03b8dc3602e98199985f9085b1cf0f081f491517365c668a9d1caf4690fb768d.html",
+      "url": "https://padloc.otago.ac.nz/padloc/refseq/03b8dc3602e98199985f9085b1cf0f081f491517365c668a9d1caf4690fb768d",
+      "sha256": "c55298d389c663f7f82df8ac99af274f0b505d31df09492b04434e51f1915cc7",
+      "bytes": 25563
+    },
+    {
+      "path": "03b8dc3602e98199985f9085b1cf0f081f491517365c668a9d1caf4690fb768d.csv",
+      "url": "https://padloc.otago.ac.nz/static/results/csv/03b8dc3602e98199985f9085b1cf0f081f491517365c668a9d1caf4690fb768d_padloc.csv",
+      "sha256": "644260fdc7879897f11daa664ce02296bbd8f97da8b021e6ff2afa67935cc463",
+      "bytes": 5961
+    },
+    {
+      "path": "WP_085677898.1.faa",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_085677898.1&rettype=fasta&retmode=text",
+      "sha256": "f3b6a50dafe7d9caeee676164c09099903b8c48f742debc67d41c932cda4fec0",
+      "bytes": 422
+    },
+    {
+      "path": "NZ_NEHD01000015.1_146536_146718.fna",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NZ_NEHD01000015.1&seq_start=146536&seq_stop=146718&strand=1&rettype=fasta&retmode=text",
+      "sha256": "f9672bb201d1f34834c55fec399c1a0abc3f5da667fb6e32c0200300c96ea335",
+      "bytes": 274
+    }
+  ]
+}

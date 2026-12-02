@@ -1,0 +1,38 @@
+[
+  {
+    "name": "census_retrondb.csv",
+    "url": "https://raw.githubusercontent.com/Shipman-Lab/Retron-Census/1953c131cd0d91b79911913a8c4df0800236a647/retrondb_for_RTDNA_census.csv",
+    "sha256": "69cf401d72f9e13a74dfda8f419ea1067928cdfb5f4f4fe91458bae3b0f6cfef",
+    "bytes": 386887
+  },
+  {
+    "name": "mestre_1928_refs.fasta",
+    "url": "https://zenodo.org/records/23235777/files/mestre_1928_refs.fasta?download=1",
+    "sha256": "80ade24954be9c1a3b20e2f1867571dba217e96c4dc4e7cd8fa35f4ab5e9fe7c",
+    "bytes": 478957
+  },
+  {
+    "name": "retdnn_train.csv",
+    "url": "https://raw.githubusercontent.com/Shipman-Lab/retron_ncRNA_ML_libraries/e82a3f678ebeb09a21370bc8d5d4fc8113664ba3/Fig2_machine_learning/data/train.csv",
+    "sha256": "35b6f412b49e3290a830060430e83ba2aab11a2580b4033d87f5bb0ca4f28a18",
+    "bytes": 767798
+  },
+  {
+    "name": "retdnn_valid.csv",
+    "url": "https://raw.githubusercontent.com/Shipman-Lab/retron_ncRNA_ML_libraries/e82a3f678ebeb09a21370bc8d5d4fc8113664ba3/Fig2_machine_learning/data/valid.csv",
+    "sha256": "aaf57d05e6e5403612908b1ff57462b78dd18981dd8946974ff77b5767ac1932",
+    "bytes": 40456
+  },
+  {
+    "name": "retdnn_test.csv",
+    "url": "https://raw.githubusercontent.com/Shipman-Lab/retron_ncRNA_ML_libraries/e82a3f678ebeb09a21370bc8d5d4fc8113664ba3/Fig2_machine_learning/data/test.csv",
+    "sha256": "68d9b36686b0d80ade72f9291f9f0f829fb6112cdc71857791c2651eedeab05f",
+    "bytes": 89767
+  },
+  {
+    "name": "census_full_proteins.fasta",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_001403504.1%2CEDM6246721.1%2CWP_137545672.1%2CWP_001775049.1%2CWP_097505494.1%2CCNM01182.1%2CKJT50308.1%2CWP_074815429.1%2CWP_140159440.1%2CWP_099010551.1%2CWP_002615305.1%2CGAB07179.1&rettype=fasta&retmode=text",
+    "sha256": "cf10594e37252fec6df2a53c8b42d25c18c49699c19884be3fda509e8931057a",
+    "bytes": 5066
+  }
+]

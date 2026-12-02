@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retro-gan"
+version = "0.1.0"
+description = "Evidence-aware retron RNA–RT association datasets and benchmarks"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+model = ["numpy>=1.24,<3"]
+gpu = ["numpy>=1.24,<3", "torch>=2.2,<3", "fair-esm==2.0.0", "rna-fm==0.2.2", "ptflops==0.7.5"]
+test = ["numpy>=1.24,<3", "pytest>=8,<10"]
+
+[project.scripts]
+retro-train-baseline = "retro_gan.models.baseline:main"
+retro-embed-pairs = "retro_gan.models.embeddings:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+"retro_gan.data" = ["*.json"]

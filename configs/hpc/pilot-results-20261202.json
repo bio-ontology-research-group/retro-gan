@@ -1,0 +1,146 @@
+{
+  "rt_catalog": {
+    "schema_version": "1.0",
+    "input_fasta": "/scratch/project/k10018/gspa-v3/gspa-v9.0/work/cohorts/v90_plan_reps_target.faa",
+    "input_sha256": "aa44dbc624f64a3c57d25682f03dbf11b22be57d3b37ebd5570d49a93b55e21a",
+    "hmm_path": "/scratch/project/k10018/retro-gan/data/reference/general_retron_RT.hmm",
+    "hmm_sha256": "790369febe47f4ad5981622251e354f58ef01ee8ac0f29740360fb2a2b0e6b0a",
+    "pyhmmer_version": "0.12.3",
+    "n_input_proteins": 1767314,
+    "n_significant_hits": 313,
+    "n_spire_score_candidates": 82,
+    "n_significant_below_score_cutoff": 231,
+    "score_cutoff": 160.0,
+    "evalue_cutoff": 1e-10,
+    "cpus": 8,
+    "database_Z": 1767314,
+    "command": [
+      "/project/k10018/sw/envs/pyhmmer/bin/python",
+      "/scratch/project/k10018/retro-gan/code/scripts/hpc/scan_retron_rt.py",
+      "--hmm",
+      "/scratch/project/k10018/retro-gan/data/reference/general_retron_RT.hmm",
+      "--fasta",
+      "/scratch/project/k10018/gspa-v3/gspa-v9.0/work/cohorts/v90_plan_reps_target.faa",
+      "--output",
+      "/scratch/project/k10018/retro-gan/runs/v91_rt_scan_20261202_selective",
+      "--cpus",
+      "8"
+    ],
+    "slurm": {
+      "SLURM_JOB_ID": "16385587",
+      "SLURM_JOB_PARTITION": "shared",
+      "SLURM_CPUS_PER_TASK": "8",
+      "SLURMD_NODENAME": "nid00001"
+    },
+    "elapsed_seconds": 5.299,
+    "interpretation": "RT sequence candidates only; not RNA pairs or binding labels"
+  },
+  "locus_member_counts": {
+    "stage": "members",
+    "shards": [
+      {
+        "source": "/scratch/project/k10018/gspa-v3/gspa-v8.0/work/all_v8_genes/spire_s0.parquet",
+        "source_bytes": 1014991075,
+        "source_mtime_ns": 1795981811000000000,
+        "output": "/scratch/project/k10018/retro-gan/runs/spire_loci_pilot100_20261202/members/spire_s0_rt_members.parquet",
+        "n_loci": 1376,
+        "n_genomes": 1256,
+        "n_families": 78
+      },
+      {
+        "source": "/scratch/project/k10018/gspa-v3/gspa-v8.0/work/all_v8_genes/spire_s1.parquet",
+        "source_bytes": 1013012088,
+        "source_mtime_ns": 1795981822000000000,
+        "output": "/scratch/project/k10018/retro-gan/runs/spire_loci_pilot100_20261202/members/spire_s1_rt_members.parquet",
+        "n_loci": 1397,
+        "n_genomes": 1249,
+        "n_families": 79
+      },
+      {
+        "source": "/scratch/project/k10018/gspa-v3/gspa-v8.0/work/all_v8_genes/spire_s2.parquet",
+        "source_bytes": 1012383708,
+        "source_mtime_ns": 1795981832000000000,
+        "output": "/scratch/project/k10018/retro-gan/runs/spire_loci_pilot100_20261202/members/spire_s2_rt_members.parquet",
+        "n_loci": 1376,
+        "n_genomes": 1226,
+        "n_families": 76
+      },
+      {
+        "source": "/scratch/project/k10018/gspa-v3/gspa-v8.0/work/all_v8_genes/spire_s3.parquet",
+        "source_bytes": 1019904879,
+        "source_mtime_ns": 1795981843000000000,
+        "output": "/scratch/project/k10018/retro-gan/runs/spire_loci_pilot100_20261202/members/spire_s3_rt_members.parquet",
+        "n_loci": 1369,
+        "n_genomes": 1219,
+        "n_families": 79
+      }
+    ],
+    "pilot_limit": 100,
+    "pilot_loci": 100,
+    "pilot_sampling": "deterministic genome/contig/coordinate order; biased pipeline test, not a diversity benchmark",
+    "hits_sha256": "2142621b03eb61a930b29b994f77c9df71e6b1e5e60f46eed3bbba8d3e07d9db",
+    "member_evidence": "family_association_only; exact proteins require rescoring",
+    "slurm_job_id": "16385746"
+  },
+  "pilot": {
+    "recovered_loci": 100,
+    "unique_genomes": 93,
+    "unique_rt_families": 38,
+    "total_context_nt": 1926739,
+    "translation_flags": {
+      "no_terminal_stop_codon": 1,
+      "contig_edge_partial_start_unknown": 2,
+      "no_table11_start_codon": 1
+    },
+    "training_positive_count": 0,
+    "sampling": "first100 genomic loci; biased pipeline validation only"
+  },
+  "member_global_counts": {
+    "rows": 5518,
+    "unique_genes": 5518,
+    "unique_genomes": 4950,
+    "unique_rt_families": 81
+  },
+  "rna_and_exact_rt_pilot": {
+    "n_reported_regions": 85,
+    "n_included_regions": 70,
+    "n_contexts_with_included_regions": 60,
+    "n_exact_rt_above_score_cutoff": 95,
+    "n_exact_rt_below_score_cutoff": 5,
+    "n_included_same_strand_nonoverlapping_nontruncated_regions": 58,
+    "n_contexts_with_included_same_strand_nonoverlapping_nontruncated_regions": 51,
+    "n_regions_also_with_exact_rt_above_score_cutoff": 57,
+    "n_contexts_also_with_exact_rt_above_score_cutoff": 50,
+    "n_contexts_with_multiple_qualifying_regions": 7,
+    "qualifying_regions_per_context": {
+      "1": 43,
+      "2": 7
+    },
+    "n_qualifying_regions_with_multiple_pilot_rt_neighbors": 0,
+    "n_qualifying_regions_with_overlapping_context_ambiguity": 0,
+    "n_qualifying_regions_with_complete_nearby_rt_inventory": 0,
+    "included_regions_model_counts": {
+      "Ec107_like": 14,
+      "OutgroupA": 11,
+      "OutgroupB": 7,
+      "TypeIA_IIAI": 8,
+      "TypeIC1_IC2": 5,
+      "TypeIIA2": 2,
+      "TypeIIA3_firmi": 2,
+      "TypeIIIA1": 1,
+      "TypeIIIA2": 2,
+      "TypeIIIA3": 4,
+      "TypeIV": 2,
+      "TypeIX": 1,
+      "TypeV": 2,
+      "TypeXIIIA_firmi": 3,
+      "TypeXIIIB_Ne144": 5,
+      "TypeXIII_Mx65": 1
+    },
+    "n_included_opposite_strand_regions": 1,
+    "n_included_cds_overlapping_regions": 12,
+    "n_included_truncated_regions": 0,
+    "training_positive_count": 0,
+    "interpretation": "Descriptive CM-supported regions near independently rescored RT candidates in a biased 100-locus pilot. Nearby RT inventory is incomplete; no confirmed binding pairs or complete transcripts."
+  }
+}

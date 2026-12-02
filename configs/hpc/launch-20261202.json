@@ -1,0 +1,108 @@
+{
+  "job_id": "16385145",
+  "host": "shaheen",
+  "submitted_utc": "2026-12-02T07:40:51.005340+00:00",
+  "partition": "shared",
+  "cpus": 16,
+  "memory_gib": 16,
+  "walltime": "01:00:00",
+  "output_directory": "/scratch/project/k10018/retro-gan/runs/v91_rt_scan_20261202",
+  "scripts": {
+    "scripts/hpc/scan_retron_rt.py": "0094eaf9d32f585683a77b08a9572810d5adf8d89f5f4b038d102e1a7e324822",
+    "scripts/hpc/shaheen_rt_scan.sbatch": "83d3d80eed34e6f60dc541cd9dab83605766f31827dca23268eddde1f9592752"
+  },
+  "reference_validation": {
+    "proteins": 1928,
+    "significant": 1928,
+    "above_160_bits": 1733,
+    "below_160_bits": 195,
+    "pyhmmer": "0.12.3"
+  },
+  "resource_adjustment": {
+    "reason": "shared QoS MaxTRES cpu=8 despite successful test-only",
+    "cpus": 8,
+    "memory_gib": 8,
+    "method": "scontrol update same pending job",
+    "parent_approved": true
+  },
+  "initial_job_result": {
+    "job_id": "16385145",
+    "state": "FAILED",
+    "exit": "0:9",
+    "elapsed_seconds": 83,
+    "python_scan_started": false,
+    "root_cause": "unknown SIGKILL during global33-image mount wrapper startup; not established as OOM"
+  },
+  "calibration_job": {
+    "job_id": "16385522",
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "elapsed_seconds": 16,
+    "mounts": "isolated pyhmmer image only",
+    "hits": 1928,
+    "above160": 1733,
+    "below160": 195
+  },
+  "corrected_catalog_job": {
+    "job_id": "16385587",
+    "output_directory": "/scratch/project/k10018/retro-gan/runs/v91_rt_scan_20261202_selective",
+    "cpus": 8,
+    "memory_gib": 8,
+    "scripts": {
+      "scripts/hpc/scan_retron_rt.py": "0094eaf9d32f585683a77b08a9572810d5adf8d89f5f4b038d102e1a7e324822",
+      "scripts/hpc/shaheen_rt_scan.sbatch": "d968d6c54c51a108d6caaa639aa9a0e9b7189584e5689118ea64cccfa341adf0",
+      "configs/hpc/shaheen-pyhmmer-mounts.tsv": "c5dec0ecfedc3f3027aaaf281227baa9f38b1d2326256ac420f5281a722b5df2"
+    },
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "elapsed_seconds": 69,
+    "n_input_proteins": 1767314,
+    "n_significant_hits": 313,
+    "n_spire_score_candidates": 82,
+    "n_significant_below_score_cutoff": 231
+  },
+  "locus_pilot_job": {
+    "job_id": "16385746",
+    "cpus": 8,
+    "memory_gib": 8,
+    "walltime": "01:00:00",
+    "scope": "four SPIRE gene shards only; exact CDS and10kbflanks from deterministicfirst100loci",
+    "input_bytes": 4060291750,
+    "output_directory": "/scratch/project/k10018/retro-gan/runs/spire_loci_pilot100_20261202",
+    "scripts": {
+      "scripts/hpc/recover_rt_loci.py": "f027cb9c53470a7795dd5a4cebf2a8c530241e22f266c406078f98a6986abb9c",
+      "scripts/hpc/shaheen_rt_loci.sbatch": "f8cfde2f5ddc73456235c77d469b281e2f43de0d14655c8439ed317b6a6e0f54"
+    },
+    "state": "FAILED",
+    "exit": "0:9",
+    "elapsed_seconds": 55,
+    "membership_complete": true,
+    "membership_count": 5518,
+    "extraction_started": true,
+    "extraction_complete": false,
+    "extraction_output_empty": true,
+    "root_cause": "SIGKILL mechanism unknown; second wrapper/step or other runtime issue not established"
+  },
+  "extraction_retry_existing_directory": {
+    "job_id": "16385952",
+    "state": "FAILED",
+    "reason": "FileExistsError from intentionally refusing overwrite of prior empty output directory",
+    "resolution": "use new job-suffixed extraction output directory"
+  },
+  "extraction_completed_job": {
+    "job_id": "16386021",
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "elapsed_seconds": 42,
+    "n_loci_recovered": 100,
+    "n_genomes_recovered": 93,
+    "n_families": 38,
+    "context_nucleotides": 1926739,
+    "output_directory": "/scratch/project/k10018/retro-gan/runs/spire_loci_pilot100_20261202/loci-16386021",
+    "scripts": {
+      "scripts/hpc/recover_rt_loci.py": "40cfae9252c81a39e1ebd9294b62f622f3ada179be102c095b9014ed2968aae5",
+      "scripts/hpc/run_rt_loci.sh": "f7a5dc6c2e9fbdf08a5262d3ffa0c7f81f510c0b876726a09a15dc1928bb3fc0",
+      "scripts/hpc/shaheen_rt_loci.sbatch": "d047d903e1b644da0b41603e1f8502b7f679cf2cf5fc264d0587780212466f6d"
+    }
+  }
+}

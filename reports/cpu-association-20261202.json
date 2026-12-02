@@ -1,0 +1,357 @@
+{
+  "task": "native_association_retrieval",
+  "not_claimed": [
+    "binding_affinity",
+    "biochemical_specificity",
+    "validated_generation"
+  ],
+  "input_sha256": "75e1c9a3ee505737c7fc7936cbe87abd66e555d1d77a1563f7478cf983380924",
+  "embedding_file_sha256": null,
+  "features": "kmer_length_composition",
+  "protein_scope_counts": {
+    "reference_rt_region_unverified_full_length": 168,
+    "accession_full_protein": 8,
+    "accession_partial_protein": 4
+  },
+  "unverified_full_length_allowed": true,
+  "eligibility": {
+    "input_records": 180,
+    "eligible_records": 180
+  },
+  "split": {
+    "method": "connected_partner_components",
+    "protection": "exact_sequences_and_any_available_clusters_only",
+    "n_components": 180,
+    "largest_component_pairs": 1,
+    "seed": 17,
+    "pair_counts": {
+      "train": 126,
+      "validation": 27,
+      "test": 27
+    },
+    "holdout_source": null,
+    "homology_generalization_claim_allowed": false
+  },
+  "counts": {
+    "train": {
+      "records": 126,
+      "unique_rts": 126,
+      "unique_rnas": 126,
+      "unique_observed_pairs": 126
+    },
+    "validation": {
+      "records": 27,
+      "unique_rts": 27,
+      "unique_rnas": 27,
+      "unique_observed_pairs": 27
+    },
+    "test": {
+      "records": 27,
+      "unique_rts": 27,
+      "unique_rnas": 27,
+      "unique_observed_pairs": 27
+    }
+  },
+  "selected_ridge_alpha": 100.0,
+  "validation_trials": [
+    {
+      "alpha": 0.1,
+      "metrics": {
+        "mrr": 0.28384079911857685,
+        "hit@1": 0.1111111111111111,
+        "recall@1": 0.1111111111111111,
+        "hit@5": 0.4444444444444444,
+        "recall@5": 0.4444444444444444,
+        "hit@10": 0.7777777777777778,
+        "recall@10": 0.7777777777777778,
+        "n_queries": 27,
+        "n_candidates": 27,
+        "tie_policy": "exact_expectation_under_uniform_tie_order",
+        "task": "observed_native_association_retrieval_not_binding"
+      }
+    },
+    {
+      "alpha": 1.0,
+      "metrics": {
+        "mrr": 0.25826760687871797,
+        "hit@1": 0.07407407407407407,
+        "recall@1": 0.07407407407407407,
+        "hit@5": 0.4444444444444444,
+        "recall@5": 0.4444444444444444,
+        "hit@10": 0.7777777777777778,
+        "recall@10": 0.7777777777777778,
+        "n_queries": 27,
+        "n_candidates": 27,
+        "tie_policy": "exact_expectation_under_uniform_tie_order",
+        "task": "observed_native_association_retrieval_not_binding"
+      }
+    },
+    {
+      "alpha": 10.0,
+      "metrics": {
+        "mrr": 0.25540030956697624,
+        "hit@1": 0.07407407407407407,
+        "recall@1": 0.07407407407407407,
+        "hit@5": 0.4074074074074074,
+        "recall@5": 0.4074074074074074,
+        "hit@10": 0.7777777777777778,
+        "recall@10": 0.7777777777777778,
+        "n_queries": 27,
+        "n_candidates": 27,
+        "tie_policy": "exact_expectation_under_uniform_tie_order",
+        "task": "observed_native_association_retrieval_not_binding"
+      }
+    },
+    {
+      "alpha": 100.0,
+      "metrics": {
+        "mrr": 0.3341919034729492,
+        "hit@1": 0.18518518518518517,
+        "recall@1": 0.18518518518518517,
+        "hit@5": 0.48148148148148145,
+        "recall@5": 0.48148148148148145,
+        "hit@10": 0.7777777777777778,
+        "recall@10": 0.7777777777777778,
+        "n_queries": 27,
+        "n_candidates": 27,
+        "tie_policy": "exact_expectation_under_uniform_tie_order",
+        "task": "observed_native_association_retrieval_not_binding"
+      }
+    }
+  ],
+  "test": {
+    "ridge_pair": {
+      "mrr": 0.3372021648165439,
+      "hit@1": 0.18518518518518517,
+      "recall@1": 0.18518518518518517,
+      "hit@5": 0.5185185185185185,
+      "recall@5": 0.5185185185185185,
+      "hit@10": 0.7407407407407407,
+      "recall@10": 0.7407407407407407,
+      "n_queries": 27,
+      "n_candidates": 27,
+      "tie_policy": "exact_expectation_under_uniform_tie_order",
+      "task": "observed_native_association_retrieval_not_binding",
+      "family_macro": {
+        "mrr": 0.3495069509285195,
+        "hit@1": 0.2111111111111111,
+        "recall@1": 0.2111111111111111,
+        "hit@5": 0.4666666666666667,
+        "recall@5": 0.4666666666666667,
+        "hit@10": 0.7240740740740741,
+        "recall@10": 0.7240740740740741
+      },
+      "n_annotated_query_groups": 9
+    },
+    "nearest_training_rt_transfer": {
+      "mrr": 0.2798477386617957,
+      "hit@1": 0.1111111111111111,
+      "recall@1": 0.1111111111111111,
+      "hit@5": 0.4444444444444444,
+      "recall@5": 0.4444444444444444,
+      "hit@10": 0.5925925925925926,
+      "recall@10": 0.5925925925925926,
+      "n_queries": 27,
+      "n_candidates": 27,
+      "tie_policy": "exact_expectation_under_uniform_tie_order",
+      "task": "observed_native_association_retrieval_not_binding",
+      "family_macro": {
+        "mrr": 0.36116474056537523,
+        "hit@1": 0.24074074074074078,
+        "recall@1": 0.24074074074074078,
+        "hit@5": 0.4444444444444444,
+        "recall@5": 0.4444444444444444,
+        "hit@10": 0.5962962962962963,
+        "recall@10": 0.5962962962962963
+      },
+      "n_annotated_query_groups": 9
+    },
+    "protein_only_tied": {
+      "mrr": 0.14412802789822526,
+      "hit@1": 0.037037037037037084,
+      "recall@1": 0.03703703703703703,
+      "hit@5": 0.18518518518518523,
+      "recall@5": 0.18518518518518517,
+      "hit@10": 0.37037037037037035,
+      "recall@10": 0.37037037037037035,
+      "n_queries": 27,
+      "n_candidates": 27,
+      "tie_policy": "exact_expectation_under_uniform_tie_order",
+      "task": "observed_native_association_retrieval_not_binding",
+      "family_macro": {
+        "mrr": 0.14412802789822526,
+        "hit@1": 0.03703703703703709,
+        "recall@1": 0.037037037037037035,
+        "hit@5": 0.18518518518518523,
+        "recall@5": 0.18518518518518517,
+        "hit@10": 0.37037037037037035,
+        "recall@10": 0.37037037037037035
+      },
+      "n_annotated_query_groups": 9
+    },
+    "rna_only_training_mean": {
+      "mrr": 0.14412802789822526,
+      "hit@1": 0.037037037037037035,
+      "recall@1": 0.037037037037037035,
+      "hit@5": 0.18518518518518517,
+      "recall@5": 0.18518518518518517,
+      "hit@10": 0.37037037037037035,
+      "recall@10": 0.37037037037037035,
+      "n_queries": 27,
+      "n_candidates": 27,
+      "tie_policy": "exact_expectation_under_uniform_tie_order",
+      "task": "observed_native_association_retrieval_not_binding",
+      "family_macro": {
+        "mrr": 0.11799383986952036,
+        "hit@1": 0.022222222222222223,
+        "recall@1": 0.022222222222222223,
+        "hit@5": 0.14074074074074072,
+        "recall@5": 0.14074074074074072,
+        "hit@10": 0.29259259259259257,
+        "recall@10": 0.29259259259259257
+      },
+      "n_annotated_query_groups": 9
+    },
+    "training_family_lookup": {
+      "mrr": 0.5108117632657019,
+      "hit@1": 0.2976680384087792,
+      "recall@1": 0.29766803840877915,
+      "hit@5": 0.8281147492097574,
+      "recall@5": 0.8281147492097574,
+      "hit@10": 0.8671795789348125,
+      "recall@10": 0.8671795789348125,
+      "n_queries": 27,
+      "n_candidates": 27,
+      "tie_policy": "exact_expectation_under_uniform_tie_order",
+      "task": "observed_native_association_retrieval_not_binding",
+      "family_macro": {
+        "mrr": 0.6003519143029502,
+        "hit@1": 0.42818930041152264,
+        "recall@1": 0.42818930041152264,
+        "hit@5": 0.8315262122025406,
+        "recall@5": 0.8315262122025406,
+        "hit@10": 0.869815709429236,
+        "recall@10": 0.8698157094292359
+      },
+      "n_annotated_query_groups": 9
+    }
+  },
+  "within_annotated_rna_family_diagnostic": {
+    "ridge_pair": {
+      "mrr": 0.8645833333333333,
+      "hit@1": 0.75,
+      "recall@1": 0.75,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "n_queries": 16,
+      "candidate_count_distribution": {
+        "2": 6,
+        "4": 4,
+        "3": 6
+      },
+      "candidate_count_min": 2,
+      "candidate_count_max": 4
+    },
+    "nearest_training_rt_transfer": {
+      "mrr": 0.8177083333333333,
+      "hit@1": 0.6875,
+      "recall@1": 0.6875,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "n_queries": 16,
+      "candidate_count_distribution": {
+        "2": 6,
+        "4": 4,
+        "3": 6
+      },
+      "candidate_count_min": 2,
+      "candidate_count_max": 4
+    },
+    "protein_only_tied": {
+      "mrr": 0.640625,
+      "hit@1": 0.375,
+      "recall@1": 0.375,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "n_queries": 16,
+      "candidate_count_distribution": {
+        "2": 6,
+        "4": 4,
+        "3": 6
+      },
+      "candidate_count_min": 2,
+      "candidate_count_max": 4
+    },
+    "rna_only_training_mean": {
+      "mrr": 0.640625,
+      "hit@1": 0.375,
+      "recall@1": 0.375,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "n_queries": 16,
+      "candidate_count_distribution": {
+        "2": 6,
+        "4": 4,
+        "3": 6
+      },
+      "candidate_count_min": 2,
+      "candidate_count_max": 4
+    },
+    "training_family_lookup": {
+      "mrr": 0.640625,
+      "hit@1": 0.375,
+      "recall@1": 0.375,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "n_queries": 16,
+      "candidate_count_distribution": {
+        "2": 6,
+        "4": 4,
+        "3": 6
+      },
+      "candidate_count_min": 2,
+      "candidate_count_max": 4
+    }
+  },
+  "limitations": [
+    "Unobserved combinations are unmeasured, not confirmed nonbinders.",
+    "Retrieval is among held-out split RNAs; candidate count is reported.",
+    "Frozen-model pretraining overlap with test sequences is not audited.",
+    "Exact-only splits do not exclude close homology unless cluster IDs are supplied."
+  ],
+  "software": {
+    "python": "3.13.5",
+    "numpy": "2.5.5"
+  },
+  "arguments": {
+    "pairs": "data/processed/natural_pairs.jsonl",
+    "output": "outputs/validated-cpu-association-20261202",
+    "embeddings": null,
+    "cluster_map": null,
+    "require_homology_clusters": false,
+    "holdout_source": null,
+    "evidence": [
+      "genomic_association"
+    ],
+    "allow_partial_proteins": true,
+    "seed": 17,
+    "min_train": 8,
+    "min_eval": 3,
+    "alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ]
+  }
+}

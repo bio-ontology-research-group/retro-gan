@@ -1,0 +1,14 @@
+[
+  {
+    "filename": "fair_esm-2.0.0-py3-none-any.whl",
+    "sha256": "7dcb58828a401155d1457d071a03800bd1a50331ddf24ac79ad1dd0f2ea682a2"
+  },
+  {
+    "filename": "ptflops-0.7.5-py3-none-any.whl",
+    "sha256": "c47543d5209a21e0805b39a50d452c8f8f6f5b648684777490db6f9459bdda07"
+  },
+  {
+    "filename": "rna_fm-0.2.2-py3-none-any.whl",
+    "sha256": "4fff72892ad02559be969b7b3263483e7f3730132025ea05c9927c3675a5e0b4"
+  }
+]

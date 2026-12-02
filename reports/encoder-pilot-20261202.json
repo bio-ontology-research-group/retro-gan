@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-02",
+  "cpu_loader": {
+    "job_id": "431549",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 10,
+    "max_rss_KiB": 2184824
+  },
+  "failed_gpu_setup": {
+    "job_id": "431554",
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed_seconds": 8,
+    "reason": "Unprefixed CUDA UUID rejected by overly strict telemetry setup; stopped before model inference."
+  },
+  "successful_gpu_pilot": {
+    "job_id": "431566",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 18,
+    "max_rss_KiB": 2291616,
+    "device": "NVIDIA H200",
+    "unique_rt": 180,
+    "unique_rna": 180
+  },
+  "encoder_metadata": {
+    "input_sha256": "75e1c9a3ee505737c7fc7936cbe87abd66e555d1d77a1563f7478cf983380924",
+    "eligibility": {
+      "input_records": 180,
+      "eligible_records": 180
+    },
+    "full_length_scope": "partial_and_full_explicitly_allowed",
+    "device": "cuda",
+    "device_name": "NVIDIA H200",
+    "models": {
+      "rt": {
+        "kind": "rt",
+        "checkpoint": "checkpoints/esm2_t30_150M_UR50D.pt",
+        "checkpoint_sha256": "881c7176cf198ef8dec26a3c375d40eb58d0c33df95c22562ca6cc6d3f812c62",
+        "auxiliary_checkpoint_sha256": "6a604b96722ed052eef8a094ad90b275ba2e987d406315dbed0bdc6b3c4238a7",
+        "n_sequences": 180,
+        "embedding_dimension": 640,
+        "layer": 30,
+        "pooling": "mean_residues_excluding_special_tokens",
+        "max_tokens": 16384,
+        "precision": "float16",
+        "warmup_batches": 1,
+        "warmup_seconds": 0.44806452095508575,
+        "batches": [
+          {
+            "batch": 0,
+            "sequences": 76,
+            "residues": 15255,
+            "padded_tokens": 16264,
+            "seconds": 0.08723829127848148
+          },
+          {
+            "batch": 1,
+            "sequences": 71,
+            "residues": 15587,
+            "padded_tokens": 16330,
+            "seconds": 0.0721373800188303
+          },
+          {
+            "batch": 2,
+            "sequences": 33,
+            "residues": 9098,
+            "padded_tokens": 15906,
+            "seconds": 0.10301794297993183
+          }
+        ],
+        "forward_and_pooling_seconds": 0.2623936142772436,
+        "residues_per_second": 152214.07010995178
+      },
+      "rna": {
+        "kind": "rna",
+        "checkpoint": "checkpoints/RNA-FM_pretrained.pth",
+        "checkpoint_sha256": "5b5d7d87b37c291ef42c140ef9edf7aea29f255fa2a4fd435f776c52e93d5e99",
+        "auxiliary_checkpoint_sha256": null,
+        "n_sequences": 180,
+        "embedding_dimension": 640,
+        "layer": 12,
+        "pooling": "mean_residues_excluding_special_tokens",
+        "max_tokens": 16384,
+        "precision": "float16",
+        "warmup_batches": 1,
+        "warmup_seconds": 0.6225180234760046,
+        "batches": [
+          {
+            "batch": 0,
+            "sequences": 91,
+            "residues": 13237,
+            "padded_tokens": 16198,
+            "seconds": 0.024869153276085854
+          },
+          {
+            "batch": 1,
+            "sequences": 65,
+            "residues": 13726,
+            "padded_tokens": 16120,
+            "seconds": 0.03247290104627609
+          },
+          {
+            "batch": 2,
+            "sequences": 24,
+            "residues": 6875,
+            "padded_tokens": 10704,
+            "seconds": 0.026187999173998833
+          }
+        ],
+        "forward_and_pooling_seconds": 0.08353005349636078,
+        "residues_per_second": 405099.7046407285
+      }
+    },
+    "software": {
+      "numpy": "1.26.4",
+      "torch": "2.10.0",
+      "fair-esm": "2.0.0",
+      "rna-fm": "0.2.2"
+    },
+    "gpu_utilization_measured": false,
+    "utilization_note": "Use external nvidia-smi per-device measurements; throughput is not utilization.",
+    "pretraining_test_overlap": "not_audited",
+    "output_sha256": "097039da8d8e274447545519ff709f1cee4776dfa5f04ee7b9e8156d78494431"
+  },
+  "gpu_telemetry": {
+    "allocated_device_uuid": "GPU-dfe3e854-2cb6-09c7-6614-250ca71730cd",
+    "sample_interval_seconds": 2,
+    "samples": 5,
+    "minimum_percent": 0.0,
+    "maximum_percent": 7.0,
+    "mean_percent": 1.4,
+    "samples_at_or_above_75_percent": 0,
+    "maximum_sampled_memory_MiB": 1311.0,
+    "long_run_utilization_gate_passed": false,
+    "interpretation": "Inference was too short for sustained utilization; two-second samples do not resolve subsecond forward work. No long GPU run is justified or submitted."
+  },
+  "comparison": {
+    "same_input": true,
+    "same_split_assignments": true,
+    "same_predeclared_alpha_grid": true,
+    "test_not_used_for_model_selection": true,
+    "mrr": {
+      "composition_ridge": 0.3372021648165439,
+      "frozen_esm2_rnafm_ridge": 0.2568163539947166,
+      "family_lookup": 0.5108117632657019
+    },
+    "conclusion": "Neither tested pair baseline beats family lookup. Frozen mean-pooled encoders plus ridge do not improve over composition in this pilot. This is native association retrieval with exact-only separation and mostly reference protein regions, not biochemical specificity."
+  },
+  "artifact_hashes": {
+    "embeddings.npz": "097039da8d8e274447545519ff709f1cee4776dfa5f04ee7b9e8156d78494431",
+    "embeddings.json": "88809eb638d42e4d34c179d5db13b8e8eee555972c1a53e41f441e9b33103fe0",
+    "gpu-utilization.csv": "f356d2d56451d20fafa2d2cb639e334b4381b82224970c599a253d8dc55dc8b2",
+    "encoder-pilot-431566.log": "86aded13789eea6e5d587a66b4fe720418285d9f44d0f96d4c9b5bbd41e33e95",
+    "executed_embeddings.py": "980bf01a214dae624cd4172d558b9b2d3dced09c739379e4f3132669bb91d3ae",
+    "submitted_pilot.sbatch": "69727693b3652eadba38ed0a12d7a2a37badf210dc21b60e817236da741a58ba"
+  },
+  "source_note": "The executed embedding source is retained with its checksum. The later repository revision adds a unit-tested GPU UUID normalization helper; model extraction and scoring are unchanged."
+}

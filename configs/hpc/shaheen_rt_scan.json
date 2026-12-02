@@ -1,0 +1,16 @@
+{
+  "profile_source": "https://doi.org/10.5281/zenodo.23235777",
+  "profile_filename": "general_retron_RT.hmm",
+  "profile_sha256": "790369febe47f4ad5981622251e354f58ef01ee8ac0f29740360fb2a2b0e6b0a",
+  "reference_fasta_filename": "mestre_1928_refs.fasta",
+  "reference_sha256": "80ade24954be9c1a3b20e2f1867571dba217e96c4dc4e7cd8fa35f4ab5e9fe7c",
+  "shaheen_catalog_fasta": "/scratch/project/k10018/gspa-v3/gspa-v9.0/work/cohorts/v90_plan_reps_target.faa",
+  "catalog_scope": "Representatives selected for the v9.0/v9.1 planetary deployment; not all 55 million v8 families",
+  "evalue_cutoff": 1e-10,
+  "score_cutoff": 160,
+  "known_reference_caveat": "The release README reports 195 of 1928 known retron RTs below 160 bits; retain significant lower-score hits separately.",
+  "partition": "shared",
+  "cpus": 8,
+  "memory_gib": 8,
+  "walltime": "01:00:00"
+}
