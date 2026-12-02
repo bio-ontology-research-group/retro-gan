@@ -69,6 +69,11 @@ def validate_input(path):
  return payload
 
 
+def prediction_command(input_path,cache,output,settings):
+ """Native Boltz2.2.1 CLI; preprocessing uses the upstream hyphenated spelling."""
+ return ['predict',str(input_path),'--cache',str(cache),'--out_dir',str(output),'--model','boltz2','--accelerator','gpu','--devices','1','--seed','17','--recycling_steps',str(settings['recycling_steps']),'--sampling_steps',str(settings['sampling_steps']),'--diffusion_samples','1','--max_parallel_samples','1','--step_scale',str(settings['step_scale']),'--num_workers',str(settings['num_workers']),'--preprocessing-threads','1','--output_format','mmcif','--no_kernels']
+
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--phase',choices=['cache','prepare','predict'],required=True);p.add_argument('--cache',type=Path,required=True);p.add_argument('--input',type=Path);p.add_argument('--output',type=Path);p.add_argument('--settings',type=Path,default=Path('configs/joint_codesign/boltz_prediction_v1.json'));a=p.parse_args()
  if a.phase=='cache':print(json.dumps(cache_check(a.cache,True)));return
@@ -105,7 +110,7 @@ def main():
  props=torch.cuda.get_device_properties(0)
  if props.total_memory<35_000_000_000:raise ValueError('At least35GB actual GPU memory required')
  torch.set_num_threads(8);torch.cuda.reset_peak_memory_stats();start=time.monotonic()
- command=['predict',str(a.input),'--cache',str(a.cache),'--out_dir',str(a.output),'--model','boltz2','--accelerator','gpu','--devices','1','--seed','17','--recycling_steps',str(settings['recycling_steps']),'--sampling_steps',str(settings['sampling_steps']),'--diffusion_samples','1','--max_parallel_samples','1','--step_scale',str(settings['step_scale']),'--num_workers',str(settings['num_workers']),'--preprocessing_threads','1','--output_format','mmcif','--no_kernels']
+ command=prediction_command(a.input,a.cache,a.output,settings)
  report={'status':'running','input_sha256':sha(a.input),'settings_sha256':sha(a.settings),'prepared_receipt_sha256':sha(prepared),'cache':cache_identity,'source_sha256':source,'command':command,'gpu':{'name':props.name,'total_bytes':props.total_memory,'uuid':str(props.uuid)},'software':{n:importlib.metadata.version(n) for n in ['boltz','torch','numpy','biopython','rdkit','pytorch-lightning']},'slurm_job_id':os.environ.get('SLURM_JOB_ID'),'seed':17,'sample_rank':0,'precision_configured_by_audited_upstream':'bf16-mixed','precision_runtime_observed':False,'core_model_modified':False}
  write(a.output/'execution.json',report)
  error=None

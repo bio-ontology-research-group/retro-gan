@@ -13,6 +13,29 @@ def module(name):
 
 runner=module('run_boltz_case')
 panel=module('run_boltz_panel')
+cli_audit=module('audit_boltz_cli')
+
+
+def test_cli_contract_parses_without_invocation_and_rejects_budget_drift():
+    """Contract helper must never execute the model callback while validating."""
+    import click
+    import types
+    @click.group()
+    def cli():
+        pass
+    @cli.command()
+    @click.option('--seed',type=int)
+    @click.option('--preprocessing-threads',type=int)
+    def predict(**kwargs):
+        raise AssertionError('Prediction callback must not be invoked by the audit')
+    command=['predict','--seed','17','--preprocessing-threads','1']
+    expected={'seed':17,'preprocessing_threads':1}
+    result=cli_audit.check_contract(types.SimpleNamespace(cli=cli),command,expected)
+    assert result['old_option_rejected'] and not result['prediction_callback_invoked']
+    with pytest.raises(ValueError,match='Native parsed value differs: seed'):
+        cli_audit.check_contract(types.SimpleNamespace(cli=cli),command,{'seed':18})
+    with pytest.raises(ValueError,match='Unknown or duplicate'):
+        cli_audit.check_contract(types.SimpleNamespace(cli=cli),command+['--not-real'],expected)
 
 
 def test_prepared_inventory_rejects_changed_referenced_file(tmp_path):

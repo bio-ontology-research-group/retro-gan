@@ -1,0 +1,51 @@
+{
+  "status": "reviewed_corrected_native_CLI_contract",
+  "files": {
+    "pyproject.toml": {
+      "sha256": "929748b2cfdd1cb9836fd2534089c3561ee90f5c351ee2d0bc43f83108094e1d",
+      "bytes": 1194
+    },
+    "uv.lock": {
+      "sha256": "9af8ea155b5bcf5db82435a027920048aa9c493e99960273bd3b39a5955f4d79",
+      "bytes": 562579
+    },
+    "scripts/run_boltz_case.py": {
+      "sha256": "308ffaf435d738899b4e46be86986b42567b4b6f7fd76875b165323950c159ff",
+      "bytes": 9381
+    },
+    "scripts/audit_boltz_cli.py": {
+      "sha256": "ccff52cdda8a93eb46bab51cc5c162bbee89d01124843d4560560c97a64913a1",
+      "bytes": 3949
+    },
+    "scripts/hpc/orix_boltz_cli_v2_prepare.sbatch": {
+      "sha256": "751b9f9e0e862fce772db86ca47192f2a3badfb1afc31bad7dbd64984ae00401",
+      "bytes": 1590
+    },
+    "scripts/hpc/ibex_boltz_cli_v2_pilot.sbatch": {
+      "sha256": "89f746f23767c6a22f98f1b465863cae10a3e7ad2eb02d0043a3f649185cbcad",
+      "bytes": 2733
+    },
+    "tests/test_boltz_workflow.py": {
+      "sha256": "4607bc5d7050888695e4f74f9e65f98d4fc4b6a199d84ada3609e173acba745a",
+      "bytes": 6941
+    }
+  },
+  "native_contract_sha256": "2a362887ad8a4cdd6d3daedec9de8208bf9cedecee72f1acc076144dfe152d01",
+  "scientific_settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+  "scientific_settings_changed": false,
+  "upstream_model_modified": false,
+  "old_failed_attempt_retained": 56941639,
+  "fresh_CPU_preparation_job": 433336,
+  "GPU_replacement_submitted": false,
+  "validation": {
+    "project_venv_click": "8.1.7",
+    "Boltz_workflow_tests_passed": 7,
+    "full_suite_passed": 174,
+    "full_suite_optional_skips": 4,
+    "full_suite_subtests_passed": 67,
+    "both_launchers_bash_syntax": "passed",
+    "native_exact_Boltz2_2_1_parser": "all15emittedoptionsaccepted;originalmisspellingrejected;predictioncallbacknotinvoked"
+  },
+  "dependency_note": "Testextra now declares exact Click8.1.7; lock also reconciles previouslydeclared structureextra with BioPython1.88. No existing locked package versionchanged; cluster model environments unchanged.",
+  "limits": "No successful Boltz model prediction yet; await fresh preparation and actual replacement resource pilot"
+}
