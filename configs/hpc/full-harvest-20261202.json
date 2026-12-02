@@ -30,5 +30,14 @@
     "scripts/hpc/shaheen_rna_annotation.sbatch": "89522a0f583fe813b6290df921bd61e8728f176f942b0dd5a1ba2966accdf5c4"
   },
   "extraction_job_id": "16387440",
-  "annotation_job_id": "16387450"
+  "annotation_job_id": "16387450",
+  "deployed_source_hashes_verified": true,
+  "initial_status": {
+    "checked_utc": "2026-12-02T08:18:12.763706+00:00",
+    "extraction": "RUNNING",
+    "extraction_elapsed": "00:01:12",
+    "extraction_progress": "reading individual genome archive members; no stderr",
+    "annotation": "PENDING",
+    "annotation_reason": "Dependency"
+  }
 }

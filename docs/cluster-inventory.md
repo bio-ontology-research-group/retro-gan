@@ -104,7 +104,7 @@ Job **16386675 completed successfully** (`0:0`) in 2 minutes 7 seconds. All raw 
 
 The 21 covariance models reported 85 regions, of which 70 met the explicit 0.01 inclusion threshold in 60 contexts. Among included hits, one is opposite-strand, 12 overlap the candidate RT CDS, and none is marked truncated (these categories can overlap). Filtering descriptively to included, same-strand, non-CDS-overlapping, nontruncated regions and independently high-scoring exact RTs leaves **57 RNA regions in 50 contexts**. Of those contexts, 43 contain one qualifying region and seven contain two. No known extra pilot RT neighbor or overlapping-context duplication is flagged in this subset, but the full nearby RT inventory is incomplete for every locus: absence of a flagged pilot neighbor is not evidence of a unique partner.
 
-These counts demonstrate practical recovery of RNA-supported candidate loci, not confirmed binding pairs, complete RNA transcripts, or an unbiased yield estimate. No records have been promoted automatically to training positives. No further cluster jobs were submitted after this pilot.
+These counts demonstrate practical recovery of RNA-supported candidate loci, not confirmed binding pairs, complete RNA transcripts, or an unbiased yield estimate. No records have been promoted automatically to training positives. The reviewed full-harvest extension is described below.
 
 ### Full harvest of the identified SPIRE members
 
