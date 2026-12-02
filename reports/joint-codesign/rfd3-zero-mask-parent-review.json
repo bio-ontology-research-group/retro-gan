@@ -51,8 +51,9 @@
   ],
   "limitations": [
     "Actual-checkpoint harness has not run at this review point.",
-    "Only motif_pos_embedder is targeted; subsequent reference embedding can still allocate the original large temporary.",
+    "Only motif_pos_embedder is targeted. Reference positions use PositionPairDistEmbedder, not the64-channel sinusoidal class; remaining dense initializer allocations still require measured capacity.",
     "No production runner imports the helper; low_memory_mode stays false.",
     "No full-model capacity or scientific quality claim."
-  ]
+  ],
+  "source_correction": "Reference embedding class verified in native blocks.py:64-111; motif-only GPU equivalence and largest-case capacity are next, without an unneeded second optimization."
 }
