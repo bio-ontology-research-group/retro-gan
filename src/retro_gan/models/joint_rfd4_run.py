@@ -46,6 +46,12 @@ def native(args):
         if batch.get('coord_cond_mask') is not None and batch['coord_cond_mask'].any():
             raise ValueError('Conditioned coordinates appeared at native full-noise initialization')
         runtime['full_simulation_calls']+=1
+        if cfg.get('adapter_path'):
+            from peft import get_peft_model_state_dict
+            from .joint_rfd4_training import tensor_hash
+            if not getattr(model.nn,'peft_config',None):raise ValueError('Requested trained adapter was not loaded by native inference')
+            runtime['actual_loaded_adapter_state_sha256']=tensor_hash(get_peft_model_state_dict(model.nn).items())
+            runtime['actual_loaded_adapter_file_sha256']=file_sha(Path(cfg.adapter_path)/'adapter_model.safetensors')
         runtime['actual_batch_condition_audits']=masks
         runtime['initialization']='native full_simulation -> sample_noise; clean encoded template is not the initial state'
         write_json(args.runtime_output,runtime)
@@ -74,6 +80,13 @@ def run(args):
         raise ValueError('CPU native condition-encoding invariance gate is required')
     for audit in receipt['invariance_audit']['encoder_invariance'].values():
         if not audit.get('exactly_equal') or audit.get('max_absolute_difference')!=0:raise ValueError('Placeholder information leakage')
+    adapter_binding=None
+    if getattr(args,'selection',None):
+        from .joint_rfd4_selection import verify_selected_adapter
+        if not args.training_prepared:raise ValueError('Original training preparation required for adapted inference')
+        adapter_binding=verify_selected_adapter(args.selection,args.training_prepared,release,training_receipt=args.training_receipt,adapter=args.adapter)
+    elif any(getattr(args,k,None) is not None for k in ['training_prepared','training_receipt','adapter']):
+        raise ValueError('Adapter paths cannot bypass validation-only selection')
     if type(args.samples) is not int or args.samples<1:raise ValueError('Positive sample count required')
     if torch.cuda.device_count()!=1:raise ValueError('Exactly one allocated GPU required')
     out=fresh(args.output)
@@ -86,10 +99,11 @@ def run(args):
         'generation.args.partial_trajectory_fraction_steps=null','generation.args.inverse_folding=false',
         'prevalidate_inputs=true','skip_existing=false','compress_outputs=false','metrics_tags=[]',
         'delete_failing_pre_oracle=false']
+    if adapter_binding:overrides.append(f' adapter_path={adapter_binding["adapter_path"]}'.strip())
     write_json(out/'native_overrides.json',overrides)
     command=[sys.executable,'-m','retro_gan.models.joint_rfd4_run','_native','--source',str(args.source.resolve()),
         '--overrides',str(out.resolve()/'native_overrides.json'),'--runtime-output',str(out.resolve()/'resolved_runtime.json')]
-    execution={'task':'unchanged_joint_foundation_baseline','adapted':False,'release':release,
+    execution={'task':'validation_selected_retron_joint_adapter' if adapter_binding else 'unchanged_joint_foundation_baseline','adapted':bool(adapter_binding),'adapter_binding':adapter_binding,'release':release,
         'prepared_receipt_sha256':file_sha(args.prepared/'receipt.json'),'input_sha256':receipt['input_sha256'],
         'expected_polymers':receipt['expected_polymers'],'seed':args.seed,'samples':args.samples,
         'started_utc':datetime.now(timezone.utc).isoformat(),'command':command,
@@ -113,6 +127,10 @@ def run(args):
     write_json(out/'design_verification.json',verification)
     write_json(out/'artifact_hashes.json',{str(p.relative_to(out)):file_sha(p) for p in out.rglob('*') if p.is_file()})
     if result.returncode:raise RuntimeError('Native RFD4 failed; raw log, attempted denominator and outputs retained')
+    if adapter_binding:
+        runtime=json.loads((out/'resolved_runtime.json').read_text())
+        if runtime.get('actual_loaded_adapter_state_sha256')!=adapter_binding['adapter_state_sha256'] or runtime.get('actual_loaded_adapter_file_sha256')!=adapter_binding['adapter_file_sha256']:
+            raise ValueError('Native inference loaded adapter does not match selected training tensors')
     if not verification['all_expected_outputs_valid']:raise ValueError('Joint design output verification failed; outputs retained')
     print(json.dumps(verification),flush=True)
 
@@ -121,7 +139,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     q=sub.add_parser('run')
     for field in ['source','bundle','prepared','output']:q.add_argument('--'+field,type=Path,required=True)
-    q.add_argument('--seed',type=int,default=17);q.add_argument('--samples',type=int,default=1);q.set_defaults(func=run)
+    q.add_argument('--seed',type=int,default=17);q.add_argument('--samples',type=int,default=1)
+    for field in ['selection','training-prepared','training-receipt','adapter']:q.add_argument('--'+field,type=Path)
+    q.set_defaults(func=run)
     q=sub.add_parser('_native',help=argparse.SUPPRESS)
     for field in ['source','overrides','runtime-output']:q.add_argument('--'+field,type=Path,required=True)
     q.set_defaults(func=native)

@@ -303,7 +303,7 @@ def train(args):
     best_optimizer=copy.deepcopy(optimizer.state_dict())
     history=[{'update':0,**initial_validation}];draws=[];gradient_audit=None
     rng=random.Random(PROTOCOL['seed']);order=[]
-    receipt={'release':release,'prepared_manifest_sha256':file_sha(args.prepared/'manifest.json'),
+    receipt={'release':release,'implementation_sha256':file_sha(Path(__file__)),'prepared_manifest_sha256':file_sha(args.prepared/'manifest.json'),
         'unchanged_baseline_receipt_sha256':file_sha(args.baseline_execution),'protocol':PROTOCOL,'learning_rate':args.lr,
         'max_updates_this_run':args.max_updates,'capped_resource_pilot':args.max_updates<PROTOCOL['max_updates'],
         'trainable_parameters':sum(p.numel() for p in trainable),'trainable_names':trainable_names,
@@ -390,7 +390,9 @@ def train(args):
         peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated(),peak_cuda_reserved_bytes=torch.cuda.max_memory_reserved(),
         both_polymer_gradient_audit=gradient_audit,training_case_draws=draws,
         resume_supported=True,resume_scope='Periodic checkpoint receipt includes adapter, optimizer, all RNGs and sampler; selected_optimizer.pt alone is not resumable',status='completed')
-    write_json(out/'validation_history.json',history);write_json(out/'training.json',receipt)
+    write_json(out/'validation_history.json',history)
+    receipt['validation_history_sha256']=file_sha(out/'validation_history.json')
+    write_json(out/'training.json',receipt)
     print(json.dumps({'completed_updates':update,'selected_update':best_step,'validation_loss':best_loss}),flush=True)
 
 
