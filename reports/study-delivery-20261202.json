@@ -1,0 +1,37 @@
+{
+  "task": "portable_retron_study_delivery",
+  "status": "verified_complete",
+  "code_commit": "b86c96127bfcbb0058af120d2d126dfc6797bd55",
+  "bundle_directory": "outputs/delivery/retron-study-v1",
+  "archive": "outputs/delivery/retron-study-v1.tar.gz",
+  "bundle_files_including_manifest": 361,
+  "bundle_bytes_including_manifest": 274269218,
+  "manifest_sha256": "18ed1b52e67447e4c44d2c0fb7f66a72fe87e2456212060b371fd48aef22bea2",
+  "archive_bytes": 56731330,
+  "archive_sha256": "7a74ded96d6016b016f1d3a3514678526573cae85cb9a5a7aaadf5999db5cd33",
+  "archive_build_and_verification_seconds": 9.09510173695162,
+  "verification": {
+    "directory_every_file_size_sha256": true,
+    "archive_every_file_size_sha256_streamed_without_extraction": true,
+    "archive_exact_file_set": true,
+    "archive_safe_relative_paths_regular_files_only": true,
+    "original_hash_bound_receipts_copied_byte_for_byte": true,
+    "clean_committed_code_at_build": true
+  },
+  "scope": "All prespecified adapters/heads, frozen derived datasets, cached embeddings, generated outputs, evaluation/assessment reports and code. Foundation weights fetched separately by pinned revision/checksum. Raw genomes, literature/private correspondence, logs, optimizer states, installed dependencies and large raw similarity tables omitted.",
+  "limitations": [
+    "Native association labels are inferred genomic relationships, not measured binding.",
+    "Generated sequences failed the strict retron structural-family screen; these are not validated functional designs.",
+    "RNAtranslator-derived adapters carry CC-BY-NC-SA-2.0 restrictions.",
+    "Inference bundle does not contain training-resume optimizer states."
+  ],
+  "parent_validation": {
+    "archive_size_and_sha256_verified": true,
+    "manifest_sha256_verified": true,
+    "unique_manifest_paths_verified": true,
+    "recognition_heads": 3,
+    "generator_trial_adapters": 12,
+    "final_tests_passed": 112,
+    "final_subtests_passed": 19
+  }
+}
