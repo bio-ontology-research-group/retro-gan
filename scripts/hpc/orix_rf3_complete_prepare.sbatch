@@ -17,6 +17,7 @@ export XDG_CACHE_HOME="$ROOT/outputs/cache/rf3"
 export LOCAL_DRIVE_MOUNT="$ROOT/work/rf3"
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export PIP_CACHE_DIR="$TMPDIR/pip-cache"
 unset LOCAL_MSA_DIRS
 mkdir -p "$TMPDIR" "$XDG_CACHE_HOME"
 PY="$ROOT/outputs/envs/rfd3na/.pixi/envs/default/bin/python"

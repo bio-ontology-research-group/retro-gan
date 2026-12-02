@@ -15,6 +15,7 @@ SNAPSHOT="$ROOT/outputs/source/predictors-a924388"
 export TMPDIR="$ROOT/work/boltz-offline/tmp/$SLURM_JOB_ID"
 export PIXI_CACHE_DIR="$ROOT/outputs/cache/pixi-boltz-offline"
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export PIP_CACHE_DIR="$TMPDIR/pip-cache"
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 mkdir -p "$TMPDIR" "$PIXI_CACHE_DIR" outputs/envs/boltz2-offline-v1
 # Read-only cache snapshot; never mutate the active install cache/prefix.

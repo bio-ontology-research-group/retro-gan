@@ -1,0 +1,120 @@
+{
+  "snapshot_utc": "2026-12-02T16:08:49.694956+00:00",
+  "original_boltz_installer": {
+    "job_id": "56939058",
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "01:04:52",
+    "ended_cluster_time": "2026-12-02T18:26:56",
+    "failure": "Network timeout downloading nvidia-cublas-cu12==12.4.5.8; archive extraction reported I/O failure",
+    "cancelled": false
+  },
+  "orix_staging": {
+    "gpu_submitted": false,
+    "ibex_predictors_held": false,
+    "ibex_runnable_predictors": [
+      "56941639",
+      "56941641"
+    ],
+    "runtime_policy": "Exact frozen workers/settings and artifact hashes; separate ORIX runtime/cache paths; shared environments untouched",
+    "launchers": {
+      "scripts/hpc/orix_boltz_exact_prepare.sbatch": "d3167a99ef4e12c19ea704c95758ad7d2a28755082e687755fbaad30e1029e0a",
+      "scripts/hpc/orix_boltz_frozen_pilot.sbatch": "2afb084219aae25cbfd23d163a8f06344b0a748398b2f226b3f9b02fb5cde28e",
+      "scripts/hpc/orix_rf3_complete_prepare.sbatch": "7e9e6214b4100ec72565a5bf1b14e317bfb751ec05991349361186db81c8a9f0",
+      "scripts/hpc/orix_rf3_frozen_pilot.sbatch": "794673618a36a79220c6acae582b012f8e408e0e0ba74cb2015318c995d47d88"
+    },
+    "source_snapshot": {
+      "commit": "a924388dda20ec7c8274cda98e9fd960d857c970",
+      "manifest_sha256": "d0dfacfee7e1bdd11f0d10b4777bb117b90299d4db2842ff3bf2514f501260c8",
+      "files": 48,
+      "path": "outputs/source/predictors-a924388",
+      "files_sha256": {
+        "src/retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+        "src/retro_gan/data/__init__.py": "494b92d660e768bbd082c5f66d3ca5eabf1b5b3d2ad2b516e30236f13fe44806",
+        "src/retro_gan/data/buffington.py": "459af66c50b1b363beb522200d394b5edc7b20feb660473868ccaee5c3650576",
+        "src/retro_gan/data/candidate_pairs.py": "5d22f15ce9afb2c1650cd2f82e75c17069ebfbac519451c32d45d830bf5c104a",
+        "src/retro_gan/data/external_view.py": "56a163766102b193d06387fcbb12d0b0591462613c467903ebc5b9304a38388a",
+        "src/retro_gan/data/homology.py": "0a1d1303dd4ce4dcef5db140768e95b3df732b111c63d996b01ff84b3f26b144",
+        "src/retro_gan/data/importers.py": "880c26da21e46be09b42a2e6d69b9646f8b6cbbb01831769cd5de0e1414c2d6c",
+        "src/retro_gan/data/model_view.py": "82d2c03b8c38ade982df762952fba7272fae8df521dcd4d9bfcd7e195744f59a",
+        "src/retro_gan/data/padloc.py": "665da05a9bb90585c7e8db5fc168fbba66216a737f012b79871ae2d1613fe05a",
+        "src/retro_gan/data/padloc_sources.json": "6c95bb5c56cb067ca54c72433fec852f21fade919ac126242e54f01990af8a41",
+        "src/retro_gan/data/partition_preview.py": "7caaadf239db5f2588a621ca866de874a392cfdff3ac296eb337d10b0f87fccb",
+        "src/retro_gan/data/pipeline.py": "14a0b7346f6dd68a6010d7d75c39daef68637aadb067ad5c14755ade222e459c",
+        "src/retro_gan/data/rna_model_sources.json": "87e623aaf414feb5ea354560ae40ab3d1bdb57d31ac2d58cf46947d544e3c337",
+        "src/retro_gan/data/rna_models.py": "e6c0a8275728c4cec91b8d48146c711c04c2b7555613eb9207e712dd891998b4",
+        "src/retro_gan/data/schema.py": "b9199dc3ad750fc8c946fd4e6925543358230b07dda4c6ed7f56534efd61c8c9",
+        "src/retro_gan/data/sources.json": "277b1aa2ea1aa6b3faf2625d3a25d7f92b95cfc5c2d45578431c1c87eb236342",
+        "src/retro_gan/data/structure_panel.py": "e8b3bfa117840bff4eca273eee3afaf7aeb21cd2de53a2c1b0bc34b50232080d",
+        "src/retro_gan/evaluation/__init__.py": "65a86f71f5316457f20be8d466e4b0c5124f407803e0281bc7e5966aab219391",
+        "src/retro_gan/evaluation/comparison.py": "4c899b1a436972a82bfd6ccb46fbef08c2da9b01e0ccc75521243d3da1d15c03",
+        "src/retro_gan/evaluation/generated_rna.py": "0498a8f61d02dd69faf5852b975571e3c31c425c9d4620d2420c3e57f3b16a25",
+        "src/retro_gan/evaluation/joint_sequence_recovery.py": "dde61a57fb06c90dda1f8e83f3d00d25dc9159e6d535ba8f4bc12c6216b78386",
+        "src/retro_gan/evaluation/joint_sequences.py": "2e5b27a43ba4e98f39c3054a75658b2717a345457f08e9473fd1cbe0fb0a5d55",
+        "src/retro_gan/evaluation/joint_structure.py": "27327b632db33de1d3ad3b0ac08860b856dc894829828e098beec5e7737e21cc",
+        "src/retro_gan/evaluation/likelihood_comparison.py": "b0038b36433cee63884b2ad0381fd941eb467c808912e714da3936744c20f006",
+        "src/retro_gan/evaluation/retrieval.py": "66ca110af17c33bcbc34eef44b025985a52ab3b051901538f2caf23f79d3005e",
+        "src/retro_gan/evaluation/splits.py": "6902b70ab70ac223f35b699ae7c70c14b7e1edfc9e2636422baf3785789211ce",
+        "src/retro_gan/models/__init__.py": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+        "src/retro_gan/models/association_head.py": "c80efb6365bc3495062121da48c6a175776c1bd82453ba3e00bdfcb0b31096f0",
+        "src/retro_gan/models/baseline.py": "aa4418a7f1a555c85294ddbeaab53c3cb3bdf598855c9807267a8a378504e82a",
+        "src/retro_gan/models/embeddings.py": "acd319377f31a5d7d8c66f98ddfcf563b04149b93836cd473778378a02e4211a",
+        "src/retro_gan/models/external_evaluation.py": "7cdfcb13fd86dc6100dd7ebe3f164b03c2555be25a9ab3dc1dd19e5f5a807680",
+        "src/retro_gan/models/features.py": "6af182fc0abd47a85ae71bdbe64760af183dac980bc2fbf100e35bd10527f84e",
+        "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3",
+        "src/retro_gan/models/generator_data.py": "075bcd2a12fdc9990f4f0d4c5ac62d5985749eae2c798e7a0343488ef6087af4",
+        "src/retro_gan/models/joint_benchmark.py": "a84c6e2539bbe6da1fa9cd25c23d7bc8f3e8899b3dcc2b1079f2bc598a4fe717",
+        "src/retro_gan/models/joint_benchmark_inputs.py": "81bd1b26958b97f2de9dd3dc942e66726e68c10fb855cc3c9578ab65d688d873",
+        "src/retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+        "src/retro_gan/models/joint_rfd4.py": "35dccaa30f5f0bbdb5eda86650d8e8b821ad0102faa28f731dd7556bba82899d",
+        "src/retro_gan/models/joint_rfd4_invariance.py": "54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65",
+        "src/retro_gan/models/joint_rfd4_run.py": "4f1dffba96c84337fc32985f770f8065bf163595f654421a2c1799c493fc0ce5",
+        "src/retro_gan/models/joint_rfd4_selection.py": "d64512d00c344633bbae14a370a462494af9f9871e1e99defb89630fc22aaab0",
+        "src/retro_gan/models/joint_rfd4_training.py": "773cc1b72063f017c8cf27cf2257975a785786523d9de3ffc1113aa34eaf3274",
+        "scripts/run_boltz_case.py": "d83fd1fadd1f8c44668457e32d8dd4aeb4fbf2b1b3cf18b9aa1b87b26d4e9847",
+        "scripts/run_boltz_panel.py": "d5c939328bb92a636695e173fb7968f70e97f51573f77e3aa74b4ad8814c5777",
+        "scripts/run_rf3_evaluator.py": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54",
+        "configs/joint_codesign/boltz_prediction_v1.json": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+        "configs/joint_codesign/boltz_quality_filter_v1.json": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+        "configs/joint_codesign/rf3_evaluation_v1.json": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a"
+      }
+    },
+    "assessment_policy": "CPU-only after GPU inference and retrieval",
+    "cpu_jobs": {
+      "rf3": {
+        "id": "433057",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed_seconds": 37,
+        "prepared_sha256": "07492874609128e06bc517bb5b03dabe4c2829a23304051b0f34b194e1e9906a",
+        "native_input_sha256": "4f38024b68d50c97a61346a1093c171989f607ffef93715e6e4924838f0f303b",
+        "checkpoint_loaded": false
+      },
+      "boltz": {
+        "id": "433058",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed_seconds": 456,
+        "installed_locked_PyPI_packages": 82,
+        "matched_locked_Conda_packages": 26,
+        "verified_prepared_cases": 49,
+        "original_source_hashes_match": true,
+        "private_checkpoint_and_molecules_sha_verified": true,
+        "evidence": {
+          "outputs/boltz-preparation/orix-433058/orix_ready.json": "8a587d61da1273bb1f816c50daade66070dc2a1c22037af30a717210ecb8aaa4",
+          "outputs/boltz-preparation/orix-433058/locked-wheel-install-433058.json": "b32edbe1eaee7b784459437f2b7637a37918ad0be5314211ccec101c0bf144e7",
+          "outputs/boltz-preparation/orix-433058/environment-433058.json": "006a96c70328931dff402d570001afdbbdcd0ea3af9f5dbbd204feeccf085ef2"
+        }
+      }
+    },
+    "executed_cpu_scripts": {
+      "outputs/boltz-preparation/orix-433058/orix_boltz_exact_prepare.sbatch.executed": "d3167a99ef4e12c19ea704c95758ad7d2a28755082e687755fbaad30e1029e0a",
+      "outputs/boltz-preparation/orix-433058/orix_rf3_complete_prepare.sbatch.executed": "7e9e6214b4100ec72565a5bf1b14e317bfb751ec05991349361186db81c8a9f0"
+    },
+    "future_cpu_scripts": {
+      "scripts/hpc/orix_boltz_exact_prepare.sbatch": "1a84771cba319555d0ef3d5471a0c0d32896a9a36f0494821fac119fe6e71645",
+      "scripts/hpc/orix_rf3_complete_prepare.sbatch": "03b1c305fd9ef8fda533976843c86b1230ef4a3395acc418b9f1c28f84482c14"
+    },
+    "pip_cache_note": "Completed setup wrote new source-build wheel cache entries to the default user cache; installed environments and shared model caches were not modified. Future CPU setup templates now set a private job-local PIP_CACHE_DIR. Executed script bytes and hashes are preserved separately."
+  }
+}

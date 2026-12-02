@@ -87,7 +87,10 @@
       "host": "ibex",
       "id": 56938675,
       "task": "Identical locked RFD3NA+RFD4 install and CPU checks",
-      "state": "RUNNING"
+      "state": "TIMEOUT",
+      "elapsed_seconds": 7202,
+      "exit_code": "0:0",
+      "cancelled": false
     },
     {
       "host": "orix",
@@ -395,7 +398,14 @@
     },
     "capacity_evidence": "Four unrelated v93_expi jobs each use16CPUs and1H200, filling PI limits64CPUs/4GPUs; CPU staging is not the cause. No unrelated jobs changed.",
     "initial_gpu_artifacts_retrieved": true,
-    "long_orix_run_supported": false
+    "long_orix_run_supported": false,
+    "original_joint_installer": {
+      "job": 56938675,
+      "state": "TIMEOUT",
+      "elapsed_seconds": 7202,
+      "cancelled": false,
+      "cancellation_question_obsolete": true
+    }
   },
   "status_history": [
     {
