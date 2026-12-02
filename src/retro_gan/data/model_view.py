@@ -86,6 +86,8 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
     manifest = json.loads(args.split_manifest.read_text())
+    if manifest.get('status') != 'frozen':
+        raise ValueError('model view requires an explicitly frozen partition, not a proposal')
     if manifest.get('pairs_sha256') != file_hash(args.pairs):
         raise ValueError('frozen source partition refers to a different pair file')
     records = list(read_jsonl(args.pairs))
@@ -93,7 +95,7 @@ def main(argv=None):
     args.output.mkdir(parents=True, exist_ok=False)
     pairs = args.output / 'model_pairs.jsonl'
     write_jsonl(pairs, rows)
-    result = {'pairs_sha256': file_hash(pairs), 'source_pairs_sha256': file_hash(args.pairs),
+    result = {'status': 'frozen', 'pairs_sha256': file_hash(pairs), 'source_pairs_sha256': file_hash(args.pairs),
               'source_split_manifest_sha256': file_hash(args.split_manifest),
               'assignments': {row['pair_id']: {field: row[field] for field in
                               ('split', 'rt_sha256', 'rna_sha256', 'rt_cluster', 'rna_cluster', 'locus_cluster', 'evaluation_group')}

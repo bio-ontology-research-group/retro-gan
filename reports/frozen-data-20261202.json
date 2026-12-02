@@ -1,0 +1,256 @@
+{
+  "status": "frozen",
+  "seed": 17,
+  "target_fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "objective": "unique model-pair proportions plus family balance; train family anchors; feasible three-way family anchors",
+  "primary_input_locus_rows": 1536,
+  "retained_locus_rows": 1426,
+  "excluded_locus_rows": 110,
+  "excluded_reasons": {
+    "reserved_external_source_overlap": 110
+  },
+  "primary_lengths": {
+    "max_RT_residues": 695,
+    "max_RNA_nucleotides": 359,
+    "RT_over_1022": 0,
+    "RNA_over_1022": 0
+  },
+  "forced_train_groups": 29,
+  "forced_train_locus_rows": 161,
+  "family_coverage_constraints": [
+    {
+      "family": "TypeIB2_firmi",
+      "coverage_goal": "train_only_required",
+      "reason": "fewer_than_three_groups_or_fewer_than_two_not_forced_train"
+    },
+    {
+      "family": "TypeIIA3_firmi",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIIIA3",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeV",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIV",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIX",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIIA3_proteo",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeXIIIA_firmi",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeXIIIC_Mx162",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIIIA2",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIIIA1",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeXIII_Mx65",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIC1_IC2",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeIA_IIAI",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "TypeXIIIB_Ne144",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "OutgroupA",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    },
+    {
+      "family": "Ec107_like",
+      "coverage_goal": "train_validation_test",
+      "achieved": true
+    }
+  ],
+  "splits": {
+    "train": {
+      "locus_rows": 996,
+      "unique_model_pairs": 990,
+      "unique_RT": 988,
+      "unique_RNA": 961,
+      "independent_groups": 507,
+      "family_model_pair_counts": {
+        "Ec107_like": 314,
+        "OutgroupA": 161,
+        "TypeIA_IIAI": 85,
+        "TypeIB2_firmi": 1,
+        "TypeIC1_IC2": 72,
+        "TypeIIA3_firmi": 10,
+        "TypeIIA3_proteo": 9,
+        "TypeIIIA1": 30,
+        "TypeIIIA2": 19,
+        "TypeIIIA3": 2,
+        "TypeIV": 4,
+        "TypeIX": 9,
+        "TypeV": 3,
+        "TypeXIIIA_firmi": 20,
+        "TypeXIIIB_Ne144": 178,
+        "TypeXIIIC_Mx162": 38,
+        "TypeXIII_Mx65": 35
+      },
+      "within_family_assessable_RT_queries": 987,
+      "families_with_at_least_two_candidate_RNAs": {
+        "Ec107_like": 303,
+        "OutgroupA": 161,
+        "TypeIA_IIAI": 84,
+        "TypeIC1_IC2": 69,
+        "TypeIIA3_firmi": 9,
+        "TypeIIA3_proteo": 9,
+        "TypeIIIA1": 30,
+        "TypeIIIA2": 17,
+        "TypeIIIA3": 2,
+        "TypeIV": 4,
+        "TypeIX": 9,
+        "TypeV": 3,
+        "TypeXIIIA_firmi": 20,
+        "TypeXIIIB_Ne144": 170,
+        "TypeXIIIC_Mx162": 36,
+        "TypeXIII_Mx65": 34
+      }
+    },
+    "validation": {
+      "locus_rows": 215,
+      "unique_model_pairs": 213,
+      "unique_RT": 213,
+      "unique_RNA": 211,
+      "independent_groups": 117,
+      "family_model_pair_counts": {
+        "Ec107_like": 67,
+        "OutgroupA": 34,
+        "TypeIA_IIAI": 18,
+        "TypeIC1_IC2": 15,
+        "TypeIIA3_firmi": 1,
+        "TypeIIA3_proteo": 2,
+        "TypeIIIA1": 6,
+        "TypeIIIA2": 4,
+        "TypeIIIA3": 1,
+        "TypeIV": 1,
+        "TypeIX": 2,
+        "TypeV": 1,
+        "TypeXIIIA_firmi": 4,
+        "TypeXIIIB_Ne144": 37,
+        "TypeXIIIC_Mx162": 13,
+        "TypeXIII_Mx65": 7
+      },
+      "within_family_assessable_RT_queries": 209,
+      "families_with_at_least_two_candidate_RNAs": {
+        "Ec107_like": 66,
+        "OutgroupA": 34,
+        "TypeIA_IIAI": 18,
+        "TypeIC1_IC2": 15,
+        "TypeIIA3_proteo": 2,
+        "TypeIIIA1": 6,
+        "TypeIIIA2": 4,
+        "TypeIX": 2,
+        "TypeXIIIA_firmi": 4,
+        "TypeXIIIB_Ne144": 37,
+        "TypeXIIIC_Mx162": 12,
+        "TypeXIII_Mx65": 7
+      }
+    },
+    "test": {
+      "locus_rows": 215,
+      "unique_model_pairs": 212,
+      "unique_RT": 212,
+      "unique_RNA": 210,
+      "independent_groups": 119,
+      "family_model_pair_counts": {
+        "Ec107_like": 68,
+        "OutgroupA": 35,
+        "TypeIA_IIAI": 19,
+        "TypeIC1_IC2": 15,
+        "TypeIIA3_firmi": 1,
+        "TypeIIA3_proteo": 2,
+        "TypeIIIA1": 6,
+        "TypeIIIA2": 4,
+        "TypeIIIA3": 1,
+        "TypeIV": 1,
+        "TypeIX": 2,
+        "TypeV": 1,
+        "TypeXIIIA_firmi": 4,
+        "TypeXIIIB_Ne144": 38,
+        "TypeXIIIC_Mx162": 8,
+        "TypeXIII_Mx65": 7
+      },
+      "within_family_assessable_RT_queries": 208,
+      "families_with_at_least_two_candidate_RNAs": {
+        "Ec107_like": 68,
+        "OutgroupA": 35,
+        "TypeIA_IIAI": 19,
+        "TypeIC1_IC2": 14,
+        "TypeIIA3_proteo": 2,
+        "TypeIIIA1": 6,
+        "TypeIIIA2": 4,
+        "TypeIX": 2,
+        "TypeXIIIA_firmi": 4,
+        "TypeXIIIB_Ne144": 38,
+        "TypeXIIIC_Mx162": 8,
+        "TypeXIII_Mx65": 6
+      }
+    }
+  },
+  "tokenizer_audit_supplied": true,
+  "interpretation": "Frozen primary SPIRE native-association cohort; prior-development overlaps train-only; reserved-external overlaps withheld; inferred regions and predicted CDSs, not measured binding.",
+  "coverage_audit_sha256": "7a80f0373ed1ef3f2cfb6d8c24f0b25c367c1a06e94c00f630b9972bdeda3cc4",
+  "frozen_split_sha256": "5731966f0990e33618b88ebe06347006e2f4ae2ca719a8e14137406d19a940df",
+  "pairs_sha256": "4e0ae383f457b24ca9a819514d2aa2b5e991112301905fd53630ada76acc86e4",
+  "frozen_at_utc": "2026-12-02T10:41:10.566888+00:00",
+  "review": "Parent independently verified input hash, all1426assignments, external-source exclusion, prior-development train-only constraints and exact/homology/locus/group split separation before model training or test scoring.",
+  "model_view": {
+    "pairs_path": "data/benchmark/full5518_model_v1/model_pairs.jsonl",
+    "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+    "split_manifest_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+    "counts": {
+      "train": 990,
+      "validation": 213,
+      "test": 212
+    },
+    "unique_sequence_pairs": 1415
+  }
+}

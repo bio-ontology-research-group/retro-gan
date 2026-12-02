@@ -1,6 +1,6 @@
 {
   "host": "shaheen",
-  "state": "exclusive_debug_trial_submitted",
+  "state": "complete",
   "account": "k10018",
   "partition": "shared",
   "cpus_per_job": 8,
@@ -42,15 +42,17 @@
   },
   "latest_status": {
     "job_id": "16392840",
-    "state": "RUNNING",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:22:06",
     "partition": "debug",
-    "exclusive_node": true,
-    "annotation_stage": "sameallocation afterextraction",
-    "blocked_previous_annotation_unchanged": "16387450",
-    "elapsed_at_check": "00:07:05",
-    "recovered_loci": 2513,
-    "completed_genomes": 2275,
-    "process_peak_rss_kib": 164416
+    "node": "nid04605",
+    "extraction": "complete",
+    "rna_annotation": "complete",
+    "exact_rt_rescore": "complete",
+    "all_artifacts_retrieved_locally": true,
+    "prepared_artifact_hashes_verified": true,
+    "previous_annotation_job": "16387450 remains blocked on prior failed dependency, unchanged"
   },
   "retry": {
     "job_id": "16392155",
@@ -227,7 +229,7 @@
     "further_retry_submitted": false
   },
   "exclusive_trial": {
-    "state": "submitted",
+    "state": "COMPLETED",
     "partition": "debug",
     "exclusive": true,
     "nodelist": null,
@@ -245,7 +247,147 @@
     "submitted_utc": "2026-12-02T10:12:08.444449+00:00",
     "debug_max_jobs_per_user": 1,
     "debug_user_running_jobs_at_submission": 0,
-    "debug_idle_nodes_at_submission": 4
+    "debug_idle_nodes_at_submission": 4,
+    "extraction_result": {
+      "recovered_loci": 5518,
+      "unique_genomes": 4950,
+      "unique_rt_families": 81,
+      "context_bases": 78454840,
+      "translation_flags": {
+        "no_terminal_stop_codon": 143,
+        "contig_edge_partial_start_unknown": 310,
+        "no_table11_start_codon": 142,
+        "ambiguous_translation": 4
+      },
+      "candidate_jsonl_sha256": "eb17b3f70173e801bfe5920c3f88c2d92b2a4c4970bee230a964abfea822ea33",
+      "training_positive_count": 0
+    },
+    "annotation_result": {
+      "n_reported_regions": 3639,
+      "n_included_regions": 2912,
+      "n_contexts_with_included_regions": 2492,
+      "n_exact_rt_above_score_cutoff": 5318,
+      "n_exact_rt_below_score_cutoff": 200,
+      "n_included_same_strand_nonoverlapping_nontruncated_regions_also_high_rt": 2531,
+      "n_contexts_with_qualifying_regions": 2204,
+      "n_contexts_with_multiple_qualifying_regions": 301,
+      "qualifying_regions_per_context": {
+        "1": 1903,
+        "2": 285,
+        "4": 4,
+        "3": 9,
+        "5": 3
+      },
+      "n_qualifying_regions_with_multiple_known_rt_neighbors": 6,
+      "n_qualifying_regions_with_overlapping_context_ambiguity": 6,
+      "n_included_opposite_strand_regions": 72,
+      "n_included_cds_overlapping_regions": 272,
+      "n_included_truncated_regions": 23,
+      "included_regions_model_counts": {
+        "Ec107_like": 578,
+        "OutgroupA": 628,
+        "OutgroupB": 242,
+        "TypeIA_IIAI": 152,
+        "TypeIB1": 2,
+        "TypeIB2_firmi": 2,
+        "TypeIC1_IC2": 212,
+        "TypeIIA2": 13,
+        "TypeIIA3_firmi": 36,
+        "TypeIIA3_proteo": 23,
+        "TypeIIIA1": 64,
+        "TypeIIIA2": 30,
+        "TypeIIIA3": 64,
+        "TypeIV": 11,
+        "TypeIX": 22,
+        "TypeV": 7,
+        "TypeXIIIA_firmi": 152,
+        "TypeXIIIB_Ne144": 391,
+        "TypeXIIIC_Mx162": 161,
+        "TypeXIII_Mx65": 122
+      },
+      "automatically_confirmed_binding_pairs": 0,
+      "prepared_artifact_hashes_verified_locally": true,
+      "interpretation": "Descriptive region/RT intersection only; strict data cohort filters are applied separately by candidate_pairs export."
+    },
+    "cm_run_metadata": {
+      "command": [
+        "/project/k10018/sw/envs/rakpr/annotation/bin/cmsearch",
+        "--cpu",
+        "8",
+        "-Z",
+        "156.90968",
+        "--FZ",
+        "500.0",
+        "--acc",
+        "--noali",
+        "-E",
+        "10",
+        "--incE",
+        "0.01",
+        "--tblout",
+        "/scratch/project/k10018/retro-gan/runs/spire_full5518_exclusive_20261202/annotation/rna/cmsearch.tbl",
+        "/scratch/project/k10018/retro-gan/runs/spire_full5518_exclusive_20261202/annotation/rna/retron_models.cm",
+        "/scratch/project/k10018/retro-gan/runs/spire_full5518_exclusive_20261202/annotation/rna/contexts.fna"
+      ],
+      "cmsearch_executable_sha256": "8cc3a5719093ca8cc97a5f359a184c288fbdee3f01d0f383dcf17abf48081a99",
+      "reporting_evalue": 10.0,
+      "inclusion_evalue": 0.01,
+      "actual_target_bases": 78454840,
+      "searched_strand_factor": 2,
+      "effective_target_bases": 156909680,
+      "effective_target_mb": 156.90968,
+      "requested_z_mb": "auto",
+      "statistical_search_space_mb": 156.90968,
+      "search_space_convention": "max_PADLOC_10Mb_and_actual_pooled_two_strand_search_space",
+      "filter_search_space_mb": 500.0,
+      "elapsed_seconds": 185.831
+    },
+    "rt_summary": {
+      "schema_version": "1.0",
+      "input_fasta": "/scratch/project/k10018/retro-gan/runs/spire_full5518_exclusive_20261202/annotation/rna/rt_locus_proteins.faa",
+      "input_sha256": "947435a6399882a8af2ebcbd77b43df892ab9b9c002688cdd47fa26c07632046",
+      "hmm_path": "/scratch/project/k10018/retro-gan/data/reference/general_retron_RT.hmm",
+      "hmm_sha256": "790369febe47f4ad5981622251e354f58ef01ee8ac0f29740360fb2a2b0e6b0a",
+      "pyhmmer_version": "0.12.3",
+      "n_input_proteins": 5518,
+      "n_significant_hits": 5518,
+      "n_spire_score_candidates": 5318,
+      "n_significant_below_score_cutoff": 200,
+      "score_cutoff": 160.0,
+      "evalue_cutoff": 1e-10,
+      "cpus": 8,
+      "database_Z": 1767314,
+      "command": [
+        "/project/k10018/sw/envs/pyhmmer/bin/python",
+        "/scratch/project/k10018/retro-gan/code/scripts/hpc/scan_retron_rt.py",
+        "--fasta",
+        "/scratch/project/k10018/retro-gan/runs/spire_full5518_exclusive_20261202/annotation/rna/rt_locus_proteins.faa",
+        "--hmm",
+        "/scratch/project/k10018/retro-gan/data/reference/general_retron_RT.hmm",
+        "--output",
+        "/scratch/project/k10018/retro-gan/runs/spire_full5518_exclusive_20261202/annotation/exact_rt",
+        "--cpus",
+        "8",
+        "--database-size",
+        "1767314"
+      ],
+      "slurm": {
+        "SLURM_JOB_ID": "16392840",
+        "SLURM_JOB_PARTITION": "debug",
+        "SLURM_CPUS_PER_TASK": "8",
+        "SLURMD_NODENAME": "nid04605"
+      },
+      "elapsed_seconds": 0.888,
+      "interpretation": "RT sequence candidates only; not RNA pairs or binding labels"
+    },
+    "exit_code": "0:0",
+    "elapsed": "00:22:06",
+    "extraction_elapsed": "00:14:44",
+    "annotation_elapsed": "00:07:21",
+    "max_rss_kib": {
+      "extraction": 194196,
+      "annotation": 1496936
+    }
   },
   "member_index_length_summary": {
     "n_proteins": 5518,
@@ -256,5 +398,14 @@
     "above1022_aa": 0,
     "contig_edge_loci": 310,
     "source": "completed membership aa_len metadata; exact translation verified after extraction"
+  },
+  "obsolete_annotation_cleanup": {
+    "job_id": "16387450",
+    "prior_state": "PENDING DependencyNeverSatisfied",
+    "action": "cancelled",
+    "authorization": "Explicit user approval in this session",
+    "checked_utc": "2026-12-02T10:49:24.653204+00:00",
+    "replacement_job": "16392840",
+    "replacement_outcome": "COMPLETED 0:0; full recovery and annotation preserved"
   }
 }
