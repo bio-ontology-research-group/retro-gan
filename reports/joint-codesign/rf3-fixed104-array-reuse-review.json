@@ -1,0 +1,57 @@
+{
+  "status": "array_reuse_extension_prepared_for_review_no_jobs",
+  "reason": "Single-job reuse schema could not bind existing ten-task array; narrow fixed-array support now binds reviewed launch, exact array plan/task, input/native preparation and stable output root.",
+  "builder": {
+    "path": "scripts/prepare_joint_rf3_panel.py",
+    "sha256": "fd345d137c21c838715adb39e347a7b05b5b5cceda2459568ccd3cb26a19046b"
+  },
+  "tests": {
+    "path": "tests/test_joint_rf3_panel.py",
+    "sha256": "3355061de79e24ba65e1e0dfa70148a5a9711e38d944edcb461e20d6cd808ed8"
+  },
+  "reuse_registry": {
+    "path": "configs/joint_codesign/rf3_existing_predictions_v2.json",
+    "sha256": "a7837466d5cb6d1e7843b9f4fafe8decb4566f3b5cfed10dc4618e32cfbb538f"
+  },
+  "manifest": {
+    "path": "outputs/joint-rf3-fixed104-partial-v3/manifest.json",
+    "sha256": "d783cceff2061a444ac4b5c7f51e97ec9f9fa6edc9b942a78d760637a5401c9a"
+  },
+  "ledger": {
+    "path": "outputs/joint-rf3-fixed104-partial-v3/refold_ledger.json",
+    "sha256": "05a303604448dce62a3969fc0a61f157c75c4f78c0700883c96c2aad0b0e9d60"
+  },
+  "index_manifest": {
+    "path": "outputs/joint-rf3-fixed104-partial-v3/index/design_index_manifest.json",
+    "sha256": "e38d2713b6f6c5f8c03e9f6ffeb64978325c55e0e0a5e38c77e1b78a257a816e"
+  },
+  "counts": {
+    "existing_prediction_registered_no_new_attempt": 11,
+    "ready_for_native_CPU_preparation": 2,
+    "unavailable_sequences": 91
+  },
+  "new_ready": [
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+      "mode": "joint",
+      "reference_available": true
+    },
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:partner_swap",
+      "mode": "partner_swap",
+      "reference_available": false
+    }
+  ],
+  "all11_existing_commands_absent": true,
+  "exact_portable_Ligand_parent_unchanged": true,
+  "old_submitted_preparer_snapshot_unchanged": {
+    "path": "outputs/source/rf3-fixed104-preparation-v1/scripts/prepare_joint_rf3_panel.py",
+    "sha256": "64170d97d60e6b7d63b9023defc22f85c3d0db7258d3ff4f721714e3d83319e9"
+  },
+  "verification": "7 focused tests and3 subtests passed; actual11 reuse registrations checked without model execution.",
+  "limitations": [
+    "No new native preparation or prediction submitted.",
+    "91 fixed refolding cases still lack complete sequences.",
+    "New partner-swap has no valid joint orientation reference; all structural defects and failed draws remain retained."
+  ]
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 spec=importlib.util.spec_from_file_location('rf3_panel',Path(__file__).parents[1]/'scripts/prepare_joint_rf3_panel.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -56,6 +57,30 @@ class FixedRefoldLedger(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'explicit reuse'):
             m.require_existing_registration('other',{'sequences':[]},{},Path(__file__))
         m.require_existing_registration('missing',None,{},Path(__file__))
+
+    def test_array_reuse_binds_task_native_preparation_and_single_draw(self):
+        scratch=Path(__file__).parents[1]/'outputs';scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as d:
+            root=Path(d);inp=root/'input';payload={'sequences':[]};m.write(inp,payload)
+            native=root/'native.json';m.write(native,{'components':[]})
+            prep=root/'prepared.json';m.write(prep,{'status':'CPU_input_gate_passed','identity':{'input_sha256':m.sha(inp),'settings_sha256':m.SETTINGS_SHA},'native_input_sha256':m.sha(native)})
+            worker=root/'worker.py';worker.write_text('pinned source');settings=root/'settings';settings.write_text('pinned settings')
+            with patch.object(m,'WORKER_SHA',m.sha(worker)),patch.object(m,'SETTINGS_SHA',m.sha(settings)):
+                prepared=json.loads(prep.read_text());prepared['identity']['settings_sha256']=m.SETTINGS_SHA;m.write(prep,prepared)
+                row={'design_id':'x','rt_sha256':'protein','rna_sha256':'rna'}
+                case={'design_id':'x','ledger_row':{'design_id':'x','input':m.ref(inp),'sequence_hashes':{'rt':'protein','rna':'rna'},'commands':{'predict':[str(worker),'--output',str(root)]}},'native_gate':{'prepared':m.ref(prep),'native_input':m.ref(native)}}
+                array={'source_plan_sha256':m.PLAN_SHA,'fixed_subset_count':104,'samples_per_case':1,'quality_selection_or_retry':False,'joint_reference_only_in_CPU_assessment':True,'native_worker':m.ref(worker),'settings':m.ref(settings),'cases':[case]}
+                ap=root/'array';m.write(ap,array)
+                launch=root/'launch';m.write(launch,{'status':'both_jobs_submitted_dependency_verified','plan_sha256':m.sha(ap),'GPU_job_id':'10','CPU_job_id':'11','new_predictions':1,'scientific_settings_unchanged':True,'retries_or_quality_selection':False})
+                reuse={'launch_kind':'fixed_array','design_id':'x','input':m.ref(inp),'prepared':m.ref(prep),'launch_receipt':m.ref(launch),'array_plan':m.ref(ap),'array_task_id':0,'output':str(root),'GPU_job_id':'10','CPU_job_id':'11'}
+                self.assertEqual(m.verify_reuse(reuse,row,payload),reuse)
+                for key,value in [('array_task_id',1),('GPU_job_id','other'),('CPU_job_id','other')]:
+                    bad=copy.deepcopy(reuse);bad[key]=value
+                    with self.subTest(key=key),self.assertRaises(ValueError):m.verify_reuse(bad,row,payload)
+                badrow={**row,'rt_sha256':'other'}
+                with self.assertRaisesRegex(ValueError,'native case/input'):m.verify_reuse(reuse,badrow,payload)
+                native.write_text('changed')
+                with self.assertRaisesRegex(ValueError,'native input changed'):m.verify_reuse(reuse,row,payload)
 
     def test_reuse_requires_identical_sequences_and_launch_identity(self):
         scratch=Path(__file__).parents[1]/'outputs';scratch.mkdir(exist_ok=True)

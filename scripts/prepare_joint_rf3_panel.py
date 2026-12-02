@@ -81,12 +81,46 @@ def verify_reuse(reuse,row,payload):
     if Path(reuse['prepared']['path']).parent!=Path(reuse['output']):raise ValueError('Reused output root differs from preparation')
     launch=load(reuse['launch_receipt']['path'])
     # Preserve the full reviewed launch receipt, not a new inferred job identity.
-    if (launch.get('design_id')!=row['design_id'] or launch.get('prepared_sha256')!=reuse['prepared']['sha256']
-            or launch.get('settings_sha256')!=SETTINGS_SHA or launch.get('wrapper_sha256')!=WORKER_SHA
-            or launch.get('GPU_job_id')!=reuse['GPU_job_id'] or launch.get('new_RF3_samples')!=1
-            or launch.get('reference_coordinates_only_during_CPU_assessment') is not True):
-        raise ValueError('Reused launch does not bind this exact prepared single-sample prediction')
+    kind=reuse.get('launch_kind','single')
+    if kind=='fixed_array':
+        verify_array_reuse(reuse,row,launch)
+    elif kind=='single':
+        if (launch.get('design_id')!=row['design_id'] or launch.get('prepared_sha256')!=reuse['prepared']['sha256']
+                or launch.get('settings_sha256')!=SETTINGS_SHA or launch.get('wrapper_sha256')!=WORKER_SHA
+                or launch.get('GPU_job_id')!=reuse['GPU_job_id'] or launch.get('new_RF3_samples')!=1
+                or launch.get('reference_coordinates_only_during_CPU_assessment') is not True):
+            raise ValueError('Reused launch does not bind this exact prepared single-sample prediction')
+    else:raise ValueError('Unknown existing-prediction launch kind')
     return copy.deepcopy(reuse)
+
+def verify_array_reuse(reuse,row,launch):
+    reference=reuse['array_plan']
+    if sha(reference['path'])!=reference['sha256']:raise ValueError('Reused array plan changed')
+    array=load(reference['path']);cases=array['cases'];task=reuse['array_task_id']
+    if (type(task) is not int or not 0<=task<len(cases) or len({c['design_id'] for c in cases})!=len(cases)
+            or cases[task]['design_id']!=row['design_id']):raise ValueError('Reused array task/design mismatch')
+    if (launch.get('status')!='both_jobs_submitted_dependency_verified' or launch.get('plan_sha256')!=reference['sha256']
+            or launch.get('GPU_job_id')!=reuse['GPU_job_id'] or launch.get('CPU_job_id')!=reuse['CPU_job_id']
+            or launch.get('new_predictions')!=len(cases) or launch.get('scientific_settings_unchanged') is not True
+            or launch.get('retries_or_quality_selection') is not False):raise ValueError('Reused array launch identity/budget mismatch')
+    if (array.get('source_plan_sha256')!=PLAN_SHA or array.get('fixed_subset_count')!=104
+            or array.get('samples_per_case')!=1 or array.get('quality_selection_or_retry') is not False
+            or array.get('joint_reference_only_in_CPU_assessment') is not True):raise ValueError('Reused array protocol differs')
+    for key,expected in [('native_worker',WORKER_SHA),('settings',SETTINGS_SHA)]:
+        r=array[key]
+        if r['sha256']!=expected or sha(r['path'])!=expected:raise ValueError('Reused array evaluator changed')
+    case=cases[task];old=case['ledger_row'];gate=case['native_gate'];command=old['commands']['predict']
+    if (old['design_id']!=row['design_id'] or old['input']!=reuse['input'] or gate['prepared']!=reuse['prepared']
+            or old['sequence_hashes']!={key:row.get(key+'_sha256') for key in ('rt','rna')}
+            or command[command.index('--output')+1]!=reuse['output']
+            or '--reference-structure' in command or '--reference-observed-atoms' in command):
+        raise ValueError('Reused array native case/input differs')
+    if sha(gate['native_input']['path'])!=gate['native_input']['sha256']:
+        raise ValueError('Reused native input changed')
+    prepared=load(reuse['prepared']['path'])
+    if prepared['native_input_sha256']!=gate['native_input']['sha256']:
+        raise ValueError('Reused preparation does not bind native array input')
+
 
 def require_existing_registration(identifier, payload, registry, output):
     if payload is not None and identifier not in registry and (identifier==KNOWN_EXISTING_ID or output.exists()):

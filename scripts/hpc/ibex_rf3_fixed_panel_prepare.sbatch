@@ -11,7 +11,7 @@ cd /ibex/scratch/projects/c2014/retro-gan
 MANIFEST=${1:?Versioned manifest path required}
 MANIFEST_SHA=${2:?Reviewed manifest SHA required}
 SNAPSHOT_SHA=${3:?Reviewed source snapshot SHA required}
-SNAPSHOT=outputs/source/rf3-fixed104-preparation-v1
+SNAPSHOT=${4:-outputs/source/rf3-fixed104-preparation-v1}
 (cd "$SNAPSHOT" && printf '%s  SHA256SUMS\n' "$SNAPSHOT_SHA" | sha256sum --quiet -c - && sha256sum --quiet -c SHA256SUMS)
 printf '%s  %s\n' "$MANIFEST_SHA" "$MANIFEST" | sha256sum --quiet -c -
 export PYTHONPATH="$PWD/$SNAPSHOT/src" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=''

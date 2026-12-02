@@ -1,0 +1,37 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T21:44:06.546967+00:00",
+  "manifest_sha256": "d783cceff2061a444ac4b5c7f51e97ec9f9fa6edc9b942a78d760637a5401c9a",
+  "snapshot_sha256": "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+  "launcher_sha256": "1fa52352648d41b3f5cedcaa8082ea48ae0a0d3280d2374c61cadda87eb64bb2",
+  "new_native_preparations": 2,
+  "registered_existing_predictions_untouched": 11,
+  "old_snapshot_unchanged": true,
+  "new_outputs_absent": true,
+  "GPU_submission": false,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source/rf3-fixed104-preparation-v2/scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+    "outputs/joint-rf3-fixed104-partial-v3/manifest.json",
+    "d783cceff2061a444ac4b5c7f51e97ec9f9fa6edc9b942a78d760637a5401c9a",
+    "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+    "outputs/source/rf3-fixed104-preparation-v2"
+  ],
+  "returncode": 0,
+  "stdout": "56964245\n",
+  "stderr": "",
+  "slurm_job_id": "56964245",
+  "initial_state": "PENDING Priority",
+  "resources": {
+    "CPUs": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 20,
+    "GPUs": 0
+  },
+  "raw_submission_receipt": {
+    "path": "outputs/joint-rf3-fixed104-partial-v3/CPU_submission.json",
+    "sha256": "236fb8f1819e9d47704ef5eb0770016e8cf44bed8e6829db5f7fe9a972839845"
+  },
+  "scope": "Exactly two new fixed-subset CPU native-input preparations (RFD4seed17 and partner-swap); eleven registered scientific predictions unchanged. No GPU prediction submitted."
+}
