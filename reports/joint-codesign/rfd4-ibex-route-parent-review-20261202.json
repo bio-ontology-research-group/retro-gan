@@ -1,0 +1,14 @@
+{
+  "status": "approved_corrected_small_GPU_pilot_route",
+  "launcher_sha256": "a678379c3008027ce59aeff962bc23ca79d51a61e5a2e80d664675162dc8d6d1",
+  "parent_review": [
+    "Entire launcher and frozen hash assertions reviewed",
+    "Same80protein/38RNA input and original zero encoder-invariance receipt",
+    "Same native60steps/180trunkpasses, one sample, seed17",
+    "Changed allocation to generic A100/8CPU/64GiB/10minutes; source and scientific budget unchanged",
+    "Recheck ORIX counterpart pending before reversible hold; prevent duplicate launch",
+    "Actual successful matching-resource IBEX short jobs support trying this route; forecasts alone are not the basis"
+  ],
+  "bash_syntax": "passed",
+  "limits": "No completed RFD4 GPU prediction established by this routing action; larger run waits for actual pilot evidence."
+}
