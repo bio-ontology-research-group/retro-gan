@@ -1,6 +1,6 @@
 # retro-gan
 
-Reproducible retron RNA–reverse-transcriptase datasets, trained association models and controlled conditional RNA-generation experiments. The current study has recovered catalog loci and evaluated recognition models; generator comparisons are in progress. No model or generated RNA has experimentally validated binding or function.
+Reproducible retron RNA–reverse-transcriptase datasets, trained association models and evaluated conditional RNA-generation experiments. The completed study finds useful pooled association ranking and a small protein-conditioning effect, but none of the sampled RNAs passes the predefined retron structural-family check. No model or generated RNA has experimentally validated binding or function.
 
 Natural partners are inferred associations. Other combinations are unmeasured, not presumed nonbinders. RNA activity with a fixed RT is a separate task from recognizing different RT–RNA partners.
 

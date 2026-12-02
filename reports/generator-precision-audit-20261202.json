@@ -1,0 +1,128 @@
+{
+  "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a",
+  "audit_runtime": {
+    "batch_size": 64,
+    "device": "cpu",
+    "hostname": "cn504-26",
+    "precision": "float32",
+    "ranking": false,
+    "slurm_job_id": "56930848",
+    "software": {
+      "peft": "0.14.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.5.1+cu121",
+      "transformers": "4.49.0"
+    },
+    "task": "numerical_precision_sensitivity_not_model_selection",
+    "test_native_pairs": 212,
+    "test_swapped_pairs": 208,
+    "threads": 8
+  },
+  "bf16_conditioning_effect": {
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 17,
+    "group_bootstrap_95pct": [
+      0.0016227788690640474,
+      0.004557966532563091
+    ],
+    "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+    "mean_difference": 0.003086786436642144,
+    "n_evaluation_groups": 115,
+    "n_pairs": 208
+  },
+  "fp32_conditioning_effect": {
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 17,
+    "group_bootstrap_95pct": [
+      0.0017250243896559396,
+      0.004666766488471801
+    ],
+    "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+    "mean_difference": 0.0031402869369925013,
+    "n_evaluation_groups": 115,
+    "n_pairs": 208
+  },
+  "fp32_minus_bf16_effect": {
+    "max_absolute": 0.0019518961042366278,
+    "mean": 5.350050035035743e-05,
+    "mean_absolute": 0.0006013053047086212,
+    "root_mean_square": 0.0007324371703585817
+  },
+  "fp32_minus_bf16_native": {
+    "max_absolute": 0.0015813087930482972,
+    "mean": -7.376209260265748e-05,
+    "mean_absolute": 0.00045994163188748614,
+    "root_mean_square": 0.000585399827028797
+  },
+  "input_hashes": {
+    "bf16": {
+      "likelihoods.jsonl": "7e2f6856e6ee3ed860dd48cce1fca7abda013415dbeea9ea1d0009d8847bc311",
+      "shuffled_likelihoods.jsonl": "bee9c6cbffaa566626538219e95dd530da90031f9c1dab7dc3345bdab7f7d34b"
+    },
+    "fp32": {
+      "likelihoods.jsonl": "343fc8aec08c308b53daf0bea0f38833db1ce90e730aa9dbfc9a611d0933f7ea",
+      "shuffled_likelihoods.jsonl": "ba1569d9ee98f0a523f09bcf1d30d561be4485c52282e20dfb93cb0ae83d088c"
+    }
+  },
+  "interpretation": "CPU FP32 versus GPU BF16 with unchanged model, data and batch; not model tuning or a pure precision-only intervention.",
+  "n_native_pairs": 212,
+  "n_pair_effect_sign_disagreements": 7,
+  "n_swapped_pairs": 208,
+  "prepared_manifest": {
+    "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+    "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+    "counts": {
+      "test": 212,
+      "train": 990,
+      "validation": 213
+    },
+    "exact_only_development": false,
+    "exact_pair_duplicates_collapsed": 11,
+    "external_pretraining_overlap_audited": false,
+    "family_condition_coverage": {
+      "test": 212,
+      "train": 990,
+      "validation": 213
+    },
+    "input_records": 1426,
+    "license": "CC-BY-NC-SA-2.0",
+    "max_protein_tokens": 347,
+    "max_rna_tokens": 191,
+    "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+    "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+    "protein_scope": {
+      "predicted_complete_cds": 1415
+    },
+    "rna_scope": {
+      "cm_matched_region": 1415
+    },
+    "seed": 17,
+    "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+    "task": "conditional_cm_matched_or_published_RNA_region_generation",
+    "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+    "within_family_shuffle_coverage": {
+      "test": 208,
+      "train": 989,
+      "validation": 209
+    }
+  },
+  "reference_runtime": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "gpu_total_bytes": 85095874560,
+    "precision": "bfloat16_autocast",
+    "software": {
+      "peft": "0.14.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.5.1+cu121",
+      "transformers": "4.49.0"
+    },
+    "source_sha256": {
+      "scripts/evaluate_generate_main.py": "e0216fd13a1af02bfb4d681b506fa5a360f3fba49ac29ef87319cac4deb50816",
+      "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+    }
+  },
+  "task": "fixed_model_numerical_precision_and_backend_sensitivity"
+}

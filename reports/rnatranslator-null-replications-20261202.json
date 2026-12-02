@@ -1,0 +1,92 @@
+{
+  "task": "fixed_validation_selected_LR_null_replications",
+  "condition": "null",
+  "learning_rate": 0.0001,
+  "prespecified_seeds": [
+    23,
+    41
+  ],
+  "prepared_manifest": {
+    "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+    "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+    "counts": {
+      "test": 212,
+      "train": 990,
+      "validation": 213
+    },
+    "exact_only_development": false,
+    "exact_pair_duplicates_collapsed": 11,
+    "external_pretraining_overlap_audited": false,
+    "family_condition_coverage": {
+      "test": 212,
+      "train": 990,
+      "validation": 213
+    },
+    "input_records": 1426,
+    "license": "CC-BY-NC-SA-2.0",
+    "max_protein_tokens": 347,
+    "max_rna_tokens": 191,
+    "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+    "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+    "protein_scope": {
+      "predicted_complete_cds": 1415
+    },
+    "rna_scope": {
+      "cm_matched_region": 1415
+    },
+    "seed": 17,
+    "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+    "task": "conditional_cm_matched_or_published_RNA_region_generation",
+    "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+    "within_family_shuffle_coverage": {
+      "test": 208,
+      "train": 989,
+      "validation": 209
+    }
+  },
+  "training_test_scored": false,
+  "training_cpu_threads_per_run": 8,
+  "backend_caveat": "Additional null models train with local Torch2.15.0+cpu/float32; primary matched three-condition models train with ORIX Torch2.10.0/CUDA/BF16. Retain as backend sensitivity replications, not exact numerical reproductions. No seed selection.",
+  "runs": [
+    {
+      "seed": 23,
+      "training_report": "outputs/generator-replicates-full5518-v1/null-seed23/training.json",
+      "training_report_sha256": "4c97a72d47b5b47a69e7c20a6cd905c5b2084d67a9e6936075b5ec74e12c63f9",
+      "adapter": "outputs/generator-replicates-full5518-v1/null-seed23/lr_1e-04/best",
+      "adapter_receipt_sha256": "94eb95ddf5e7c8fd2b86e0f5ad6b234c87c7d93cd796d3b616929cba59c200ab",
+      "adapter_weights_sha256": "fe0766ff01bbbdf9835b997790faed427d06f1be259a7d996f62853c15fe17f1",
+      "actual_torch": "2.15.0+cpu",
+      "device": "cpu",
+      "elapsed_seconds": 3140.4508641408756,
+      "best_epoch": 30,
+      "selected": {
+        "adapter": "/mnt/data2/leechuck/retro-gan/outputs/generator-replicates-full5518-v1/null-seed23/lr_1e-04/best",
+        "epochs": 30,
+        "learning_rate": 0.0001,
+        "steps": 480,
+        "stop_reason": "maximum_epochs",
+        "validation_nll_per_nt": 1.4158169969760903
+      }
+    },
+    {
+      "seed": 41,
+      "training_report": "outputs/generator-replicates-full5518-v1/null-seed41/training.json",
+      "training_report_sha256": "c2bb1a609577f5c4e542fe058b1eb4fc3e42d79ed15daa1837c239d204636514",
+      "adapter": "outputs/generator-replicates-full5518-v1/null-seed41/lr_1e-04/best",
+      "adapter_receipt_sha256": "56e0da184cc156d133864135262cfd45bf0c8f89f5534e66e058ab820a7f6d1b",
+      "adapter_weights_sha256": "69ff801dd88d86cc2f1e1939dc657ba6b256f2a5a10bcb312e0979253e6c3f35",
+      "actual_torch": "2.15.0+cpu",
+      "device": "cpu",
+      "elapsed_seconds": 3088.1281329370104,
+      "best_epoch": 30,
+      "selected": {
+        "adapter": "/mnt/data2/leechuck/retro-gan/outputs/generator-replicates-full5518-v1/null-seed41/lr_1e-04/best",
+        "epochs": 30,
+        "learning_rate": 0.0001,
+        "steps": 480,
+        "stop_reason": "maximum_epochs",
+        "validation_nll_per_nt": 1.4136956875084585
+      }
+    }
+  ]
+}

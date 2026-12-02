@@ -217,7 +217,13 @@
       ],
       "exit_code": "0:0",
       "elapsed": "00:05:12",
-      "max_rss_kib": 1369072
+      "max_rss_kib": 1369072,
+      "telemetry": {
+        "samples": 153,
+        "mean_utilization_percent": 88.95424836601308,
+        "median_utilization_percent": 98.0,
+        "sampled_peak_memory_mib": 77029.0
+      }
     },
     "56928076": {
       "phase": "evaluate",
@@ -227,7 +233,22 @@
         "null",
         "family"
       ],
-      "state": "PENDING Priority"
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:15",
+      "max_rss_kib": 1246204,
+      "completed_variants": [
+        "pretrained",
+        "protein",
+        "null",
+        "family"
+      ],
+      "telemetry": {
+        "samples": 36,
+        "mean_utilization_percent": 72.13888888888889,
+        "median_utilization_percent": 86.5,
+        "sampled_peak_memory_mib": 4185.0
+      }
     }
   },
   "followup_resources": {
@@ -347,10 +368,973 @@
     }
   },
   "independent_assessment": {
-    "pid": 2426868,
-    "state": "RUNNING",
+    "pid": 2439957,
+    "state": "COMPLETED",
     "output": "outputs/generator-assessment-full5518-v1",
     "threads": 8,
-    "log": "outputs/logs/generator-assessment-full5518-v1.log"
+    "log": "outputs/logs/generator-assessment-full5518-v1.log",
+    "tool_session": 85114,
+    "two_strand_z_mb": 10.220684,
+    "source_sha256": "0498a8f61d02dd69faf5852b975571e3c31c425c9d4620d2420c3e57f3b16a25",
+    "prepared_sha256": "81b8af044b3fc85f78503d4bb920daf7489188f01e34fe5ea1a441b38a156bb8",
+    "validation_counts": {
+      "pretrained": {
+        "total": 3392,
+        "valid_complete": 3381,
+        "flag_mismatches": 0,
+        "sequence_token_mismatches": 0,
+        "out_of_vocabulary": 0
+      },
+      "protein": {
+        "total": 3392,
+        "valid_complete": 3392,
+        "flag_mismatches": 0,
+        "sequence_token_mismatches": 0,
+        "out_of_vocabulary": 0
+      },
+      "null": {
+        "total": 3392,
+        "valid_complete": 3389,
+        "flag_mismatches": 0,
+        "sequence_token_mismatches": 0,
+        "out_of_vocabulary": 0
+      },
+      "family": {
+        "total": 3392,
+        "valid_complete": 3388,
+        "flag_mismatches": 0,
+        "sequence_token_mismatches": 0,
+        "out_of_vocabulary": 0
+      },
+      "protein-shuffled": {
+        "total": 3392,
+        "valid_complete": 3391,
+        "flag_mismatches": 0,
+        "sequence_token_mismatches": 0,
+        "out_of_vocabulary": 0
+      }
+    },
+    "execution_started_timestamp": 1796211618.7799308,
+    "initial_shell_background_attempt": "process disappeared before any artifacts; no duplicate; replaced by persistent background tool session",
+    "exit_code": 0,
+    "summary_sha256": "f213c2cc2a8d3be67d80a4117adeb652085fa5adf82aecce358d608dd4b595e3",
+    "searches_elapsed_seconds_approx": 294.0628242492676,
+    "searches_and_parsing_elapsed_seconds_approx": 376.8988206386566
+  },
+  "likelihood_execution": {
+    "pretrained": {
+      "batch_size": 64,
+      "elapsed_seconds": 30.64173419959843,
+      "metrics_sha256": "82b86ae1a6138c6522c50636970dfdde55996527d31da288454f872464280a21",
+      "peak_gpu_allocated_bytes": 2153422848,
+      "peak_gpu_reserved_bytes": 3844079616,
+      "phase": "evaluate",
+      "prepared_manifest": {
+        "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+        "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+        "counts": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "exact_only_development": false,
+        "exact_pair_duplicates_collapsed": 11,
+        "external_pretraining_overlap_audited": false,
+        "family_condition_coverage": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "input_records": 1426,
+        "license": "CC-BY-NC-SA-2.0",
+        "max_protein_tokens": 347,
+        "max_rna_tokens": 191,
+        "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+        "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+        "protein_scope": {
+          "predicted_complete_cds": 1415
+        },
+        "rna_scope": {
+          "cm_matched_region": 1415
+        },
+        "seed": 17,
+        "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+        "task": "conditional_cm_matched_or_published_RNA_region_generation",
+        "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+        "within_family_shuffle_coverage": {
+          "test": 208,
+          "train": 989,
+          "validation": 209
+        }
+      },
+      "runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA A100-SXM4-80GB",
+        "gpu_total_bytes": 85095874560,
+        "precision": "bfloat16_autocast",
+        "software": {
+          "peft": "0.14.0",
+          "safetensors": "0.7.0",
+          "tokenizers": "0.21.4",
+          "torch": "2.5.1+cu121",
+          "transformers": "4.49.0"
+        },
+        "source_sha256": {
+          "scripts/evaluate_generate_main.py": "e0216fd13a1af02bfb4d681b506fa5a360f3fba49ac29ef87319cac4deb50816",
+          "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+        }
+      },
+      "selections": {
+        "family": {
+          "adapter_receipt_sha256": "7532b6c5a502a7b66b131046c7c31c0c08adc891d41b8e3ce54e4bace00409e7",
+          "selection_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+        },
+        "null": {
+          "adapter_receipt_sha256": "ad894270cdeaea2dfb8cdc3bb2b32c1dc462968260f541d25c01b67f8e582126",
+          "selection_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8"
+        },
+        "protein": {
+          "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a",
+          "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+        }
+      },
+      "variant": "pretrained"
+    },
+    "family-seed17": {
+      "batch_size": 64,
+      "elapsed_seconds": 3.6749447155743837,
+      "metrics_sha256": "6dd2a50d1282f77f89c6fa5f0fc99cb5f5115cbe1c4e1b311f2a0f9b386fd738",
+      "peak_gpu_allocated_bytes": 2033201152,
+      "peak_gpu_reserved_bytes": 2887778304,
+      "phase": "evaluate",
+      "prepared_manifest": {
+        "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+        "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+        "counts": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "exact_only_development": false,
+        "exact_pair_duplicates_collapsed": 11,
+        "external_pretraining_overlap_audited": false,
+        "family_condition_coverage": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "input_records": 1426,
+        "license": "CC-BY-NC-SA-2.0",
+        "max_protein_tokens": 347,
+        "max_rna_tokens": 191,
+        "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+        "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+        "protein_scope": {
+          "predicted_complete_cds": 1415
+        },
+        "rna_scope": {
+          "cm_matched_region": 1415
+        },
+        "seed": 17,
+        "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+        "task": "conditional_cm_matched_or_published_RNA_region_generation",
+        "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+        "within_family_shuffle_coverage": {
+          "test": 208,
+          "train": 989,
+          "validation": 209
+        }
+      },
+      "runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA A100-SXM4-80GB",
+        "gpu_total_bytes": 85095874560,
+        "precision": "bfloat16_autocast",
+        "software": {
+          "peft": "0.14.0",
+          "safetensors": "0.7.0",
+          "tokenizers": "0.21.4",
+          "torch": "2.5.1+cu121",
+          "transformers": "4.49.0"
+        },
+        "source_sha256": {
+          "scripts/evaluate_generate_main.py": "e0216fd13a1af02bfb4d681b506fa5a360f3fba49ac29ef87319cac4deb50816",
+          "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+        }
+      },
+      "selections": {
+        "family": {
+          "adapter_receipt_sha256": "7532b6c5a502a7b66b131046c7c31c0c08adc891d41b8e3ce54e4bace00409e7",
+          "selection_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+        },
+        "null": {
+          "adapter_receipt_sha256": "ad894270cdeaea2dfb8cdc3bb2b32c1dc462968260f541d25c01b67f8e582126",
+          "selection_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8"
+        },
+        "protein": {
+          "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a",
+          "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+        }
+      },
+      "variant": "family"
+    },
+    "protein-seed17": {
+      "batch_size": 64,
+      "elapsed_seconds": 31.503857646137476,
+      "metrics_sha256": "3a1d47846cad42120e37d7e8abf90f3de1575ffe41ff48842fa0c0ef9daf47cd",
+      "peak_gpu_allocated_bytes": 2123656192,
+      "peak_gpu_reserved_bytes": 3800039424,
+      "phase": "evaluate",
+      "prepared_manifest": {
+        "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+        "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+        "counts": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "exact_only_development": false,
+        "exact_pair_duplicates_collapsed": 11,
+        "external_pretraining_overlap_audited": false,
+        "family_condition_coverage": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "input_records": 1426,
+        "license": "CC-BY-NC-SA-2.0",
+        "max_protein_tokens": 347,
+        "max_rna_tokens": 191,
+        "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+        "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+        "protein_scope": {
+          "predicted_complete_cds": 1415
+        },
+        "rna_scope": {
+          "cm_matched_region": 1415
+        },
+        "seed": 17,
+        "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+        "task": "conditional_cm_matched_or_published_RNA_region_generation",
+        "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+        "within_family_shuffle_coverage": {
+          "test": 208,
+          "train": 989,
+          "validation": 209
+        }
+      },
+      "runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA A100-SXM4-80GB",
+        "gpu_total_bytes": 85095874560,
+        "precision": "bfloat16_autocast",
+        "software": {
+          "peft": "0.14.0",
+          "safetensors": "0.7.0",
+          "tokenizers": "0.21.4",
+          "torch": "2.5.1+cu121",
+          "transformers": "4.49.0"
+        },
+        "source_sha256": {
+          "scripts/evaluate_generate_main.py": "e0216fd13a1af02bfb4d681b506fa5a360f3fba49ac29ef87319cac4deb50816",
+          "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+        }
+      },
+      "selections": {
+        "family": {
+          "adapter_receipt_sha256": "7532b6c5a502a7b66b131046c7c31c0c08adc891d41b8e3ce54e4bace00409e7",
+          "selection_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+        },
+        "null": {
+          "adapter_receipt_sha256": "ad894270cdeaea2dfb8cdc3bb2b32c1dc462968260f541d25c01b67f8e582126",
+          "selection_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8"
+        },
+        "protein": {
+          "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a",
+          "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+        }
+      },
+      "variant": "protein"
+    },
+    "null-seed17": {
+      "batch_size": 64,
+      "elapsed_seconds": 1.65206403657794,
+      "metrics_sha256": "fda0a49395007a14a5e7b12816a676fcdf10114cb1b1fa3ad0d405710fa11383",
+      "peak_gpu_allocated_bytes": 924616704,
+      "peak_gpu_reserved_bytes": 1132462080,
+      "phase": "evaluate",
+      "prepared_manifest": {
+        "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+        "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+        "counts": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "exact_only_development": false,
+        "exact_pair_duplicates_collapsed": 11,
+        "external_pretraining_overlap_audited": false,
+        "family_condition_coverage": {
+          "test": 212,
+          "train": 990,
+          "validation": 213
+        },
+        "input_records": 1426,
+        "license": "CC-BY-NC-SA-2.0",
+        "max_protein_tokens": 347,
+        "max_rna_tokens": 191,
+        "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+        "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+        "protein_scope": {
+          "predicted_complete_cds": 1415
+        },
+        "rna_scope": {
+          "cm_matched_region": 1415
+        },
+        "seed": 17,
+        "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+        "task": "conditional_cm_matched_or_published_RNA_region_generation",
+        "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+        "within_family_shuffle_coverage": {
+          "test": 208,
+          "train": 989,
+          "validation": 209
+        }
+      },
+      "runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA A100-SXM4-80GB",
+        "gpu_total_bytes": 85095874560,
+        "precision": "bfloat16_autocast",
+        "software": {
+          "peft": "0.14.0",
+          "safetensors": "0.7.0",
+          "tokenizers": "0.21.4",
+          "torch": "2.5.1+cu121",
+          "transformers": "4.49.0"
+        },
+        "source_sha256": {
+          "scripts/evaluate_generate_main.py": "e0216fd13a1af02bfb4d681b506fa5a360f3fba49ac29ef87319cac4deb50816",
+          "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+        }
+      },
+      "selections": {
+        "family": {
+          "adapter_receipt_sha256": "7532b6c5a502a7b66b131046c7c31c0c08adc891d41b8e3ce54e4bace00409e7",
+          "selection_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+        },
+        "null": {
+          "adapter_receipt_sha256": "ad894270cdeaea2dfb8cdc3bb2b32c1dc462968260f541d25c01b67f8e582126",
+          "selection_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8"
+        },
+        "protein": {
+          "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a",
+          "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+        }
+      },
+      "variant": "null"
+    }
+  },
+  "fp32_numerical_audit": {
+    "job_id": "56930848",
+    "state": "COMPLETED",
+    "partition": "batch",
+    "cpus": 8,
+    "memory_gib": 8,
+    "walltime": "00:10:00",
+    "gpus": 0,
+    "selected_primary_adapter_unchanged": true,
+    "ranking": false,
+    "expected_native_pairs": 212,
+    "expected_swapped_pairs": 208,
+    "output": "outputs/generator-fp32-56930848",
+    "submitted_utc": "2026-12-02T11:54:01.656176+00:00",
+    "script_sha256": "392d257b9dbbceaa0ed057fac7a7095391ae42a05c3816f9577b148606adbcb1",
+    "exit_code": "0:0",
+    "elapsed": "00:00:26",
+    "max_rss_kib": 5773460,
+    "local_artifacts": "data/results/ibex_generator_fp32_56930848",
+    "comparison": "outputs/generator-precision-audit-full5518-v1",
+    "comparison_sha256": "857eac1f685542a3bbcfe0410e4aff89198ad82435dad2e5187b59cb7d81be57",
+    "bf16_conditioning_effect": {
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 17,
+      "group_bootstrap_95pct": [
+        0.0016227788690640474,
+        0.004557966532563091
+      ],
+      "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+      "mean_difference": 0.003086786436642144,
+      "n_evaluation_groups": 115,
+      "n_pairs": 208
+    },
+    "fp32_conditioning_effect": {
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 17,
+      "group_bootstrap_95pct": [
+        0.0017250243896559396,
+        0.004666766488471801
+      ],
+      "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+      "mean_difference": 0.0031402869369925013,
+      "n_evaluation_groups": 115,
+      "n_pairs": 208
+    },
+    "effect_numerical_difference": {
+      "max_absolute": 0.0019518961042366278,
+      "mean": 5.350050035035743e-05,
+      "mean_absolute": 0.0006013053047086212,
+      "root_mean_square": 0.0007324371703585817
+    },
+    "n_pair_effect_sign_disagreements": 7
+  },
+  "replication_scoring": {
+    "job_id": "56932547",
+    "state": "COMPLETED",
+    "cpus": 8,
+    "memory_gib": 8,
+    "gpu": "a100:1",
+    "walltime": "00:10:00",
+    "ranking": false,
+    "batch_size": 64,
+    "six_adapter_files_verified": true,
+    "input_checksums_sha256": "711168c8b0c4f56da27e84063b9b3671a720369ccd9c45a9b91ff099dae1a39d",
+    "script_sha256": "10498a1dbe1da8e878b7a7442119a5263a352f295a7e3fde3f671dc6f82a243e",
+    "runner_sha256": "3c25d2cf56c83c744d5fe059c25b6d282b040a84334ce45e261925f92116f0e2",
+    "submitted_utc": "2026-12-02T12:07:09.087905+00:00",
+    "exit_code": "0:0",
+    "elapsed": "00:00:20",
+    "max_rss_kib": 1195888,
+    "artifacts": "data/results/ibex_generator_replica_scores_56932547",
+    "variants": {
+      "protein-seed23": {
+        "execution": {
+          "adapter_receipt_sha256": "0a1e704d43ed2451e3e2a667716d4e940f1b93d7c1bc89b3eb708a49b8d329e5",
+          "adapter_training_seed": 23,
+          "batch_size": 64,
+          "elapsed_seconds": 5.239098047837615,
+          "evaluation_seed": 17,
+          "metrics_sha256": "dcfb7cd7cfc7df2b9382c4265b7f6f47a7cf8a504d0dff3c7477e0017495f775",
+          "peak_gpu_allocated_bytes": 2066475520,
+          "peak_gpu_reserved_bytes": 3837788160,
+          "phase": "replication_likelihood",
+          "prepared_manifest": {
+            "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+            "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+            "counts": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "exact_only_development": false,
+            "exact_pair_duplicates_collapsed": 11,
+            "external_pretraining_overlap_audited": false,
+            "family_condition_coverage": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "input_records": 1426,
+            "license": "CC-BY-NC-SA-2.0",
+            "max_protein_tokens": 347,
+            "max_rna_tokens": 191,
+            "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+            "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+            "protein_scope": {
+              "predicted_complete_cds": 1415
+            },
+            "rna_scope": {
+              "cm_matched_region": 1415
+            },
+            "seed": 17,
+            "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+            "task": "conditional_cm_matched_or_published_RNA_region_generation",
+            "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+            "within_family_shuffle_coverage": {
+              "test": 208,
+              "train": 989,
+              "validation": 209
+            }
+          },
+          "ranking": false,
+          "runtime": {
+            "device": "cuda",
+            "gpu_name": "NVIDIA A100-SXM4-80GB",
+            "gpu_total_bytes": 85095874560,
+            "precision": "bfloat16_autocast",
+            "software": {
+              "peft": "0.14.0",
+              "safetensors": "0.7.0",
+              "tokenizers": "0.21.4",
+              "torch": "2.5.1+cu121",
+              "transformers": "4.49.0"
+            },
+            "source_sha256": {
+              "scripts/evaluate_generator_replicates.py": "3c25d2cf56c83c744d5fe059c25b6d282b040a84334ce45e261925f92116f0e2",
+              "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+            }
+          },
+          "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87",
+          "training_backend_sensitivity": false,
+          "training_runtime": {
+            "device": "cuda",
+            "torch": "2.10.0",
+            "training_report_sha256": "8c22e84472227fd57553c4303730d12dc81c93dec3aa5b5d72c8426eee45dcd4"
+          },
+          "variant": "protein-seed23"
+        },
+        "metrics": {
+          "n_pairs": 212,
+          "nll": 253.50215444025002,
+          "nll_per_nt": 1.3824489372334006,
+          "nll_per_token": 3.0180119148451836
+        },
+        "within_family_conditioning": {
+          "group_bootstrap_95pct": [
+            0.0032669071933314024,
+            0.007209342921471852
+          ],
+          "interpretation": "association-conditioning diagnostic, not measured binding specificity",
+          "n_assessable_pairs": 208,
+          "n_independent_groups": 115,
+          "shuffled_minus_actual_nll_per_nt": 0.005230846025559035
+        }
+      },
+      "protein-seed41": {
+        "execution": {
+          "adapter_receipt_sha256": "136452f1215f2c233f36011394740602977c616cbcd15db6f1b4338c724e5bd7",
+          "adapter_training_seed": 41,
+          "batch_size": 64,
+          "elapsed_seconds": 1.4628578163683414,
+          "evaluation_seed": 17,
+          "metrics_sha256": "e5b3f9060ac9cbbfed817bda767dece6b7a0b5caec7ff596f217ac28cb0eb0ef",
+          "peak_gpu_allocated_bytes": 2066547200,
+          "peak_gpu_reserved_bytes": 3800039424,
+          "phase": "replication_likelihood",
+          "prepared_manifest": {
+            "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+            "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+            "counts": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "exact_only_development": false,
+            "exact_pair_duplicates_collapsed": 11,
+            "external_pretraining_overlap_audited": false,
+            "family_condition_coverage": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "input_records": 1426,
+            "license": "CC-BY-NC-SA-2.0",
+            "max_protein_tokens": 347,
+            "max_rna_tokens": 191,
+            "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+            "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+            "protein_scope": {
+              "predicted_complete_cds": 1415
+            },
+            "rna_scope": {
+              "cm_matched_region": 1415
+            },
+            "seed": 17,
+            "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+            "task": "conditional_cm_matched_or_published_RNA_region_generation",
+            "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+            "within_family_shuffle_coverage": {
+              "test": 208,
+              "train": 989,
+              "validation": 209
+            }
+          },
+          "ranking": false,
+          "runtime": {
+            "device": "cuda",
+            "gpu_name": "NVIDIA A100-SXM4-80GB",
+            "gpu_total_bytes": 85095874560,
+            "precision": "bfloat16_autocast",
+            "software": {
+              "peft": "0.14.0",
+              "safetensors": "0.7.0",
+              "tokenizers": "0.21.4",
+              "torch": "2.5.1+cu121",
+              "transformers": "4.49.0"
+            },
+            "source_sha256": {
+              "scripts/evaluate_generator_replicates.py": "3c25d2cf56c83c744d5fe059c25b6d282b040a84334ce45e261925f92116f0e2",
+              "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+            }
+          },
+          "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87",
+          "training_backend_sensitivity": false,
+          "training_runtime": {
+            "device": "cuda",
+            "torch": "2.10.0",
+            "training_report_sha256": "903ca8831f74d5c652967a5ddbc2fbb58d8d0970ca5d4daba720559758af30a9"
+          },
+          "variant": "protein-seed41"
+        },
+        "metrics": {
+          "n_pairs": 212,
+          "nll": 253.35282955529556,
+          "nll_per_nt": 1.3818473810622725,
+          "nll_per_token": 3.016716021655187
+        },
+        "within_family_conditioning": {
+          "group_bootstrap_95pct": [
+            0.003482974515080351,
+            0.00712695229829663
+          ],
+          "interpretation": "association-conditioning diagnostic, not measured binding specificity",
+          "n_assessable_pairs": 208,
+          "n_independent_groups": 115,
+          "shuffled_minus_actual_nll_per_nt": 0.005383811213881609
+        }
+      },
+      "null-seed23": {
+        "execution": {
+          "adapter_receipt_sha256": "94eb95ddf5e7c8fd2b86e0f5ad6b234c87c7d93cd796d3b616929cba59c200ab",
+          "adapter_training_seed": 23,
+          "batch_size": 64,
+          "elapsed_seconds": 1.3198477793484926,
+          "evaluation_seed": 17,
+          "metrics_sha256": "42f981ce171896e738888031ce22901f5e0adf62d04b7b74bad07ca14d695cbf",
+          "peak_gpu_allocated_bytes": 924616704,
+          "peak_gpu_reserved_bytes": 1132462080,
+          "phase": "replication_likelihood",
+          "prepared_manifest": {
+            "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+            "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+            "counts": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "exact_only_development": false,
+            "exact_pair_duplicates_collapsed": 11,
+            "external_pretraining_overlap_audited": false,
+            "family_condition_coverage": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "input_records": 1426,
+            "license": "CC-BY-NC-SA-2.0",
+            "max_protein_tokens": 347,
+            "max_rna_tokens": 191,
+            "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+            "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+            "protein_scope": {
+              "predicted_complete_cds": 1415
+            },
+            "rna_scope": {
+              "cm_matched_region": 1415
+            },
+            "seed": 17,
+            "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+            "task": "conditional_cm_matched_or_published_RNA_region_generation",
+            "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+            "within_family_shuffle_coverage": {
+              "test": 208,
+              "train": 989,
+              "validation": 209
+            }
+          },
+          "ranking": false,
+          "runtime": {
+            "device": "cuda",
+            "gpu_name": "NVIDIA A100-SXM4-80GB",
+            "gpu_total_bytes": 85095874560,
+            "precision": "bfloat16_autocast",
+            "software": {
+              "peft": "0.14.0",
+              "safetensors": "0.7.0",
+              "tokenizers": "0.21.4",
+              "torch": "2.5.1+cu121",
+              "transformers": "4.49.0"
+            },
+            "source_sha256": {
+              "scripts/evaluate_generator_replicates.py": "3c25d2cf56c83c744d5fe059c25b6d282b040a84334ce45e261925f92116f0e2",
+              "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+            }
+          },
+          "selection_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8",
+          "training_backend_sensitivity": true,
+          "training_runtime": {
+            "device": "cpu",
+            "torch": "2.15.0+cpu",
+            "training_report_sha256": "4c97a72d47b5b47a69e7c20a6cd905c5b2084d67a9e6936075b5ec74e12c63f9"
+          },
+          "variant": "null-seed23"
+        },
+        "metrics": {
+          "n_pairs": 212,
+          "nll": 259.3373641248019,
+          "nll_per_nt": 1.414957073706391,
+          "nll_per_token": 3.0919024598569345
+        },
+        "within_family_conditioning": null
+      },
+      "null-seed41": {
+        "execution": {
+          "adapter_receipt_sha256": "56e0da184cc156d133864135262cfd45bf0c8f89f5534e66e058ab820a7f6d1b",
+          "adapter_training_seed": 41,
+          "batch_size": 64,
+          "elapsed_seconds": 1.3109661657363176,
+          "evaluation_seed": 17,
+          "metrics_sha256": "57cc9cffd9e01f9ff74e6f40ac47d9c4a7a4e3104a5514f0ab7bc8efe2de2220",
+          "peak_gpu_allocated_bytes": 924616704,
+          "peak_gpu_reserved_bytes": 1132462080,
+          "phase": "replication_likelihood",
+          "prepared_manifest": {
+            "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+            "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+            "counts": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "exact_only_development": false,
+            "exact_pair_duplicates_collapsed": 11,
+            "external_pretraining_overlap_audited": false,
+            "family_condition_coverage": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "input_records": 1426,
+            "license": "CC-BY-NC-SA-2.0",
+            "max_protein_tokens": 347,
+            "max_rna_tokens": 191,
+            "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+            "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+            "protein_scope": {
+              "predicted_complete_cds": 1415
+            },
+            "rna_scope": {
+              "cm_matched_region": 1415
+            },
+            "seed": 17,
+            "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+            "task": "conditional_cm_matched_or_published_RNA_region_generation",
+            "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+            "within_family_shuffle_coverage": {
+              "test": 208,
+              "train": 989,
+              "validation": 209
+            }
+          },
+          "ranking": false,
+          "runtime": {
+            "device": "cuda",
+            "gpu_name": "NVIDIA A100-SXM4-80GB",
+            "gpu_total_bytes": 85095874560,
+            "precision": "bfloat16_autocast",
+            "software": {
+              "peft": "0.14.0",
+              "safetensors": "0.7.0",
+              "tokenizers": "0.21.4",
+              "torch": "2.5.1+cu121",
+              "transformers": "4.49.0"
+            },
+            "source_sha256": {
+              "scripts/evaluate_generator_replicates.py": "3c25d2cf56c83c744d5fe059c25b6d282b040a84334ce45e261925f92116f0e2",
+              "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+            }
+          },
+          "selection_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8",
+          "training_backend_sensitivity": true,
+          "training_runtime": {
+            "device": "cpu",
+            "torch": "2.15.0+cpu",
+            "training_report_sha256": "c2bb1a609577f5c4e542fe058b1eb4fc3e42d79ed15daa1837c239d204636514"
+          },
+          "variant": "null-seed41"
+        },
+        "metrics": {
+          "n_pairs": 212,
+          "nll": 258.6470881767993,
+          "nll_per_nt": 1.4112280397587578,
+          "nll_per_token": 3.0831399975476645
+        },
+        "within_family_conditioning": null
+      },
+      "family-seed23": {
+        "execution": {
+          "adapter_receipt_sha256": "4a4e556748df45c20c7faeb481af3e5e1587babfb09691025a7a17d4ee302981",
+          "adapter_training_seed": 23,
+          "batch_size": 64,
+          "elapsed_seconds": 1.294848270714283,
+          "evaluation_seed": 17,
+          "metrics_sha256": "edb4d03a1ac30c62e8e21c980b8e158dc08c7f34af9914b2e78c34c287fcbd4c",
+          "peak_gpu_allocated_bytes": 2020830208,
+          "peak_gpu_reserved_bytes": 2887778304,
+          "phase": "replication_likelihood",
+          "prepared_manifest": {
+            "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+            "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+            "counts": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "exact_only_development": false,
+            "exact_pair_duplicates_collapsed": 11,
+            "external_pretraining_overlap_audited": false,
+            "family_condition_coverage": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "input_records": 1426,
+            "license": "CC-BY-NC-SA-2.0",
+            "max_protein_tokens": 347,
+            "max_rna_tokens": 191,
+            "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+            "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+            "protein_scope": {
+              "predicted_complete_cds": 1415
+            },
+            "rna_scope": {
+              "cm_matched_region": 1415
+            },
+            "seed": 17,
+            "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+            "task": "conditional_cm_matched_or_published_RNA_region_generation",
+            "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+            "within_family_shuffle_coverage": {
+              "test": 208,
+              "train": 989,
+              "validation": 209
+            }
+          },
+          "ranking": false,
+          "runtime": {
+            "device": "cuda",
+            "gpu_name": "NVIDIA A100-SXM4-80GB",
+            "gpu_total_bytes": 85095874560,
+            "precision": "bfloat16_autocast",
+            "software": {
+              "peft": "0.14.0",
+              "safetensors": "0.7.0",
+              "tokenizers": "0.21.4",
+              "torch": "2.5.1+cu121",
+              "transformers": "4.49.0"
+            },
+            "source_sha256": {
+              "scripts/evaluate_generator_replicates.py": "3c25d2cf56c83c744d5fe059c25b6d282b040a84334ce45e261925f92116f0e2",
+              "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+            }
+          },
+          "selection_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3",
+          "training_backend_sensitivity": false,
+          "training_runtime": {
+            "device": "cuda",
+            "torch": "2.10.0",
+            "training_report_sha256": "6ea7c4ade6194eb2b524faa3be4615d641a86fae5ca78585566ee144d1c3f83e"
+          },
+          "variant": "family-seed23"
+        },
+        "metrics": {
+          "n_pairs": 212,
+          "nll": 252.56934587010798,
+          "nll_per_nt": 1.3764912507244866,
+          "nll_per_token": 3.00585190474904
+        },
+        "within_family_conditioning": null
+      },
+      "family-seed41": {
+        "execution": {
+          "adapter_receipt_sha256": "84eb20b4efe2cb71747c1c98ea7c1adb22b66e67c69b56931e273e45e76f3e4c",
+          "adapter_training_seed": 41,
+          "batch_size": 64,
+          "elapsed_seconds": 1.2714692950248718,
+          "evaluation_seed": 17,
+          "metrics_sha256": "201ed89703c7eb6f32ff44be24e85dae3f049df6fc92832713fd2a3319cbb06c",
+          "peak_gpu_allocated_bytes": 2020830208,
+          "peak_gpu_reserved_bytes": 2887778304,
+          "phase": "replication_likelihood",
+          "prepared_manifest": {
+            "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+            "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+            "counts": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "exact_only_development": false,
+            "exact_pair_duplicates_collapsed": 11,
+            "external_pretraining_overlap_audited": false,
+            "family_condition_coverage": {
+              "test": 212,
+              "train": 990,
+              "validation": 213
+            },
+            "input_records": 1426,
+            "license": "CC-BY-NC-SA-2.0",
+            "max_protein_tokens": 347,
+            "max_rna_tokens": 191,
+            "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+            "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+            "protein_scope": {
+              "predicted_complete_cds": 1415
+            },
+            "rna_scope": {
+              "cm_matched_region": 1415
+            },
+            "seed": 17,
+            "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+            "task": "conditional_cm_matched_or_published_RNA_region_generation",
+            "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+            "within_family_shuffle_coverage": {
+              "test": 208,
+              "train": 989,
+              "validation": 209
+            }
+          },
+          "ranking": false,
+          "runtime": {
+            "device": "cuda",
+            "gpu_name": "NVIDIA A100-SXM4-80GB",
+            "gpu_total_bytes": 85095874560,
+            "precision": "bfloat16_autocast",
+            "software": {
+              "peft": "0.14.0",
+              "safetensors": "0.7.0",
+              "tokenizers": "0.21.4",
+              "torch": "2.5.1+cu121",
+              "transformers": "4.49.0"
+            },
+            "source_sha256": {
+              "scripts/evaluate_generator_replicates.py": "3c25d2cf56c83c744d5fe059c25b6d282b040a84334ce45e261925f92116f0e2",
+              "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+            }
+          },
+          "selection_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3",
+          "training_backend_sensitivity": false,
+          "training_runtime": {
+            "device": "cuda",
+            "torch": "2.10.0",
+            "training_report_sha256": "e208b26e35283b58c071263cb94bf59de0684bf7fd43e6d2fe219f20e30370a9"
+          },
+          "variant": "family-seed41"
+        },
+        "metrics": {
+          "n_pairs": 212,
+          "nll": 251.8896562828208,
+          "nll_per_nt": 1.373356753764234,
+          "nll_per_token": 2.9983688499880543
+        },
+        "within_family_conditioning": null
+      }
+    },
+    "telemetry": {
+      "samples": 8,
+      "mean_gpu_utilization_percent": 10.5,
+      "median_gpu_utilization_percent": 0.0,
+      "max_sampled_gpu_memory_mib": 539.0
+    }
   }
 }

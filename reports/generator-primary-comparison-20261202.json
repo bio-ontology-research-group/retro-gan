@@ -1,0 +1,96 @@
+{
+  "task": "independent_paired_main_generator_NLL_comparison",
+  "report_status": "interim_incomplete_seed_panel",
+  "primary_seed": 17,
+  "included_seeds": [
+    17
+  ],
+  "pending_seeds": [
+    23,
+    41
+  ],
+  "prespecified_seeds": [
+    17,
+    23,
+    41
+  ],
+  "dataset_identity": {
+    "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+    "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+    "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+    "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177"
+  },
+  "test_pairs": 212,
+  "test_evaluation_groups": 119,
+  "primary_comparisons": {
+    "RT_shuffled_condition": {
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 17,
+      "difference_definition": "comparator_minus_protein_nll_per_nt; positive favors protein",
+      "group_bootstrap_95pct": [
+        0.0016227788690640474,
+        0.004557966532563091
+      ],
+      "interpretation": "conditional RNA likelihood difference, not binding affinity",
+      "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+      "mean_difference": 0.003086786436642144,
+      "n_evaluation_groups": 115,
+      "n_pairs": 208
+    },
+    "versus_family_oracle": {
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 17,
+      "difference_definition": "comparator_minus_protein_nll_per_nt; positive favors protein",
+      "group_bootstrap_95pct": [
+        -0.018899210237765085,
+        -0.011555769172639216
+      ],
+      "interpretation": "conditional RNA likelihood difference, not binding affinity",
+      "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+      "mean_difference": -0.015443312180790855,
+      "n_evaluation_groups": 119,
+      "n_pairs": 212
+    },
+    "versus_null": {
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 17,
+      "difference_definition": "comparator_minus_protein_nll_per_nt; positive favors protein",
+      "group_bootstrap_95pct": [
+        0.019391229681078995,
+        0.02567040478977553
+      ],
+      "interpretation": "conditional RNA likelihood difference, not binding affinity",
+      "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+      "mean_difference": 0.02252807285297439,
+      "n_evaluation_groups": 119,
+      "n_pairs": 212
+    },
+    "versus_pretrained": {
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 17,
+      "difference_definition": "comparator_minus_protein_nll_per_nt; positive favors protein",
+      "group_bootstrap_95pct": [
+        0.9054618302547477,
+        1.0446707893295908
+      ],
+      "interpretation": "conditional RNA likelihood difference, not binding affinity",
+      "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+      "mean_difference": 0.9812992063211016,
+      "n_evaluation_groups": 119,
+      "n_pairs": 212
+    }
+  },
+  "limitation": "NLL improvement can reflect RNA-prior learning; assess association retrieval and conditioning separately",
+  "family_control": "oracle RNA family, explicitly stronger than unannotated inference",
+  "model_selection_performed": false,
+  "run_native_nll_per_nt": {
+    "family-seed17": 1.3754331099218278,
+    "null-seed17": 1.413404494955593,
+    "pretrained": 2.37217562842372,
+    "protein-seed17": 1.3908764221026186
+  },
+  "full_report": {
+    "path": "outputs/generator-comparisons-full5518-primary17-v1.json",
+    "sha256": "69a1ecdaf2614e6f534323c75db72bc2746f52b9843679fa31ca16e29ea18d18"
+  }
+}

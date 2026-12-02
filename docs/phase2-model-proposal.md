@@ -1,6 +1,6 @@
 # Phase 2 proposal: native association and conditional RNA-region generation
 
-Design approved for implementation on 2 December 2026. Training/evaluation waits for the reviewed frozen split; this proposal is not a positive scientific result.
+Design approved for implementation on 2 December 2026, requiring a reviewed frozen split before training. This is the design record; the [completed study report](../reports/study-results.md) contains the measured outcomes, including the failed generation criterion.
 
 ## Recommended executable scope
 

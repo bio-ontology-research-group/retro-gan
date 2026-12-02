@@ -35,6 +35,32 @@ PYTHONPATH=src .venv/bin/python scripts/assess_generated_rna.py \
   --threads 8 --seed 17
 ```
 
-Use a fresh output directory. Separate `--stage prepare`, `--stage run` and `--stage parse` support review and reparsing of preserved results. Long full assessments on the workstation should run as a background command with a project-local log. No generated model samples have yet been assessed. The earlier successful tool smoke used a clearly labelled synthetic repetitive sequence and is not a scientific generation result; it predates the stricter token/string roundtrip check.
+Use a fresh output directory. Separate `--stage prepare`, `--stage run` and `--stage parse` support review and reparsing of preserved results. Long full assessments on the workstation should run as a persistent background tool session or detached process with a project-local log. The earlier successful tool smoke used a clearly labelled synthetic repetitive sequence and is not a scientific generation result; it predates the stricter token/string roundtrip check.
+
+## Completed primary assessment, 2 December 2026
+
+All five fixed generation conditions were assessed together: 16,960 sampled outputs,
+212 native references and 17,171 composition-preserving shuffled controls. The one
+empty generated string remains in the denominator but cannot be searched. All raw
+token IDs decode exactly to the recorded RNA strings; 19 incomplete or otherwise
+invalid samples remain in the results. The pooled two-strand search space is
+10.220684 Mb, with 21 pinned models and 961 distinct training RNA references.
+
+**None of the 16,960 generated candidates passes the strict CM diagnostic**, compared
+with 211 of 212 native references. No shuffled control passes. Seven pretrained
+samples have included CM hits, but these fail the stricter coverage/E-value/
+orientation/truncation diagnostic. Thus successful generation of valid strings
+does not yet demonstrate learned retron RNA structure.
+
+Reported local matches to training RNA are generally short. For the protein-conditioned
+model, the median identity is 85.7%, but median query and training coverages are
+only 6.85% and 7.21%; these are not whole-sequence similarity estimates. No generated
+top reported alignment reaches 90% identity with 80% coverage of both sequences.
+Zero exact training matches or reverse-complement matches does not certify novelty.
+
+The searches and result parsing completed in approximately 377 seconds on the
+workstation, excluding input preparation; this duration uses preserved artifact
+timestamps. All raw results are retained in `outputs/generator-assessment-full5518-v1`.
+The compact tracked report is `reports/generated-rna-independent-assessment-20261202.json`.
 
 Tests cover source-contract mismatches, missing sampled candidates, all-native coverage, exact shuffle composition, invalid/EOS/token discrepancies, CM coordinate/orientation/model-coverage validation, MMseqs coverage mismatches and best-hit orientation, and explicit no-hit/unassessable output retention.

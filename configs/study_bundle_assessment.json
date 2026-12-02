@@ -1,0 +1,14 @@
+{
+  "required_files": [
+    "outputs/generator-assessment-full5518-v1/summary.json",
+    "outputs/generator-assessment-full5518-v1/assessed_records.jsonl",
+    "outputs/generator-assessment-full5518-v1/cm_hits.jsonl",
+    "outputs/generator-assessment-full5518-v1/top_training_local_alignments.jsonl",
+    "outputs/generator-assessment-full5518-v1/prepared.json",
+    "outputs/generator-assessment-full5518-v1/execution.json"
+  ],
+  "local_only_reference_paths": [
+    "outputs/generator-assessment-full5518-v1/cmsearch.tbl",
+    "outputs/generator-assessment-full5518-v1/mmseqs.tsv"
+  ]
+}

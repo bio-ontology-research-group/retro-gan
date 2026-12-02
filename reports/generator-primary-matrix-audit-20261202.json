@@ -1,0 +1,26 @@
+{
+  "family-seed17": {
+    "verified_positive_pairs": 212,
+    "independently_recomputed_mrr": 0.0519635853700311,
+    "matrix_vs_native_batch_nll_per_nt_max_absolute_difference": 0.0017223747409120804,
+    "matrix_vs_native_batch_mean_difference": -5.549642509648396e-05
+  },
+  "null-seed17": {
+    "verified_positive_pairs": 212,
+    "independently_recomputed_mrr": 0.028028238967396778,
+    "matrix_vs_native_batch_nll_per_nt_max_absolute_difference": 0.0011882435191761243,
+    "matrix_vs_native_batch_mean_difference": 4.630411268519466e-06
+  },
+  "pretrained": {
+    "verified_positive_pairs": 212,
+    "independently_recomputed_mrr": 0.028131698535796404,
+    "matrix_vs_native_batch_nll_per_nt_max_absolute_difference": 0.009981089624865547,
+    "matrix_vs_native_batch_mean_difference": -0.0002376572787982362
+  },
+  "protein-seed17": {
+    "verified_positive_pairs": 212,
+    "independently_recomputed_mrr": 0.035207021184236215,
+    "matrix_vs_native_batch_nll_per_nt_max_absolute_difference": 0.0015929742907800915,
+    "matrix_vs_native_batch_mean_difference": 4.077613415882579e-05
+  }
+}

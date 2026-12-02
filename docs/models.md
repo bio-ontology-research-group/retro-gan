@@ -196,3 +196,45 @@ about 48% in sampled training intervals. No long ORIX run is justified by these
 measurements. Additional null-model seeds therefore run on CPU; their torch
 2.15/float32 backend differs from primary matched torch 2.10/CUDA/BF16 runs and
 must be reported as a sensitivity analysis, not an exact numerical replication.
+
+The primary held-out generator comparison is now complete on the same 212 test
+pairs. NLL per nucleotide is 2.37218 for the pretrained model, 1.39088 for the
+protein adapter, 1.41340 for the null adapter, and 1.37543 for the family adapter
+(lower is better). The protein adapter improves over the null condition by
+0.02253 nat/nt (group-bootstrap 95% interval 0.01939–0.02567), but the family
+condition is better by 0.01544 nat/nt (0.01156–0.01890). Within-family swapping of
+proteins worsens protein-adapter NLL by 0.00309 nat/nt (0.00162–0.00456;
+208 eligible pairs in 115 groups). This supports a small protein-conditioning
+effect on held-out region likelihood; it does not establish binding specificity.
+All additional seeds remain in the final panel without selecting a best seed.
+See [the independently verified primary comparison](../reports/generator-primary-comparison-20261202.json).
+
+All six additional adapters have now completed held-out likelihood evaluation on
+the same inference backend. The direction of the protein-versus-null, protein-
+versus-family and within-family swap contrasts is consistent across the three
+prescribed runs; the extra null runs retain the training-backend caveat above.
+See [the complete comparison](../reports/generator-allseed-comparison-20261202.json).
+Independent assessment of all 16,960 primary sampled outputs finds no strict
+retron covariance-model match, versus 211 of 212 natural held-out references;
+the current generator fails that structural-family criterion.
+
+The independent external set shows a large likelihood improvement after
+adaptation but no established retrieval improvement: protein-adapter MRR 0.10911
+versus pretrained 0.10274, paired difference 0.00637 with 95% interval
+−0.07324–0.08681. See [the external comparison](../reports/external-selected-protein-20261202.json).
+
+Additional fixed-LR seeds use the following finite evaluation command after all
+six adapters exist. It checks the frozen prepared manifest, validation-only
+learning-rate selection, training seed/condition and uncapped training budget
+before scoring; it does not repeat full candidate rankings.
+
+```bash
+python scripts/evaluate_generator_replicates.py \
+  --prepared data/benchmark/full5518_tokenized_v1 \
+  --checkpoint checkpoints/rnatranslator \
+  --selections outputs/generator-selections-full5518-v1 \
+  --gpu-replicates outputs/generator-replicates-432162/runs \
+  --cpu-replicates outputs/generator-replicates-full5518-v1 \
+  --output outputs/generator-evaluation-full5518-v1 \
+  --device cuda --batch-size 64 --threads 8
+```
