@@ -1,0 +1,182 @@
+{
+  "status": "ready_for_parent_review_not_submitted",
+  "staging": {
+    "status": "staged_metadata_verified_no_new_sampling",
+    "source_manifest_sha256": "dc30874fb2d7fe0d37a7a9d1498eb3ed620c5debfc18f4c8df7d4b6172a1aa2d",
+    "planned_attempts_sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812",
+    "dispatch_sha256": "b1e46e860ed711a69c9af652085b931c06067eeec47e32ff2c404853df1fe305",
+    "runtime_policy_sha256": "cb44dcd0830b3792b252ef8618fa15fa1bf02f4b24849c2537d79445f0e9a367",
+    "chunk_mapping_sha256": "7af18acbabbae3ed863cf1b69c406862266a7e48331ccf13f9b175caafe4dc3e",
+    "source_snapshot": "/ibex/project/c2014/retro-gan/outputs/source-audit/matched-rfd4-v1",
+    "output": "/ibex/project/c2014/retro-gan/outputs/matched-joint-dispatch-final-v1",
+    "CPU_registered_original_pilots": [
+      56953435,
+      433033
+    ],
+    "new_native_sampling_calls": 0,
+    "GPU_jobs_submitted": 0
+  },
+  "registrations": [
+    {
+      "backend": "rfd3na",
+      "attempt_id": "length_a3466609b01fd31f:rfd3na_unchanged:joint:17",
+      "execution_scope": "registration_only",
+      "receipt": "outputs/matched-joint-draws-v1/36c0d60da698222eae24d665/dispatch_execution.json",
+      "receipt_sha256": "42f1f41563442a63b70d23da28a3b46c0206c4acbe3e4b84874b2d542a8718f6",
+      "native_sampling_called": false,
+      "valid_native_output": true
+    },
+    {
+      "backend": "rfd4",
+      "attempt_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+      "execution_scope": "production",
+      "receipt": "outputs/matched-joint-draws-v1/6c5cf23abe48c1158aca9551/dispatch_execution.json",
+      "receipt_sha256": "3a5447bdd0676a7f725440e8e0b35c5f6d74cd1241071531731962af15c94424",
+      "native_sampling_called": false,
+      "valid_native_output": true
+    }
+  ],
+  "new_RFD4_draws": 47,
+  "chunks": [
+    {
+      "index": 0,
+      "attempt_ids": [
+        "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+        "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:23",
+        "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:41",
+        "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:59"
+      ]
+    },
+    {
+      "index": 1,
+      "attempt_ids": [
+        "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+        "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:23",
+        "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:41",
+        "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:59"
+      ]
+    },
+    {
+      "index": 2,
+      "attempt_ids": [
+        "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+        "length_ac7a15b88be1175c:rfd4_unchanged:joint:23",
+        "length_ac7a15b88be1175c:rfd4_unchanged:joint:41",
+        "length_ac7a15b88be1175c:rfd4_unchanged:joint:59"
+      ]
+    },
+    {
+      "index": 3,
+      "attempt_ids": [
+        "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+        "length_70f90a018237c35e:rfd4_unchanged:joint:23",
+        "length_70f90a018237c35e:rfd4_unchanged:joint:41",
+        "length_70f90a018237c35e:rfd4_unchanged:joint:59"
+      ]
+    },
+    {
+      "index": 4,
+      "attempt_ids": [
+        "length_a3466609b01fd31f:rfd4_unchanged:joint:23",
+        "length_a3466609b01fd31f:rfd4_unchanged:joint:41",
+        "length_a3466609b01fd31f:rfd4_unchanged:joint:59",
+        "length_170fdbf6934de4da:rfd4_unchanged:joint:17"
+      ]
+    },
+    {
+      "index": 5,
+      "attempt_ids": [
+        "length_170fdbf6934de4da:rfd4_unchanged:joint:23",
+        "length_170fdbf6934de4da:rfd4_unchanged:joint:41",
+        "length_170fdbf6934de4da:rfd4_unchanged:joint:59",
+        "length_b74c75b46db0913b:rfd4_unchanged:joint:17"
+      ]
+    },
+    {
+      "index": 6,
+      "attempt_ids": [
+        "length_b74c75b46db0913b:rfd4_unchanged:joint:23",
+        "length_b74c75b46db0913b:rfd4_unchanged:joint:41",
+        "length_b74c75b46db0913b:rfd4_unchanged:joint:59",
+        "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17"
+      ]
+    },
+    {
+      "index": 7,
+      "attempt_ids": [
+        "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:23",
+        "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:41",
+        "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:59",
+        "length_01fe6ce53f62cc0d:rfd4_unchanged:independent:protein"
+      ]
+    },
+    {
+      "index": 8,
+      "attempt_ids": [
+        "length_01fe6ce53f62cc0d:rfd4_unchanged:independent:rna",
+        "length_44f12d3e47dd2dcc:rfd4_unchanged:independent:protein",
+        "length_44f12d3e47dd2dcc:rfd4_unchanged:independent:rna",
+        "length_ac7a15b88be1175c:rfd4_unchanged:independent:protein"
+      ]
+    },
+    {
+      "index": 9,
+      "attempt_ids": [
+        "length_ac7a15b88be1175c:rfd4_unchanged:independent:rna",
+        "length_70f90a018237c35e:rfd4_unchanged:independent:protein",
+        "length_70f90a018237c35e:rfd4_unchanged:independent:rna",
+        "length_a3466609b01fd31f:rfd4_unchanged:independent:protein"
+      ]
+    },
+    {
+      "index": 10,
+      "attempt_ids": [
+        "length_a3466609b01fd31f:rfd4_unchanged:independent:rna",
+        "length_170fdbf6934de4da:rfd4_unchanged:independent:protein",
+        "length_170fdbf6934de4da:rfd4_unchanged:independent:rna",
+        "length_b74c75b46db0913b:rfd4_unchanged:independent:protein"
+      ]
+    },
+    {
+      "index": 11,
+      "attempt_ids": [
+        "length_b74c75b46db0913b:rfd4_unchanged:independent:rna",
+        "length_6c8372ee7e98b3a6:rfd4_unchanged:independent:protein",
+        "length_6c8372ee7e98b3a6:rfd4_unchanged:independent:rna"
+      ]
+    }
+  ],
+  "resource_request": {
+    "GPU": "one A100 with runtime physical memory >=35GB",
+    "CPU_cores": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 20,
+    "array_tasks": 12,
+    "max_concurrent": 1,
+    "max_draws_per_task": 4
+  },
+  "full_plan": {
+    "paired_rows": 200,
+    "monomer_component_rows": 56,
+    "RFD3_production": "not authorized",
+    "adapted_generation": "unavailable; not trained/selected"
+  },
+  "source_sha256": {
+    "configs/joint_codesign/matched_benchmark_v1.common.json": "99d0e89362f0b5dc084c983a563b7b85f14db5ca1e7ae88a804dc971a979fcae",
+    "scripts/dispatch_joint_benchmark.py": "88f8aef223d8e4113e8b9295a25b02a3b5366bbef97a1ebfc9565a2178696807",
+    "scripts/hpc/run_matched_rfd4_chunk.py": "b50d36171f37f747267619bc341197777d716341525698933c9d7fa2fc166b90",
+    "scripts/hpc/ibex_matched_rfd4_array.sbatch": "2443ce0f9cb8cc41867a8427c1814ccd0aa52eedd869ee8e49d4a530cdedbe71",
+    "tests/test_joint_benchmark_dispatch.py": "1ebb4920810d3b146c47ef60c81570e26125deded7b6954a692e087a72828224",
+    "tests/test_matched_rfd4_chunk.py": "1e920d013f564be9340c745f54a79a5c6a3fea57b1febe13f56347a9a0ef969e"
+  },
+  "verification": {
+    "focused_tests_passed": 11,
+    "shell_syntax_passed": true,
+    "all_46_native_inputs_validated_on_target": true,
+    "target_artifact_files_hash_verified": 304,
+    "retrieved_metadata_files_hash_verified": 11
+  },
+  "reviewed_submission_command_only_no_submission": "sbatch outputs/source-audit/matched-rfd4-v1/scripts/hpc/ibex_matched_rfd4_array.sbatch outputs/matched-joint-dispatch-final-v1/rfd4-array/chunks.json 7af18acbabbae3ed863cf1b69c406862266a7e48331ccf13f9b175caafe4dc3e",
+  "sampling_calls_during_staging": 0,
+  "GPU_jobs_submitted": 0
+}

@@ -13,6 +13,15 @@ dispatch=importlib.util.module_from_spec(spec);spec.loader.exec_module(dispatch)
 
 
 class JointDispatchTests(unittest.TestCase):
+    def test_registration_only_backend_cannot_launch_another_draw(self):
+        backend={'execution_scope':'registration_only','reused_pilot':{'attempt_id':'original'}}
+        dispatch.require_execution_scope(backend,'original')
+        with self.assertRaisesRegex(ValueError,'production unavailable'):
+            dispatch.require_execution_scope(backend,'other')
+        backend['execution_scope']='production';dispatch.require_execution_scope(backend,'other')
+        del backend['execution_scope']
+        with self.assertRaisesRegex(ValueError,'Explicit backend'):dispatch.require_execution_scope(backend,'original')
+
     def setUp(self):
         self.protocol=json.loads((ROOT/'configs/joint_codesign/matched_benchmark_v1.proposal.json').read_text())
         self.inputs=json.loads((ROOT/'configs/hpc/matched-joint-input-preparation-v1.json').read_text())
@@ -127,8 +136,9 @@ class JointDispatchTests(unittest.TestCase):
         common=json.loads((ROOT/'configs/joint_codesign/matched_benchmark_v1.common.json').read_text())
         new=build_plan(common)
         self.assertEqual(new['attempts'],self.plan['attempts']);self.assertEqual(new['monomer_attempts'],self.plan['monomer_attempts'])
-        with self.assertRaisesRegex(ValueError,'backend resource gate is unavailable'):
-            require_backend_resource(common,'rfd3na')
+        self.assertEqual(common['backend_resource_gates']['rfd3na']['status'],'passed')
+        self.assertEqual(common['backend_resource_gates']['rfd3na']['resource_history'][0]['status'],
+                         'pending_larger_memory_resource_pilot')
         base=ROOT/'outputs/test-joint-dispatch';base.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=base) as d:
             root=Path(d);execution=root/'execution.json';runtime=root/'runtime.json'

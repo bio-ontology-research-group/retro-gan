@@ -198,6 +198,13 @@ def pilot_mapping(backend,actual,pilot):
     return row
 
 
+def require_execution_scope(backend,attempt_id):
+    scope=backend.get('execution_scope')
+    if scope not in {'production','registration_only'}:raise ValueError('Explicit backend execution scope required')
+    if scope=='registration_only' and attempt_id!=backend['reused_pilot']['attempt_id']:
+        raise ValueError('Backend is authorized only to register its original pilot; production unavailable')
+
+
 def verified_backend_environment(backend,manifest):
     """Use only the reviewed project snapshot and observe imports in the actual interpreter."""
     snapshot=Path(backend['source_snapshot']).resolve()
@@ -244,6 +251,7 @@ def dispatch(args):
     if (policy.get('status')!='frozen_for_ready_backends' or policy.get('dispatch_sha256')!=file_sha(args.dispatch)
             or policy.get('protocol_sha256')!=file_sha(checked(manifest['protocol']))):raise ValueError('Runtime policy is not bound to this frozen dispatch/protocol')
     backend=policy['backends'][row['backend']]
+    require_execution_scope(backend,args.attempt_id)
     for path,digest_sha in backend['pinned_files'].items():
         if file_sha(path)!=digest_sha:raise ValueError('Reviewed runtime source changed: '+path)
     # Every backend needs its actual full-size pilot registered before any other draw.

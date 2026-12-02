@@ -330,7 +330,7 @@
   "uncertainty": "Report all eight independent length-source groups; do not count four seeds as four biological systems",
   "experimental_structures": "Separate development/temporal-overlap-audited transfer panel, not mixed with length-only generation or used for selection",
   "input_preparation": "RFD3NA native de novo input. RFD4 fully masked physical chain fragments of matching lengths; require native encoded-condition invariance and full-noise initialization. Reusable train-derived placeholders may be used after physical validation; no visible template conditions.",
-  "resource_gate": "Selected backend must have its own successful hash-bound full-size native pilot. Unavailable backends remain planned and unexecuted; no global all-passed claim.",
+  "resource_gate": "Common scientific cases, seeds and budgets are frozen; each backend requires its own successful full-size capacity gate and explicit execution policy. Both unchanged capacity pilots passed; only RFD4 production is presently prepared for review. Adaptation remains unavailable.",
   "downstream_methods": [
     "rfd3na_ligandmpnn"
   ],
@@ -551,14 +551,14 @@
       }
     },
     "rfd3na": {
-      "status": "pending_larger_memory_resource_pilot",
+      "status": "passed",
       "execution": {
-        "path": "outputs/joint-rfd3na-full-56954614/design/execution.json",
-        "sha256": "685d73ddbe0cc2fb4da70c1e446bfee892567fdd4f6de4d1ea62665bf8f6b196"
+        "path": "outputs/joint-rfd3na-full-433033/design/execution.json",
+        "sha256": "c6f02409355e3ea49fc20be7402e342efb2b2fc7154282bd90e97fa7fce955df"
       },
       "runtime": {
-        "path": "outputs/joint-rfd3na-full-56954614/design/resolved_runtime.json",
-        "sha256": "92ef449c863fe62e53a3bbd14f419575dd0b8bc15bf1c7758b96ae689cc033bc"
+        "path": "outputs/joint-rfd3na-full-433033/design/resolved_runtime.json",
+        "sha256": "e4f3c4698274ef24b26d28f075f950c554b8350bb304ba18afcd67964c314ab9"
       },
       "project_implementation_sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
       "source_identity": {
@@ -624,7 +624,90 @@
           "torch.float32": 336081060
         }
       },
-      "scope": "A10080GB OOM during first model forward pass; no generated structure. Initialized200-step config observed only. H200 resource gate pending."
+      "scope": "H200 capacity gate passed: unchanged dense200-step full-noise joint585aa+129nt, seed17, one retained sample. Peak reserved105.24GB; H200 required for this largest draw. Whole-job mean GPU utilization40.10% does not authorize long ORIX production.",
+      "verification": {
+        "path": "outputs/joint-rfd3na-full-433033/design/design_verification.json",
+        "sha256": "552227e43d8f9f8ebed74441e17cf52c9a5288d78db75e73596fe3c6c0fdce7e"
+      },
+      "resource_history": [
+        {
+          "status": "pending_larger_memory_resource_pilot",
+          "execution": {
+            "path": "outputs/joint-rfd3na-full-56954614/design/execution.json",
+            "sha256": "685d73ddbe0cc2fb4da70c1e446bfee892567fdd4f6de4d1ea62665bf8f6b196"
+          },
+          "runtime": {
+            "path": "outputs/joint-rfd3na-full-56954614/design/resolved_runtime.json",
+            "sha256": "92ef449c863fe62e53a3bbd14f419575dd0b8bc15bf1c7758b96ae689cc033bc"
+          },
+          "project_implementation_sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+          "source_identity": {
+            "source": {
+              "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+              "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+              "repository": "https://github.com/RosettaCommons/foundry"
+            },
+            "checkpoint_sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a"
+          },
+          "normalized_runtime": {
+            "config": {
+              "_target_": "rfd3na.engine.RFD3InferenceEngine",
+              "align_trajectory_structures": false,
+              "ckpt_path": "<verified-pristine-checkpoint>",
+              "cleanup_guideposts": true,
+              "cleanup_virtual_atoms": true,
+              "devices_per_node": 1,
+              "diffusion_batch_size": 1,
+              "dump_prediction_metadata_json": true,
+              "dump_trajectories": false,
+              "global_prefix": null,
+              "inference_sampler": {
+                "allow_realignment": false,
+                "center_option": "all",
+                "cfg_features": [
+                  "active_donor",
+                  "active_acceptor",
+                  "ref_atomwise_rasa",
+                  "bp_partners"
+                ],
+                "cfg_scale": 1.5,
+                "cfg_t_max": null,
+                "gamma_0": 0.6,
+                "gamma_min": 1.0,
+                "inference_noise_scaling_factor": 1.0,
+                "kind": "default",
+                "noise_scale": 1.003,
+                "num_timesteps": 200,
+                "p": 7,
+                "s_jitter_origin": 0.0,
+                "s_trans": 1.0,
+                "step_scale": 1.5,
+                "use_classifier_free_guidance": false
+              },
+              "inputs": "<bound-per-attempt>",
+              "json_keys_subset": null,
+              "low_memory_mode": false,
+              "n_batches": 1,
+              "num_nodes": 1,
+              "out_dir": "<bound-per-attempt>",
+              "output_full_json": true,
+              "prevalidate_inputs": true,
+              "read_sequence_from_sequence_head": false,
+              "seed": "<bound-per-attempt>",
+              "skip_existing": false,
+              "specification": {},
+              "verbose": false
+            },
+            "fabric_precision_class": "MixedPrecision",
+            "fabric_precision_value": "bf16-mixed",
+            "parameter_dtypes": {
+              "torch.float32": 336081060
+            }
+          },
+          "scope": "A10080GB OOM during first model forward pass; no generated structure. Initialized200-step config observed only. H200 resource gate pending."
+        }
+      ],
+      "production_readiness": "Not authorized: H200 production utilization/scheduling unresolved; original pilot registration only."
     }
   },
   "adaptation_readiness": "Not trained or selected; adapted-model attempts stay planned/missing until actual qualified-data training and validation-only selection."
