@@ -1,0 +1,101 @@
+{
+  "status": "awaiting_qualified_structure_and_source_snapshot_review",
+  "condition_id": "boltz2_train_donor_protein_msa_v1",
+  "protocol": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_modules": [
+      "to_qkv",
+      "to_out_node"
+    ],
+    "learning_rates": [
+      1e-05,
+      3e-05
+    ],
+    "seed": 17,
+    "physical_batch": 1,
+    "effective_batch": 4,
+    "max_updates": 200,
+    "validation_interval": 25,
+    "patience_checks": 3,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1.0,
+    "recycles_train_and_validation": 1,
+    "validation_time_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "selection": "lowest fixed-noise native joint validation loss; no transfer/test selection",
+    "crop": "none; full confidence-qualified complexes"
+  },
+  "source_snapshot": "outputs/source/rfd4-adaptation-v1",
+  "native_source": "outputs/tools/rfd4-db115afc",
+  "bundle": "checkpoints/joint-codesign/rfd4",
+  "python": "outputs/envs/rfd4-cached-v2/.pixi/envs/default/bin/python",
+  "refs": {
+    "qualified_manifest": {
+      "path": "outputs/joint-boltz-full49-training-msa-v1/qualified_all_manifest.json",
+      "sha256": null
+    },
+    "derived_condition": {
+      "path": "outputs/joint-boltz-full49-training-msa-v1/derived_condition_manifest.json",
+      "sha256": null
+    },
+    "pairs": {
+      "path": "data/benchmark/full5518_model_v1/model_pairs.jsonl",
+      "sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca"
+    },
+    "split_manifest": {
+      "path": "data/benchmark/full5518_model_v1/split_manifest.json",
+      "sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062"
+    },
+    "quality_policy": {
+      "path": "configs/joint_codesign/boltz_quality_filter_v1.json",
+      "sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324"
+    },
+    "source_panel": {
+      "path": "data/structure_reference/boltz_panel_v1/manifest.json",
+      "sha256": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae"
+    },
+    "baseline_execution": {
+      "path": "outputs/joint-rfd4-full-56953435/design/execution.json",
+      "sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838"
+    },
+    "prepared_manifest": {
+      "path": "data/structure_reference/rfd4_adaptation_full49_msa_v1/manifest.json",
+      "sha256": null
+    },
+    "source_inventory": {
+      "path": "outputs/source/rfd4-adaptation-v1/SHA256SUMS",
+      "sha256": null
+    }
+  },
+  "output_root": "outputs/joint-rfd4-adaptation-msa-v1",
+  "trials": [
+    {
+      "id": "lr1e-5",
+      "learning_rate": 1e-05
+    },
+    {
+      "id": "lr3e-5",
+      "learning_rate": 3e-05
+    }
+  ],
+  "pilot": {
+    "trial": "lr1e-5",
+    "max_updates": 25,
+    "runtime_budget_minutes": 30,
+    "gpu_minimum_bytes": 80000000000
+  },
+  "continuation": "Resume exact current adapter/optimizer/RNG/sampler from hash-bound periodic checkpoint; same software/GPU model/source/data. No restart after timeout and no best-checkpoint resume.",
+  "selection": "Existing joint_rfd4_selection requires both completed uncapped trials; capped pilot is never a selection candidate.",
+  "qualification": "All global-MSA passing cases, nonempty train and validation; no experimental transfer cases or per-case condition selection."
+}
