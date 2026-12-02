@@ -1,0 +1,46 @@
+{
+  "status": "all49_training_only_alignments_completed",
+  "source_manifest": "data/structure_reference/boltz_full49_train_msa_v1/manifest.json",
+  "source_manifest_sha256": "ad6dffb4873e97035bba245503f83ed911f717aa8cc156d953a8c59b3bb2c75a",
+  "prospective_plan_sha256": "acff7537c22e0440cc00ff20a7afdcc4b024b125b9c1b79b5cb770eb277c9b63",
+  "alignment_execution_sha256": "96066ce7ebb6a2e847620175459d1f9b70be79f02b67b9a993ef92fe246ddbc3",
+  "source_cohort_sha256": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae",
+  "donor_prepared_sha256": "cb1c5c87598e18a9b526c19c04328eccff47b6406984874d9639dcafa8640538",
+  "donor_database_sha256": "c2a2c9689507e3f4b134fd28eef25c63cbbdb49874bfb5b0906e21b3d5490566",
+  "all49_retained": true,
+  "case_artifact_hashes_independently_verified": true,
+  "counts": {
+    "train": {
+      "cases": 33,
+      "raw_depth": {
+        "minimum": 297,
+        "median": 980,
+        "maximum": 988
+      },
+      "Neff": {
+        "minimum": 283.0,
+        "median": 713.1889433665749,
+        "maximum": 784.9973526473526
+      }
+    },
+    "validation": {
+      "cases": 16,
+      "raw_depth": {
+        "minimum": 593,
+        "median": 983.0,
+        "maximum": 989
+      },
+      "Neff": {
+        "minimum": 496.6513999889,
+        "median": 709.0239657339228,
+        "maximum": 790.4040626040626
+      }
+    }
+  },
+  "pilot_A3M_byte_identity": "63d4d94fd7a2bd835ff66718bb6a6a6ae2af9343f01c8bbb0ab089da3da09893",
+  "pilot_second_prediction_allowed": false,
+  "query_only_cases": 0,
+  "native_Boltz_preprocessing_performed": false,
+  "model_prediction_performed": false,
+  "interpretation": "Alignment support alone; no quality-based filtering, binding or structural accuracy claim."
+}

@@ -1,0 +1,459 @@
+{
+  "status": "all49_inputs_and_training_only_alignment_donors_independently_verified",
+  "manifest_sha256": "ad6dffb4873e97035bba245503f83ed911f717aa8cc156d953a8c59b3bb2c75a",
+  "planned_denominator": 49,
+  "case_count_by_split": {
+    "train": 33,
+    "validation": 16
+  },
+  "alignment_depth_range_including_query": [
+    297,
+    989
+  ],
+  "query_only_cases": 0,
+  "pilot_A3M_byte_identity_verified": true,
+  "cases": [
+    {
+      "case_id": "train_1894088f541eeeab",
+      "split": "train",
+      "alignment_rows": 987,
+      "query_length": 327,
+      "Neff_reported": 722.1727345753661,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_5013749b33b9ca71",
+      "split": "train",
+      "alignment_rows": 986,
+      "query_length": 321,
+      "Neff_reported": 697.7720213955814,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_9777ef885eb2c375",
+      "split": "train",
+      "alignment_rows": 976,
+      "query_length": 369,
+      "Neff_reported": 704.1514391401462,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_57844d7b4544021f",
+      "split": "train",
+      "alignment_rows": 965,
+      "query_length": 447,
+      "Neff_reported": 723.3673837986919,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_3648e521799b6181",
+      "split": "train",
+      "alignment_rows": 980,
+      "query_length": 315,
+      "Neff_reported": 773.374031725928,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_8eecee1bff4971a3",
+      "split": "train",
+      "alignment_rows": 984,
+      "query_length": 311,
+      "Neff_reported": 737.108371597667,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_c1bfdbd83c965b78",
+      "split": "train",
+      "alignment_rows": 722,
+      "query_length": 348,
+      "Neff_reported": 537.2373408454291,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_9a859facd81df6ad",
+      "split": "train",
+      "alignment_rows": 297,
+      "query_length": 577,
+      "Neff_reported": 283.0,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_a9d3ec82f5a81610",
+      "split": "train",
+      "alignment_rows": 442,
+      "query_length": 586,
+      "Neff_reported": 431.0,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_5d7ae68650149840",
+      "split": "train",
+      "alignment_rows": 987,
+      "query_length": 318,
+      "Neff_reported": 695.9840706953864,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_8d3a2d23dbed6f0d",
+      "split": "train",
+      "alignment_rows": 987,
+      "query_length": 375,
+      "Neff_reported": 710.8319910052109,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_697392cb63bbdcba",
+      "split": "train",
+      "alignment_rows": 988,
+      "query_length": 319,
+      "Neff_reported": 717.5252527729073,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_5f8b5c6a60e33c2e",
+      "split": "train",
+      "alignment_rows": 987,
+      "query_length": 323,
+      "Neff_reported": 708.0824931063089,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_1f080e85ee850b5a",
+      "split": "train",
+      "alignment_rows": 987,
+      "query_length": 339,
+      "Neff_reported": 705.7539329521528,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_324d1ecd2df66f7a",
+      "split": "train",
+      "alignment_rows": 986,
+      "query_length": 344,
+      "Neff_reported": 704.4374079137237,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_81a71528138c394f",
+      "split": "train",
+      "alignment_rows": 987,
+      "query_length": 350,
+      "Neff_reported": 713.1889433665749,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_cafc4234fef324e6",
+      "split": "train",
+      "alignment_rows": 977,
+      "query_length": 343,
+      "Neff_reported": 694.5224968300197,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_e1f090ecbee44ac5",
+      "split": "train",
+      "alignment_rows": 969,
+      "query_length": 291,
+      "Neff_reported": 718.7411758992641,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_aba026478acf040a",
+      "split": "train",
+      "alignment_rows": 986,
+      "query_length": 379,
+      "Neff_reported": 720.2628041248397,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_06ccc323d89d8db1",
+      "split": "train",
+      "alignment_rows": 834,
+      "query_length": 402,
+      "Neff_reported": 650.1156047169205,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_859d88b010f059d2",
+      "split": "train",
+      "alignment_rows": 936,
+      "query_length": 395,
+      "Neff_reported": 727.4590463458111,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_dfe5b896297b206b",
+      "split": "train",
+      "alignment_rows": 981,
+      "query_length": 315,
+      "Neff_reported": 692.2156239499421,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_82d15b39ef91fe0c",
+      "split": "train",
+      "alignment_rows": 986,
+      "query_length": 291,
+      "Neff_reported": 714.5324701012781,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_96dcac7cc8df887d",
+      "split": "train",
+      "alignment_rows": 927,
+      "query_length": 393,
+      "Neff_reported": 678.10304623567,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_0f5f23b7eb206eca",
+      "split": "train",
+      "alignment_rows": 836,
+      "query_length": 391,
+      "Neff_reported": 635.2780689468769,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_db287dd7bbd267b1",
+      "split": "train",
+      "alignment_rows": 876,
+      "query_length": 494,
+      "Neff_reported": 721.1373015873016,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_c0782cf0e252dc2f",
+      "split": "train",
+      "alignment_rows": 932,
+      "query_length": 488,
+      "Neff_reported": 732.6458083583084,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_82009dcc1b5a7867",
+      "split": "train",
+      "alignment_rows": 980,
+      "query_length": 459,
+      "Neff_reported": 735.2142542055468,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_891527518d913ed7",
+      "split": "train",
+      "alignment_rows": 974,
+      "query_length": 491,
+      "Neff_reported": 759.6781607281607,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_4a4353763a6e7f4d",
+      "split": "train",
+      "alignment_rows": 961,
+      "query_length": 447,
+      "Neff_reported": 784.9973526473526,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_c477ae4c7abf23c9",
+      "split": "train",
+      "alignment_rows": 968,
+      "query_length": 442,
+      "Neff_reported": 743.2908252695017,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_1875b5b29ef6ec61",
+      "split": "train",
+      "alignment_rows": 986,
+      "query_length": 376,
+      "Neff_reported": 708.0093054606212,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "train_11fc923c0b8e9857",
+      "split": "train",
+      "alignment_rows": 986,
+      "query_length": 383,
+      "Neff_reported": 714.8607206518972,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_4e6325259771f0b2",
+      "split": "validation",
+      "alignment_rows": 986,
+      "query_length": 366,
+      "Neff_reported": 706.3300514099427,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_227028c0ebe3af69",
+      "split": "validation",
+      "alignment_rows": 984,
+      "query_length": 440,
+      "Neff_reported": 730.3699238626871,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_8e8302a15da7edd9",
+      "split": "validation",
+      "alignment_rows": 977,
+      "query_length": 310,
+      "Neff_reported": 757.4317246479011,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_4b2f7cb172fd7037",
+      "split": "validation",
+      "alignment_rows": 593,
+      "query_length": 574,
+      "Neff_reported": 573.3333333333334,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_87d2bbc4812354a1",
+      "split": "validation",
+      "alignment_rows": 988,
+      "query_length": 337,
+      "Neff_reported": 699.812798423278,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_4fd643ba414eafcf",
+      "split": "validation",
+      "alignment_rows": 989,
+      "query_length": 327,
+      "Neff_reported": 726.6526985003301,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_790ca116ad1ef1c6",
+      "split": "validation",
+      "alignment_rows": 987,
+      "query_length": 351,
+      "Neff_reported": 709.2109649122807,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_a24f0871fea44ccc",
+      "split": "validation",
+      "alignment_rows": 986,
+      "query_length": 339,
+      "Neff_reported": 703.6287224170738,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_44c8ce27b75daf37",
+      "split": "validation",
+      "alignment_rows": 982,
+      "query_length": 371,
+      "Neff_reported": 727.1751927166401,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_9e491140d017f693",
+      "split": "validation",
+      "alignment_rows": 801,
+      "query_length": 396,
+      "Neff_reported": 649.5022842740335,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_32e1d8b58b5ed25e",
+      "split": "validation",
+      "alignment_rows": 989,
+      "query_length": 254,
+      "Neff_reported": 708.8369665555649,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_d5c71d17439a644a",
+      "split": "validation",
+      "alignment_rows": 646,
+      "query_length": 394,
+      "Neff_reported": 496.6513999889,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_b37c05ba476c0d09",
+      "split": "validation",
+      "alignment_rows": 686,
+      "query_length": 549,
+      "Neff_reported": 553.126923076923,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_206b9643eeade444",
+      "split": "validation",
+      "alignment_rows": 951,
+      "query_length": 515,
+      "Neff_reported": 756.5240022834063,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_157c2a6f761c6cf2",
+      "split": "validation",
+      "alignment_rows": 987,
+      "query_length": 433,
+      "Neff_reported": 790.4040626040626,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    },
+    {
+      "case_id": "validation_710ee5d145cf48e2",
+      "split": "validation",
+      "alignment_rows": 971,
+      "query_length": 449,
+      "Neff_reported": 737.8389849589695,
+      "input_and_A3M_hashes_verified": true,
+      "all_donors_training_only_and_backtraces_verified": true
+    }
+  ],
+  "limitations": "Native full-panel Boltz preprocessing and prediction not yet assessed. Neff recorded from the declared implementation, not independently recomputed in this audit."
+}

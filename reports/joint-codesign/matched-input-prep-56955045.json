@@ -1,5 +1,5 @@
 {
-  "status": "submitted",
+  "status": "all8tasks_completed_all46gates_verified",
   "job_id": 56955045,
   "submission_utc": "2026-12-02T19:02:20.534249+00:00",
   "plan": "configs/hpc/matched-joint-input-preparation-v1.json",
@@ -16,5 +16,6 @@
   "source_snapshot": "outputs/source-audit/matched-input-prep-v1",
   "no_sampling_or_benchmark_GPU_authorization": true,
   "submission_login_delay": "pyenv rehash lock warning, singleoriginalcall completedsuccessfully; no duplicate",
-  "initial_state": "PENDING Priority, array0-7%1"
+  "initial_state": "PENDING Priority, array0-7%1",
+  "result_report": "reports/joint-codesign/matched-inputs-complete-56955045.json"
 }

@@ -1,0 +1,661 @@
+{
+  "status": "all46unique_native_input_gates_verified",
+  "array_job_id": 56955045,
+  "all8Slurm_tasks": "COMPLETED0:0",
+  "elapsed_seconds_by_task": [
+    101,
+    120,
+    116,
+    78,
+    1,
+    109,
+    98,
+    119
+  ],
+  "max_rss_kib": 13763872,
+  "plan": "configs/hpc/matched-joint-input-preparation-v1.json",
+  "plan_sha256": "dd533f9e6c28feafe6634c80390563cfd054bd43931e0be55b181927022825b7",
+  "denominator": {
+    "length_cases": 8,
+    "model_mode_case_mappings": 48,
+    "unique_native_preparations": 46,
+    "new_preparations": 40,
+    "unchanged_reused_preparations": 6,
+    "failed_or_missing": 0
+  },
+  "source_snapshot": "outputs/source-audit/matched-input-prep-v1",
+  "all_task_reports_bind_frozen_plan": true,
+  "native_expected_counts_masks_encoder_invariance_checked": true,
+  "six_prior_reuse_hash_sets_unchanged": true,
+  "sampling_executed": false,
+  "GPU_benchmark_authorized": false,
+  "cases": [
+    {
+      "task_id": "rfd3na-joint-328-183",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 328,
+        "rna": 183
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-328-183/preflight/receipt.json",
+      "receipt_sha256": "0e48d600f5acf020d9132b494506d390709187dd817980c57ff7fb7f067b995b",
+      "task_report_sha256": "adf935d2f7e1a1cee3e456a6f6b9ae64f1559aa53910c1007f50b29940692f59",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-328-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 328
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-328-0/preflight/receipt.json",
+      "receipt_sha256": "2713b835f4aa6a99f54773bce142a9aff90fa671216ffaeee56f903915bdc439",
+      "task_report_sha256": "2e50c045ae9b078e17ff71a461859330ef79e066720adb0775fe9d993871c49c",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-183",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 183
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-183/preflight/receipt.json",
+      "receipt_sha256": "2421843fd129bfc7fdecd93625cff913be38133db2aaf8c4fdb40af307e2b145",
+      "task_report_sha256": "a2605937322b57193de1ce57c18ffcb8ad5bab71e7a0ce2e4e3085c64726b536",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-328-183",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 328,
+        "rna": 183
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-328-183/prepared/receipt.json",
+      "receipt_sha256": "2da3bf9fdb44646471eb7d4f94add82bfd10bbb5a05dc44838e7dc401b611a57",
+      "task_report_sha256": "e2fa5e70ddac2af6a3cfa928d670dc0c9101283ae391c0d562b0e81cecc00d14",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-328-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 328
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-328-0/prepared/receipt.json",
+      "receipt_sha256": "59e025862764c2400065961841fc2c2e6ed9888fcae05ff0b7d4ba0f0d106de0",
+      "task_report_sha256": "1dc1b278270d21e798ed0f2faabcd98903b309e208d34a83dd66638505372b04",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-183",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 183
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-183/prepared/receipt.json",
+      "receipt_sha256": "4ac89b26055a35b269552a26d39d2ee35760012a2860447d9d5e6c78d249001e",
+      "task_report_sha256": "e08a9455ad1ede3bf8a65e347d02dea5cc7fc3e6df5527d42c732c7798d0257a",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-joint-442-129",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 442,
+        "rna": 129
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-442-129/preflight/receipt.json",
+      "receipt_sha256": "74c0cbb72e4d44eaa89dba2e41cb0e93d7015b9d66715bd516dbf7d64f4b5171",
+      "task_report_sha256": "5623ad9cd748ea9bf0e366538d8e88643793d847f4ddce06b181921e62272509",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-442-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 442
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-442-0/preflight/receipt.json",
+      "receipt_sha256": "93e0355104727c7c97661c47d251c592061f71ba9a65f5effb92d283ec462bcd",
+      "task_report_sha256": "d31d63688b6af16d4d973bd158c61e9b77ef76a01b5923bed5c0a41fc9ebba09",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-129",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 129
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-129/preflight/receipt.json",
+      "receipt_sha256": "14b6e313bbd8b9cc3ec658a35e864b5449701a62af011a0373caceee8fa429e4",
+      "task_report_sha256": "054c0d8bbe206fad8219b416087023908d90afeea7849fa30b6cda0af49eeebc",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-442-129",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 442,
+        "rna": 129
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-442-129/prepared/receipt.json",
+      "receipt_sha256": "375a819151258ef94012c8188add30d2eba9e2a66abd9614a74662f340b9f846",
+      "task_report_sha256": "9aa5754e61d96a5208e49c06596d6e1c3b9c0434fec0e6bd8127595c1c543bb7",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-442-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 442
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-442-0/prepared/receipt.json",
+      "receipt_sha256": "9c9009b827df84507d7fae2df8e705700a6734ae7f6e5c9c9419b989376f7e6f",
+      "task_report_sha256": "c394b8d56e385f3bd578d197ba98611842c1b64d017d510f51e5a3e98fdc0c9b",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-129",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 129
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-129/prepared/receipt.json",
+      "receipt_sha256": "3e7652c49909755de4dd55bc0fee42c230b010b3fc5c7826eee6a7ab5d3aee3b",
+      "task_report_sha256": "4d339a1a9e5a2f1dc995fa34e4ce5d02df689c52b787b8af1df7ec575f777a07",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-joint-323-162",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 323,
+        "rna": 162
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-323-162/preflight/receipt.json",
+      "receipt_sha256": "4148637c41ff2154766e224453334c63ef35f26d447bd1e3c950a5394e98f350",
+      "task_report_sha256": "dc461baab6ebd345292f98131a981c5176a6ebabebeb8c66f91833587ab658f2",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-323-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 323
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-323-0/preflight/receipt.json",
+      "receipt_sha256": "b7a7632ab4288b60a89a308293bffbe6244597367de84d8dd333b49bc9a9e1f9",
+      "task_report_sha256": "0940756f27101ea37304e6e3688fcedc1d614c36cb87d694ef6257f9daa1ab39",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-162",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 162
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-162/preflight/receipt.json",
+      "receipt_sha256": "5cbf214d69124044e2ecaadad90eddc6ea1c22f25d536b11bf4c39650af3836c",
+      "task_report_sha256": "256d0090c4eb89636a02767f4e182e2887b359bb07abb6264e939c72168a4921",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-323-162",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 323,
+        "rna": 162
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-323-162/prepared/receipt.json",
+      "receipt_sha256": "86c20b210de8b26546cb39e3478a1d85ec6d1511ab1c0516a2fa90176fb71a00",
+      "task_report_sha256": "5eef9a676747f5a35394acb64a784dbd9e513444f5bf43cea0862657613eedc2",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-323-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 323
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-323-0/prepared/receipt.json",
+      "receipt_sha256": "22422eb26e50e82e33e4ad1a3aa7c42e02de6be83fcc7bf2e42ad8af922dbf48",
+      "task_report_sha256": "7f3cd68e1396095d6a24b792a22b6231bdb8588f2a310b644b514400d03f685e",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-162",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 162
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-162/prepared/receipt.json",
+      "receipt_sha256": "bd92531c6541a457999efe098c3eda86000379bf7223734fdd7542d45193ae55",
+      "task_report_sha256": "380af0388791b33f52794135b53338ed39321f978f9ff44dda2126d4a1260f51",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-joint-467-225",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 467,
+        "rna": 225
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/preflight/receipt.json",
+      "receipt_sha256": "2c6169c1283ea8b8e16519c877d7c3eae73438ea54efe671c8a1a296e81dcba2",
+      "task_report_sha256": "00cbb4940d5c42ff06c4dbf76e78fc0f66104cf894119986b7f57e3975c37513",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-467-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 467
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-467-0/preflight/receipt.json",
+      "receipt_sha256": "e7691927cbf7e17d5c6d1c0e7b8b2a25ba6761edb6e5c681cf3d8af10588faa5",
+      "task_report_sha256": "db03230eb71f661947bfd434bbe90d14ad7b459a71b930258be66f77b56fb5ba",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-225",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 225
+      },
+      "reused": true,
+      "receipt": "outputs/joint-rfd3na-benchmark-inputs-56941797/rna_only-preflight/receipt.json",
+      "receipt_sha256": "2c071d306ccfa5306a278362232dd222c658f3cf97253698a3a3b9262cae136b",
+      "task_report_sha256": "d84b52c547f42eb457204c0504c09af02cf1870b0c5afb530cfe058fe84763d7",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-467-225",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 467,
+        "rna": 225
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-467-225/prepared/receipt.json",
+      "receipt_sha256": "9a32085b3020c9fa0581f501bb70cfdb2a288782f04da805679ce845dcf05fe9",
+      "task_report_sha256": "8c06bf90d42160f62816cfac87871645b5ec3cedc8d9b146fd5f3a8900c322c4",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-467-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 467
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-467-0/prepared/receipt.json",
+      "receipt_sha256": "a3e09483acada57d60c22ff379ecb9e6df6862016bcb1f7b1b853106e5dba163",
+      "task_report_sha256": "d038ddfa6f13e8a33631b98c21a2af789e094eaa3e61c3b42aa264f6e29c479e",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-225",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 225
+      },
+      "reused": true,
+      "receipt": "outputs/joint-benchmark-inputs-56941647/rna/receipt.json",
+      "receipt_sha256": "4fae0161da3eeb0c7879f148a45944a0ef1aded0a6442f74d4aeabf8bea1a207",
+      "task_report_sha256": "638a79a3fe3254381109d4ad9452b7db3390bf21f9eb034f45f4ca8a2557f2e6",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-joint-585-129",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 585,
+        "rna": 129
+      },
+      "reused": true,
+      "receipt": "outputs/joint-rfd3na-benchmark-inputs-56941797/joint-preflight/receipt.json",
+      "receipt_sha256": "973a8ec861d81e10228bd3a2cd736b6e46ba101b71ddb9e5ddbcc9dca7cc1525",
+      "task_report_sha256": "f05f9630b0354688e6e39113b11859c3fc3b6363c9bba9e758bee70b93324546",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-585-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 585
+      },
+      "reused": true,
+      "receipt": "outputs/joint-rfd3na-benchmark-inputs-56941797/protein_only-preflight/receipt.json",
+      "receipt_sha256": "bd6d593a3774e059d79ab1b379aa466adc3e8c0aae52cabc00f89372a75a9cd1",
+      "task_report_sha256": "c9b7b4f3bc7bbbcca533dc79689da108ec118239597cf3db483723382c4c5edb",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-585-129",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 585,
+        "rna": 129
+      },
+      "reused": true,
+      "receipt": "outputs/joint-benchmark-inputs-56941647/joint/receipt.json",
+      "receipt_sha256": "6bc53b1147ba0c6829eeb12f07100c99bd387403ba3e3733623eeca4f82f3cd8",
+      "task_report_sha256": "6b1604ae569191d3f2a196eb4e62753de9fbe1401317418eb7e0b478230d9e80",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-585-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 585
+      },
+      "reused": true,
+      "receipt": "outputs/joint-benchmark-inputs-56941647/protein/receipt.json",
+      "receipt_sha256": "921496d45a5a186f6976bbc57756b12740ed8bd939e6ff42dd6f0fc73f6eb3c4",
+      "task_report_sha256": "45a7416448bafa680ba1b9e49de7ef2d2f476023f8ec403d38f4568f289230ac",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-joint-341-167",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 341,
+        "rna": 167
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-341-167/preflight/receipt.json",
+      "receipt_sha256": "ced4009cd75063f5e03cf5150fabec8e413d3f8b155235b456540220788f3359",
+      "task_report_sha256": "d5aeb3146b718420967e0b568b2f7fb1d2769f017905e8b8b02393baac894d03",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-341-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 341
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-341-0/preflight/receipt.json",
+      "receipt_sha256": "2fea983bc216e8afd062014a24a0dd0db09a5acdbe97cb5b09197c06a9ebcd97",
+      "task_report_sha256": "bf114df435287a7be5b5b998a36954a07b5d0e0002c5b08cd0ff6430c8a15bad",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-167",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 167
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-167/preflight/receipt.json",
+      "receipt_sha256": "05b37f82a061d71a2eb91ca6f0d8c5a4e0ed9aa3d4b245e9659b11ef1354124f",
+      "task_report_sha256": "804f6e9c09e663d3297d3a051fed8716a687fefccf7d453df39da0954f118d76",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-341-167",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 341,
+        "rna": 167
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-341-167/prepared/receipt.json",
+      "receipt_sha256": "9898d5362ff0c39a6937b99349edc91a18fc67e34d73c0b045abda904943d4ee",
+      "task_report_sha256": "1f824b42e950aeee0891b0ea0962e329c4e1e618c660bef5a0ae6c3848393eb3",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-341-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 341
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-341-0/prepared/receipt.json",
+      "receipt_sha256": "08d4d0ac95859a1f320d9bc2e72588dc77179523f39816c9239bdff98662f167",
+      "task_report_sha256": "e81b6a962ad7ee64c588a8f8dc40c79ea6b70b86d6496e144026dadd95b35b12",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-167",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 167
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-167/prepared/receipt.json",
+      "receipt_sha256": "b7a461cfc4dee1e6d84c6fcc9db1c39805607d67866f43a3a24910c56d8d915d",
+      "task_report_sha256": "4a5ff9f8636964e534491dc287e9fdd9dc5de030fc6db19983437468f169d61c",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-joint-428-148",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 428,
+        "rna": 148
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-428-148/preflight/receipt.json",
+      "receipt_sha256": "ab4b5c2b91c199ac10365fd09741b41082b1bc48a5b6a9dc5df4dd7626a7f5fb",
+      "task_report_sha256": "a6d9814cf16cc02aaf3f2d19963dabe647209e7e6074d102cf9e9306b4bee849",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-428-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 428
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-428-0/preflight/receipt.json",
+      "receipt_sha256": "b774fb02272ec1c0a49aa6908a4ca7983ecc1d3e03d35a7a3947b30d693e78d4",
+      "task_report_sha256": "63c3ee4ffd9472bd3642ed31a075632a2cb4debeaa24d8b9d90254574970bc30",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-148",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 148
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-148/preflight/receipt.json",
+      "receipt_sha256": "e86a6e9cee8917213c6924b225acd2c01fc0524c4c0a635ca125f3c09e05a42d",
+      "task_report_sha256": "432ee659b359f4dfeacdaf52a8ab005052363b75a1ef23a77d67eedade009207",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-428-148",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 428,
+        "rna": 148
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-428-148/prepared/receipt.json",
+      "receipt_sha256": "35aa59c8f419dea4f52a3bcb0aae7d21e539743c4d8f9d8bba565a00a3ffd352",
+      "task_report_sha256": "16667b8e40164ae0d8445fc091339b884bd7718b1cae3ad19c67799e641ff66e",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-428-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 428
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-428-0/prepared/receipt.json",
+      "receipt_sha256": "c7f1ce66faad89385f5d048c4599d9393d5146171fe9e92f83b5d305dbff729c",
+      "task_report_sha256": "2ff2ba03047016b0aad8f0000f54b00ba931f1e969e4dfa80515b19022f4d462",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-148",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 148
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-148/prepared/receipt.json",
+      "receipt_sha256": "ecbaaac6977e2d5ca225273dc0954ebac4c30d215d5edc5b255f80e892266e19",
+      "task_report_sha256": "ad088b85f2db76d3649d78ec3deac7a31933a9f9d17655d06165e7ddefc26b97",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-joint-496-197",
+      "model": "rfd3na",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 496,
+        "rna": 197
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-496-197/preflight/receipt.json",
+      "receipt_sha256": "71075df161108e977096431ea6ae60a36bcc839ddfefa34f1b0e7c35bc91e604",
+      "task_report_sha256": "b66769b040243f56123941d1efd1496b17ebbf2f5e2bbfce98853329c5334113",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-protein_only-496-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 496
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-496-0/preflight/receipt.json",
+      "receipt_sha256": "c18fb311f0c3afcfcd02bbc10ddf4f8bd8e1b5ebb1726a278117e3e902801651",
+      "task_report_sha256": "3f1e6ab97bf49fcdbeafbcd5ed754376cdbbafa692695c5128c39ab90d2871c4",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-197",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 197
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-197/preflight/receipt.json",
+      "receipt_sha256": "8234d814bd2b3d44bdc9ac042d048f28f5d0134c9767156f42e86189e4cf3aff",
+      "task_report_sha256": "d64e56edc30f4be6ca55525cf3921e96c4d756bae2a21e777d0fa8800937a7bd",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-joint-496-197",
+      "model": "rfd4",
+      "mode": "joint",
+      "expected_polymers": {
+        "protein": 496,
+        "rna": 197
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-496-197/prepared/receipt.json",
+      "receipt_sha256": "84fd6d150e0284b9c66f8bdccdbe5a295904382c43cea15672002e825a4543b4",
+      "task_report_sha256": "c1f6c4e9f3fdde9256be454160ca98c751d1475ab850db058c634999f8eda9e5",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-protein_only-496-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "expected_polymers": {
+        "protein": 496
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-496-0/prepared/receipt.json",
+      "receipt_sha256": "11cf398f87cb7186338911f1b76ceb3120376bf78c175d435fa7243febc8ca3c",
+      "task_report_sha256": "b89958ec2af575830ed0ba2b5a6fe7de7ed233885dd395e395d1cbcd40b28eff",
+      "status": "passed"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-197",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "expected_polymers": {
+        "rna": 197
+      },
+      "reused": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-197/prepared/receipt.json",
+      "receipt_sha256": "f8d736c7e7d3e7c715e478a72423f1dcc01b8a5dd6654b36fc8fc425ac5e2e71",
+      "task_report_sha256": "36d2358d94d9e133db290b388ee4b57bc7245fdccb1a3a45ce76c42edf4f7f5e",
+      "status": "passed"
+    }
+  ],
+  "remote_file_inventory": {
+    "path": "outputs/matched-joint-inputs-v1/full-retrieved-file-inventory.json",
+    "sha256": "a9660768d05c7c62be98a3f7fdbacc85d5ba0e4c738ad9851ff142f2e655a608",
+    "files_verified": 324,
+    "existing_verified_files_not_refetched": true,
+    "previously_missing_files_added": 62
+  },
+  "parent_independent_review": {
+    "native_receipts_validated_with_unchanged_preparer": 46,
+    "retrieved_file_hashes_recomputed": 324,
+    "all_passed": true,
+    "sampling_performed": false
+  }
+}

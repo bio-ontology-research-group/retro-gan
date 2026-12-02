@@ -1,0 +1,32 @@
+{
+  "job_id": 433623,
+  "host": "orix",
+  "status_observed": "RUNNING",
+  "elapsed_seconds_observed": 8,
+  "submit_time_as_reported_by_cluster": "2026-12-02T19:31:19",
+  "start_time_as_reported_by_cluster": "2026-12-02T19:31:20",
+  "receipt_utc": "2026-12-02T19:31:59.468303+00:00",
+  "resources": {
+    "CPUs": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 30,
+    "GPUs": 0
+  },
+  "launcher": "scripts/hpc/orix_boltz_full49_native_msa_prepare.sbatch",
+  "launcher_sha256": "f2cc4f653134ab504c0069e921ac863221b280a6803c3a291c5e3d720fcd5e8c",
+  "snapshot": "outputs/source/boltz-full49-native-msa-v1",
+  "snapshot_manifest_sha256": "6814c1678416ca28afe2404348404518a6ab02ef18131e6be6e2bcf018e8eb12",
+  "alignment_manifest_sha256": "ad6dffb4873e97035bba245503f83ed911f717aa8cc156d953a8c59b3bb2c75a",
+  "prospective_plan_sha256": "acff7537c22e0440cc00ff20a7afdcc4b024b125b9c1b79b5cb770eb277c9b63",
+  "native_gate_sha256": "7dba095813c806dcc4694cceb41acd7ff92cc49fcd332dbd2068e9fc9ee181a6",
+  "generic_worker_sha256": "52cb0f3159d1f16b22651b8f3cb1db2c7da62cb38798935dfae39db5dbea6cab",
+  "dispatcher_sha256": "9e52cef17371345034d62de1dd2afaca4f4d641166dc6214483728cf7de97566",
+  "remote_snapshot_plan_manifest_launcher_hashes_verified_before_submit": true,
+  "new_output_absence_verified": true,
+  "output_root": "outputs/joint-boltz-full49-training-msa-v1",
+  "expected_cases": 49,
+  "original_calibration_draw_must_be_preserved": true,
+  "prediction_performed_by_this_job": false,
+  "full49_MSA_GPU_launched": false,
+  "failure_policy": "All CPUcase failures and progress retained; no silent rerun. Native array equivalence must pass before reusing original calibration prediction; actual execution binding later."
+}
