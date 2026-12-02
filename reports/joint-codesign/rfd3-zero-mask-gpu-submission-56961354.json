@@ -1,0 +1,43 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T20:49:45.925925+00:00",
+  "source_manifest_sha256": "c262b619286bb70388c4aac8678f0d45fd222199d341640f93c5da9dbf3ebd0c",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/rfd3-zero-mask-gpu-v1/scripts/hpc/ibex_rfd3_zero_mask_gpu.sbatch",
+    "c262b619286bb70388c4aac8678f0d45fd222199d341640f93c5da9dbf3ebd0c"
+  ],
+  "authorization": "Parent approved exactly one instrumented GPU development equivalence allocation",
+  "scientific_benchmark_draws": 0,
+  "development_draws": 2,
+  "fresh_native_processes": 2,
+  "steps_per_draw": 200,
+  "seed": 17,
+  "PYTHONHASHSEED": "17",
+  "no_retries": true,
+  "performance_scope": "Instrumented comparison includes tensor hashing/saving/transfer and model-state audits, not clean production-performance figures",
+  "experiment_sha256": "a3cf4ac6348fb5631713cdfdcf8bc98a37f35799cbb7682d2e64b6818ac87af5",
+  "returncode": 0,
+  "stdout": "56961354\n",
+  "stderr": "",
+  "job_id": 56961354,
+  "initial_state": "56961354|PENDING|(None)\n",
+  "retrieved_submission_sha256": "2d70cde6acc92fb8fe48d12239a2bdfcd94d3d7b29a17071e6484893fc2fdc27",
+  "source_sha256": {
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/case.json": "5c7f8ea611b4393597e5ea071e435650c14eeb023b5af0e9e1062dab39082c0d",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/input.json": "c996007a3d3591361ed3c8f1c557836f98202f3031dbd399407cc4ea1366b813",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/manifest.json": "ee5c38b35518e8a22278d56ddb60b9b4edd6dec1831b64ef0a67277b6d4149be",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/parser_template.pdb": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95",
+    "experiment.json": "a3cf4ac6348fb5631713cdfdcf8bc98a37f35799cbb7682d2e64b6818ac87af5",
+    "reports/joint-codesign/rfd3-zero-mask-cpu-433811.json": "d4c118bee79b071e5d78780ff37d54b4dfa7cafde25b8f6b74d0270e69471fe1",
+    "scripts/hpc/ibex_rfd3_zero_mask_gpu.sbatch": "a1cc2f6511083e14caa8452aa05cbf85afa47018ed6fb553682c9fb69f2112ff",
+    "scripts/smoke_rfd3_zero_mask.py": "8ca6c43d002f6930c143efe0ea9c4732baef9d6fc212614eac0fc9fb34a02fdc",
+    "scripts/smoke_rfd3_zero_mask_gpu.py": "03f2d8ce26b2e7bf173b6e70d15a7e48828051230f4f3dfffe131c932f8f18fe",
+    "src/retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+    "src/retro_gan/models/__init__.py": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+    "src/retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+    "src/retro_gan/models/rfd3_zero_mask.py": "4a4125fa2d4cd8f8331ed2698d1bae34bcddd6817da438c79ceafb5fc120b44d",
+    "tests/test_rfd3_zero_mask_gpu_comparison.py": "a48f36b1b23b957cd5ea302f73765b31d88610366216efe69346ae3d0d97ac8c"
+  }
+}

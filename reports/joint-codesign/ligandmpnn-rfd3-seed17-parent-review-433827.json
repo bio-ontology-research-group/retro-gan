@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "independent_parsers": "Bio.PDB MMCIFParser and PDBParser; no project preservation helper",
+  "source_sha256": "dff0a3dca91aa73115fd7fb9a6fe766481dfe86e2f2b4732a5ec5f80ba1a7154",
+  "output_sha256": "51426f7e53276614a2ebd4a59735465d686f5b969b207e2dd90eee8bdb611fe2",
+  "all13_output_hashes_verified": true,
+  "RNA_atoms_exactly_preserved": 2763,
+  "protein_backbone_atoms_exactly_preserved": 2340,
+  "protein_positions_changed": 435,
+  "RNA_sequence_unchanged": true,
+  "protein_sequence_sha256": "057833091c330e52a080911dc0eee9e994e654586e884671060aeb880927e8c5",
+  "scope": "Existing-parent downstream comparison only; no designed sidechains, refolding, or functional validation."
+}

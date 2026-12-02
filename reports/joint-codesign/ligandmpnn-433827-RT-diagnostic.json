@@ -1,0 +1,58 @@
+{
+  "scope": "One unchanged first LigandMPNN protein redesign of original full-size RFD3 draw; no new generation",
+  "parent_audit": {
+    "path": "reports/joint-codesign/ligandmpnn-rfd3-seed17-result-433827.json",
+    "sha256": "57afe9b1542884611f6cce399f63bec8e1f5d54e7d2172b01afd3631189fbc75"
+  },
+  "output_record": {
+    "path": "outputs/joint-rfd3-ligandmpnn-seed17-v1/output_records.jsonl",
+    "sha256": "4aa0bfae388a200a6da2b50d4d116f305d6ed73e46fbeaf15da82cfa8010321c"
+  },
+  "structure": {
+    "path": "outputs/joint-rfd3-ligandmpnn-seed17-v1/redesigned_backbone_only.pdb",
+    "sha256": "51426f7e53276614a2ebd4a59735465d686f5b969b207e2dd90eee8bdb611fe2"
+  },
+  "protein_length_aa": 585,
+  "protein_sha256": "057833091c330e52a080911dc0eee9e994e654586e884671060aeb880927e8c5",
+  "RNA_length_nt": 129,
+  "RNA_sha256": "e541b783bc680a3c4df596c168d2314008733c7f6b49598811ba9269fdae9da1",
+  "RT_database_Z": 1,
+  "RT_reporting_E": 10,
+  "RT_strict_E": 1e-10,
+  "RT_strict_score_bits": 160,
+  "HMM_sha256": "790369febe47f4ad5981622251e354f58ef01ee8ac0f29740360fb2a2b0e6b0a",
+  "scanner_sha256": "48de5477fea8d9d4396f06793867d7dfa54d3235e0118c0f68a758acb7a77571",
+  "reused_RNA_CM_evidence": {
+    "report": "reports/joint-codesign/full-pilot-sequence-diagnostics-20261202.json",
+    "report_sha256": "4da195d4ac17dcd6a7a17a33d1708a26b80cf5b0ace3483463d56aa1e86a601f",
+    "CM_reported_hits": 0,
+    "CM_strict_compatible": false,
+    "models": 21,
+    "rerun": false,
+    "all_prior_artifact_hashes_verified": true
+  },
+  "status": "completed",
+  "n_proteins_searched": 1,
+  "RT_reported_hits": 0,
+  "RT_strict_compatible": false,
+  "best_RT_score_bits": null,
+  "pyhmmer_version": "0.12.3",
+  "elapsed_RT_search_seconds": 0.006,
+  "changes_from_parent": {
+    "protein_positions_changed": 435,
+    "protein_positions_total": 585,
+    "RNA_atoms_preserved": 2763,
+    "protein_backbone_atoms_preserved": 2340,
+    "old_protein_sidechain_atoms_removed": 1623
+  },
+  "interpretation": "The first fixed LigandMPNN redesign is not recognized by the pinned general retron RT profile even at reporting E<=10 and therefore fails the strict profile diagnostic. Its identical RNA retains the original21CM no-hit result. Neither scaffolding nor redesign establishes RT/retron identity, binding, function, or designed sidechain geometry. Final pooled benchmark recomputation remains pending.",
+  "artifact_sha256": {
+    "outputs/joint-ligandmpnn-433827-RT-diagnostic/prepared.json": "b587896191abfe5d03c8886e8b372966b5d3e922f1170ae1b85f038ccf33c436",
+    "outputs/joint-ligandmpnn-433827-RT-diagnostic/protein.fasta": "e67cc51976706208bb4a129ffa6cf358fac5622e8bc91057ea1e3ea2f4c7a73f",
+    "outputs/joint-ligandmpnn-433827-RT-diagnostic/RT_scan/summary.json": "f038271159553ed557492c2e4e7c51279390b5b1f33f5f2d6f2fa1d98dcff2e1",
+    "outputs/joint-ligandmpnn-433827-RT-diagnostic/RT_scan/rt_domains.tsv": "f4dd479082e06c61d443cef17596e62bdb2dd6c7861f9bf6881da0eb68cf451f",
+    "outputs/joint-ligandmpnn-433827-RT-diagnostic/RT_scan/hmmsearch.tbl": "ea16f30f8588a0dee37d1faca37bdcf8969b9e27f321de610828f166b1758817",
+    "outputs/joint-ligandmpnn-433827-RT-diagnostic/RT_scan/rt_candidates.faa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/joint-ligandmpnn-433827-RT-diagnostic/RT_scan/rt_hits.tsv": "92409ecb6e9adeadadf1b79f482c25ed1d20635c340c191e5d32d7242c4d7805"
+  }
+}
