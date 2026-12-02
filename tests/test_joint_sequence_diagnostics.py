@@ -92,3 +92,61 @@ def test_profile_summary_separates_unsearched_missing_and_negative(tmp_path):
     assert assessed[0]['CM_any_retron_strict'] is False
     assert assessed[1]['CM_any_retron_strict'] is None and assessed[2]['CM_any_retron_strict'] is None
     assert summary['training_similarity_status']=='unavailable_qualified_reference'
+
+
+def qualified_fixture():
+    from retro_gan.models.joint_msa_provenance import CONDITION_ID
+    cases=[{'case_id':s,'pair_id':s,'split':s,'evaluation_group':s,'filter_pass':True} for s in ('train','validation')]
+    return {'identity':{'condition_id':CONDITION_ID,'derived_condition_manifest_sha256':'derived'},'cases':cases},[dict(r) for r in cases]
+
+
+def test_derived_reference_requires_explicit_complete_global_condition(tmp_path):
+    import json
+    from retro_gan.evaluation.joint_sequences import reference_condition,prepare
+    from retro_gan.models.joint_msa_provenance import CONDITION_ID
+    q,pairs=qualified_fixture()
+    assert reference_condition({'identity':{}},None,None,None,None,[]) is None
+    with pytest.raises(ValueError,match='require explicit'):reference_condition(q,None,None,None,None,pairs)
+    path=tmp_path/'derived.json'
+    path.write_text(json.dumps({'schema_version':'retro_gan.derived_teacher.v1','condition_id':CONDITION_ID,'status':'assessment_complete','ready_for_qualification':False}))
+    with pytest.raises(ValueError,match='assessment/provenance is incomplete'):
+        reference_condition(q,path,None,None,None,pairs)
+    with pytest.raises(ValueError,match='cannot claim a derived'):
+        prepare(None,None,None,None,None,None,None,None,tmp_path/'out',None,None,profiles_only=True,derived_condition_manifest=path)
+
+
+def test_derived_reference_keeps_all_passing_cases_and_rejects_partition_leakage(tmp_path,monkeypatch):
+    import json,copy
+    from retro_gan.evaluation.joint_sequences import reference_condition
+    from retro_gan.models import joint_msa_provenance as msa
+    q,pairs=qualified_fixture();context={'manifest_sha256':'derived','cases':{}}
+    for case in q['cases']:
+        path=tmp_path/(case['case_id']+'.json');path.write_text(json.dumps({'status':'assessed','quality_gate':{'joint_quality_pass':True}}))
+        context['cases'][case['case_id']]={'prediction_status':'completed','refs':{'assessment':{'path':str(path),'sha256':msa.sha(path)}}}
+    # The reviewed full49 loader is separately tested; exercise this adapter's
+    # root binding, real all-pass inventory and frozen-partition validation.
+    monkeypatch.setattr(msa,'load_condition',lambda *args:context)
+    assert reference_condition(q,tmp_path/'manifest',None,None,None,pairs) is context
+    wrong=copy.deepcopy(q);wrong['identity']['derived_condition_manifest_sha256']='tampered'
+    with pytest.raises(ValueError,match='global derived'):reference_condition(wrong,tmp_path/'manifest',None,None,None,pairs)
+    wrong=copy.deepcopy(q);wrong['cases'][1]['split']='train'
+    with pytest.raises(ValueError,match='split/group'):reference_condition(wrong,tmp_path/'manifest',None,None,None,pairs)
+    extra=tmp_path/'extra.json';extra.write_text(json.dumps({'status':'assessed','quality_gate':{'joint_quality_pass':True}}))
+    context['cases']['omitted_pass']={'prediction_status':'completed','refs':{'assessment':{'path':str(extra),'sha256':msa.sha(extra)}}}
+    with pytest.raises(ValueError,match='exactly all passing'):reference_condition(q,tmp_path/'manifest',None,None,None,pairs)
+
+
+def test_reference_case_preserves_actual_calibration_input_not_panel_rebase(monkeypatch):
+    from retro_gan.evaluation.joint_sequences import training_case_integrity,QUALITY_POLICY_SHA
+    from retro_gan.models import joint_msa_provenance as msa
+    case={'case_id':msa.CALIBRATION_CASE_ID,'filter_pass':True,'split':'train','pair_id':'p','evaluation_group':'g','structure_sha256':'s'}
+    native={'split':'train','evaluation_group':'g'};panel={**case,'input_sha256':'original-noMSA'}
+    receipt={'status':'assessed','quality_gate':{'joint_quality_pass':True},'input_structure_sha256':'s','policy_sha256':QUALITY_POLICY_SHA,'expected_input_sha256':'actual-calibration-input','confidence_sha256':'a'*64}
+    provenance={'actual_input_sha256':'actual-calibration-input','panel_derived_input_sha256':'different-panel-YAML','execution_sha256':'original-draw'}
+    monkeypatch.setattr(msa,'verify_qualified_case',lambda *args:provenance)
+    assert training_case_integrity(case,native,panel,receipt,{'reviewed_context':True}) is provenance
+    for changed in ('different-panel-YAML','original-noMSA'):
+        with pytest.raises(ValueError,match='expected_input_sha256'):
+            training_case_integrity(case,native,panel,{**receipt,'expected_input_sha256':changed},{'reviewed_context':True})
+    with pytest.raises(ValueError,match='split/group'):
+        training_case_integrity(case,{**native,'split':'validation'},panel,receipt,{'reviewed_context':True})

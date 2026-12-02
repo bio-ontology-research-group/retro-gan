@@ -1,0 +1,216 @@
+{
+  "schema_version": "retro_gan.rfd3_motif_zero_capacity_proposal.v2",
+  "status": "prospective_boundary_criterion_pending_successful_proof_and_parent_review",
+  "prerequisites": {
+    "boundary_job": 56963655,
+    "boundary_receipt_path": "outputs/software-validation/rfd3-initializer-boundary-v1-56963655/validation/receipt.json",
+    "boundary_receipt_sha256": null,
+    "required_boundary_outcome": "Exact original/original/shortcut initializer output bytes/dtype/shape/stride, unchanged input/model/RNG, all3 complete branches, one active shortcut, learned dense correction retained, zero denoising/samples, both overrides restored.",
+    "boundary_implementation_sha256": "8835e68f5bce753508a37250a0871e7c0977d378f952db069198f07d3ff8a307",
+    "boundary_protocol_sha256": "eec11f1dfa836c8f8c18e3e1f4b45f0211a6f61a93afcb29a3b440333d087441",
+    "Torch_version": "2.11.0+cu128",
+    "parent_review_of_actual_proof_required": true,
+    "capacity_submission_authorized": false
+  },
+  "planned_attempt_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+  "immutable_plan": {
+    "path": "outputs/matched-joint-dispatch-final-v1/planned_attempts.json",
+    "sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812"
+  },
+  "immutable_common_protocol": {
+    "path": "configs/joint_codesign/matched_benchmark_v1.common.json",
+    "sha256": "99d0e89362f0b5dc084c983a563b7b85f14db5ca1e7ae88a804dc971a979fcae"
+  },
+  "input": {
+    "prepared": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/prepared",
+    "preflight": {
+      "path": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/preflight/receipt.json",
+      "sha256": "2c6169c1283ea8b8e16519c877d7c3eae73438ea54efe671c8a1a296e81dcba2"
+    },
+    "files": {
+      "case.json": {
+        "path": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/prepared/case.json",
+        "sha256": "c0451c0c5975c1e7f987a34779bf9238e407260bf4ee76a906a3adb3525aaf0e"
+      },
+      "input.json": {
+        "path": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/prepared/input.json",
+        "sha256": "6e2fc215e53c6f7961774285a30f61d428b19abb31c01e2ada7ae630c7272f8f"
+      },
+      "manifest.json": {
+        "path": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/prepared/manifest.json",
+        "sha256": "740b30b15c99e6ec689577e0b08e4a013e558007ea06f86e18821cd7ef2e443c"
+      },
+      "parser_template.pdb": {
+        "path": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/prepared/parser_template.pdb",
+        "sha256": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95"
+      }
+    },
+    "protein_residues": 467,
+    "RNA_residues": 225,
+    "parser_atoms_observed": 5035,
+    "native_transformed_atoms_estimate": 11713,
+    "estimate_scope": "14 slots per protein residue +23 per RNA residue, matching prior native expanded cases; actual transformed count must be recorded, not assumed"
+  },
+  "source": {
+    "Foundry_commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "checkpoint_sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+    "historical_baseline_project_module": {
+      "path": "src/retro_gan/models/joint_diffusion.py",
+      "sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f"
+    },
+    "opt_in_helper": {
+      "path": "src/retro_gan/models/rfd3_zero_mask.py",
+      "sha256": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824"
+    },
+    "capacity_wrapper_path": "scripts/run_rfd3_motif_zero_capacity.py",
+    "capacity_wrapper_sha256": "eea464e13681d27b5bdd684cd8ca31bc0c5aa0fcea0ba3ebadfb572ac7e30332",
+    "note": "New wrapper must report its own hash. Historical native project module is a baseline reference, never a substituted actual implementation identity."
+  },
+  "sampling": {
+    "seed": 17,
+    "PYTHONHASHSEED": "17",
+    "diffusion_batch_size": 1,
+    "n_batches": 1,
+    "steps": 200,
+    "low_memory_mode": false,
+    "read_sequence_from_sequence_head": false,
+    "precision": "native bf16-mixed",
+    "normalized_native_runtime": {
+      "config": {
+        "_target_": "rfd3na.engine.RFD3InferenceEngine",
+        "align_trajectory_structures": false,
+        "ckpt_path": "<verified-pristine-checkpoint>",
+        "cleanup_guideposts": true,
+        "cleanup_virtual_atoms": true,
+        "devices_per_node": 1,
+        "diffusion_batch_size": 1,
+        "dump_prediction_metadata_json": true,
+        "dump_trajectories": false,
+        "global_prefix": null,
+        "inference_sampler": {
+          "allow_realignment": false,
+          "center_option": "all",
+          "cfg_features": [
+            "active_donor",
+            "active_acceptor",
+            "ref_atomwise_rasa",
+            "bp_partners"
+          ],
+          "cfg_scale": 1.5,
+          "cfg_t_max": null,
+          "gamma_0": 0.6,
+          "gamma_min": 1.0,
+          "inference_noise_scaling_factor": 1.0,
+          "kind": "default",
+          "noise_scale": 1.003,
+          "num_timesteps": 200,
+          "p": 7,
+          "s_jitter_origin": 0.0,
+          "s_trans": 1.0,
+          "step_scale": 1.5,
+          "use_classifier_free_guidance": false
+        },
+        "inputs": "<bound-per-attempt>",
+        "json_keys_subset": null,
+        "low_memory_mode": false,
+        "n_batches": 1,
+        "num_nodes": 1,
+        "out_dir": "<bound-per-attempt>",
+        "output_full_json": true,
+        "prevalidate_inputs": true,
+        "read_sequence_from_sequence_head": false,
+        "seed": "<bound-per-attempt>",
+        "skip_existing": false,
+        "specification": {},
+        "verbose": false
+      },
+      "fabric_precision_class": "MixedPrecision",
+      "fabric_precision_value": "bf16-mixed",
+      "parameter_dtypes": {
+        "torch.float32": 336081060
+      }
+    }
+  },
+  "optimization": {
+    "target": "actual EMA token_initializer.motif_pos_embedder only",
+    "reference_embedder_changed": false,
+    "learned_downstream_changed": false,
+    "guard": "exact finite zero FP32 or BF16 coordinates, all-false bool mask, eval/no-grad, supported bounded finite FP32 bias-free native projections; unsupported input executes original forward",
+    "instrumentation": "actual guard-hit/fallback counts and shapes/dtypes; source/runtime identity; peak allocation/reservation and allocated-device telemetry",
+    "no_full_initializer_tensor_dump_or_hash_in_capacity_run": true
+  },
+  "proposed_resources": {
+    "cluster": "IBEX",
+    "partition": "batch",
+    "account": "pi-hohndor",
+    "GPU": "gpu:a100:1",
+    "verified_80GB_node": "gpu101-16-l",
+    "runtime_min_GPU_bytes": 80000000000,
+    "CPU_cores": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 30,
+    "jobs": 1,
+    "requeue": false
+  },
+  "outcomes": {
+    "capacity_pass": "One complete native200-step sample without OOM; finite output and actual full transformed shape recorded; strict source/runtime/guard validation",
+    "quality": "No quality-based retry, selection or filter. Independent geometry/RT/RNA evaluation retains all outcomes.",
+    "failure": "Retain failure/log/partial outputs and planned denominator; stop before production or automatic resubmission.",
+    "prospective_reuse": "Register this exact predeclared case/seed once as its planned draw, including failure if attempted; do not rerun for quality. Original585/129 H200 sample remains independently registered."
+  },
+  "preserved_history": {
+    "A100_unoptimized_OOM": {
+      "path": "outputs/joint-rfd3na-full-56954614/design/execution.json",
+      "sha256": "685d73ddbe0cc2fb4da70c1e446bfee892567fdd4f6de4d1ea62665bf8f6b196"
+    },
+    "H200_unoptimized_completed": {
+      "path": "outputs/joint-rfd3na-full-433033/design/execution.json",
+      "sha256": "c6f02409355e3ea49fc20be7402e342efb2b2fc7154282bd90e97fa7fce955df"
+    },
+    "GPU_whole_sampler_proof_v1": {
+      "job": 56961354,
+      "outcome": "failed; shortcut fell back, original native initializer matched but native final output differed; never reclassified"
+    },
+    "GPU_whole_sampler_proof_v2": {
+      "job": 56962762,
+      "outcome": "pending at amendment preparation; original strict criterion unchanged"
+    },
+    "unexecuted_capacity_v1_source_archive": {
+      "path": "outputs/source-audit/rfd3-capacity-v1-unexecuted-archive",
+      "manifest_sha256": "c3322c43fdd24419c2d27e311c717407c09ae85470016b0dfb506c293e17be28"
+    }
+  },
+  "protocol_amendment_design": {
+    "scientific_plan_bytes_and_attempt_IDs_unchanged": true,
+    "new_separate_hash_bound_addendum": "Bind unchanged plan/common, independently reviewed actual successful initializer-boundary receipt SHA, successful capacity receipt, helper and actual wrapper hashes, normalized runtime and permitted optimization instance. No production gate activation.",
+    "existing_RFD4_dispatch_and_policy_unchanged": true,
+    "RFD3_current_registration_only_policy_unchanged_until_explicit_new_reviewed_policy": true,
+    "execution_receipt_new_fields": [
+      "implementation_sha256 (actual optimized wrapper)",
+      "runtime_variant=motif_empty_mask_boundary_v2",
+      "optimization_helper_sha256",
+      "optimization_proof_sha256",
+      "optimization_addendum_sha256",
+      "baseline_project_reference_sha256 (historical only)",
+      "actual_guard_audit",
+      "foundation_source/checkpoint",
+      "resolved_native_runtime"
+    ],
+    "dispatcher_validation": "Retain original H200 base identity gate; separately verify the selected optimization variant against its explicitly reviewed addendum and actual wrapper/helper/source hashes. Reject unknown variants. Do not pass an optimized receipt through a false original-wrapper identity.",
+    "full_denominators_preserved": {
+      "paired_rows": 200,
+      "monomer_component_rows": 56,
+      "adapted_model_rows": "planned/missing until trained and selected"
+    },
+    "no_automatic_production_authorization": true
+  },
+  "criterion_amendment": {
+    "new_criterion": "exact_initializer_boundary_v1",
+    "scope": "Prospectively validate only the transformed initializer; unchanged native downstream code contains documented CUDA index_reduce nondeterminism. No whole-sampler bitwise-repeatability claim.",
+    "historical_receipts_changed": false,
+    "production_gates_changed": false,
+    "capacity_or_scientific_draw_executed": false,
+    "evidence_report": "reports/joint-codesign/rfd3-native-repeatability-source-audit.md",
+    "old_launcher": "scripts/hpc/ibex_rfd3_motif_zero_capacity.sbatch remains pinned to old failed whole-sampler proof, deliberately not staged or repinned by this proposal"
+  }
+}

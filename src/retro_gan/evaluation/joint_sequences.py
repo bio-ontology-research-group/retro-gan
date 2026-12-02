@@ -45,10 +45,32 @@ def planned_lengths(record,planned):
     return result
 
 
-def training_case_integrity(case,native,panel_case,receipt):
+def training_case_integrity(case,native,panel_case,receipt,derived_context=None):
     if case.get('filter_pass') is not True or case.get('split') not in ('train','validation'):raise ValueError('Invalid qualified training case')
     if case['split']!=native['split'] or case['evaluation_group']!=native['evaluation_group']:raise ValueError('Qualified case split/group disagrees with frozen pair')
+    provenance=None
+    if derived_context is not None:
+        from retro_gan.models.joint_msa_provenance import verify_qualified_case
+        provenance=verify_qualified_case(derived_context,case,receipt)
+        panel_case={**panel_case,'input_sha256':provenance['actual_input_sha256']}
     validate_filter_receipt(case,receipt,panel_case,QUALITY_POLICY_SHA)
+    return provenance
+
+
+def reference_condition(manifest,derived_manifest,panel,pairs_path,split_manifest,pairs):
+    if derived_manifest is None:
+        if manifest['identity'].get('derived_condition_manifest_sha256') or manifest['identity'].get('condition_id'):
+            raise ValueError('Derived qualified references require explicit derived-condition manifest')
+        return None
+    from retro_gan.models.joint_msa_provenance import load_condition,verify_qualified_inventory,CONDITION_ID
+    from retro_gan.models.joint_rfd4_training import validated_cases
+    cases=validated_cases(manifest,pairs)
+    context=load_condition(derived_manifest,panel,pairs_path,split_manifest,pairs)
+    if (manifest['identity'].get('derived_condition_manifest_sha256')!=context['manifest_sha256']
+            or manifest['identity'].get('condition_id')!=CONDITION_ID):
+        raise ValueError('Qualified references do not bind the global derived teacher condition')
+    verify_qualified_inventory(context,cases)
+    return context
 
 
 def diversity(rows):
@@ -84,7 +106,8 @@ def mark_unrequested(row):
     row['training_local_matches']={'protein':None,'rna':None}
 
 
-def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output,split_manifest,quality_policy,profiles_only=False,query_design_ids=None):
+def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output,split_manifest,quality_policy,profiles_only=False,query_design_ids=None,derived_condition_manifest=None):
+    if profiles_only and derived_condition_manifest is not None:raise ValueError("Profile-only diagnostics cannot claim a derived training condition")
     if profiles_only and qualified is not None:raise ValueError("Profile-only diagnostics cannot claim a qualified training reference")
     if not profiles_only and query_design_ids is not None:raise ValueError("Subset searches are only supported for explicitly provisional profile diagnostics")
     if output.exists():raise ValueError('Output must be new')
@@ -100,12 +123,13 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
     if file_hash(pairs)!=FROZEN_PAIRS_SHA or file_hash(split_manifest)!=FROZEN_SPLIT_SHA or file_hash(quality_policy)!=QUALITY_POLICY_SHA or file_hash(panel)!=SOURCE_PANEL_SHA:raise ValueError('Frozen training metadata/policy changed')
     assignments=json.loads(split_manifest.read_text())
     if assignments['pairs_sha256']!=FROZEN_PAIRS_SHA or native_panel['source_split_sha256']!=FROZEN_SPLIT_SHA:raise ValueError('Frozen partition binding mismatch')
-    training=[]
+    training=[];derived_context=None;training_provenance=[]
     if not profiles_only:
         q=json.loads(qualified.read_text())
         if q['identity']['input_manifest_sha256']!=file_hash(panel) or native_panel['source_pairs_sha256']!=file_hash(pairs):raise ValueError('Qualified training source binding mismatch')
         train_ids={r['pair_id'] for r in q['cases'] if r['split']=='train' and r['filter_pass'] is True}
         pair_rows={r['pair_id']:r for r in read_jsonl(pairs)}
+        derived_context=reference_condition(q,derived_condition_manifest,panel,pairs,split_manifest,list(pair_rows.values()))
         panel_cases={r['case_id']:r for r in native_panel['cases']};seen=set()
         for case in q['cases']:
             if case['pair_id'] in seen:raise ValueError('Duplicate qualified native pair')
@@ -113,7 +137,9 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
             if any(native[k]!=assignment[k] for k in assignment):raise ValueError('Pair metadata differs from frozen partition')
             receipt_path=Path(case['filter_receipt_path'])
             if file_hash(receipt_path)!=case['filter_receipt_sha256'] or file_hash(Path(case['structure_path']))!=case['structure_sha256']:raise ValueError('Qualified structure/filter artifact changed')
-            training_case_integrity(case,native,panel_cases[case['case_id']],json.loads(receipt_path.read_text()))
+            provenance=training_case_integrity(case,native,panel_cases[case['case_id']],json.loads(receipt_path.read_text()),derived_context)
+            if provenance is not None and case['split']=='train':
+                training_provenance.append({'case_id':case['case_id'],'pair_id':case['pair_id'],'split':'train','input_condition_provenance':provenance})
         if not train_ids.issubset(pair_rows):raise ValueError('Qualified training pair missing')
         if any(r.get('filter_pass') is not True for r in q['cases']):raise ValueError('Qualified manifest contains a failing structure')
         training=[pair_rows[i] for i in sorted(train_ids)]
@@ -160,7 +186,14 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
                 for name,seq in sequences.items():handle.write(f'>{name}\n'+(seq.replace('U','T') if polymer=='rna' else seq)+'\n')
     (output/'retron_models.cm').write_bytes(b'\n'.join(cm_bytes));shutil.copyfile(hmm,output/'retron_RT.hmm')
     lengths=model_lengths(output/'retron_models.cm');bases=sum(len(r['rna_sequence']) for r in rows if r['searchable']['rna']);z=max(10.,2*bases/1e6)
-    prepared={'source_files':{str(p):file_hash(p) for p in (index,index_manifest,planned,pairs,qualified,panel,split_manifest,quality_policy) if p is not None},'n_all_planned_attempts':len(rows),'n_actual_adaptation_training_pairs':None if profiles_only else len(training),'training_scope':'unavailable; no qualified adaptation reference supplied' if profiles_only else 'qualified adaptation training only; no validation or broader prior exposure pool','profiles_only':profiles_only,'profile_requested_design_ids':sorted(requested),'profile_requested_attempts':len(requested),'query_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in queries.items()},'target_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in targets.items()},'CM_lengths':lengths,'CM_two_strand_Z_Mb':z,'CM_filter_Z_Mb':max(500.,z),'RT_HMM_Z':sum(r['searchable']['protein'] for r in rows),'RT_pooled_database_scope':'all searchable proteins in this immutable all-attempt index, including rows not requested in this interim batch','RT_HMM_length':209,'RT_reporting_E':10.,'raw_RT_scanner_tier_labels_used':False,'RT_significance_recomputed_at':1e-10,'RT_strict_E':1e-10,'RT_strict_bits':160.,'source_family_match':'descriptive only; family was not supplied to length-only generator','CM_thresholds':'existing strict diagnostic: included,E<=1e-5,modelcoverage>=0.8,nottruncated,forwardstrand','denominator':'all planned paired attempts; invalid and missing rows retained','files':{p.name:file_hash(p) for p in output.iterdir() if p.is_file()}}
+    prepared={'source_files':{str(p):file_hash(p) for p in (index,index_manifest,planned,pairs,qualified,panel,split_manifest,quality_policy,derived_condition_manifest) if p is not None},'n_all_planned_attempts':len(rows),'n_actual_adaptation_training_pairs':None if profiles_only else len(training),'training_scope':'unavailable; no qualified adaptation reference supplied' if profiles_only else 'qualified adaptation training only; no validation or broader prior exposure pool','profiles_only':profiles_only,'profile_requested_design_ids':sorted(requested),'profile_requested_attempts':len(requested),'query_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in queries.items()},'target_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in targets.items()},'CM_lengths':lengths,'CM_two_strand_Z_Mb':z,'CM_filter_Z_Mb':max(500.,z),'RT_HMM_Z':sum(r['searchable']['protein'] for r in rows),'RT_pooled_database_scope':'all searchable proteins in this immutable all-attempt index, including rows not requested in this interim batch','RT_HMM_length':209,'RT_reporting_E':10.,'raw_RT_scanner_tier_labels_used':False,'RT_significance_recomputed_at':1e-10,'RT_strict_E':1e-10,'RT_strict_bits':160.,'source_family_match':'descriptive only; family was not supplied to length-only generator','CM_thresholds':'existing strict diagnostic: included,E<=1e-5,modelcoverage>=0.8,nottruncated,forwardstrand','denominator':'all planned paired attempts; invalid and missing rows retained','files':{p.name:file_hash(p) for p in output.iterdir() if p.is_file()}}
+    if derived_context is not None:
+        from retro_gan.models import joint_msa_provenance
+        prepared['input_condition_provenance']={'condition_id':joint_msa_provenance.CONDITION_ID,
+            'derived_condition_manifest_sha256':derived_context['manifest_sha256'],
+            'provenance_adapter_sha256':file_hash(joint_msa_provenance.__file__),
+            'training_reference_cases':training_provenance,
+            'scope':'Actual qualified TRAIN pairs from one global MSA teacher condition; validation cases verified but excluded from references.'}
     dump(output/'prepared.json',prepared);return prepared
 
 
@@ -250,11 +283,12 @@ def run(directory,cmsearch,mmseqs,threads):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--stage',choices=['prepare','run','parse'],required=True);p.add_argument('--output',type=Path,required=True)
     for name in ('index','index-manifest','planned','pairs','qualified','panel'):p.add_argument('--'+name,type=Path)
+    p.add_argument('--derived-condition-manifest',type=Path,help='Reviewed full49 global MSA teacher provenance for qualified training references')
     p.add_argument('--profiles-only',action='store_true',help='Explicit provisional profile/diversity diagnostics; training novelty unavailable')
     p.add_argument('--query-design-ids',type=Path,help='JSON list of requested planned IDs; all index rows remain in reports')
     p.add_argument('--split-manifest',type=Path,default=Path('data/benchmark/full5518_model_v1/split_manifest.json'));p.add_argument('--quality-policy',type=Path,default=Path('configs/joint_codesign/boltz_quality_filter_v1.json'));p.add_argument('--models',type=Path,default=Path('data/reference/rna_models'));p.add_argument('--hmm',type=Path,default=Path('data/reference/general_retron_RT.hmm'));p.add_argument('--cmsearch',default='outputs/tools/infernal-1.1.5/cmsearch');p.add_argument('--mmseqs',default='mmseqs');p.add_argument('--threads',type=int,default=8);a=p.parse_args(argv);directory=a.output.resolve()
     if a.threads<1:p.error('positive threads required')
-    if a.stage=='prepare':result=prepare(a.index,a.index_manifest,a.planned,a.pairs,a.qualified,a.panel,a.models,a.hmm,directory,a.split_manifest,a.quality_policy,a.profiles_only,json.loads(a.query_design_ids.read_text()) if a.query_design_ids else None)
+    if a.stage=='prepare':result=prepare(a.index,a.index_manifest,a.planned,a.pairs,a.qualified,a.panel,a.models,a.hmm,directory,a.split_manifest,a.quality_policy,a.profiles_only,json.loads(a.query_design_ids.read_text()) if a.query_design_ids else None,a.derived_condition_manifest)
     elif a.stage=='run':result=run(directory,a.cmsearch,a.mmseqs,a.threads)
     else:result=summarize(directory)
     print(json.dumps(result))

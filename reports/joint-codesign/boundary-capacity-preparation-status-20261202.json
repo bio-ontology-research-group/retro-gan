@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-12-02T21:41:41.912048+00:00",
+  "scope": "Bounded squeue read only; no submission, retry, hold or scheduling change",
+  "proofs": {
+    "56962762": "PENDING Priority",
+    "56963655": "PENDING Priority"
+  },
+  "matched_RFD4": {
+    "array": 56959706,
+    "new_completed_chunks": 0,
+    "previously_verified_chunk": 0,
+    "remaining_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "remaining_state": "PENDING JobArrayTaskLimit"
+  },
+  "new_artifact_retrieval": false,
+  "capacity_proposal": "configs/joint_codesign/rfd3_motif_zero_capacity_v2.proposal.json",
+  "capacity_authorized": false
+}
