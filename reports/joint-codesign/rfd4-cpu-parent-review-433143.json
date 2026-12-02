@@ -1,0 +1,34 @@
+{
+  "scope": "Independent parent geometry and sequence-change check of exposed development CPU output; not RT identity, binding, or a matched benchmark",
+  "input_structure_sha256": "d14ad71ffff710a3d2907ed3c20083c785d4f9f52205406345f7bb52322e8980",
+  "precision": "CPU FP32",
+  "chains": {
+    "A": {
+      "residues": 80,
+      "sequence_sha256": "fe5764fc85ea3593d551df5b6bc69951c88cfb0473040212fc79cd6e689fa6dd",
+      "missing_required_backbone_atoms": [],
+      "checked_backbone_bonds": 319,
+      "backbone_bond_outliers": 0,
+      "hidden_fixture_sequence_sha256": "2b3f916cbd4a5cd8cc48c59a50da5e192fc1e3da1a043c0db3cb9ba05fae78a5",
+      "changed_positions_vs_hidden_fixture": 72
+    },
+    "B": {
+      "residues": 38,
+      "sequence_sha256": "f580ddd4abb256074b3ef81d3042e84d66a81cce0861f74a57c1d59a8e4e3249",
+      "missing_required_backbone_atoms": [],
+      "checked_backbone_bonds": 227,
+      "backbone_bond_outliers": 1,
+      "hidden_fixture_sequence_sha256": "6779a63745bf6aeef92255322079dbb01e2cbd73f49651dedbb6b1e86b35aa87",
+      "changed_positions_vs_hidden_fixture": 26
+    }
+  },
+  "both_sequences_changed": true,
+  "distinct_interchain_residue_contacts_within_4p5_angstrom": 29,
+  "interchain_heavy_atom_pairs_below_1p5_angstrom": 0,
+  "limitations": [
+    "One RNA backbone bond lies outside the declared broad geometry range",
+    "No independent refolding or binding test",
+    "No RT or retron compatibility claim from this short synthetic output",
+    "Cannot compare performance with the different-length RFD3NA pilot"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "adapted": false,
+  "adapter_selection_allowed": false,
+  "elapsed_seconds": 443.44170845800545,
+  "expected_polymers": {
+    "protein": 80,
+    "rna": 38
+  },
+  "implementation_sha256": "1d427da185b99d9ed59920fc23ca35c0bc6db5cb98eae8124257386721c218ce",
+  "input_sha256": "19b8316168e092539797e1e46d6ad19a99fa0efe99e3de22281a4f273b95bb49",
+  "module_local_lightning_binding_restored": true,
+  "prepared_receipt_sha256": "4e0be34260b6c1976c87867c9bc72b67920765517fcb48eee3bd3dace255cf1e",
+  "production_eligible": false,
+  "release": {
+    "bundle_sha256": {
+      "config.json": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+      "model.safetensors": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0"
+    },
+    "code_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "commit": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+    "model_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "model_repository": "https://huggingface.co/nvidia/RFD4-Proteina",
+    "model_revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+    "repository": "https://github.com/RosettaCommons/RFD4-Proteina"
+  },
+  "runtime_only_cpu_overrides": {
+    "attention_type": "torch",
+    "num_workers": 0,
+    "precision": "32-true",
+    "threads": 8,
+    "trainer_accelerator": "cpu",
+    "tri_mult_backend": "torch"
+  },
+  "samples": 1,
+  "scope": "Unchanged CPU development feasibility only; not retron adaptation, matched benchmark, BF16 validation, or GPU utilization evidence",
+  "seed": 17,
+  "software": {
+    "atomworks": "3.0.4",
+    "hydra-core": "1.3.8",
+    "lightning": "2.6.6",
+    "omegaconf": "2.3.1",
+    "torch": "2.11.0+cu128"
+  },
+  "source_files": {
+    "/mnt/data/u/hohndor/retro-gan/outputs/tools/rfd4-db115afc/src/rfproteina/generate.py": "5fbad5c04ad519be7ad51495f6aca8b9f60b8d1c37a402e0056a725ff549c636",
+    "outputs/tools/rfd4-db115afc/src/rfproteina/flow_matching/product_space_flow_matcher.py": "1cb3aae69401b28b770d48c133ba31dd801d9e58b674bee7120a763c4ffafa60"
+  },
+  "status": "native_completed"
+}

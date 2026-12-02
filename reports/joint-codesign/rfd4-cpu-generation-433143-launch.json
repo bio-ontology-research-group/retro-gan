@@ -1,0 +1,34 @@
+{
+  "scope": "CPU FP32 development execution only; not matched GPU/BF16 benchmark, training, or scientific model selection",
+  "job": 433143,
+  "host": "orix",
+  "state": "COMPLETED",
+  "resources": {
+    "cpus": 8,
+    "memory_gib": 16,
+    "time_minutes": 20,
+    "gpus": 0
+  },
+  "launcher": "scripts/hpc/orix_rfd4_cpu_generation.sbatch",
+  "launcher_sha256": "3c8e715fc12847e60518eb7ac036b9a9d9788c77b891a9a22d189634d4d88898",
+  "snapshot": "outputs/source-audit/rfd4-cpu-generation-1d427da1",
+  "snapshot_files": {
+    "smoke_joint_rfd4_cpu_generation.py": "1d427da185b99d9ed59920fc23ca35c0bc6db5cb98eae8124257386721c218ce",
+    "retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+    "retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+    "retro_gan/models/joint_rfd4.py": "35dccaa30f5f0bbdb5eda86650d8e8b821ad0102faa28f731dd7556bba82899d",
+    "retro_gan/models/joint_rfd4_invariance.py": "54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65",
+    "retro_gan/models/__init__.py": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+    "retro_gan/models/joint_rfd4_run.py": "40e097c8df143aa5a5e5b62518dcd95baaef06563a1e162ecdb0d543cca67e51"
+  },
+  "output": "outputs/software-validation/rfd4-cpu-generation-433143",
+  "prepared": "outputs/joint-rfd4-preflight-432730",
+  "production_eligible": false,
+  "queued_gpu_pilots_unchanged": true,
+  "exit_code": "0:0",
+  "elapsed_seconds": 490,
+  "artifacts_retrieved": true,
+  "slurm_max_rss_kib": 5758952,
+  "total_cpu_seconds": 3504.056,
+  "all_retrieved_artifact_hashes_verified": true
+}
