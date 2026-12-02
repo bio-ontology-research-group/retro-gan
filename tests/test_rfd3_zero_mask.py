@@ -49,12 +49,14 @@ class ZeroMaskTests(unittest.TestCase):
     def test_exact_native_fp32_and_bf16_output_dtype(self):
         for batch in (False,True):
             for autocast in (False,True):
-                with self.subTest(batch=batch,autocast=autocast),torch.no_grad(),torch.autocast('cpu',dtype=torch.bfloat16,enabled=autocast):
-                    pos=self.pos.unsqueeze(0).expand(2,-1,-1) if batch else self.pos
-                    mask=self.mask.unsqueeze(0).expand(2,-1,-1,-1) if batch else self.mask
-                    output,_=self.compare(pos,mask)
-                    self.assertEqual(output.dtype,torch.bfloat16 if autocast else torch.float32)
-                    self.assertTrue(output.is_contiguous())
+                for dtype in (torch.float32,torch.bfloat16):
+                    with self.subTest(batch=batch,autocast=autocast,input_dtype=dtype),torch.no_grad(),torch.autocast('cpu',dtype=torch.bfloat16,enabled=autocast):
+                        pos=self.pos.to(dtype)
+                        if batch:pos=pos.unsqueeze(0).expand(2,-1,-1)
+                        mask=self.mask.unsqueeze(0).expand(2,-1,-1,-1) if batch else self.mask
+                        output,_=self.compare(pos,mask)
+                        self.assertEqual(output.dtype,torch.bfloat16 if autocast else torch.float32)
+                        self.assertTrue(output.is_contiguous())
 
     def test_mixed_mask_and_unsupported_promotion_fall_back(self):
         with torch.no_grad(),torch.autocast('cpu',dtype=torch.bfloat16):
@@ -66,9 +68,10 @@ class ZeroMaskTests(unittest.TestCase):
 
     def test_nonfinite_nonzero_and_unbounded_inputs_preserve_native_path(self):
         with torch.no_grad():
-            for value in (1.,float('nan'),float('inf')):
-                with self.subTest(position=value):
-                    pos=self.pos.clone();pos[0,0]=value;self.compare(pos=pos,fast=False)
+            for dtype in (torch.float32,torch.bfloat16):
+                for value in (1.,float('nan'),float('inf')):
+                    with self.subTest(position=value,input_dtype=dtype):
+                        pos=self.pos.to(dtype).clone();pos[0,0]=value;self.compare(pos=pos,fast=False)
             for value in (float('nan'),float('inf'),1e30):
                 with self.subTest(weight=value):
                     self.model.output_proj.weight.fill_(value);self.compare(fast=False)

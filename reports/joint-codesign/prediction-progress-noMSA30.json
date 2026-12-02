@@ -1,0 +1,173 @@
+{
+  "recorded_utc": "2026-12-02T21:09:21.516105+00:00",
+  "noMSA": {
+    "completed_verified_local": 30,
+    "reported_running_at_remote_snapshot": 1,
+    "not_started": 18,
+    "planned": 49,
+    "cases": [
+      {
+        "case_id": "train_06ccc323d89d8db1",
+        "execution_sha256": "53bba58391d6bda103ef86863b9e30575f67859175e98d4973a1768513cd7cf5",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_0f5f23b7eb206eca",
+        "execution_sha256": "e331b9399f48fd32144e3f4ff5259bc665bc2aa558128e550b9ea52e532d6162",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_1894088f541eeeab",
+        "execution_sha256": "1db096e3ac3532f08c6095a81670bc10ac96649ccec3486cee81b3118119a17b",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_1f080e85ee850b5a",
+        "execution_sha256": "8b40f9b6917153db4cd145800dd053529e031380f0755d95ee4cd6c118a129f5",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_324d1ecd2df66f7a",
+        "execution_sha256": "d559df75d3f0df2ea8e9deaa5d48e87d2fdcc07e1a3405ce7b3bf3e66136c480",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_3648e521799b6181",
+        "execution_sha256": "1ef0c4e2eead81b9a0101d13b8de23fa51b77cc0ec091c720622a09ece926e76",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_4a4353763a6e7f4d",
+        "execution_sha256": "7801653150e4276711707d74164d7eddcb3128176460081fa93e834420c13fcc",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_5013749b33b9ca71",
+        "execution_sha256": "86869a305213e6fc21a7ed89ee0c7c989c8a38af7207f4f03e4863bd9c547691",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_57844d7b4544021f",
+        "execution_sha256": "ad17972caacc8b6da18a0f9f9351ca207e7624a2e7c08a8ca7c6438669f8c5b3",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_5d7ae68650149840",
+        "execution_sha256": "3323b8bcb66e34174d9b2512bb8db4c557524e2cf81088617c967ac2081a9c2a",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_5f8b5c6a60e33c2e",
+        "execution_sha256": "9055ee419b607ec4036701897da9930b597622fc84f8eae17990b4168d4ebc53",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_697392cb63bbdcba",
+        "execution_sha256": "c4e3979f5efc92273a1ba92a3a42146bff54a8c1edbb549239ab63a558dd570d",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_81a71528138c394f",
+        "execution_sha256": "62087dbc13da8893843474628992c08777c9ba6362570b56b23c941fd9b9ae1d",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_82009dcc1b5a7867",
+        "execution_sha256": "73b946e02df1d0fed970470a14cedc5b5e982aee45c35df045e708cae89784cf",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_82d15b39ef91fe0c",
+        "execution_sha256": "d60203bc1ca507e17c48f5ed43162456860b667688cf2d01528147accd37944f",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_859d88b010f059d2",
+        "execution_sha256": "03f039351df31a2ecbd4849f6108cc30e94360fd8b2175a57ec85f7b04e1781a",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_891527518d913ed7",
+        "execution_sha256": "d5cae35836b0af072fb97397b645ccef213c2c5311816efb6536c5a43b336eda",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_8d3a2d23dbed6f0d",
+        "execution_sha256": "bf1829b5d19cc00c1b82a7d4e41ecf42fb8802ec570bcf72e6d1476ae388ca31",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_8eecee1bff4971a3",
+        "execution_sha256": "8fdf09f6761b15f0b7273f175e662d244f4923b3abaca97241a508299f18e6cf",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_96dcac7cc8df887d",
+        "execution_sha256": "2ab3fb7303b4e3fa00f13af5d480555bb9ee1145b7e4091c9fba3abab794b632",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_9777ef885eb2c375",
+        "execution_sha256": "2f55435730fbb871ab34074cde0b0596aafb89a1add40c0439c0191d7784cc6a",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_9a859facd81df6ad",
+        "execution_sha256": "4a5758d86e16a2fd1d37f2d30494fc1c476f2158092c28e5c8b0e44713151de3",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_a9d3ec82f5a81610",
+        "execution_sha256": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_aba026478acf040a",
+        "execution_sha256": "08fcaa4886cf0b13fe659ea06ffee2a3f2b8af29151419dbebd005344d830c52",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_c0782cf0e252dc2f",
+        "execution_sha256": "f9a5b1fae4de6c51e2f40d80b7ac7cf17a3563a2ac2faf955a28a79d34be1d77",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_c1bfdbd83c965b78",
+        "execution_sha256": "24c25bbc40880d5bead655750f8b6c57b94fcad7b94c05a1f2a81c08475f9c1b",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_cafc4234fef324e6",
+        "execution_sha256": "f24d9295f3cefa23fc4d7742c6bdc39ccc8c8747df49ac054d73a0be16de001d",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_db287dd7bbd267b1",
+        "execution_sha256": "51eebcf15363c3b2b9d6caab27594ff83708d0391bf2c6ac35bfa355017f4b90",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_dfe5b896297b206b",
+        "execution_sha256": "ee141684e6690093b6587ab27660082f2c8b50a3608c2eb3cc04754c15e7ca97",
+        "artifacts_verified": 3
+      },
+      {
+        "case_id": "train_e1f090ecbee44ac5",
+        "execution_sha256": "a42bb3898bf6fb0ba1f64a3c5f3cfc53e0bace8a373f77c873b9b51a10777dd5",
+        "artifacts_verified": 3
+      }
+    ]
+  },
+  "MSA": {
+    "completed_original_calibration": 1,
+    "remaining48": "PENDING Priority"
+  },
+  "RF3_original_RFD4": {
+    "GPU56959892": "PENDING Priority",
+    "CPU56959893": "PENDING Dependency"
+  },
+  "noMSA_CPU56952885": "PENDING Dependency",
+  "MSA_CPU56958712": "PENDING Dependency",
+  "no_jobs_changed_or_retried": true,
+  "quality_assessments_not_run_early": true
+}

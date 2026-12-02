@@ -22,7 +22,7 @@ def _eligibility(module,pos,mask):
     if not isinstance(pos,torch.Tensor) or not isinstance(mask,torch.Tensor):return 'non_tensor'
     if pos.requires_grad or mask.requires_grad:return 'input_requires_grad'
     if pos.device.type not in {'cpu','cuda'} or pos.device!=mask.device:return 'unsupported_device'
-    if pos.dtype!=torch.float32 or mask.dtype!=torch.bool:return 'unsupported_input_dtype'
+    if pos.dtype not in {torch.float32,torch.bfloat16} or mask.dtype!=torch.bool:return 'unsupported_input_dtype'
     if pos.ndim not in {2,3} or pos.shape[-1]!=3 or pos.shape[-2]<1:return 'unsupported_position_shape'
     expected=tuple(pos.shape[:-2])+(pos.shape[-2],pos.shape[-2],1)
     if tuple(mask.shape)!=expected:return 'unsupported_mask_shape'

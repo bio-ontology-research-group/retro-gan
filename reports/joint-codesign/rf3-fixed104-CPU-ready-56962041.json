@@ -1,0 +1,166 @@
+{
+  "status": "all10_native_preparations_individually_verified",
+  "slurm_job_id": "56962041",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 144,
+  "max_RSS_KiB": 4954552,
+  "manifest_sha256": "19dd0a5bc503b0b2594c89b74a2d65b2b1526f2d35853af83ad035491cf5f025",
+  "native_preparation_receipt": {
+    "path": "outputs/joint-rf3-fixed104-partial-v2/native_preparation.json",
+    "sha256": "bbde0a24a26ba0ac2bcd07c00b5f899586651f67b7ab5793da543432ee254339"
+  },
+  "frozen_ledger_sha256": "fb7cf3c32a63f09a0dd9ffc304e0c0a4f87bd6de46257efe8eac4a32893b0992",
+  "source_files_independently_verified": 155,
+  "new_predictions_started": 0,
+  "verified": [
+    {
+      "design_id": "length_01fe6ce53f62cc0d:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f7f627c7078351bd72a7/prepared.json",
+        "sha256": "f3de14c0704e07e37b860627b5b246c7339247a12a6d92124727b061574b46d3"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f7f627c7078351bd72a7/input.json",
+        "sha256": "1b49e7b5aada80762622a807cd04805a7eb6321fb3abe4e90b5269e8c5087026"
+      },
+      "protein_residues": 328,
+      "RNA_residues": 183,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_3f4dd536dca04f9c9909/prepared.json",
+        "sha256": "7d215f4d1c6808a0278e6d29577f1c334329e564555fce89b118bdb9748216b3"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_3f4dd536dca04f9c9909/input.json",
+        "sha256": "c45577f67439a5189aa02eef4082b45108e2d9b7215ba24796eb068bd73c67e5"
+      },
+      "protein_residues": 442,
+      "RNA_residues": 129,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_be02f6d312287177e914/prepared.json",
+        "sha256": "13578c55af81b803822969a0874247528bec30ceb3432e6de0b4dc5c72a35a2b"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_be02f6d312287177e914/input.json",
+        "sha256": "ad0a924b5412aa4c96366a2b68189b03362eb452921fc1e95c345551119b9566"
+      },
+      "protein_residues": 323,
+      "RNA_residues": 162,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_70f90a018237c35e:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_217cfd7a00468a891784/prepared.json",
+        "sha256": "00fa170a7504d1309b0ce69829df3c8c99eb97d86fbeffe8e77db247636a68cb"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_217cfd7a00468a891784/input.json",
+        "sha256": "15b9b400d3624103f6188e7ff6830b43cc34b23afcc1019be71773601bc75386"
+      },
+      "protein_residues": 467,
+      "RNA_residues": 225,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:rfd3na_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_36c0d60da698222eae24/prepared.json",
+        "sha256": "f7610540246bb6abf35cce2e3e574588a9f6476e03df2a40a163315240958964"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_36c0d60da698222eae24/input.json",
+        "sha256": "f5477bad96adeb093c7819e703151f224f47dc2fabd78d0bd476f77af02a92b0"
+      },
+      "protein_residues": 585,
+      "RNA_residues": 129,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_669598cd1c6cbb21ce4d/prepared.json",
+        "sha256": "6ac7d27aecfbef9789da5d378275901433443e6db8243975215dfc56e5f6f210"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_669598cd1c6cbb21ce4d/input.json",
+        "sha256": "9a316d8f4d78357137307834b4610a7384592a03d5a87127e5cc9c07166e36e3"
+      },
+      "protein_residues": 585,
+      "RNA_residues": 129,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_327bcc531a03484a67d9/prepared.json",
+        "sha256": "5a4fee46cb35bb1c1b68695f7250003b68a64cd079c68a90ec5e8cc13410c18d"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_327bcc531a03484a67d9/input.json",
+        "sha256": "6aea4aa4d30cc08b350d57c4985d9c96b4e39957ebd010dbecbeaebdc87dc86a"
+      },
+      "protein_residues": 585,
+      "RNA_residues": 129,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_5f02ea0915d1e99dea44/prepared.json",
+        "sha256": "74841a71717ace42bd7346bc53aba55b33af2d9fedfa144f12070298c254c6e5"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_5f02ea0915d1e99dea44/input.json",
+        "sha256": "660eca5bcc0cf82c8a8e07c9155341fc322768ae492221422b71d4c5aaeb7f99"
+      },
+      "protein_residues": 341,
+      "RNA_residues": 167,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_b74c75b46db0913b:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_6529bd32a6d1402920fe/prepared.json",
+        "sha256": "39268a9801c87456f47783cf9d07651344cc11ef397da0accaf95f865074ca57"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_6529bd32a6d1402920fe/input.json",
+        "sha256": "886f498b8cea02e2fe2f526d35eceeda92197e0382cc40f59e51b8008c5612ad"
+      },
+      "protein_residues": 428,
+      "RNA_residues": 148,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_6c8372ee7e98b3a6:native_genomic_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f17884cd18c7c0230b3b/prepared.json",
+        "sha256": "ffbc69a221b25fb00021aa18e48433d613a2b0b99046abb0db5e296d83f78227"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f17884cd18c7c0230b3b/input.json",
+        "sha256": "5c4e7a59c5e95eb2748279833bb9bc95232ce3e783ece1913bb7903ab1bb91c1"
+      },
+      "protein_residues": 496,
+      "RNA_residues": 197,
+      "native_gate": "passed"
+    }
+  ],
+  "existing_RFD4_prediction_reused": "56959892",
+  "fixed_denominator": 104,
+  "missing_sequence_cases": 93,
+  "limitations": [
+    "CPU parsing passed, but no structural prediction or scientific quality result exists for these10cases.",
+    "Prepared checkpoint timestamp belongs to IBEX; do not relocate execution to another host without a separate reviewed native preparation."
+  ],
+  "recorded_utc": "2026-12-02T21:09:21.398440+00:00"
+}

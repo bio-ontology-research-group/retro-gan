@@ -1,0 +1,292 @@
+{
+  "job_id": 56961354,
+  "scope": "Failed shortcut activation experiment; both samples used original native computation. This report does not establish optimized equivalence or capacity.",
+  "recorded_comparison_status": "failed",
+  "worker_status": [
+    "passed",
+    "failed"
+  ],
+  "failure": "ValueError: Expected exactly one guarded motif shortcut",
+  "shortcut": {
+    "blocks_sha256": "0d46006a53adf7b5e6d01fca4b704365f0448dcd092ab095a9ebf9aeee3b7244",
+    "dense_downstream_operations_changed": false,
+    "encoders_sha256": "32b33529a7391d2831f08d645d858f952ab6f82c7e52b23f7a407ae8ddb50469",
+    "fallback_calls": 1,
+    "fallback_reasons": {
+      "unsupported_input_dtype": 1
+    },
+    "fast_calls": 0,
+    "low_memory_mode_enabled": false,
+    "optimization": "exact_zero_coordinate_all_false_boolean_mask",
+    "output_dtypes": [],
+    "output_shapes": [],
+    "source": {
+      "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+      "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+      "repository": "https://github.com/RosettaCommons/foundry"
+    }
+  },
+  "torch_version": "2.11.0+cu128",
+  "initializer_tensors": {
+    "C_L": {
+      "shape": [
+        2040,
+        128
+      ],
+      "equal": true,
+      "max_absolute_error": 0.0,
+      "different_values": 0
+    },
+    "P_LL": {
+      "shape": [
+        2040,
+        2040,
+        16
+      ],
+      "equal": true,
+      "max_absolute_error": 0.0,
+      "different_values": 0
+    },
+    "Q_L_init": {
+      "shape": [
+        2040,
+        128
+      ],
+      "equal": true,
+      "max_absolute_error": 0.0,
+      "different_values": 0
+    },
+    "S_I": {
+      "shape": [
+        120,
+        384
+      ],
+      "equal": true,
+      "max_absolute_error": 0.0,
+      "different_values": 0
+    },
+    "Z_II": {
+      "shape": [
+        120,
+        120,
+        128
+      ],
+      "equal": true,
+      "max_absolute_error": 0.0,
+      "different_values": 0
+    }
+  },
+  "receipt_equalities": {
+    "initializer_calls": {
+      "present_in_both": true,
+      "equal": true
+    },
+    "initializer_feature_sha256": {
+      "present_in_both": true,
+      "equal": true
+    },
+    "initializer_rng_before": {
+      "present_in_both": true,
+      "equal": true
+    },
+    "initializer_rng_after": {
+      "present_in_both": true,
+      "equal": true
+    },
+    "sampler_rng_before": {
+      "present_in_both": true,
+      "equal": true
+    },
+    "sampler_rng_after": {
+      "present_in_both": true,
+      "equal": true
+    },
+    "model_state_sha256_before": {
+      "present_in_both": true,
+      "equal": true
+    },
+    "model_state_sha256_after": {
+      "present_in_both": false,
+      "equal": null
+    },
+    "dense_downstream_calls": {
+      "present_in_both": false,
+      "equal": null
+    }
+  },
+  "raw_artifact_sha256": {
+    "outputs/software-validation/rfd3-zero-mask-gpu-56961354/validation/comparison.json": "bf594c249d767ea6c4607178ba47e334ed20e387d5acc83d01777189889006a5",
+    "outputs/software-validation/rfd3-zero-mask-gpu-56961354/validation/baseline/receipt.json": "277b86e4f062c347382a991f0c53c54dca99586b35cfae0470cd445a1ae7a3b2",
+    "outputs/software-validation/rfd3-zero-mask-gpu-56961354/validation/motif-shortcut/receipt.json": "94b91dbde57ab6e91773cd8bb1cd56dc2947dc18238bb6c1cf2cb3c8f0ba760d",
+    "outputs/software-validation/rfd3-zero-mask-gpu-56961354/retrieval-56961354.json": "e219378e266b9e63a1a3384d291b7ae1ed88c0748cd6d367c5db5bde8c966159"
+  },
+  "raw_atoms": {
+    "fields": {
+      "coordinates": {
+        "shape": [
+          [
+            1417,
+            3
+          ],
+          [
+            1421,
+            3
+          ]
+        ],
+        "dtype": [
+          "float32",
+          "float32"
+        ],
+        "equal": false,
+        "different_values": null
+      },
+      "chain": {
+        "shape": [
+          [
+            1417
+          ],
+          [
+            1421
+          ]
+        ],
+        "dtype": [
+          "<U4",
+          "<U4"
+        ],
+        "equal": false,
+        "different_values": null
+      },
+      "residue_id": {
+        "shape": [
+          [
+            1417
+          ],
+          [
+            1421
+          ]
+        ],
+        "dtype": [
+          "int64",
+          "int64"
+        ],
+        "equal": false,
+        "different_values": null
+      },
+      "residue": {
+        "shape": [
+          [
+            1417
+          ],
+          [
+            1421
+          ]
+        ],
+        "dtype": [
+          "<U5",
+          "<U5"
+        ],
+        "equal": false,
+        "different_values": null
+      },
+      "atom": {
+        "shape": [
+          [
+            1417
+          ],
+          [
+            1421
+          ]
+        ],
+        "dtype": [
+          "<U6",
+          "<U6"
+        ],
+        "equal": false,
+        "different_values": null
+      },
+      "element": {
+        "shape": [
+          [
+            1417
+          ],
+          [
+            1421
+          ]
+        ],
+        "dtype": [
+          "<U3",
+          "<U3"
+        ],
+        "equal": false,
+        "different_values": null
+      }
+    },
+    "atom_counts": [
+      1417,
+      1421
+    ],
+    "shared_identity_atom_count": 1364,
+    "baseline_only_atoms": 53,
+    "fallback_only_atoms": 57,
+    "shared_identity_coordinate_max_absolute_error_A": 2.6938204765319824,
+    "shared_identity_coordinate_RMS_error_A": 0.23322677306972417,
+    "shared_identity_coordinates_exactly_equal": false,
+    "comparison_scope": "No fitting; corresponding chain/residue number/residue identity/atom name only. Different-residue atoms excluded and counted.",
+    "residue_identity_differences": [
+      {
+        "chain": "B",
+        "residue_id": 2,
+        "baseline": "ASN",
+        "fallback": "PHE"
+      },
+      {
+        "chain": "B",
+        "residue_id": 16,
+        "baseline": "ASP",
+        "fallback": "ALA"
+      },
+      {
+        "chain": "B",
+        "residue_id": 19,
+        "baseline": "THR",
+        "fallback": "ALA"
+      },
+      {
+        "chain": "B",
+        "residue_id": 20,
+        "baseline": "SER",
+        "fallback": "ALA"
+      },
+      {
+        "chain": "B",
+        "residue_id": 21,
+        "baseline": "GLY",
+        "fallback": "HIS"
+      },
+      {
+        "chain": "B",
+        "residue_id": 45,
+        "baseline": "THR",
+        "fallback": "ASN"
+      },
+      {
+        "chain": "B",
+        "residue_id": 53,
+        "baseline": "ASN",
+        "fallback": "ALA"
+      },
+      {
+        "chain": "B",
+        "residue_id": 65,
+        "baseline": "ALA",
+        "fallback": "ASP"
+      }
+    ],
+    "residue_counts": [
+      120,
+      120
+    ],
+    "all_coordinates_finite": true
+  },
+  "capacity_gate": "blocked; no optimized GPU path was exercised"
+}

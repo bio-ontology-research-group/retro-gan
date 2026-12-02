@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "all_retrieved_file_hashes_verified": 60,
+  "completed_draws": 4,
+  "direct_geometry_recomputed_from_original_CIFs": [
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+      "seed": 17,
+      "structure_sha256": "5a69d48c4c15ea950871ffa20796fcfd513941fafc340a67a087ebe675f372cc",
+      "protein_bond_outliers": 3,
+      "RNA_bond_outliers": 35,
+      "discarded_atoms": 0
+    },
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:23",
+      "seed": 23,
+      "structure_sha256": "f3909257ef19d0b66e188d2ea0be870fc2ebcc69426b36924c3007a254345e86",
+      "protein_bond_outliers": 0,
+      "RNA_bond_outliers": 61,
+      "discarded_atoms": 0
+    },
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:41",
+      "seed": 41,
+      "structure_sha256": "536145906a5103cd21368ac97612df3c25713de63b73c202f9f5cc1d6b2753b2",
+      "protein_bond_outliers": 2,
+      "RNA_bond_outliers": 46,
+      "discarded_atoms": 0
+    },
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:59",
+      "seed": 59,
+      "structure_sha256": "c63a808eb50bd71a5bdd8c55424b8a118df06a34e17819b479e48e1f240afee6",
+      "protein_bond_outliers": 0,
+      "RNA_bond_outliers": 28,
+      "discarded_atoms": 0
+    }
+  ],
+  "scope": "Artifact identity and structure diagnostics; native parse validity does not imply RT identity or function."
+}

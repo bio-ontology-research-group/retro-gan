@@ -1,0 +1,45 @@
+{
+  "scope": "Instrumented GPU software-equivalence experiment; not scientific benchmark generation or clean production performance measurement",
+  "variants": [
+    "baseline",
+    "motif-shortcut"
+  ],
+  "fresh_process_per_variant": true,
+  "samples_per_variant": 1,
+  "protein_residues": 80,
+  "RNA_residues": 40,
+  "seed": 17,
+  "PYTHONHASHSEED": "17",
+  "steps": 200,
+  "native_precision": "bf16-mixed",
+  "low_memory_mode": false,
+  "instrumentation": [
+    "all initializer tensors hashed and retained as lossless FP32 values on CPU",
+    "full EMA checkpoint tensor hashes before and after",
+    "raw full native atom coordinates and identities retained",
+    "Python NumPy CPU Torch and CUDA RNG snapshots",
+    "dense downstream learned operation call counters"
+  ],
+  "acceptance": "Exact initializer and final identity/coordinate equality and identical RNG states; no tolerance acceptance or retries",
+  "performance_scope": "Memory/timing include verification, tensor transfer/hashing/saving and hooks; full-size capacity remains unmeasured",
+  "GPU_jobs_authorized": 0,
+  "production_draws": 0,
+  "experiment_version": 2,
+  "status": "prepared_for_review_not_authorized_for_submission",
+  "change": "Accept exactly-zero BF16 coordinate inputs in the guarded motif helper; all other eligibility checks and native sampling unchanged",
+  "previous_attempt": {
+    "job_id": 56961354,
+    "status": "failed_shortcut_activation_guard",
+    "comparison_sha256": "bf594c249d767ea6c4607178ba47e334ed20e387d5acc83d01777189889006a5",
+    "reason": "Native Fabric supplied BF16 positions; FP32-only guard fell back to native computation. Both samples completed, but optimized path was never exercised.",
+    "snapshot_manifest_sha256": "c262b619286bb70388c4aac8678f0d45fd222199d341640f93c5da9dbf3ebd0c"
+  },
+  "source_hashes": {
+    "src/retro_gan/models/rfd3_zero_mask.py": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824",
+    "tests/test_rfd3_zero_mask.py": "1c69daa85e39cccfa8314749f9215dbb3034106d5198f948c7cee7170172b531",
+    "scripts/smoke_rfd3_zero_mask_gpu.py": "03f2d8ce26b2e7bf173b6e70d15a7e48828051230f4f3dfffe131c932f8f18fe",
+    "scripts/hpc/ibex_rfd3_zero_mask_gpu_v2.sbatch": "38d18eb5eab154df2bcabc6d47811bfcb18771c020cc5a75f40e372141e063a3"
+  },
+  "capacity_gate": "Blocked until separately reviewed successful v2 GPU equivalence; old capacity pins remain unchanged",
+  "production_implementation_changed": false
+}

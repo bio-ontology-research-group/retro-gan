@@ -1,0 +1,49 @@
+{
+  "status": "prepared_for_review_no_jobs_submitted",
+  "plan": {
+    "path": "configs/hpc/rf3_fixed10_array_v1.json",
+    "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+  },
+  "dispatcher": {
+    "path": "scripts/hpc/run_rf3_fixed_panel_case.py",
+    "sha256": "da88518ed511e20cfc93155e96a20fa351539ed52db4c34ee2a860c62b947ab6"
+  },
+  "GPU_launcher": {
+    "path": "scripts/hpc/ibex_rf3_fixed10_predict.sbatch",
+    "sha256": "9b77425353de87dd41f4e503863dacebb3f8a9969a71db08726d17e3b3eda2cf"
+  },
+  "CPU_launcher": {
+    "path": "scripts/hpc/ibex_rf3_fixed10_assess.sbatch",
+    "sha256": "0d79814b918d3adc6b3ad31e4adcd6c0bbc08623dd9036553f721502e232214e"
+  },
+  "snapshot": {
+    "path": "outputs/source/rf3-fixed10-array-v1/SHA256SUMS",
+    "sha256": "d22b3747bd3d284d0773ddfe6e3ea4a9e65236bec27d0080f19c71df5ae463ab"
+  },
+  "actual_all10_native_case_identity_checks": "passed",
+  "tests": "11 focused tests passed across ledger and dispatcher; both launchers bash syntax passed",
+  "planned_new_predictions": 10,
+  "already_queued_original_RFD4_not_redrawn": true,
+  "fixed_refold_denominator": 104,
+  "GPU_resources": {
+    "array": "0-9%1",
+    "GPU": "one A10080GB per case, actual minimum75billionbytes",
+    "node": "gpu108-09-l",
+    "CPUs": 8,
+    "RAM_GiB": 64,
+    "wall_minutes": 30
+  },
+  "CPU_resources": {
+    "dependency": "afterany:<entire_GPU_array>",
+    "CPUs": 8,
+    "RAM_GiB": 16,
+    "wall_minutes": 30
+  },
+  "prediction_root": "outputs/joint-rf3-fixed104-predictions-v1",
+  "assessment_root": "outputs/joint-rf3-fixed10-assessment-v1",
+  "limitations": [
+    "714residue largest case has not yet been measured on GPU; previous658residue control reserved25.59GB, so80GB is conservative headroom rather than proof.",
+    "Sequence-only inputs; generated references used only in CPU assessment; native genomic controls lack experimental target.",
+    "Failed/missing predictions remain in the all10 report and cannot be retried by the dispatcher."
+  ]
+}
