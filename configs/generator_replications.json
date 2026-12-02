@@ -1,0 +1,47 @@
+{
+  "plan": "Four fixed-LR seed23/41 protein/family replications only",
+  "expected_prepared_tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+  "epochs": 30,
+  "patience": 3,
+  "batch_size": 64,
+  "accumulation_steps": 1,
+  "test_scoring": false,
+  "runs": [
+    {
+      "name": "protein-seed23",
+      "condition": "protein",
+      "seed": 23,
+      "learning_rates": [
+        0.0001
+      ],
+      "selection_receipt_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+    },
+    {
+      "name": "protein-seed41",
+      "condition": "protein",
+      "seed": 41,
+      "learning_rates": [
+        0.0001
+      ],
+      "selection_receipt_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+    },
+    {
+      "name": "family-seed23",
+      "condition": "family",
+      "seed": 23,
+      "learning_rates": [
+        0.0001
+      ],
+      "selection_receipt_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+    },
+    {
+      "name": "family-seed41",
+      "condition": "family",
+      "seed": 41,
+      "learning_rates": [
+        0.0001
+      ],
+      "selection_receipt_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+    }
+  ]
+}

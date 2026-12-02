@@ -1,0 +1,283 @@
+{
+  "job_id": "432097",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 161,
+  "peak_cpu_rss_kib": 602400,
+  "grid": {
+    "plan": {
+      "accumulation_steps": 1,
+      "batch_size": 64,
+      "epochs": 30,
+      "expected_prepared_tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+      "patience": 3,
+      "plan": "Remaining prespecified seed-17 conditional RNA-region adaptation candidates",
+      "reuse_completed_protein_1e4": "ORIX job 432059, no rerun",
+      "runs": [
+        {
+          "condition": "protein",
+          "learning_rates": [
+            3e-05
+          ],
+          "name": "protein_3e5"
+        },
+        {
+          "condition": "null",
+          "learning_rates": [
+            3e-05,
+            0.0001
+          ],
+          "name": "null"
+        },
+        {
+          "condition": "family",
+          "learning_rates": [
+            3e-05,
+            0.0001
+          ],
+          "name": "family"
+        }
+      ],
+      "seed": 17,
+      "test_scoring": false
+    },
+    "plan_sha256": "df5799536ad9ed26c345a18fd4439c60849adc1c3ecaf19a867158e3f307e58d",
+    "prepared_manifest": {
+      "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+      "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+      "counts": {
+        "test": 212,
+        "train": 990,
+        "validation": 213
+      },
+      "exact_only_development": false,
+      "exact_pair_duplicates_collapsed": 11,
+      "external_pretraining_overlap_audited": false,
+      "family_condition_coverage": {
+        "test": 212,
+        "train": 990,
+        "validation": 213
+      },
+      "input_records": 1426,
+      "license": "CC-BY-NC-SA-2.0",
+      "max_protein_tokens": 347,
+      "max_rna_tokens": 191,
+      "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+      "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+      "protein_scope": {
+        "predicted_complete_cds": 1415
+      },
+      "rna_scope": {
+        "cm_matched_region": 1415
+      },
+      "seed": 17,
+      "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+      "task": "conditional_cm_matched_or_published_RNA_region_generation",
+      "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+      "within_family_shuffle_coverage": {
+        "test": 208,
+        "train": 989,
+        "validation": 209
+      }
+    },
+    "runs": [
+      {
+        "name": "protein_3e5",
+        "report_path": "outputs/generator-grid-432097/runs/protein_3e5/training.json",
+        "report_sha256": "fa8e23ddfc0d1dcfec26ace4c5d50d5442f873337791d2443469470ffb10dd2c",
+        "selected": {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/protein_3e5/lr_3e-05/best",
+          "epochs": 30,
+          "learning_rate": 3e-05,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.4058344568535128
+        }
+      },
+      {
+        "name": "null",
+        "report_path": "outputs/generator-grid-432097/runs/null/training.json",
+        "report_sha256": "75b0d8a1a31755107f87300ebf22b59e96b644d735449c57d468058fee403db2",
+        "selected": {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/null/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.4164027932304823
+        }
+      },
+      {
+        "name": "family",
+        "report_path": "outputs/generator-grid-432097/runs/family/training.json",
+        "report_sha256": "1b496d743566676c6bb95577ec1005c65a33710426ba1d10e4b41eb9839f19f3",
+        "selected": {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/family/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.3789156204568218
+        }
+      }
+    ],
+    "software": {
+      "accelerate": "1.12.0",
+      "peft": "0.14.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.10.0",
+      "transformers": "4.49.0"
+    },
+    "source_sha256": {
+      "scripts/run_generator_grid.py": "66912a2d6eb3c9197e620a2e8202a80f32d9bc081238fb38e589a28876caf700",
+      "src/retro_gan/models/generator.py": "3fd740262102f396f9461b1d391965509802b56c107cc75909430f6784e378d8",
+      "src/retro_gan/models/generator_data.py": "075bcd2a12fdc9990f4f0d4c5ac62d5985749eae2c798e7a0343488ef6087af4"
+    },
+    "test_scored": false
+  },
+  "utilization_by_condition": {
+    "protein": {
+      "active_interval_samples": [
+        0.0,
+        92.0,
+        89.0,
+        86.0,
+        88.0,
+        89.0,
+        90.0,
+        89.0,
+        90.0,
+        89.0,
+        89.0,
+        93.0,
+        89.0,
+        90.0,
+        93.0,
+        93.0
+      ],
+      "n_active_samples": 16,
+      "mean_active_pct": 84.3125,
+      "min_active_pct": 0.0,
+      "fraction_active_samples_ge75": 0.9375,
+      "whole_condition_mean_pct": 64.23809523809524,
+      "training_seconds": 27.311337435618043,
+      "validation_seconds": 2.7939320765435696,
+      "trials": [
+        {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/protein_3e5/lr_3e-05/best",
+          "epochs": 30,
+          "learning_rate": 3e-05,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.4058344568535128
+        }
+      ]
+    },
+    "null": {
+      "active_interval_samples": [
+        58.0,
+        50.0,
+        46.0,
+        46.0,
+        47.0,
+        53.0,
+        53.0,
+        47.0,
+        34.0,
+        45.0,
+        46.0,
+        50.0,
+        52.0,
+        49.0,
+        43.0
+      ],
+      "n_active_samples": 15,
+      "mean_active_pct": 47.93333333333333,
+      "min_active_pct": 34.0,
+      "fraction_active_samples_ge75": 0.0,
+      "whole_condition_mean_pct": 48.25,
+      "training_seconds": 34.89380799420178,
+      "validation_seconds": 3.4642089381814003,
+      "trials": [
+        {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/null/lr_3e-05/best",
+          "epochs": 30,
+          "learning_rate": 3e-05,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.4471291647530584
+        },
+        {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/null/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.4164027932304823
+        }
+      ]
+    },
+    "family": {
+      "active_interval_samples": [
+        88.0,
+        93.0,
+        76.0,
+        91.0,
+        92.0,
+        94.0,
+        87.0,
+        88.0,
+        88.0,
+        91.0,
+        76.0,
+        85.0,
+        89.0,
+        89.0,
+        88.0,
+        92.0,
+        86.0,
+        87.0,
+        90.0,
+        88.0,
+        85.0,
+        85.0,
+        90.0,
+        87.0,
+        90.0,
+        86.0,
+        89.0,
+        73.0,
+        88.0,
+        91.0
+      ],
+      "n_active_samples": 30,
+      "mean_active_pct": 87.4,
+      "min_active_pct": 73.0,
+      "fraction_active_samples_ge75": 0.9666666666666667,
+      "whole_condition_mean_pct": 84.75757575757575,
+      "training_seconds": 58.11278869584203,
+      "validation_seconds": 5.743540823459625,
+      "trials": [
+        {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/family/lr_3e-05/best",
+          "epochs": 30,
+          "learning_rate": 3e-05,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.4053714818928964
+        },
+        {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-grid-432097/runs/family/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.3789156204568218
+        }
+      ]
+    }
+  },
+  "strict_75pct_gate_passed": false,
+  "caveat": "Two-second NVML samples summarize adjacent sub-second epochs/validation; not continuous per-kernel utilization. Startup and serialization are visible in raw trace; no padding or redundant work."
+}

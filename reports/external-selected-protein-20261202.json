@@ -1,0 +1,68 @@
+{
+  "task": "validation_selected_external_protein_vs_pretrained",
+  "scope_shift": {
+    "external": "published putative native msr-msd and supplied RT sequences; transcript/protein completeness unconfirmed",
+    "training": "CM-matched RNA regions and predicted complete CDSs"
+  },
+  "cohort": {
+    "native_pairs": 43,
+    "RT_queries": 42,
+    "RNA_candidates": 43,
+    "evaluation_groups": 36
+  },
+  "positive_NLL_per_nt": 1.42416530605629,
+  "RT_to_RNA_MRR": 0.1091136282567243,
+  "top1_correct": 1,
+  "top1_total": 42,
+  "paired_NLL_improvement": {
+    "n_pairs": 43,
+    "n_evaluation_groups": 36,
+    "mean_difference": 1.0351674652064433,
+    "group_bootstrap_95pct": [
+      0.8879266006075632,
+      1.1881996838323052
+    ],
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 17,
+    "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+    "difference_definition": "comparator_minus_protein_nll_per_nt; positive favors protein",
+    "interpretation": "conditional RNA likelihood difference, not binding affinity"
+  },
+  "paired_RT_to_RNA_MRR_change": {
+    "n_pairs": 42,
+    "n_evaluation_groups": 36,
+    "mean_difference": 0.006374231483489842,
+    "group_bootstrap_95pct": [
+      -0.07324284094394863,
+      0.08681260160283003
+    ],
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 17,
+    "interval_scope": "nominal pointwise interval; no multiple-comparison adjustment",
+    "difference_definition": "selected_protein_minus_pretrained_RT_to_RNA_MRR; positive favors selected protein"
+  },
+  "runtime_seconds": 117.91,
+  "peak_RSS_KiB": 1461072,
+  "exit_status": 0,
+  "selected_model_provenance": {
+    "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a",
+    "adapter_training_condition": "protein",
+    "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+  },
+  "verification": {
+    "exact_RT_RNA_hash_alignment": true,
+    "observed_matrix_identical": true,
+    "native_vs_matrix_max_NLL_difference": 1.849550190780036e-07
+  },
+  "input_sha256": {
+    "external_prepared_manifest_sha256": "71f12fa0e7e88fb6ee626266950836683494799418ea488f900a0d72c85a3fb7",
+    "original_training_manifest_sha256": "0c64b4a23e7a989f6eb535deb95c24d2d6cac0e6731ce85903e705a244d99a65"
+  },
+  "metrics_sha256": {
+    "pretrained": "cb275765f52d7d686bbca44196e31b5eecf61c93814e6966539b54bb56b6b894",
+    "selected_protein": "7fd0846e0d196f7f5e0de7af140c4f566da7a04b42d8d66d51fa7ca2d511217e"
+  },
+  "output_directory": "outputs/buffington-selected-protein-cpu-v1",
+  "external_model_selection_performed": false,
+  "interpretation": "Native RNA likelihood improves, but association-ranking change is uncertain; RNA-prior learning can explain likelihood gains. No binding or complete-transcript claim."
+}

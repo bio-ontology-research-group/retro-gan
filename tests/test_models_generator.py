@@ -178,3 +178,23 @@ def test_cached_base_and_ram_best_snapshot_preserve_weights(tmp_path):
     trial=tmp_path/'trial';trial.mkdir();serialize_best(model,snapshot,trial)
     restored=load_model(args,trial/'best')
     assert score_rows(restored,[row],'protein',args)[0]['nll']==pytest.approx(best_nll,rel=1e-6)
+
+
+def test_retrieval_reuses_identical_encoder_inputs(tmp_path,monkeypatch):
+    import numpy as np
+    import retro_gan.models.generator as generator
+    calls=[]
+    def fake_score(model,rows,condition,args):
+        calls.append((len(rows),tuple(generator.inputs(rows[0],condition))))
+        return [{'pair_id':r['pair_id'],'nll':float(int(r['pair_id'])+1),
+                 'nll_per_nt':float(int(r['pair_id'])+1)/len(r['rna_sequence'])} for r in rows]
+    monkeypatch.setattr(generator,'score_rows',fake_score)
+    rows=[dict(pair_id=str(i),rt_sequence=p,rt_sha256=f'p{i}',rna_sequence=r,rna_sha256=f'r{i}',
+        rna_family='f',evaluation_group=f'g{i}',input_ids=[7,1],labels=[i+3,1],family_input_ids=[7,1])
+        for i,(p,r) in enumerate([('AAAA','ACGU'),('CCCC','GGAA')])]
+    result=generator.likelihood_retrieval(None,rows,'protein',SimpleNamespace(output=tmp_path,seed=17))
+    assert calls==[(2,(7,1))]
+    assert result['unique_encoder_conditions_scored']==1 and result['reused_identical_condition_rows']==1
+    with np.load(tmp_path/'recognition_scores.npz') as scores:
+        np.testing.assert_array_equal(scores['raw_log_likelihood'][0],scores['raw_log_likelihood'][1])
+        assert scores['observed'].sum()==2

@@ -1,0 +1,66 @@
+{
+  "status": "approved_execution_plan",
+  "dataset_tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+  "replication_stage": {
+    "selected_conditions": [
+      "protein",
+      "null",
+      "family"
+    ],
+    "seeds": [
+      23,
+      41
+    ],
+    "learning_rates": "fixed separately from each condition's seed17 validation-only selection receipt",
+    "epochs": 30,
+    "patience": 3,
+    "batch_size": 64,
+    "accumulation_steps": 1,
+    "compute_request": "Protein/family: one H200,8CPUs,64GiBHOST,15min finite job; null: two concurrent CPU8thread runs, no GPU.",
+    "test_scoring": false,
+    "backend_caveat": "Additional null seeds use local torch2.15CPU, unlike matched primary seed17 torch2.10CUDA; these are sensitivity replications, not exact numerical reproductions.",
+    "gpu_job": "ORIX432162 completed four protein/family fixed-LR replications; no null GPU repetitions"
+  },
+  "heldout_stage": {
+    "models": "untouched pretrained baseline plus all 3 selected-condition adapters for seeds17,23,41",
+    "selection_source": "immutable validation-only selection receipts; seed17 remains primary",
+    "likelihood": "native RNA per-nucleotide NLL plus same-family RT-shuffle diagnostic for protein models",
+    "retrieval": "Full212RTx210RNA ranking for primary seed17 pretrained/protein/null/family only; extra6 adapters native NLL+protein shuffle only. Cache exact duplicate encoder-token conditions.",
+    "score_batch_size": 64,
+    "generation_models": [
+      "pretrained/protein",
+      "seed17/protein",
+      "seed17/null",
+      "seed17/family",
+      "seed17/protein-adapter/shuffled-protein"
+    ],
+    "generation_target_cases": 212,
+    "candidates_per_target": 16,
+    "generation_batch_size_targets": 64,
+    "sampling_seed": 17,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 0,
+    "max_new_tokens": 512,
+    "generated_sequences_total": 16960,
+    "unassessable_shuffled_targets": "4targets have no eligible within-family alternative; explicit null fallback and coverage metadata",
+    "compute_request": "IBEX A10080GB,8CPUs,8GiBHOST,15min per finite reviewed phase; no long allocation",
+    "cpu_followup": "external43-native-pair evaluation plus independent CM/nearest-training/validity/diversity assessment on all generated outputs",
+    "no_posthoc_selection": true,
+    "primary_generation": "IBEX56927527 completed protein-seed17; this output is reused without regeneration",
+    "followup_jobs": {
+      "remaining_generation": "56928075",
+      "primary_evaluation": "56928076"
+    },
+    "required_generation_gpu_bytes": 80000000000,
+    "inference_backend": "Torch2.5.1+cu121,CUDA,BF16 on verifiedA10080GB; record actual runtime receipt per variant",
+    "additional_replication_evaluation": "All six additional adapters get native NLL, plus within-family swaps for protein adapters; no full candidate ranking for these six."
+  },
+  "training_shuffle_diagnostic": {
+    "status": "excluded_from_approved_scope",
+    "extra_training_controls": false,
+    "evaluation_protein_shuffling_retained": true
+  },
+  "approval_date": "2026-12-02",
+  "scope_provenance": "Originally drafted at this path; updated to parent-approved finite execution without renaming the artifact."
+}

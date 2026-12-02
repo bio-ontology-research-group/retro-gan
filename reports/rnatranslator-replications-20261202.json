@@ -1,0 +1,230 @@
+{
+  "job_id": "432162",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 148,
+  "peak_cpu_rss_kib": 581848,
+  "grid": {
+    "plan": {
+      "accumulation_steps": 1,
+      "batch_size": 64,
+      "epochs": 30,
+      "expected_prepared_tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+      "patience": 3,
+      "plan": "Four fixed-LR seed23/41 protein/family replications only",
+      "runs": [
+        {
+          "condition": "protein",
+          "learning_rates": [
+            0.0001
+          ],
+          "name": "protein-seed23",
+          "seed": 23,
+          "selection_receipt_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+        },
+        {
+          "condition": "protein",
+          "learning_rates": [
+            0.0001
+          ],
+          "name": "protein-seed41",
+          "seed": 41,
+          "selection_receipt_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+        },
+        {
+          "condition": "family",
+          "learning_rates": [
+            0.0001
+          ],
+          "name": "family-seed23",
+          "seed": 23,
+          "selection_receipt_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+        },
+        {
+          "condition": "family",
+          "learning_rates": [
+            0.0001
+          ],
+          "name": "family-seed41",
+          "seed": 41,
+          "selection_receipt_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+        }
+      ],
+      "test_scoring": false
+    },
+    "plan_sha256": "b641249e57a98e68c7d52fea50ee0d24b47ad8065a258c99cca4d9db2a82c4ac",
+    "prepared_manifest": {
+      "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+      "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+      "counts": {
+        "test": 212,
+        "train": 990,
+        "validation": 213
+      },
+      "exact_only_development": false,
+      "exact_pair_duplicates_collapsed": 11,
+      "external_pretraining_overlap_audited": false,
+      "family_condition_coverage": {
+        "test": 212,
+        "train": 990,
+        "validation": 213
+      },
+      "input_records": 1426,
+      "license": "CC-BY-NC-SA-2.0",
+      "max_protein_tokens": 347,
+      "max_rna_tokens": 191,
+      "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+      "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+      "protein_scope": {
+        "predicted_complete_cds": 1415
+      },
+      "rna_scope": {
+        "cm_matched_region": 1415
+      },
+      "seed": 17,
+      "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+      "task": "conditional_cm_matched_or_published_RNA_region_generation",
+      "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+      "within_family_shuffle_coverage": {
+        "test": 208,
+        "train": 989,
+        "validation": 209
+      }
+    },
+    "runs": [
+      {
+        "name": "protein-seed23",
+        "report_path": "outputs/generator-replicates-432162/runs/protein-seed23/training.json",
+        "report_sha256": "8c22e84472227fd57553c4303730d12dc81c93dec3aa5b5d72c8426eee45dcd4",
+        "selected": {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-replicates-432162/runs/protein-seed23/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.3830511406476353
+        }
+      },
+      {
+        "name": "protein-seed41",
+        "report_path": "outputs/generator-replicates-432162/runs/protein-seed41/training.json",
+        "report_sha256": "903ca8831f74d5c652967a5ddbc2fbb58d8d0970ca5d4daba720559758af30a9",
+        "selected": {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-replicates-432162/runs/protein-seed41/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.3833761647102687
+        }
+      },
+      {
+        "name": "family-seed23",
+        "report_path": "outputs/generator-replicates-432162/runs/family-seed23/training.json",
+        "report_sha256": "6ea7c4ade6194eb2b524faa3be4615d641a86fae5ca78585566ee144d1c3f83e",
+        "selected": {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-replicates-432162/runs/family-seed23/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.378920215045782
+        }
+      },
+      {
+        "name": "family-seed41",
+        "report_path": "outputs/generator-replicates-432162/runs/family-seed41/training.json",
+        "report_sha256": "e208b26e35283b58c071263cb94bf59de0684bf7fd43e6d2fe219f20e30370a9",
+        "selected": {
+          "adapter": "/mnt/data/u/hohndor/retro-gan/outputs/generator-replicates-432162/runs/family-seed41/lr_1e-04/best",
+          "epochs": 30,
+          "learning_rate": 0.0001,
+          "steps": 480,
+          "stop_reason": "maximum_epochs",
+          "validation_nll_per_nt": 1.3767887051672536
+        }
+      }
+    ],
+    "software": {
+      "accelerate": "1.12.0",
+      "peft": "0.14.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.10.0",
+      "transformers": "4.49.0"
+    },
+    "source_sha256": {
+      "scripts/run_generator_grid.py": "3638d6aa002a9e8df52b5db981f53114886aeaabcce49f863c6f5cabd48ec511",
+      "src/retro_gan/models/generator.py": "3fd740262102f396f9461b1d391965509802b56c107cc75909430f6784e378d8",
+      "src/retro_gan/models/generator_data.py": "075bcd2a12fdc9990f4f0d4c5ac62d5985749eae2c798e7a0343488ef6087af4"
+    },
+    "test_scored": false
+  },
+  "replications": [
+    {
+      "name": "family-seed23",
+      "seed": 23,
+      "condition": "family",
+      "learning_rate": 0.0001,
+      "epochs_run": 30,
+      "best_epoch": 30,
+      "validation_nll_per_nt": 1.378920215045782,
+      "adapter": "/mnt/data2/leechuck/retro-gan/outputs/generator-replicates-432162/runs/family-seed23/lr_1e-04/best",
+      "weights_sha256": "399fdaa059e7b6aa95a5f57c53393a761c59d6477ac8238dcf598d2a1cf20aa7",
+      "mean_active_gpu_pct": 87.92857142857143,
+      "min_active_gpu_pct": 78.0,
+      "n_active_samples": 14,
+      "torch": "2.10.0",
+      "device": "cuda"
+    },
+    {
+      "name": "family-seed41",
+      "seed": 41,
+      "condition": "family",
+      "learning_rate": 0.0001,
+      "epochs_run": 30,
+      "best_epoch": 30,
+      "validation_nll_per_nt": 1.3767887051672536,
+      "adapter": "/mnt/data2/leechuck/retro-gan/outputs/generator-replicates-432162/runs/family-seed41/lr_1e-04/best",
+      "weights_sha256": "297c7cf0c1948f9a0ebbfe6ddf14c1b0a42a09240028bffebf9fbaee1c533eba",
+      "mean_active_gpu_pct": 88.21428571428571,
+      "min_active_gpu_pct": 76.0,
+      "n_active_samples": 14,
+      "torch": "2.10.0",
+      "device": "cuda"
+    },
+    {
+      "name": "protein-seed23",
+      "seed": 23,
+      "condition": "protein",
+      "learning_rate": 0.0001,
+      "epochs_run": 30,
+      "best_epoch": 30,
+      "validation_nll_per_nt": 1.3830511406476353,
+      "adapter": "/mnt/data2/leechuck/retro-gan/outputs/generator-replicates-432162/runs/protein-seed23/lr_1e-04/best",
+      "weights_sha256": "9ea1b7097bfc03e858f44ede0dc6c0017959204b70ee67884935b97582abac9c",
+      "mean_active_gpu_pct": 81.75,
+      "min_active_gpu_pct": 0.0,
+      "n_active_samples": 16,
+      "torch": "2.10.0",
+      "device": "cuda"
+    },
+    {
+      "name": "protein-seed41",
+      "seed": 41,
+      "condition": "protein",
+      "learning_rate": 0.0001,
+      "epochs_run": 30,
+      "best_epoch": 30,
+      "validation_nll_per_nt": 1.3833761647102687,
+      "adapter": "/mnt/data2/leechuck/retro-gan/outputs/generator-replicates-432162/runs/protein-seed41/lr_1e-04/best",
+      "weights_sha256": "35881cdc1212ba8e546dfb8f7542acb2766432461738e7750fc5573d9b42cc22",
+      "mean_active_gpu_pct": 87.6,
+      "min_active_gpu_pct": 76.0,
+      "n_active_samples": 15,
+      "torch": "2.10.0",
+      "device": "cuda"
+    }
+  ],
+  "interpretation": "Fixed LR selected by primary seed17 validation; all replications retained, no best-seed choice. Strict sustained75percent gate not established by averages."
+}

@@ -1,0 +1,27 @@
+{
+  "selection_only": "validation",
+  "test_used_for_selection": false,
+  "conditions": {
+    "protein": {
+      "learning_rate": 0.0001,
+      "validation_nll_per_nt": 1.391003829189877,
+      "adapter": "outputs/generator-pilot-432059/train/lr_1e-04/best",
+      "selection_receipt_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87",
+      "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a"
+    },
+    "null": {
+      "learning_rate": 0.0001,
+      "validation_nll_per_nt": 1.4164027932304823,
+      "adapter": "outputs/generator-grid-432097/runs/null/lr_1e-04/best",
+      "selection_receipt_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8",
+      "adapter_receipt_sha256": "ad894270cdeaea2dfb8cdc3bb2b32c1dc462968260f541d25c01b67f8e582126"
+    },
+    "family": {
+      "learning_rate": 0.0001,
+      "validation_nll_per_nt": 1.3789156204568218,
+      "adapter": "outputs/generator-grid-432097/runs/family/lr_1e-04/best",
+      "selection_receipt_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3",
+      "adapter_receipt_sha256": "7532b6c5a502a7b66b131046c7c31c0c08adc891d41b8e3ce54e4bace00409e7"
+    }
+  }
+}

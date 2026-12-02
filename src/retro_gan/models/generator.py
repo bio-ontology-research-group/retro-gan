@@ -403,19 +403,25 @@ def likelihood_retrieval(model, rows, condition, args):
     observed = np.array([[(p, r) in positives for r in rnas] for p in proteins])
     raw = np.empty(observed.shape)
     normalized = np.empty(observed.shape)
+    conditional_rows = {}
     for i, protein in enumerate(proteins):
-        source = rt_lookup[protein]
+        source = dict(rt_lookup[protein])
+        if len(rt_families[protein]) > 1:
+            source['family_input_ids'] = [1]
+        key = tuple(inputs(source, condition))
+        if key in conditional_rows:
+            raw[i], normalized[i] = conditional_rows[key]
+            continue
         candidates = []
         for j, rna in enumerate(rnas):
             candidate = {**source, 'labels': rna_lookup[rna]['labels'], 'rna_sequence': rna,
                          'pair_id': str(j)}
-            if len(rt_families[protein]) > 1:
-                candidate['family_input_ids'] = [1]
             candidates.append(candidate)
         for score in score_rows(model, candidates, condition, args):
             j = int(score['pair_id'])
             raw[i, j] = -score['nll']
             normalized[i, j] = -score['nll_per_nt']
+        conditional_rows[key] = (raw[i].copy(), normalized[i].copy())
     query_records, within, counts = [], [], []
     for i, protein in enumerate(proteins):
         item = {'rt_sha256': rt_lookup[protein]['rt_sha256'],
@@ -455,6 +461,8 @@ def likelihood_retrieval(model, rows, condition, args):
     return {
         'primary': 'length_normalized_log_likelihood_per_nt',
         'n_rt_candidates': len(proteins), 'n_rna_candidates': len(rnas),
+        'unique_encoder_conditions_scored': len(conditional_rows),
+        'reused_identical_condition_rows': len(proteins) - len(conditional_rows),
         'rt_to_rna_per_nt': evaluate_retrieval(normalized, observed, protein_query_families),
         'rt_to_rna_raw': evaluate_retrieval(raw, observed, protein_query_families),
         'rna_to_rt_per_nt': evaluate_retrieval(normalized.T, observed.T, rna_query_families),
@@ -480,6 +488,8 @@ def evaluate(args):
               'adapter': str(args.adapter) if args.adapter else None,
               'adapter_receipt_sha256': file_sha(args.adapter / 'receipt.json') if args.adapter else None,
               'adapter_training_condition': json.loads((args.adapter / 'receipt.json').read_text()).get('condition') if args.adapter else None,
+              'adapter_training_seed': json.loads((args.adapter / 'receipt.json').read_text()).get('seed') if args.adapter else None,
+              'evaluation_seed': args.seed,
               'family_oracle_condition': args.condition == 'family'}
     if args.condition == 'protein':
         eligible = [r for r in subset if r['shuffled_input_ids'] is not None]
@@ -591,6 +601,7 @@ def generate(args):
               'adapter': str(args.adapter) if args.adapter else None,
               'adapter_receipt_sha256': file_sha(args.adapter / 'receipt.json') if args.adapter else None,
               'adapter_training_condition': json.loads((args.adapter / 'receipt.json').read_text()).get('condition') if args.adapter else None,
+              'adapter_training_seed': json.loads((args.adapter / 'receipt.json').read_text()).get('seed') if args.adapter else None,
               'selection': 'none_all_outputs_preserved',
               'external_assessment': 'Run CM and nearest-training sequence alignment on generated.fasta; neither establishes binding.'}
     write_json(out / 'metrics.json', report)

@@ -18,6 +18,7 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
     p.add_argument('--threads',type=int,default=8)
+    p.add_argument('--selections',type=Path,help='Required for fixed-LR replication plans')
     args=p.parse_args();plan=json.loads(args.plan.read_text())
     _,manifest=load_prepared(args.prepared)
     if manifest['tokens_sha256']!=plan['expected_prepared_tokens_sha256']:
@@ -33,9 +34,17 @@ def main():
         if Path(trial['name']).name!=trial['name']:raise ValueError('Unsafe trial name')
         if trial['condition'] not in ('protein','null','family','shuffled'):raise ValueError('Unknown condition')
         if any(lr<=0 for lr in trial['learning_rates']):raise ValueError('Nonpositive learning rate')
+        if trial.get('selection_receipt_sha256'):
+            if not args.selections:raise ValueError('Replication requires validation selection receipts')
+            selection_path=args.selections/(trial['condition']+'.json')
+            if file_sha(selection_path)!=trial['selection_receipt_sha256']:raise ValueError('Selection receipt changed')
+            selection=json.loads(selection_path.read_text())
+            if trial['learning_rates']!=[selection['selected']['learning_rate']]:raise ValueError('Replication LR differs from frozen selection')
+        seed=trial.get('seed',plan.get('seed'))
+        if not isinstance(seed,int):raise ValueError('Explicit integer seed required')
         report=train(SimpleNamespace(stage='train',prepared=args.prepared,checkpoint=args.checkpoint,
             output=out/trial['name'],device=args.device,threads=args.threads,condition=trial['condition'],
-            learning_rates=trial['learning_rates'],seed=plan['seed'],epochs=plan['epochs'],patience=plan['patience'],
+            learning_rates=trial['learning_rates'],seed=seed,epochs=plan['epochs'],patience=plan['patience'],
             batch_size=plan['batch_size'],accumulation_steps=plan['accumulation_steps'],max_steps=None,
             plan_sha256=file_sha(args.plan)))
         reports.append({'name':trial['name'],'report_path':str(out/trial['name']/'training.json'),

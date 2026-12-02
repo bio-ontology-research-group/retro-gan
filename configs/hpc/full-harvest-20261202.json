@@ -406,6 +406,7 @@
     "authorization": "Explicit user approval in this session",
     "checked_utc": "2026-12-02T10:49:24.653204+00:00",
     "replacement_job": "16392840",
-    "replacement_outcome": "COMPLETED 0:0; full recovery and annotation preserved"
+    "replacement_outcome": "COMPLETED 0:0; full recovery and annotation preserved",
+    "accounting_verified": "CANCELLED by 135466; exit0:0; elapsed00:00:00"
   }
 }

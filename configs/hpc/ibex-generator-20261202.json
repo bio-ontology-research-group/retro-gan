@@ -1,0 +1,356 @@
+{
+  "stage": "isolated_IBEX_generator_compatibility",
+  "checked_utc": "2026-12-02T11:18:52.802609+00:00",
+  "root": "/ibex/scratch/projects/c2014/retro-gan",
+  "account": "pi-hohndor",
+  "base_environment": "/ibex/scratch/projects/c2014/rob/miniconda3/envs/esmfold_hf",
+  "base_python_metadata": "3.10.20",
+  "base_torch_metadata": "2.5.1+cu121",
+  "base_environment_modified": false,
+  "overlay_origin": "copied reviewed ORIX generator-deps without Torch, unchanged pins",
+  "cpu_smoke_job": "56925947",
+  "cpu_smoke_resources": {
+    "partition": "batch",
+    "cpus": 2,
+    "memory_gib": 8,
+    "walltime": "00:15:00",
+    "gpu_count": 0
+  },
+  "script_sha256": {
+    "scripts/hpc/ibex_generator_smoke.sbatch": "ae57e6ff11776be84625e9d52bf29e35878ecb45cf75adc17b8a3dc8fcc79564",
+    "scripts/generator_loader_smoke.py": "c23a19a2ed95b6baddaf2e26ff1a55db705399f831aec82a85c9b57b2dcf7c4d",
+    "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3",
+    "src/retro_gan/models/generator_data.py": "075bcd2a12fdc9990f4f0d4c5ac62d5985749eae2c798e7a0343488ef6087af4",
+    "scripts/hpc/ibex_generator_primary.sbatch": "aafbea82030357311597f5f5c977107de2844560af72b183aef600e4d4d85696",
+    "scripts/evaluate_generate_main.py": "e0216fd13a1af02bfb4d681b506fa5a360f3fba49ac29ef87319cac4deb50816",
+    "scripts/hpc/ibex_generator_assessment.sbatch": "737f2709d0cce156a37db557f87a40fd82242e177500e9b0fdf87fc95ca91100"
+  },
+  "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+  "gpu_trial_submitted": true,
+  "recommended_gpu_trial": {
+    "partition": "batch (site automatically routes GPU partitions)",
+    "gres": "gpu:a100:1",
+    "cpus": 8,
+    "memory_gib": 8,
+    "walltime": "00:15:00",
+    "physical_vram": "not yet measured; do not assume80GiB"
+  },
+  "precision_note": "A100 supports existing BF16 path; current generator is not drop-in compatible with V100 BF16",
+  "reservation_exclusion": "gpu510-02 reserved forotherusers, do not request reservation",
+  "cpu_smoke_state": "COMPLETED",
+  "cpu_smoke_exit_code": "0:0",
+  "cpu_smoke_elapsed": "00:00:08",
+  "cpu_smoke_max_rss_kib": 2106332,
+  "cpu_smoke_receipt": {
+    "biological_training": false,
+    "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+    "hostname": "cn511-16",
+    "python": "3.10.20",
+    "reloaded_nll": 15.294424057006836,
+    "slurm_job_id": "56925947",
+    "software": {
+      "accelerate": "1.12.0",
+      "peft": "0.14.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.5.1+cu121",
+      "transformers": "4.49.0"
+    },
+    "source_sha256": {
+      "scripts/generator_loader_smoke.py": "c23a19a2ed95b6baddaf2e26ff1a55db705399f831aec82a85c9b57b2dcf7c4d",
+      "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3",
+      "src/retro_gan/models/generator_data.py": "075bcd2a12fdc9990f4f0d4c5ac62d5985749eae2c798e7a0343488ef6087af4"
+    },
+    "status": "passed",
+    "synthetic_loss_before_update": 4.706284999847412,
+    "synthetic_nll_after_update": 15.294424057006836
+  },
+  "gpu_trial_job": "56927527",
+  "gpu_trial_state": "COMPLETED",
+  "gpu_trial_output": "outputs/generator-evaluation-full5518-v1/generation/protein-seed17",
+  "gpu_trial_telemetry": "outputs/generator-primary-56927527",
+  "gpu_trial_submitted_utc": "2026-12-02T11:26:26.567145+00:00",
+  "gpu_submission_command": "sbatch --parsable scripts/hpc/ibex_generator_primary.sbatch",
+  "gpu_trial_sampling": {
+    "targets": 212,
+    "candidates_per_target": 16,
+    "total_candidates": 3392,
+    "seed": 17,
+    "max_new_tokens": 512,
+    "batch_targets": 64,
+    "condition": "protein",
+    "selection": "all outputs preserved"
+  },
+  "site_partition_policy": {
+    "direct_gpu_partition": "forbidden by /etc/slurm/job_submit.lua",
+    "normal_route": "batch with gpu:a100:1",
+    "test_only_forecast": "2026-12-06T01:37:41; provisional, may backfill earlier"
+  },
+  "hold_utc": "2026-12-02T11:28:02.178672+00:00",
+  "hold_reason": "Parent requested hold, but job backfilled before command: scontrol hold returned success while subsequent squeue showed RUNNING on gpu109-09-l. ORIX duplicate was not submitted.",
+  "gpu_trial_node": "gpu109-09-l",
+  "gpu_trial_actual_partition": "gpu4",
+  "gpu_trial_actual_start_local": "2026-12-02T14:27:29+03:00",
+  "gpu_trial_gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_trial_gpu_total_bytes": 85095874560,
+  "gpu_trial_first_observed_utilization_percent": [
+    96,
+    100
+  ],
+  "gpu_trial_first_observed_memory_mib_max": 49163,
+  "memory_correction": "Peak tensor allocation12.815GB versus allocator reserve84.530GB; observed device use does not establish intrinsic80GB minimum. Followups conservatively reuse verified80GB node and unchanged batch64, without testing40GB configuration.",
+  "gpu_trial_exit_code": "0:0",
+  "gpu_trial_elapsed": "00:01:00",
+  "gpu_trial_max_rss_kib": 3595920,
+  "gpu_execution": {
+    "batch_size": 64,
+    "elapsed_seconds": 50.80586164072156,
+    "metrics_sha256": "cb6d43323d033681345a36505820cfa544ad6740273e3399a874525a617c07b3",
+    "peak_gpu_allocated_bytes": 12814541312,
+    "peak_gpu_reserved_bytes": 84529905664,
+    "phase": "generate",
+    "prepared_manifest": {
+      "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+      "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+      "counts": {
+        "test": 212,
+        "train": 990,
+        "validation": 213
+      },
+      "exact_only_development": false,
+      "exact_pair_duplicates_collapsed": 11,
+      "external_pretraining_overlap_audited": false,
+      "family_condition_coverage": {
+        "test": 212,
+        "train": 990,
+        "validation": 213
+      },
+      "input_records": 1426,
+      "license": "CC-BY-NC-SA-2.0",
+      "max_protein_tokens": 347,
+      "max_rna_tokens": 191,
+      "pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+      "primary_evaluation": "mean_per_sequence_negative_log_likelihood_per_RNA_nucleotide_including_EOS",
+      "protein_scope": {
+        "predicted_complete_cds": 1415
+      },
+      "rna_scope": {
+        "cm_matched_region": 1415
+      },
+      "seed": 17,
+      "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+      "task": "conditional_cm_matched_or_published_RNA_region_generation",
+      "tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+      "within_family_shuffle_coverage": {
+        "test": 208,
+        "train": 989,
+        "validation": 209
+      }
+    },
+    "runtime": {
+      "device": "cuda",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "gpu_total_bytes": 85095874560,
+      "precision": "bfloat16_autocast",
+      "software": {
+        "peft": "0.14.0",
+        "safetensors": "0.7.0",
+        "tokenizers": "0.21.4",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.49.0"
+      },
+      "source_sha256": {
+        "scripts/evaluate_generate_main.py": "e0216fd13a1af02bfb4d681b506fa5a360f3fba49ac29ef87319cac4deb50816",
+        "src/retro_gan/models/generator.py": "fea575c95ad88ef82af0b7801bdb0e57a519554b37d70da2ef9ee44ab3c185c3"
+      }
+    },
+    "selections": {
+      "family": {
+        "adapter_receipt_sha256": "7532b6c5a502a7b66b131046c7c31c0c08adc891d41b8e3ce54e4bace00409e7",
+        "selection_sha256": "1925cec23b78e64b1d6bc81c9d6c01a475354d0b98b6d80374802d2bcffe1df3"
+      },
+      "null": {
+        "adapter_receipt_sha256": "ad894270cdeaea2dfb8cdc3bb2b32c1dc462968260f541d25c01b67f8e582126",
+        "selection_sha256": "ae02d38f247fdafd0878e1aa171d15884b1b9ebb91e0e424dc7615fa02c1b1c8"
+      },
+      "protein": {
+        "adapter_receipt_sha256": "e6fff09d37e80b392bf9da97d526c25d13d97fb4aa9c4728b594b9aaf5fd541a",
+        "selection_sha256": "9a1f86efdab5b255282a1301e5295a792f0171987246fc3718f04c1a9eb7ad87"
+      }
+    },
+    "variant": "protein"
+  },
+  "independent_token_validation_counts": {
+    "eos_terminated": 3392,
+    "unknown_token_before_eos": 0,
+    "unexpected_pad_before_eos": 0,
+    "unexpected_decoder_start": 0,
+    "alphabet_valid": 3392,
+    "valid_complete": 3392,
+    "assessable_token_ids": 3392,
+    "sequence_matches_tokens": 3392
+  },
+  "gpu_telemetry_summary": {
+    "samples": 28,
+    "utilization_percent_mean": 79.96428571428571,
+    "utilization_percent_median": 97.0,
+    "memory_mib_max": 59531.0,
+    "note": "Whole measured job includes initialization and exit; allocator execution receipt reports unsampled peak reserve."
+  },
+  "gpu_memory_features": "No A100-memory-specific feature advertised in complete sinfo inventory. Request cannot distinguish40GB/80GB by supplied features.",
+  "followup_jobs": {
+    "56928075": {
+      "phase": "generate",
+      "variants": [
+        "pretrained",
+        "null",
+        "family",
+        "protein-shuffled"
+      ],
+      "state": "COMPLETED",
+      "node": "gpu109-09-l",
+      "completed_variants": [
+        "pretrained",
+        "null",
+        "family",
+        "protein-shuffled"
+      ],
+      "exit_code": "0:0",
+      "elapsed": "00:05:12",
+      "max_rss_kib": 1369072
+    },
+    "56928076": {
+      "phase": "evaluate",
+      "variants": [
+        "pretrained",
+        "protein",
+        "null",
+        "family"
+      ],
+      "state": "PENDING Priority"
+    }
+  },
+  "followup_resources": {
+    "normal_submission_partition": "batch",
+    "node": "gpu109-09-l",
+    "gres": "gpu:a100:1",
+    "cpus": 8,
+    "host_memory_gib": 8,
+    "walltime": "00:15:00",
+    "device_runtime_guard_bytes": 80000000000
+  },
+  "all_generation_metrics": {
+    "family-seed17": {
+      "statistics": {
+        "binding_validated": false,
+        "mean_valid_gc_fraction": 0.48937244769827926,
+        "mean_valid_length_nt": 184.3965212264151,
+        "mean_within_target_unique_fraction_complete": 1.0,
+        "n_alphabet_valid_nonempty": 3392,
+        "n_complete_sequences_shared_across_targets": 0,
+        "n_eos_terminated": 3390,
+        "n_exact_training_matches": 0,
+        "n_generated": 3392,
+        "n_unexpected_pad_before_eos": 2,
+        "n_unique_valid": 3392,
+        "n_unknown_token_before_eos": 0,
+        "n_valid_complete": 3388,
+        "nearest_identity_pending_external_alignment": true
+      },
+      "elapsed_seconds": 97.50003918632865,
+      "peak_gpu_allocated_bytes": 17420162048,
+      "peak_gpu_reserved_bytes": 84521517056
+    },
+    "null-seed17": {
+      "statistics": {
+        "binding_validated": false,
+        "mean_valid_gc_fraction": 0.5105556202380045,
+        "mean_valid_length_nt": 173.69310141509433,
+        "mean_within_target_unique_fraction_complete": 1.0,
+        "n_alphabet_valid_nonempty": 3392,
+        "n_complete_sequences_shared_across_targets": 0,
+        "n_eos_terminated": 3392,
+        "n_exact_training_matches": 0,
+        "n_generated": 3392,
+        "n_unexpected_pad_before_eos": 3,
+        "n_unique_valid": 3392,
+        "n_unknown_token_before_eos": 0,
+        "n_valid_complete": 3389,
+        "nearest_identity_pending_external_alignment": true
+      },
+      "elapsed_seconds": 31.465499244630337,
+      "peak_gpu_allocated_bytes": 5972044800,
+      "peak_gpu_reserved_bytes": 84550877184
+    },
+    "pretrained": {
+      "statistics": {
+        "binding_validated": false,
+        "mean_valid_gc_fraction": 0.4466440725105823,
+        "mean_valid_length_nt": 66.7744028310233,
+        "mean_within_target_unique_fraction_complete": 0.9685353168843736,
+        "n_alphabet_valid_nonempty": 3391,
+        "n_complete_sequences_shared_across_targets": 256,
+        "n_eos_terminated": 3383,
+        "n_exact_training_matches": 0,
+        "n_generated": 3392,
+        "n_unexpected_pad_before_eos": 1,
+        "n_unique_valid": 2310,
+        "n_unknown_token_before_eos": 0,
+        "n_valid_complete": 3381,
+        "nearest_identity_pending_external_alignment": true
+      },
+      "elapsed_seconds": 114.64490533992648,
+      "peak_gpu_allocated_bytes": 17230004224,
+      "peak_gpu_reserved_bytes": 84527808512
+    },
+    "protein-seed17": {
+      "statistics": {
+        "binding_validated": false,
+        "mean_valid_gc_fraction": 0.5218487664780357,
+        "mean_valid_length_nt": 158.9433962264151,
+        "mean_within_target_unique_fraction_complete": 1.0,
+        "n_alphabet_valid_nonempty": 3392,
+        "n_complete_sequences_shared_across_targets": 0,
+        "n_eos_terminated": 3392,
+        "n_exact_training_matches": 0,
+        "n_generated": 3392,
+        "n_unexpected_pad_before_eos": 0,
+        "n_unique_valid": 3392,
+        "n_unknown_token_before_eos": 0,
+        "n_valid_complete": 3392,
+        "nearest_identity_pending_external_alignment": true
+      },
+      "elapsed_seconds": 50.80586164072156,
+      "peak_gpu_allocated_bytes": 12814541312,
+      "peak_gpu_reserved_bytes": 84529905664
+    },
+    "protein-shuffled-seed17": {
+      "statistics": {
+        "binding_validated": false,
+        "mean_valid_gc_fraction": 0.5289466922003909,
+        "mean_valid_length_nt": 158.0409787735849,
+        "mean_within_target_unique_fraction_complete": 1.0,
+        "n_alphabet_valid_nonempty": 3392,
+        "n_complete_sequences_shared_across_targets": 0,
+        "n_eos_terminated": 3392,
+        "n_exact_training_matches": 0,
+        "n_generated": 3392,
+        "n_unexpected_pad_before_eos": 1,
+        "n_unique_valid": 3392,
+        "n_unknown_token_before_eos": 0,
+        "n_valid_complete": 3391,
+        "nearest_identity_pending_external_alignment": true
+      },
+      "elapsed_seconds": 59.91576788760722,
+      "peak_gpu_allocated_bytes": 14433532928,
+      "peak_gpu_reserved_bytes": 84511031296
+    }
+  },
+  "independent_assessment": {
+    "pid": 2426868,
+    "state": "RUNNING",
+    "output": "outputs/generator-assessment-full5518-v1",
+    "threads": 8,
+    "log": "outputs/logs/generator-assessment-full5518-v1.log"
+  }
+}

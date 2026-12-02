@@ -10,5 +10,10 @@
     "rna_only_training_mean": 0.028461926252762258,
     "trained_projection_head": 0.2442594586991862
   },
-  "method": "Independent single-positive exact-tie rank reconstruction from stored scores; positives independently joined to frozen pairs by sequence SHA256."
+  "method": "Independent single-positive exact-tie rank reconstruction from stored scores; positives independently joined to frozen pairs by sequence SHA256.",
+  "saved_model_reload_max_absolute_score_difference": 2.384185791015625e-06,
+  "saved_model_reload_score_shape": [
+    212,
+    210
+  ]
 }

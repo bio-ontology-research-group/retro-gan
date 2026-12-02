@@ -1,20 +1,23 @@
 # retro-gan
 
-Reproducible retron RNA–reverse-transcriptase datasets and association benchmarks, leading toward measured compatibility prediction and conditional design. The first milestone is data recovery and validated baselines; this repository does not yet contain a validated generative model.
+Reproducible retron RNA–reverse-transcriptase datasets, trained association models and controlled conditional RNA-generation experiments. The current study has recovered catalog loci and evaluated recognition models; generator comparisons are in progress. No model or generated RNA has experimentally validated binding or function.
 
 Natural partners are inferred associations. Other combinations are unmeasured, not presumed nonbinders. RNA activity with a fixed RT is a separate task from recognizing different RT–RNA partners.
 
 ## Start here
 
 - [Scientific design and acceptance gates](DESIGN.md)
+- [Current study results and uncertainty](reports/study-results.md)
 - [Public data sources and limitations](docs/data-sources.md)
 - [Model and evaluation details](docs/models.md)
 - [Cluster inventory and catalog provenance](docs/cluster-inventory.md)
 - [Launch and validation report](docs/launch-report.md)
 
-The initial public data contains 180 natural pairs: 8 accession-level proteins without partial annotations, 4 accession-level partial proteins and 168 reference RT regions of unverified completeness. A separate table contains 3,426 retDNN activity measurements. These counts are reproducible from pinned source checksums. They do not establish 180 intact experimentally verified binding complexes.
+The main catalog cohort contains **1,415 unique candidate pairs**, split into 990 training, 213 validation and 212 test pairs after similarity grouping and published-source exclusions. Three trained recognition runs improve pooled partner ranking over family lookup, but equal weighting of RNA families reverses that comparison; improvement over simpler sequence controls remains uncertain. See the results report for the actual comparisons and confidence intervals.
 
-## Local reproduction
+The initial public development set contains 180 natural pairs: 8 accession-level proteins without partial annotations, 4 accession-level partial proteins and 168 reference RT regions of unverified completeness. A separate table contains 3,426 [retDNN activity measurements](https://github.com/Shipman-Lab/retron_ncRNA_ML_libraries/tree/master). These counts are reproducible from pinned source checksums. They do not establish 180 intact experimentally verified binding complexes.
+
+## Initial public-data reproduction
 
 Python 3.10 or later is required. With `uv` installed:
 
@@ -36,7 +39,7 @@ The first CPU benchmark splits 180 pairs into 126 training, 27 validation and 27
 
 Shaheen III runs CPU catalog screening and locus recovery through Slurm. ORIX is reserved for useful GPU computation after inputs and checkpoints have been staged. Cluster-specific commands, account limits and paths are documented in the inventory; do not run compute directly on login nodes or reuse another project's output directories.
 
-The GPU reference baseline uses frozen pretrained protein and RNA encoders. It is distinct from a state-of-the-art retron-specific model. A short utilization pilot must precede any long ORIX run, and small workloads must not be repeated merely to inflate GPU utilization.
+Recognition heads use frozen pretrained protein and RNA encoders. Conditional generation adapts the released RNAtranslator checkpoint; it is not a reproduction of every state-of-the-art architecture. A short utilization pilot must precede any long ORIX run, and small workloads must not be repeated merely to inflate GPU utilization. Current model preparation, training and inference commands are in [the model documentation](docs/models.md).
 
 ## Repository and data policy
 

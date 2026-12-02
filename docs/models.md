@@ -98,8 +98,10 @@ python scripts/rna_generator.py train \
   --learning-rates 3e-5 1e-4 --epochs 30 --patience 3 --device cpu
 ```
 
-Train corresponding `--condition null`, `family`, and the diagnostic `shuffled`
-adapters with the same starting checkpoint, hyperparameter grid and budget.
+Train corresponding `--condition null` and `family` adapters with the same
+starting checkpoint, hyperparameter grid and budget. The CLI also supports a
+`shuffled` training diagnostic, but the executed study excludes that extra
+training control; within-family shuffling remains an evaluation diagnostic.
 `family` uses a training-only representative protein for the annotated RNA
 family; it is an oracle family control, with unknown/unseen families mapped to a
 null condition. `shuffled` uses an unobserved within-family alternative protein;
@@ -161,3 +163,36 @@ masks, sequence hashes, group IDs and per-query metrics permit independent
 re-evaluation; paired MRR confidence intervals resample groups. Repeated sequence
 pairs do not increase training weight. Catalog RT families and Mestre clades
 have separate labels and coverage counts.
+
+
+## Executed full-source association study
+
+The frozen full5518 model view contains 1,415 distinct protein–RNA-region pairs:
+990 training, 213 validation and 212 test, with 119 independent test groups. All
+RNAs are CM-matched regions; proteins are predicted complete coding sequences,
+not accession-confirmed full RTs. The shared generator token preparation excludes
+no additional records and never truncates sequences.
+
+The primary CPU projection head gives pooled MRR 0.2443 versus family lookup
+0.1551 and composition ridge 0.1357, among 210 RNA candidates. Its improvement
+over frozen-feature ridge is uncertain. Family-macro MRR is lower than family
+lookup (0.2788 versus 0.4202 when averaging RNA families equally), so the pooled
+improvement is not uniform across families. Fixed-learning-rate additional
+seeds give pooled MRR 0.2702 and 0.2465; all three results are retained without
+choosing a best seed. See [the complete seed report](../reports/association-head-seed-summary-20261202.json)
+and [the integrated study report](../reports/study-results.md).
+
+Primary generator selection is validation-only: all conditions choose 1e-4.
+Validation NLL per nucleotide is 1.39100 for the protein condition, 1.41640 for
+the null condition and 1.37892 for the family condition. These are selection
+results, not held-out efficacy evidence. The first protein candidate is reused
+from the finite pilot rather than retrained. The selection receipts are under
+`outputs/generator-selections-full5518-v1`; `scripts/select_generator_trials.py`
+verifies identical data/budgets and weight hashes before choosing a candidate.
+
+The completed GPU grid has substantially different utilization by condition:
+protein/family training is generally above 80%, while the null model averages
+about 48% in sampled training intervals. No long ORIX run is justified by these
+measurements. Additional null-model seeds therefore run on CPU; their torch
+2.15/float32 backend differs from primary matched torch 2.10/CUDA/BF16 runs and
+must be reported as a sensitivity analysis, not an exact numerical replication.
