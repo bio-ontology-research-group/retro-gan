@@ -47,3 +47,48 @@ def test_training_group_and_filter_receipt_binding():
     with pytest.raises(ValueError,match='split/group'):training_case_integrity(case,{**native,'split':'validation'},panel,receipt)
     with pytest.raises(ValueError,match='split/group'):training_case_integrity(case,{**native,'evaluation_group':'other'},panel,receipt)
     with pytest.raises(ValueError,match='policy_sha256'):training_case_integrity(case,native,panel,{**receipt,'policy_sha256':'wrong'})
+
+
+def test_profile_subset_keeps_unassessed_results_null_and_diversity():
+    from retro_gan.evaluation.joint_sequences import validate_query_selection,mark_unrequested
+    a=row('assessed');b=row('not_assessed')
+    assert validate_query_selection([a,b],['assessed'])=={'assessed'}
+    mark_unrequested(b)
+    assert b['RT_status']==b['CM_status']=='not_requested_this_batch'
+    assert b['CM_any_retron_strict'] is None and b['joint_retron_sequence_compatible'] is None
+    assert b['training_local_matches']=={'protein':None,'rna':None}
+    assert b['training_similarity_status']=='unavailable_qualified_reference'
+    assert diversity([a,b])['valid_pairs']==2
+    for bad in ([],['assessed','assessed'],['unknown']):
+        with pytest.raises(ValueError,match='unique known'):validate_query_selection([a,b],bad)
+
+
+def test_profile_only_rejects_fabricated_qualified_reference_before_io(tmp_path):
+    from retro_gan.evaluation.joint_sequences import prepare
+    with pytest.raises(ValueError,match='cannot claim a qualified'):
+        prepare(None,None,None,None,tmp_path/'fake.json',None,None,None,tmp_path/'out',None,None,profiles_only=True)
+    with pytest.raises(ValueError,match='Subset searches are only'):
+        prepare(None,None,None,None,None,None,None,None,tmp_path/'out',None,None,query_design_ids=['x'])
+
+
+def test_profile_summary_separates_unsearched_missing_and_negative(tmp_path):
+    import json,hashlib
+    from retro_gan.evaluation.joint_sequences import summarize
+    rows=[row('searched'),row('unsearched'),row('missing')]
+    for i,r in enumerate(rows):
+        r.update(assessment_id=f'q{i}',profile_search_requested=i==0,sequence_issues={'protein':None,'rna':None},full_planned_lengths=True)
+    rows[2].update(rt_sequence=None,rna_sequence=None,searchable={'protein':False,'rna':False},sequence_issues={'protein':'missing_sequence','rna':'missing_sequence'},full_planned_lengths=False)
+    records=tmp_path/'records.jsonl';records.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+    prepared={'files':{'records.jsonl':hashlib.sha256(records.read_bytes()).hexdigest()},'profiles_only':True,'profile_requested_attempts':1,'query_lengths':{'protein':{'q0':4},'rna':{'q0':4}},'target_lengths':{'protein':{},'rna':{}},'CM_lengths':{}}
+    (tmp_path/'prepared.json').write_text(json.dumps(prepared))
+    for name in ('cmsearch.tbl','protein_training.tsv','rna_training.tsv'):(tmp_path/name).write_text('')
+    (tmp_path/'RT_scan').mkdir()
+    for name in ('rt_hits.tsv','rt_domains.tsv'):(tmp_path/'RT_scan'/name).write_text('protein_id\n')
+    summary=summarize(tmp_path);group=summary['groups']['unchanged']
+    assert summary['all_attempts']==3
+    assert group['profile_assessed_proteins']==1 and group['profile_not_requested_attempts']==2
+    assert group['missing_protein_sequences']==1 and group['valid_proteins']==2
+    assessed=[json.loads(x) for x in (tmp_path/'assessed_records.jsonl').read_text().splitlines()]
+    assert assessed[0]['CM_any_retron_strict'] is False
+    assert assessed[1]['CM_any_retron_strict'] is None and assessed[2]['CM_any_retron_strict'] is None
+    assert summary['training_similarity_status']=='unavailable_qualified_reference'

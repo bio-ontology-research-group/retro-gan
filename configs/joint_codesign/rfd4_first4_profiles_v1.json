@@ -1,0 +1,74 @@
+{
+  "scope": "interim_profiles_only_no_training_novelty",
+  "refs": {
+    "planned": {
+      "path": "outputs/matched-joint-dispatch-final-v1/planned_attempts.json",
+      "sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812"
+    },
+    "pairs": {
+      "path": "data/benchmark/full5518_model_v1/model_pairs.jsonl",
+      "sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca"
+    },
+    "split": {
+      "path": "data/benchmark/full5518_model_v1/split_manifest.json",
+      "sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062"
+    },
+    "panel": {
+      "path": "data/structure_reference/boltz_panel_v1/manifest.json",
+      "sha256": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae"
+    },
+    "policy": {
+      "path": "configs/joint_codesign/boltz_quality_filter_v1.json",
+      "sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324"
+    },
+    "hmm": {
+      "path": "data/reference/general_retron_RT.hmm",
+      "sha256": "790369febe47f4ad5981622251e354f58ef01ee8ac0f29740360fb2a2b0e6b0a"
+    }
+  },
+  "records": [
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v2/records/000.jsonl",
+      "sha256": "52e8dac823c71301030f20fb1990b19bb4c55b9f04f6ce5512a86f5953503b8b"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v2/records/001.jsonl",
+      "sha256": "4dab32b55f3f56022667349c1a0869fa442b0bbde429c133aaa034960e85e6c4"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v2/records/002.jsonl",
+      "sha256": "b93dc24e67dd8800f2d80671bb5ec20f08070d400c98f2834663e62ad1ecc19a"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/a82197121de8bb30150c1b7c/output_records.jsonl",
+      "sha256": "67ba14dad356d2eaeb21ca1cec5db8aebdbc6120d820f62038d5fb5719182fdd"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/99de1e02f4429487a0e7625f/output_records.jsonl",
+      "sha256": "2e4e4afcb921bb1e1b009fff59063721f3525f90716ff8ddb2ecbee6e493e0d4"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/3e54380e3e9199bfcf1eba2b/output_records.jsonl",
+      "sha256": "a6d6f60fabf0e0b78822a90cb350396760cf7405fb9a8c325f0e4eae7217d9f5"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/0a392e925a217c1c2b96238e/output_records.jsonl",
+      "sha256": "ccd8fccb033cffab1ed8b93509096006abbb3d9ae1894a97481081a653fa01ce"
+    }
+  ],
+  "query_design_ids": [
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:23",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:41",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:59"
+  ],
+  "models": "data/reference/rna_models",
+  "all_planned_pairs": 200,
+  "resource_proposal": {
+    "CPU": 8,
+    "memory_GiB": 4,
+    "walltime_minutes": 10
+  },
+  "search_status": "not_submitted",
+  "pooled_statistics": "RT Z counts all searchable proteins in this immutable200-row index; CM Z/FZ use existing10/500Mb floors. Four new sequences searched; previous profile results not silently pooled or reinterpreted."
+}

@@ -1,0 +1,38 @@
+{
+  "status": "prepared_for_review_no_search_executed",
+  "scope": "four new completed RFD4 designs; all200 planned rows retained; no novelty claim",
+  "source_sha256": {
+    "src/retro_gan/evaluation/joint_sequences.py": "2f2909f49f9737e70f1643335df1fee420020616b6e5065bd67fe82246ddafd6",
+    "tests/test_joint_sequence_diagnostics.py": "94a630ad33a8e8c3496aff3305cf20f1ff68b1869b7166fe72035be0511fdfb4",
+    "scripts/prepare_joint_profile_batch.py": "b54bfdb828a295e33b1647259530a21b32d3ff56ea21b105f39f5c8e29b90758",
+    "configs/joint_codesign/rfd4_first4_profiles_v1.json": "19b2f90a8f0663b6ebf777c5d8f7bf256047699deb713f5f1d75e0ad0ff98926",
+    "docs/joint-sequence-diagnostics.md": "88be5c9f347563afb02983e97c5319de60162f8c4235a5a0465f805d84993182"
+  },
+  "prepared_sha256": "3e5cc98d8f55ec4ef35bd640800d16adadc60509dcdf19e9b7f422c31af88b4f",
+  "index_manifest_sha256": "e38d2713b6f6c5f8c03e9f6ffeb64978325c55e0e0a5e38c77e1b78a257a816e",
+  "planned_attempts": 200,
+  "requested_ids": [
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:23",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:41",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:59"
+  ],
+  "n_actual_adaptation_training_pairs": null,
+  "training_reference_status": "unavailable_not_fabricated",
+  "profile_query_counts": {
+    "protein": 4,
+    "rna": 4
+  },
+  "RT_pooled_database_size": 19,
+  "CM_Z_Mb": 10.0,
+  "CM_FZ_Mb": 500.0,
+  "resources": {
+    "location": "local workstation without Slurm",
+    "CPU_threads": 8,
+    "timeout_seconds": 600,
+    "memory_budget_GiB": 4,
+    "GPU": 0
+  },
+  "tests": "8 focused tests passed; native pyhmmer0.12.3/Infernal1.1.5 import/version checks passed; no profile search executed",
+  "new_jobs": 0
+}

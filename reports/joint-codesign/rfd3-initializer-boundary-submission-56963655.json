@@ -1,0 +1,54 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T21:33:46.716494+00:00",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/rfd3-initializer-boundary-v1/scripts/hpc/ibex_rfd3_initializer_boundary.sbatch",
+    "fec088f4b31a1f780c952e4796be441fc5c788c21145eb5f8a8dabc514113412"
+  ],
+  "manifest_sha256": "fec088f4b31a1f780c952e4796be441fc5c788c21145eb5f8a8dabc514113412",
+  "authorization": "Parent reviewed and approved exactly one initializer-boundary diagnostic; no denoising, capacity or production changes",
+  "resources": {
+    "GPU": "1 A100 >=35 billion bytes",
+    "CPU": 8,
+    "host_memory_GiB": 32,
+    "wall_minutes": 10
+  },
+  "native_branch_order": [
+    "original_a",
+    "original_b",
+    "shortcut"
+  ],
+  "generated_samples": 0,
+  "denoiser_calls": 0,
+  "no_retries": true,
+  "separate_historical_v2_job_unchanged": 56962762,
+  "returncode": 0,
+  "stdout": "56963655\n",
+  "stderr": "",
+  "job_id": 56963655,
+  "source_files_sha256": {
+    "scripts/smoke_rfd3_initializer_boundary.py": "8835e68f5bce753508a37250a0871e7c0977d378f952db069198f07d3ff8a307",
+    "scripts/hpc/ibex_rfd3_initializer_boundary.sbatch": "565ce31f6a2ff74497feb6745a8a2902e0cac9f499367714b33cbf42683ce6d3",
+    "configs/joint_codesign/rfd3_initializer_boundary_v1.json": "eec11f1dfa836c8f8c18e3e1f4b45f0211a6f61a93afcb29a3b440333d087441",
+    "tests/test_rfd3_initializer_boundary.py": "8bba7a996f3c88a2d3718de74a1e119a8e4a7c61be912fd7f419c24a416c5a06",
+    "docs/rfd3-initializer-boundary-protocol-v1.md": "818a32dfaba000812b708044c101cd6cb3a62f437e3a68f6ae76347519b414da",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/case.json": "5c7f8ea611b4393597e5ea071e435650c14eeb023b5af0e9e1062dab39082c0d",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/input.json": "c996007a3d3591361ed3c8f1c557836f98202f3031dbd399407cc4ea1366b813",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/manifest.json": "ee5c38b35518e8a22278d56ddb60b9b4edd6dec1831b64ef0a67277b6d4149be",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/parser_template.pdb": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95",
+    "scripts/smoke_rfd3_zero_mask.py": "8ca6c43d002f6930c143efe0ea9c4732baef9d6fc212614eac0fc9fb34a02fdc",
+    "scripts/smoke_rfd3_zero_mask_gpu.py": "03f2d8ce26b2e7bf173b6e70d15a7e48828051230f4f3dfffe131c932f8f18fe",
+    "src/retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+    "src/retro_gan/models/__init__.py": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+    "src/retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+    "src/retro_gan/models/rfd3_zero_mask.py": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824"
+  },
+  "initial_observation": {
+    "utc": "2026-12-02T21:34:00.599270+00:00",
+    "returncode": 0,
+    "stdout": "56963655|PENDING|(Priority)|0:00|\n",
+    "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+  }
+}

@@ -19,3 +19,19 @@ MMseqs evaluates protein and nucleotide searches separately, retaining the highe
 The module supports `--stage prepare`, `--stage run` and `--stage parse`. Preparation takes `--index`, `--index-manifest`, `--planned`, `--pairs`, `--qualified` and `--panel`; the frozen split and quality policy have explicit default paths. Execution uses pinned Infernal1.1.5 and pyhmmer0.12.3, records executable hashes/versions and commands, and preserves failed attempts. Raw outputs, per-attempt results and aggregate denominators remain available for review.
 
 Descriptive recovery reports retain the origin of each sequence. For cascades, protein changes come from LigandMPNN while RNA differences from a native reference describe reused RFD3 RNA. A count of both sequences differing from a reference is not evidence that the downstream stage generated both sequences.
+
+The explicit `--profiles-only` interim mode accepts no qualified-training manifest and reports training similarity as unavailable. `--query-design-ids` may select a fixed subset for new profile searches while preserving all 200 rows, existing sequences and within-case diversity. Unrequested profile results are null, not negative hits; grouped reports separate requested, assessed, searchable, unrequested and missing sequences. This is a partial diagnostic batch, not a completed pooled benchmark. RT statistics use the number of all searchable proteins in that immutable index; E-values from earlier one- or two-protein pilots are therefore not directly interchangeable.
+
+The first four new RFD4 joint draws are prepared by the hash-bound configuration `configs/joint_codesign/rfd4_first4_profiles_v1.json` and `scripts/prepare_joint_profile_batch.py`. The versioned output `outputs/joint-rfd4-first4-profiles-v1` preserves 200 paired rows and all explicit original-to-portable path mappings. It has 19 searchable paired-index proteins, including native controls and derived partner swaps, but only the four new protein/RNA pairs enter this batch's searches. RT Z is 19; the existing CM search/filter sizes remain 10/500 Mb. Earlier profile searches are not repeated or presented as current-batch results.
+
+Execution proposal for review, not yet launched: CPU-only workstation process, eight search threads, ten-minute timeout, approximately 4 GiB memory budget; no Slurm is installed on this workstation. Existing local dependencies import successfully (Python 3.13.5, pyhmmer 0.12.3, Infernal 1.1.5); MMseqs is not invoked without an actual training reference. Run in the background with stdout/stderr and `/usr/bin/time -v` retained:
+
+```bash
+PYTHONPATH=outputs/joint-diagnostic-deps:outputs/generator-deps:outputs/structure-deps:src \
+OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 \
+timeout --signal=TERM 600s .venv/bin/python -m retro_gan.evaluation.joint_sequences \
+  --stage run --output outputs/joint-rfd4-first4-profiles-v1/assessment \
+  --cmsearch outputs/tools/infernal-1.1.5/cmsearch --threads 8
+```
+
+The future full training-similarity report must use the actual selected adaptation-training references. The currently implemented qualified-reference path verifies original no-MSA input receipts; the prospectively amended MSA condition will additionally require the already reviewed derived-input provenance validator before those references can be accepted. No no-MSA/MSA reference substitution is implied by this interim mode.

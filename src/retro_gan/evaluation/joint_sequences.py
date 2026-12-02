@@ -68,7 +68,25 @@ def diversity(rows):
     return result
 
 
-def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output,split_manifest,quality_policy):
+def validate_query_selection(rows,requested):
+    ids={r['design_id'] for r in rows}
+    if requested is None:return ids
+    if not isinstance(requested,list) or not requested or any(not isinstance(i,str) for i in requested) or len(requested)!=len(set(requested)) or not set(requested)<=ids:
+        raise ValueError('Profile query selection must contain unique known planned design IDs')
+    return set(requested)
+
+
+def mark_unrequested(row):
+    for key in ('CM_any_retron_strict','CM_any_retron_included','CM_source_family_strict_descriptive','RT_profile','partial_sequence_retron_compatible','joint_retron_sequence_compatible','valid_full_length_joint_retron_compatible'):
+        row[key]=None
+    row['RT_status']=row['CM_status']='not_requested_this_batch'
+    row['training_similarity_status']='unavailable_qualified_reference'
+    row['training_local_matches']={'protein':None,'rna':None}
+
+
+def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output,split_manifest,quality_policy,profiles_only=False,query_design_ids=None):
+    if profiles_only and qualified is not None:raise ValueError("Profile-only diagnostics cannot claim a qualified training reference")
+    if not profiles_only and query_design_ids is not None:raise ValueError("Subset searches are only supported for explicitly provisional profile diagnostics")
     if output.exists():raise ValueError('Output must be new')
     binding=json.loads(index_manifest.read_text())
     if binding['design_index_sha256']!=file_hash(index) or binding['planned_attempts_sha256']!=file_hash(planned):raise ValueError('Design index/plan binding mismatch')
@@ -77,24 +95,28 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
     for row in rows:
         expected=plan_by_id[row['design_id']]
         if any(row.get(k)!=expected[k] for k in ('condition','generator','case_id','seed','source_pair_id') if k in expected):raise ValueError('Attempt metadata differs from frozen plan')
-    native_panel=json.loads(panel.read_text());q=json.loads(qualified.read_text())
+    requested=validate_query_selection(rows,query_design_ids)
+    native_panel=json.loads(panel.read_text())
     if file_hash(pairs)!=FROZEN_PAIRS_SHA or file_hash(split_manifest)!=FROZEN_SPLIT_SHA or file_hash(quality_policy)!=QUALITY_POLICY_SHA or file_hash(panel)!=SOURCE_PANEL_SHA:raise ValueError('Frozen training metadata/policy changed')
     assignments=json.loads(split_manifest.read_text())
     if assignments['pairs_sha256']!=FROZEN_PAIRS_SHA or native_panel['source_split_sha256']!=FROZEN_SPLIT_SHA:raise ValueError('Frozen partition binding mismatch')
-    if q['identity']['input_manifest_sha256']!=file_hash(panel) or native_panel['source_pairs_sha256']!=file_hash(pairs):raise ValueError('Qualified training source binding mismatch')
-    train_ids={r['pair_id'] for r in q['cases'] if r['split']=='train' and r['filter_pass'] is True}
-    pair_rows={r['pair_id']:r for r in read_jsonl(pairs)}
-    panel_cases={r['case_id']:r for r in native_panel['cases']};seen=set()
-    for case in q['cases']:
-        if case['pair_id'] in seen:raise ValueError('Duplicate qualified native pair')
-        seen.add(case['pair_id']);native=pair_rows[case['pair_id']];assignment=assignments['assignments'][case['pair_id']]
-        if any(native[k]!=assignment[k] for k in assignment):raise ValueError('Pair metadata differs from frozen partition')
-        receipt_path=Path(case['filter_receipt_path'])
-        if file_hash(receipt_path)!=case['filter_receipt_sha256'] or file_hash(Path(case['structure_path']))!=case['structure_sha256']:raise ValueError('Qualified structure/filter artifact changed')
-        training_case_integrity(case,native,panel_cases[case['case_id']],json.loads(receipt_path.read_text()))
-    if not train_ids.issubset(pair_rows):raise ValueError('Qualified training pair missing')
-    if any(r.get('filter_pass') is not True for r in q['cases']):raise ValueError('Qualified manifest contains a failing structure')
-    training=[pair_rows[i] for i in sorted(train_ids)]
+    training=[]
+    if not profiles_only:
+        q=json.loads(qualified.read_text())
+        if q['identity']['input_manifest_sha256']!=file_hash(panel) or native_panel['source_pairs_sha256']!=file_hash(pairs):raise ValueError('Qualified training source binding mismatch')
+        train_ids={r['pair_id'] for r in q['cases'] if r['split']=='train' and r['filter_pass'] is True}
+        pair_rows={r['pair_id']:r for r in read_jsonl(pairs)}
+        panel_cases={r['case_id']:r for r in native_panel['cases']};seen=set()
+        for case in q['cases']:
+            if case['pair_id'] in seen:raise ValueError('Duplicate qualified native pair')
+            seen.add(case['pair_id']);native=pair_rows[case['pair_id']];assignment=assignments['assignments'][case['pair_id']]
+            if any(native[k]!=assignment[k] for k in assignment):raise ValueError('Pair metadata differs from frozen partition')
+            receipt_path=Path(case['filter_receipt_path'])
+            if file_hash(receipt_path)!=case['filter_receipt_sha256'] or file_hash(Path(case['structure_path']))!=case['structure_sha256']:raise ValueError('Qualified structure/filter artifact changed')
+            training_case_integrity(case,native,panel_cases[case['case_id']],json.loads(receipt_path.read_text()))
+        if not train_ids.issubset(pair_rows):raise ValueError('Qualified training pair missing')
+        if any(r.get('filter_pass') is not True for r in q['cases']):raise ValueError('Qualified manifest contains a failing structure')
+        training=[pair_rows[i] for i in sorted(train_ids)]
     model_sources=json.loads((Path(__file__).parents[1]/'data/rna_model_sources.json').read_text());cm_files=[r for r in model_sources['files'] if r['path'].endswith('.cm')]
     if len(cm_files)!=21:raise ValueError('Expected21 pinned CMs')
     cm_bytes=[]
@@ -106,6 +128,7 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
     queries={'protein':{},'rna':{}};targets={'protein':{},'rna':{}}
     for i,row in enumerate(rows):
         row['assessment_id']=f'design_{i:06d}';row['searchable']={};row['sequence_issues']={}
+        row['profile_search_requested']=row['design_id'] in requested
         row['planned_length_audit']=planned_lengths(row,plan_by_id[row['design_id']])
         row['full_planned_lengths']=all(v['matches_plan'] for v in row['planned_length_audit'].values())
         for polymer,prefix in [('protein','rt'),('rna','rna')]:
@@ -127,7 +150,7 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
                 row['searchable']={'protein':False,'rna':False}
         else:row['structure_sequence_verification']='no_structure_for_this_attempt_or_control'
         for polymer,prefix in [('protein','rt'),('rna','rna')]:
-            if row['searchable'][polymer]:queries[polymer][row['assessment_id']]=row[prefix+'_sequence']
+            if row['searchable'][polymer] and row['profile_search_requested']:queries[polymer][row['assessment_id']]=row[prefix+'_sequence']
     for i,row in enumerate(training):
         for polymer,prefix in [('protein','rt'),('rna','rna')]:targets[polymer][f'train_{i:06d}']=row[prefix+'_sequence']
     output.mkdir(parents=True);write_jsonl(output/'records.jsonl',rows);write_jsonl(output/'training_records.jsonl',training)
@@ -136,8 +159,8 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
             with (output/f'{polymer}_{kind}.fasta').open('w') as handle:
                 for name,seq in sequences.items():handle.write(f'>{name}\n'+(seq.replace('U','T') if polymer=='rna' else seq)+'\n')
     (output/'retron_models.cm').write_bytes(b'\n'.join(cm_bytes));shutil.copyfile(hmm,output/'retron_RT.hmm')
-    lengths=model_lengths(output/'retron_models.cm');bases=sum(map(len,queries['rna'].values()));z=max(10.,2*bases/1e6)
-    prepared={'source_files':{str(p):file_hash(p) for p in (index,index_manifest,planned,pairs,qualified,panel,split_manifest,quality_policy)},'n_all_planned_attempts':len(rows),'n_actual_adaptation_training_pairs':len(training),'training_scope':'qualified adaptation training only; no validation or broader prior exposure pool','query_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in queries.items()},'target_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in targets.items()},'CM_lengths':lengths,'CM_two_strand_Z_Mb':z,'CM_filter_Z_Mb':max(500.,z),'RT_HMM_Z':len(queries['protein']),'RT_HMM_length':209,'RT_reporting_E':10.,'raw_RT_scanner_tier_labels_used':False,'RT_significance_recomputed_at':1e-10,'RT_strict_E':1e-10,'RT_strict_bits':160.,'source_family_match':'descriptive only; family was not supplied to length-only generator','CM_thresholds':'existing strict diagnostic: included,E<=1e-5,modelcoverage>=0.8,nottruncated,forwardstrand','denominator':'all planned paired attempts; invalid and missing rows retained','files':{p.name:file_hash(p) for p in output.iterdir() if p.is_file()}}
+    lengths=model_lengths(output/'retron_models.cm');bases=sum(len(r['rna_sequence']) for r in rows if r['searchable']['rna']);z=max(10.,2*bases/1e6)
+    prepared={'source_files':{str(p):file_hash(p) for p in (index,index_manifest,planned,pairs,qualified,panel,split_manifest,quality_policy) if p is not None},'n_all_planned_attempts':len(rows),'n_actual_adaptation_training_pairs':None if profiles_only else len(training),'training_scope':'unavailable; no qualified adaptation reference supplied' if profiles_only else 'qualified adaptation training only; no validation or broader prior exposure pool','profiles_only':profiles_only,'profile_requested_design_ids':sorted(requested),'profile_requested_attempts':len(requested),'query_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in queries.items()},'target_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in targets.items()},'CM_lengths':lengths,'CM_two_strand_Z_Mb':z,'CM_filter_Z_Mb':max(500.,z),'RT_HMM_Z':sum(r['searchable']['protein'] for r in rows),'RT_pooled_database_scope':'all searchable proteins in this immutable all-attempt index, including rows not requested in this interim batch','RT_HMM_length':209,'RT_reporting_E':10.,'raw_RT_scanner_tier_labels_used':False,'RT_significance_recomputed_at':1e-10,'RT_strict_E':1e-10,'RT_strict_bits':160.,'source_family_match':'descriptive only; family was not supplied to length-only generator','CM_thresholds':'existing strict diagnostic: included,E<=1e-5,modelcoverage>=0.8,nottruncated,forwardstrand','denominator':'all planned paired attempts; invalid and missing rows retained','files':{p.name:file_hash(p) for p in output.iterdir() if p.is_file()}}
     dump(output/'prepared.json',prepared);return prepared
 
 
@@ -168,6 +191,10 @@ def summarize(directory):
     groups=defaultdict(list)
     for row in rows:
         name=row['assessment_id'];cms=by_cm[name];hit=hits.get(name)
+        if row.get('profile_search_requested',True) is False:
+            mark_unrequested(row);groups[row['condition']].append(row);continue
+        row['CM_status']='searched' if row['searchable']['rna'] else 'unassessable_sequence'
+        row['training_similarity_status']='unavailable_qualified_reference' if p.get('profiles_only') else 'assessed_against_qualified_training'
         row['CM_any_retron_strict']=any(h['strict_diagnostic'] for h in cms)
         row['CM_any_retron_included']=any(h['included'] for h in cms)
         row['CM_source_family_strict_descriptive']=any(h['strict_diagnostic'] and h['model']==row.get('rna_family') for h in cms) if row.get('rna_family') in p['CM_lengths'] else None
@@ -182,21 +209,21 @@ def summarize(directory):
         row['valid_full_length_joint_retron_compatible']=row['joint_retron_sequence_compatible'] and row.get('valid') is True
         row['training_local_matches']={polymer:best[polymer].get(name) for polymer in best}
         groups[row['condition']].append(row)
-    summary={'prepared_sha256':file_hash(directory/'prepared.json'),'groups':{},'all_attempts':len(rows),'interpretation':'Family/domain sequence diagnostics and reported local training similarity; neither proves binding, function or sequence novelty.'}
+    summary={'prepared_sha256':file_hash(directory/'prepared.json'),'groups':{},'all_attempts':len(rows),'profile_requested_attempts':p.get('profile_requested_attempts',len(rows)),'training_similarity_status':'unavailable_qualified_reference' if p.get('profiles_only') else 'assessed_against_qualified_training','interpretation':'Family/domain sequence diagnostics and reported local training similarity; neither proves binding, function or sequence novelty.'}
     for condition,records in groups.items():
-        summary['groups'][condition]={**diversity(records),'CM_any_retron_strict':sum(r['CM_any_retron_strict'] for r in records),'RT_spire_score_compatible':sum(bool(r['RT_profile'] and r['RT_profile']['spire_score_compatible']) for r in records),'joint_retron_sequence_compatible':sum(r['joint_retron_sequence_compatible'] for r in records),'valid_full_length_joint_retron_compatible':sum(r['valid_full_length_joint_retron_compatible'] for r in records),'planned_length_failures':sum(not r['full_planned_lengths'] for r in records)}
+        summary['groups'][condition]={**diversity(records),'CM_any_retron_strict':sum(r['CM_any_retron_strict'] is True for r in records),'RT_spire_score_compatible':sum(bool(r['RT_profile'] and r['RT_profile']['spire_score_compatible']) for r in records),'joint_retron_sequence_compatible':sum(r['joint_retron_sequence_compatible'] is True for r in records),'valid_full_length_joint_retron_compatible':sum(r['valid_full_length_joint_retron_compatible'] is True for r in records),'profile_requested_attempts':sum(r.get('profile_search_requested',True) for r in records),'profile_not_requested_attempts':sum(not r.get('profile_search_requested',True) for r in records),'profile_assessed_proteins':sum(r.get('profile_search_requested',True) and r['searchable']['protein'] for r in records),'profile_assessed_RNAs':sum(r.get('profile_search_requested',True) and r['searchable']['rna'] for r in records),'missing_protein_sequences':sum(r['sequence_issues']['protein']=='missing_sequence' for r in records),'missing_RNA_sequences':sum(r['sequence_issues']['rna']=='missing_sequence' for r in records),'planned_length_failures':sum(not r['full_planned_lengths'] for r in records)}
     write_jsonl(directory/'assessed_records.jsonl',rows);write_jsonl(directory/'cm_hits.jsonl',cm);dump(directory/'summary.json',summary);return summary
 
 
 def run(directory,cmsearch,mmseqs,threads):
     p=verify(directory)
     if (directory/'execution.json').exists():raise ValueError('Attempt already exists')
-    commands=[];cm=str(Path(cmsearch).resolve());mm=shutil.which(mmseqs)
+    commands=[];cm=str(Path(cmsearch).resolve());mm=shutil.which(mmseqs) if not p.get('profiles_only') else None
     import pyhmmer
     if pyhmmer.__version__!='0.12.3':raise ValueError('Expected pinned pyhmmer0.12.3')
     cm_version=subprocess.run([cm,'-h'],check=True,capture_output=True,text=True).stdout.splitlines()[:3]
     if not any('1.1.5' in line for line in cm_version):raise ValueError('Expected Infernal1.1.5')
-    if not mm:raise ValueError('MMseqs unavailable')
+    if not mm and not p.get('profiles_only'):raise ValueError('MMseqs unavailable')
     if p['query_lengths']['rna']:commands.append(('CM',[cm,'--cpu',str(threads),'-Z',str(p['CM_two_strand_Z_Mb']),'--FZ',str(p['CM_filter_Z_Mb']),'--acc','--noali','-E','10','--incE','0.01','--tblout',str(directory/'cmsearch.tbl'),str(directory/'retron_models.cm'),str(directory/'rna_queries.fasta')]))
     else:(directory/'cmsearch.tbl').write_text('')
     for polymer in ('protein','rna'):
@@ -205,12 +232,12 @@ def run(directory,cmsearch,mmseqs,threads):
         command=[mm,'easy-search',str(directory/f'{polymer}_queries.fasta'),str(directory/f'{polymer}_training.fasta'),str(table),str(directory/f'{polymer}_work'),'--threads',str(threads),'--search-type','3' if polymer=='rna' else '1','--prefilter-mode','2','--alignment-mode','3','--min-seq-id','0','-c','0','-e','1000000','--max-seqs',str(n),'--max-accept',str(n),'--max-rejected',str(n),'--mask','0','--comp-bias-corr','0','--format-output',','.join(MM_FIELDS),'--remove-tmp-files','1']
         if polymer=='rna':command+=['--strand','2']
         commands.append((polymer,command))
-    if p['RT_HMM_Z']:
+    if p['query_lengths']['protein']:
         scanner=Path(__file__).parents[3]/'scripts/hpc/scan_retron_rt.py'
         commands.append(('RT',[sys.executable,str(scanner),'--fasta',str(directory/'protein_queries.fasta'),'--hmm',str(directory/'retron_RT.hmm'),'--output',str(directory/'RT_scan'),'--cpus',str(threads),'--database-size',str(p['RT_HMM_Z']),'--evalue-cutoff','10']))
     else:
         (directory/'RT_scan').mkdir();(directory/'RT_scan/rt_hits.tsv').write_text('protein_id\n');(directory/'RT_scan/rt_domains.tsv').write_text('protein_id\n')
-    report={'status':'running','commands':commands,'cmsearch_sha256':file_hash(cm),'mmseqs_sha256':file_hash(mm),'source_sha256':file_hash(__file__),'prepared_sha256':file_hash(directory/'prepared.json'),'pyhmmer_version':pyhmmer.__version__,'cmsearch_version':cm_version,'mmseqs_version':subprocess.run([mm,'version'],check=True,capture_output=True,text=True).stdout.strip()};dump(directory/'execution.json',report)
+    report={'status':'running','commands':commands,'cmsearch_sha256':file_hash(cm),'mmseqs_sha256':file_hash(mm) if mm else None,'source_sha256':file_hash(__file__),'prepared_sha256':file_hash(directory/'prepared.json'),'pyhmmer_version':pyhmmer.__version__,'cmsearch_version':cm_version,'mmseqs_version':subprocess.run([mm,'version'],check=True,capture_output=True,text=True).stdout.strip() if mm else None};dump(directory/'execution.json',report)
     try:
         for name,command in commands:
             with (directory/(name+'.log')).open('w') as handle:subprocess.run(command,check=True,stdout=handle,stderr=subprocess.STDOUT)
@@ -223,9 +250,11 @@ def run(directory,cmsearch,mmseqs,threads):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--stage',choices=['prepare','run','parse'],required=True);p.add_argument('--output',type=Path,required=True)
     for name in ('index','index-manifest','planned','pairs','qualified','panel'):p.add_argument('--'+name,type=Path)
+    p.add_argument('--profiles-only',action='store_true',help='Explicit provisional profile/diversity diagnostics; training novelty unavailable')
+    p.add_argument('--query-design-ids',type=Path,help='JSON list of requested planned IDs; all index rows remain in reports')
     p.add_argument('--split-manifest',type=Path,default=Path('data/benchmark/full5518_model_v1/split_manifest.json'));p.add_argument('--quality-policy',type=Path,default=Path('configs/joint_codesign/boltz_quality_filter_v1.json'));p.add_argument('--models',type=Path,default=Path('data/reference/rna_models'));p.add_argument('--hmm',type=Path,default=Path('data/reference/general_retron_RT.hmm'));p.add_argument('--cmsearch',default='outputs/tools/infernal-1.1.5/cmsearch');p.add_argument('--mmseqs',default='mmseqs');p.add_argument('--threads',type=int,default=8);a=p.parse_args(argv);directory=a.output.resolve()
     if a.threads<1:p.error('positive threads required')
-    if a.stage=='prepare':result=prepare(a.index,a.index_manifest,a.planned,a.pairs,a.qualified,a.panel,a.models,a.hmm,directory,a.split_manifest,a.quality_policy)
+    if a.stage=='prepare':result=prepare(a.index,a.index_manifest,a.planned,a.pairs,a.qualified,a.panel,a.models,a.hmm,directory,a.split_manifest,a.quality_policy,a.profiles_only,json.loads(a.query_design_ids.read_text()) if a.query_design_ids else None)
     elif a.stage=='run':result=run(directory,a.cmsearch,a.mmseqs,a.threads)
     else:result=summarize(directory)
     print(json.dumps(result))
