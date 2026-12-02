@@ -1,0 +1,136 @@
+{
+  "task": "joint_retron_sequence_structure_setup",
+  "source_hashes": {
+    "scripts/hpc/orix_rfd3na_prepare.sbatch": "65c41162a8470d882dc89e6ed871351d50c121549d5b4b1fc5a8aba8fbf44057",
+    "scripts/hpc/orix_rfd3na_preflight.sbatch": "c1b6f09424a63dd7cd348f56492dbf5cbc55339d506f918a7aacf278de7871a9",
+    "scripts/hpc/orix_rfd3na_pilot.sbatch": "930e8b2da725945418161f4e442ee92615498fecc3aead3ade545a62e5d99a49",
+    "scripts/hpc/orix_rfd4_prepare.sbatch": "b2f76eade68a5013b6d448ee427e8d0d2dc19aada0c50325de0126702da5cb29",
+    "scripts/hpc/ibex_joint_prepare.sbatch": "1a26f894eef9d7f1c875522c46046fcb33324bdbd404a1d2a9eeee3f4a6746d6",
+    "scripts/hpc/ibex_rfd3na_pilot.sbatch": "b8aebc246e7013b305aba64c2d5b608c749b0366604a73a71f94c19544bf5307",
+    "scripts/hpc/orix_rf3_prepare.sbatch": "36020ea063880052858ceec25ffa414173c6a02c64782c7a9f3896153ed0c81d",
+    "scripts/stage_rfd3na_checkpoint.py": "023d7ac11f451537dacd428d56b881326868e8ebdc9fe05d1e6a9adbafa831d9",
+    "scripts/stage_rfd4_checkpoint.py": "1413ab438f59adedae3a2870d06341fd2506cf43061892209c2b42fa5e1f37bb",
+    "scripts/stage_rf3_checkpoint.py": "1a4caba02b1c8206151b4fae0937434fe4a0528991068d3329f612443fe11e05",
+    "configs/environments/rfd3na-pixi.toml": "94d35c074780ca9cdbc0aee41f77d7630a569a6f84af91190e9b5a3d05c27ef4",
+    "configs/environments/rfd4-pixi.toml": "26ec7149a411b70e1a7dbad0ed0b30b038d4ede7205829fa7269adbbfebc96e6",
+    "configs/environments/rfd3na-pixi.lock": "ee2f7108ffd42779d514ca9b58f31c27a650932da6d4c8517dd5a98289f2b0ec",
+    "configs/environments/rfd4-pixi.lock": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89",
+    "scripts/hpc/ibex_rfd4_pilot.sbatch": "fc62277a15246268de786c94048fd58e43312e7df2ba1a7b990cced25780bfd5"
+  },
+  "jobs": [
+    {
+      "host": "orix",
+      "id": 432627,
+      "task": "RFD3NA dependency solve",
+      "state": "FAILED",
+      "cause": "Conda setuptools84 conflicts with Torch<82; isolated pin corrected"
+    },
+    {
+      "host": "orix",
+      "id": 432628,
+      "task": "RFD3NA isolated install/import/checkpoint",
+      "state": "COMPLETED",
+      "elapsed_seconds": 441,
+      "max_rss_kib": 2294572
+    },
+    {
+      "host": "orix",
+      "id": 432663,
+      "task": "Native inputv1",
+      "state": "FAILED",
+      "cause": "Native parser requires input before explicit masks"
+    },
+    {
+      "host": "orix",
+      "id": 432666,
+      "task": "RFD4 isolated install/import/selective weights",
+      "state": "COMPLETED",
+      "elapsed_seconds": 107,
+      "max_rss_kib": 3698388
+    },
+    {
+      "host": "orix",
+      "id": 432676,
+      "task": "Native inputv2 exclusion audit",
+      "state": "FAILED",
+      "cause": "Expected source component80 vs native80P"
+    },
+    {
+      "host": "orix",
+      "id": 432681,
+      "task": "Native inputv2 diagnostic",
+      "state": "FAILED",
+      "cause": "Diagnostic proved native80P suffix, no actual fixture atoms"
+    },
+    {
+      "host": "orix",
+      "id": 432701,
+      "task": "Native inputv2 corrected audit",
+      "state": "COMPLETED",
+      "elapsed_seconds": 41,
+      "max_rss_kib": 4509068
+    },
+    {
+      "host": "ibex",
+      "id": 56938675,
+      "task": "Identical locked RFD3NA+RFD4 install and CPU checks",
+      "state": "RUNNING"
+    },
+    {
+      "host": "orix",
+      "id": 432709,
+      "task": "RF3 CPU import and selective predictor checkpoint",
+      "state": "COMPLETED"
+    },
+    {
+      "host": "orix",
+      "id": 432721,
+      "task": "RFD4 extended native conditioning invariance",
+      "state": "FAILED",
+      "cause": "Native input bond-length validation rejects placeholdergeometry; model wrapper correctionpending; no upstreamvalidator bypass"
+    },
+    {
+      "host": "orix",
+      "id": 432730,
+      "task": "RFD4 physical development scaffold CPU invariance",
+      "state": "COMPLETED",
+      "result": "All unconditioned; sequence/coordinate perturbation leaves all three native feature tensors exactlyequal"
+    },
+    {
+      "host": "ibex",
+      "id": 56939203,
+      "task": "Pristine RFD3NA one-sample baseline",
+      "state": "PENDING",
+      "dependency": "afterok:56938675",
+      "resources": "1genericA100,8CPU,64GiB,30minutes",
+      "wrapper_sha256": "8fc176077de95bbc82a3925330a7caea498cff8c65df71805472bc6e048f111b",
+      "snapshot": "outputs/joint-rfd3na-source-56939203"
+    },
+    {
+      "host": "ibex",
+      "id": 56939612,
+      "task": "Pristine RFD4 one-sample baseline",
+      "state": "PENDING",
+      "dependency": "afterok:56938675",
+      "resources": "1genericA100,8CPU,64GiB,30minutes",
+      "snapshot": "outputs/joint-rfd4-source-v1",
+      "preflight": "outputs/joint-rfd4-preflight-432730/receipt.json"
+    },
+    {
+      "host": "orix",
+      "id": 432747,
+      "task": "Separate completed package-cache snapshot fallback",
+      "state": "COMPLETED",
+      "active_ibex_cache_untouched": true,
+      "archive_bytes": 3883482397
+    }
+  ],
+  "gpu_jobs_submitted": true,
+  "checkpoint_manifests": [
+    "reports/joint-codesign/rfd3na-checkpoint.json",
+    "reports/joint-codesign/rfd4-checkpoint.json",
+    "reports/joint-codesign/rf3-checkpoint.json"
+  ],
+  "baseline_policy": "Pristine unchanged checkpoints and matched settings before any adaptation; synthetic pilot is feasibility only",
+  "queue_policy": "One distinct unchanged pilot per model, both afterok gated on CPU staging; no ORIX duplicates"
+}

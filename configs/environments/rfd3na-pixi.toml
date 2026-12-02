@@ -1,0 +1,15 @@
+# Copy to outputs/envs/rfd3na/pixi.toml; runtime and cache stay ignored.
+[workspace]
+name = "retro-gan-rfd3na"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+setuptools = "<82"
+
+[pypi-dependencies]
+torch = { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=d252cf975fb18c94a85336323ad425f473df56dab35a44b00399bd70c7a3b997" }
+atomworks = { version = "==3.0.2", extras = ["ml"] }
+rc-foundry = { path = "../../tools/foundry-1acc43ad", extras = ["rfd3na"], editable = true }

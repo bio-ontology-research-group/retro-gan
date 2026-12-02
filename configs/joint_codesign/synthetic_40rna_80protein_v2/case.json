@@ -1,0 +1,16 @@
+{
+  "expected_polymers": {
+    "protein": 80,
+    "rna": 40
+  },
+  "kind": "synthetic_joint",
+  "parser_fixture_sha256": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95",
+  "scope": "Synthetic RNA/protein feasibility; not a retron or function claim",
+  "specification": {
+    "contig": "40-40R,/0,80-80",
+    "input": "parser_template.pdb",
+    "length": "120-120",
+    "select_fixed_atoms": false,
+    "select_unfixed_sequence": true
+  }
+}

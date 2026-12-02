@@ -1,0 +1,35 @@
+{
+  "status": "submitted_not_completed",
+  "cluster": "IBEX",
+  "jobs": {
+    "environment_cpu": 56939058,
+    "input_preparation_cpu": 56939673,
+    "largest_training_case_A100_pilot": 56939676
+  },
+  "dependencies": "environment success -> inputs success -> GPU pilot",
+  "source_snapshot_sha256": {
+    "scripts/run_boltz_case.py": "d83fd1fadd1f8c44668457e32d8dd4aeb4fbf2b1b3cf18b9aa1b87b26d4e9847",
+    "scripts/run_boltz_panel.py": "d5c939328bb92a636695e173fb7968f70e97f51573f77e3aa74b4ad8814c5777",
+    "scripts/hpc/ibex_boltz_prepare.sbatch": "669291dc28edee0e2284802a0768966c4cf39aa794dfc7d9d0462a191f7b2ad3",
+    "scripts/hpc/ibex_boltz_inputs.sbatch": "79754a7948b0d5dc5de68f6f356a143046a0ac63692080dd79a9116f1464a704",
+    "scripts/hpc/ibex_boltz_pilot.sbatch": "5ed46eb3d58783aa92a4d49bad04aa5b669041cbc83ada43beff8f339c564a21",
+    "scripts/boltz_environment_audit.py": "c7eda09ac3616632585597fe566f4efba6c79dfddb349f84adc4c130481de1e4",
+    "configs/environments/boltz2-pixi.toml": "9a01439b6fe32a29ff06d49f5f941e086b2e3536f73be85d75a7ee7d24ece3b4",
+    "configs/environments/boltz2-pixi.lock": "6ea160635fe4c18b1a4a684051828d8170dc309b6844b0a0d425ee8f110df24b",
+    "configs/joint_codesign/boltz_prediction_v1.json": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+    "configs/joint_codesign/boltz_quality_filter_v1.json": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+    "src/retro_gan/evaluation/joint_structure.py": "27327b632db33de1d3ad3b0ac08860b856dc894829828e098beec5e7737e21cc",
+    "data/structure_reference/boltz_panel_v1/manifest.json": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae",
+    "checkpoints/boltz2/manifest.json": "e5a116a77451b67e9cf7d419cc203e5400598cfa0c271587089374634b3c58ad"
+  },
+  "panel_train": 33,
+  "panel_validation": 16,
+  "pilot_case": "train_a9d3ec82f5a81610",
+  "pilot_total_polymer_residues": 719,
+  "gpu_pilot_walltime_minutes": 30,
+  "gpu_count": 1,
+  "gpu_type_requested": "A100",
+  "experimental_controls_in_training": false,
+  "quality_thresholds_fixed_before_outcomes": true,
+  "qualified_counts": null
+}

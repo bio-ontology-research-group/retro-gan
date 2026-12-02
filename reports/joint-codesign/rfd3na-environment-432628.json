@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "atomworks": "3.0.2",
+    "rc-foundry": "1.0.0",
+    "lightning": "2.6.6",
+    "biotite": "1.6.0"
+  },
+  "torch_cuda_build": "12.8",
+  "cuda_initialized": false,
+  "source_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+  "config_composed": true,
+  "slurm_job_id": "432628"
+}

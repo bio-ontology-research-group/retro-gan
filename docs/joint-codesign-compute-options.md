@@ -73,7 +73,10 @@ Foundry source explicitly supports proteins/nucleic acids and RNA polymers.
 Its registered latest remapped checkpoint URL returned HTTP200 with
 3,038,876,446bytes. Source/license cover referenced pretrained weights under
 BSD3; the registered model reports training data through January2024. No RF3
-weights have been downloaded. Its source provides native attention fallbacks
+additional weights were initially downloaded; approved CPU job432709 subsequently
+completed RF3 import and selective checkpoint staging, SHA256
+`364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0`.
+Its source provides native attention fallbacks
 alongside optional CUDA12 cuEquivariance kernels. It is a distinct predictor from
 the Boltz teacher, but neither predictor alone establishes experimental binding.
 
@@ -301,3 +304,24 @@ Before a model pilot, preserve exact checkpoint hashes, package versions and
 license copies in a new manifest. Runtime compatibility and RT–RNA performance
 remain untested by this inventory; the existing Boltz success is protein-complex
 evidence only.
+
+## Native gates and queued unchanged baselines
+
+RFD3NA native CPU gate432701 passed80protein/40RNA residues and zero fixed
+sequence/coordinate atoms. Its source snapshot is archived and unchanged for
+IBEX pilot56939203. RFD4 CPU gate432730 passed strict paired-model loading,
+all-free conditioning, CIF round-trip and exact equality of three native feature
+encoders after changing both sequences and coordinates. This development input
+uses80observed RT residues and38processed RNA nucleotides from9E8Z; all identity
+and coordinate fields are masked. It is not a full functional RT/precursor design.
+
+RFD4 pilot56939612 is a distinct released-model baseline. Both one-sample GPU
+jobs request a generic A100,8CPUs,64GiB and30minutes, depend on successful IBEX
+CPU stage56938675, and preserve their audited source copies. No ORIX GPU duplicate
+was submitted. Both pilots remain feasibility tests, not a matched scientific
+comparison of different120/118-token inputs. The later benchmark must use
+matched cases.
+
+IBEX package downloads are slower than ORIX. CPU snapshot432747 prepares an
+independent archive of the completed8.3GiB ORIX package cache for a bounded
+fallback; it never changes the active IBEX cache or stops the current installer.

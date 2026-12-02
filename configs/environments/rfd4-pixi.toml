@@ -1,0 +1,13 @@
+# Copy to outputs/envs/rfd4/pixi.toml. Separate from the RFD3NA environment.
+[workspace]
+name = "retro-gan-rfd4"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+[dependencies]
+python = "3.12.*"
+pip = "*"
+setuptools = "<82"
+[pypi-dependencies]
+torch = { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=d252cf975fb18c94a85336323ad425f473df56dab35a44b00399bd70c7a3b997" }
+atomworks = { version = "==3.0.4", extras = ["ml", "openbabel"] }
+rfd4-proteina = { path = "../../tools/rfd4-db115afc", extras = ["all-cuda12"], editable = true }

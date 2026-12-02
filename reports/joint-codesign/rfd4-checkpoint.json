@@ -1,0 +1,33 @@
+{
+  "repository": "nvidia/RFD4-Proteina",
+  "revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+  "source_revision": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+  "slurm_job_id": "432666",
+  "pristine_baseline": true,
+  "files": {
+    "model.safetensors": {
+      "source_url": "https://huggingface.co/nvidia/RFD4-Proteina/resolve/5ec66c399bf0b48727ab24e6b298dcf33864fa07/model.safetensors",
+      "bytes": 1742660596,
+      "sha256": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0",
+      "upstream_digest_checked": true
+    },
+    "config.json": {
+      "source_url": "https://huggingface.co/nvidia/RFD4-Proteina/resolve/5ec66c399bf0b48727ab24e6b298dcf33864fa07/config.json",
+      "bytes": 7270,
+      "sha256": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+      "upstream_digest_checked": true
+    },
+    "release-checkpoints.json": {
+      "source_url": "https://huggingface.co/nvidia/RFD4-Proteina/resolve/5ec66c399bf0b48727ab24e6b298dcf33864fa07/release-checkpoints.json",
+      "bytes": 3755,
+      "sha256": "17b8b56247bcae1caf5b39e758c40178863572de0485048dd41f261c93ad16c4",
+      "upstream_digest_checked": false
+    },
+    "LICENSE": {
+      "source_url": "https://huggingface.co/nvidia/RFD4-Proteina/resolve/5ec66c399bf0b48727ab24e6b298dcf33864fa07/LICENSE",
+      "bytes": 1533,
+      "sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+      "upstream_digest_checked": false
+    }
+  }
+}

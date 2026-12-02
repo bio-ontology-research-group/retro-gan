@@ -1,0 +1,36 @@
+{
+  "scope": "Parent source review before GPU execution; integration is not yet experimentally validated",
+  "reviewed_source_sha256": {
+    "src/retro_gan/models/joint_diffusion.py": "93349a795004917ae1d2293833d4a8b54ffc89e881c4b16ad4cb33073b1f02c4",
+    "src/retro_gan/models/joint_rfd4.py": "35dccaa30f5f0bbdb5eda86650d8e8b821ad0102faa28f731dd7556bba82899d",
+    "src/retro_gan/models/joint_rfd4_invariance.py": "54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65",
+    "src/retro_gan/models/joint_rfd4_training.py": "78576481bd580c250557da564211588a0ec3e6274ef573d2fd6218ce451d1b9c",
+    "src/retro_gan/models/joint_rfd4_run.py": "d413d4f777a87ff84c20c204209debe2b94959277787386d03bcc115f324c328",
+    "scripts/run_boltz_case.py": "d83fd1fadd1f8c44668457e32d8dd4aeb4fbf2b1b3cf18b9aa1b87b26d4e9847",
+    "scripts/run_boltz_panel.py": "d5c939328bb92a636695e173fb7968f70e97f51573f77e3aa74b4ad8814c5777"
+  },
+  "validation": {
+    "full_local_suite": {
+      "passed": 134,
+      "skipped": 4,
+      "subtests_passed": 46
+    },
+    "python_parse_modules": 14,
+    "slurm_shell_syntax_scripts": 14
+  },
+  "review_findings_resolved": [
+    "Training checks semantic quality pass and frozen source-data binding",
+    "Every validation case uses the same nine noise times",
+    "Periodic checkpoints retain optimizer, adapter, RNG and sampler state",
+    "Both-polymer gradient contributions and frozen-weight hashes are required during actual training",
+    "Boltz CPU-processed inputs are hash bound to GPU execution",
+    "Attempt receipts precede model inference and failed attempts are preserved"
+  ],
+  "outstanding": [
+    "Actual unchanged GPU inference and resource measurements",
+    "Actual confidence-qualified pseudostructures",
+    "Native adaptation gradient and resume/reload tests on GPU",
+    "Matched generated-pair and independent-predictor evaluation"
+  ],
+  "interpretation": "Unit and integrity checks do not demonstrate biological validity or GPU feasibility"
+}

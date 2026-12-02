@@ -1,0 +1,8 @@
+{
+  "synthetic_joint": {
+    "contig": "40-40R,/0,80-80",
+    "length": "120-120",
+    "select_fixed_atoms": false,
+    "select_unfixed_sequence": true
+  }
+}

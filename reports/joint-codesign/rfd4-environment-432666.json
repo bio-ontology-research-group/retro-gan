@@ -1,0 +1,11 @@
+{
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "atomworks": "3.0.4",
+    "rfd4-proteina": "0.0.3",
+    "peft": "0.21.3",
+    "biotite": "1.6.0"
+  },
+  "cuda_initialized": false,
+  "source_file": "/mnt/data/u/hohndor/retro-gan/outputs/tools/rfd4-db115afc/src/rfproteina/__init__.py"
+}

@@ -1,0 +1,10 @@
+{
+  "source_url": "https://files.ipd.uw.edu/pub/rfdiffusion3na/rfd3na-1190.ckpt",
+  "bytes": 2690139762,
+  "sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+  "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "license": "BSD-3-Clause",
+  "upstream_checksum_available": false,
+  "pristine_baseline": true,
+  "slurm_job_id": "432628"
+}

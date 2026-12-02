@@ -1,0 +1,85 @@
+{
+  "autoencoder_latent_dim": 32,
+  "autoencoder_parameters": 257174161,
+  "before_serialization_masks": [
+    {
+      "atoms": 400,
+      "chain": "A",
+      "conditioned_atoms": {
+        "coordinate": 0,
+        "sequence": 0
+      },
+      "polymer": "protein",
+      "residues": 80
+    },
+    {
+      "atoms": 880,
+      "chain": "B",
+      "conditioned_atoms": {
+        "coordinate": 0,
+        "sequence": 0
+      },
+      "polymer": "rna",
+      "residues": 40
+    }
+  ],
+  "cpu_only": true,
+  "expected_polymers": {
+    "protein": 80,
+    "rna": 40
+  },
+  "implementation_sha256": "c4b622e3adc74030c51fb0b7dcee0fd009eafcb8e06ef1bfdb3212cd3b2c0542",
+  "input_sha256": "092a082275dd6c92d5d60ba8e7b42e4bdf117aadc9943648911ce3b4fe7003bb",
+  "nn_overrides": {
+    "attention_type": "torch"
+  },
+  "placeholder_sha256": "8ff701cf843092c45a069ff607c3be3a75cb5e864023eecead0c5eeac7155dc1",
+  "release": {
+    "bundle_sha256": {
+      "config.json": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+      "model.safetensors": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0"
+    },
+    "code_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "commit": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+    "model_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "model_repository": "https://huggingface.co/nvidia/RFD4-Proteina",
+    "model_revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+    "repository": "https://github.com/RosettaCommons/RFD4-Proteina"
+  },
+  "roundtrip_masks": [
+    {
+      "atoms": 400,
+      "chain": "A",
+      "conditioned_atoms": {
+        "coordinate": 0,
+        "sequence": 0
+      },
+      "polymer": "protein",
+      "residues": 80
+    },
+    {
+      "atoms": 880,
+      "chain": "B",
+      "conditioned_atoms": {
+        "coordinate": 0,
+        "sequence": 0
+      },
+      "polymer": "rna",
+      "residues": 40
+    }
+  ],
+  "scope": "Synthetic joint protein/RNA baseline; no retron function claim",
+  "software": {
+    "atomworks": "3.0.4",
+    "peft": "0.21.3",
+    "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+    "torch": "2.11.0+cu128"
+  },
+  "state_tensor_roots": {
+    "autoencoder": 699,
+    "nn": 558
+  },
+  "status": "passed",
+  "strict_paired_model_and_autoencoder_loaded": true,
+  "total_parameters": 435622465
+}
