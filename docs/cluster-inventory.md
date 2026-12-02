@@ -135,3 +135,39 @@ The healthy initial status was followed by another unexplained termination: **16
 At the last resource snapshot (475 genomes / 512 records), process peak RSS was 127,192 KiB and current RSS 93,140 KiB; readable cgroup memory was 1,182,326,784 bytes current / 4,429,361,152 bytes peak, with `memory.max=max` and zero OOM/OOM-kill counters. Slurm again reports zero maximum RSS and only 0.080 accounted CPU seconds, no explanatory reason and empty user/admin comments. These observations do not establish an out-of-memory failure. Parent-cgroup events after exit are unavailable from the login node, and no new allocation was started to inspect them.
 
 Repeating the failure without SquashFS rules out that wrapper as a sufficient explanation. Similar termination times across attempts (83–85 seconds) warrant cluster-side investigation of external termination or accounting/process-control behavior; the cause remains unresolved. No more retries, cancellations or resource changes were made. The tracked receipt preserves both failed attempts, initial healthy observations and partial-data hashes. The successful 100-locus pilot remains the completed dataset result; the full 5,518-locus harvest is incomplete.
+
+### Strong evidence for shared-node epilog interference
+
+A later read-only investigation found the configured `/etc/slurm/epilog.sh` contains a same-user cleanup that waits 20 seconds and then runs `killall -9 -u "$SLURM_JOB_USER"` if user processes remain. That command is scoped to the user on the node, not the finishing job's cgroup. Three independent timelines match the expected effect on concurrent jobs on `nid00001`:
+
+- Job 16384683 completed at 10:43:28; retron job 16385145 was killed at 10:43:49 (21 seconds later).
+- Job 16387458 completed at 11:17:49; extraction 16387440 was killed at 11:18:10 (21 seconds later).
+- Job 16392157 completed at 12:43:46; extraction 16392155 was killed at 12:44:08 (22 seconds later).
+
+All timestamps are the cluster's 2 December 2026 accounting times. The successful 127-second RNA pilot also used `nid00001`, without an overlapping same-user completion in that interval. This is strong evidence for shared-node job cleanup interference, rather than a fixed runtime ceiling or the extraction algorithm. The read-only login-node epilog source and timelines are preserved in ignored `data/logs/shaheen/shared-epilog-diagnosis-20261202.txt`; execution of that exact script on the compute node has not yet been directly traced. No cluster settings or other jobs were changed.
+
+The apparently missing memory/CPU accounting also has an explanation: `JobAcctGatherFrequency=task=600,energy=600` polls at ten-minute intervals, longer than these jobs. Process/cgroup snapshots remain the useful memory evidence. The recommended controlled next trial uses an idle different shared node, explicitly requested with `--nodelist=nid00016`, while retaining eight CPUs/eight GiB and the validated full extraction. Sequential annotation should use the same quiet-node placement. This changes placement, not resource limits or cluster controls.
+
+The relevant accessible epilog excerpt is:
+
+```bash
+LO=$(/bin/ps -u ${SLURM_JOB_USER} -o "pid=")
+if [[ -n "$LO" ]]
+then
+    /bin/sleep 20
+    /usr/bin/killall -9 -u ${SLURM_JOB_USER}
+    /bin/sleep 10
+fi
+```
+
+Controlled recovery job **16392579** requests `nid00016`, eight CPUs/eight GiB and one hour. It runs system-Python extraction then pooled CM annotation/exact-RT rescoring in a **single allocation**, so there is no inter-stage job epilog. The node was idle with no same-user jobs immediately before submission; the job also refuses same-user collocation at startup and logs the compute-node epilog hash. `nid00016` is reserved by convention for this retron run among our agents, **not a scheduler reservation**: no other retro-gan jobs should use it concurrently. Other users' jobs and cluster settings remain untouched. The older annotation job stays blocked on its failed predecessor.
+
+### Quiet-node convention failed; exclusive scheduling is required
+
+Controlled job 16392579 was killed after 8 minutes 8 seconds, once another same-user job landed on `nid00016`: ordinary shared-partition wait job **16392577** (`--dependency=afterany:16392572 --wrap=true`) ran at 13:06:09–13:06:11; the retron job received SIGKILL at **13:06:32**, exactly 21 seconds after that completion. This fourth matching episode reproduces the epilog-interference mechanism on a different node. A brief two-second job can arrive between monitoring checks, so quiet-node placement is not reliable isolation. The failed run preserved **1,289 recovered loci from 1,192 genomes** (26,685,089 bytes), saved locally without overwriting either earlier partial collection.
+
+The reviewed resource plan therefore uses supported **`workq` exclusive-node scheduling**, eight task CPUs, 64 GiB and a two-hour limit, with both extraction and annotation in one allocation and no requested node. The partition reports `Exclusive=NODE`; the script also explicitly requests `--exclusive`. `sbatch --test-only` accepted the job and reported an allocation of 384 logical processors on one node. This is a scheduler allocation count, not a verified physical-core billing conversion. The initial estimated start was 17:22 cluster time and may change. No cluster controls or other jobs were modified.
+
+The final reviewed submission uses the standard **`debug` partition override** (`--partition=debug`) with the same exclusive script/resources, because all four debug nodes were idle, the user had no debug jobs, and its one-job-per-user limit and four-hour partition limit allow this two-hour diagnostic recovery. Both one-hour and two-hour workq test-only submissions predicted a roughly four-hour queue wait; debug predicted immediate availability. Only the debug job was submitted.
+
+**Job 16392840 started on nid04605**. `scontrol` verifies `Exclusive=NODE`, requested eight task CPUs and 64 GiB, allocated 384 logical processors and 64 GiB. Both stages run inside that one scheduler-isolated allocation. Actual partition override, resources and script hash are recorded in the full-harvest receipt. Existing failed attempts and blocked annotation job remain preserved; no cluster configuration or other jobs were changed.

@@ -1,6 +1,6 @@
 {
   "host": "shaheen",
-  "state": "system_python_retry_failed_annotation_blocked",
+  "state": "exclusive_debug_trial_submitted",
   "account": "k10018",
   "partition": "shared",
   "cpus_per_job": 8,
@@ -41,52 +41,16 @@
     "annotation_reason": "Dependency"
   },
   "latest_status": {
-    "checked_utc": "2026-12-02T09:46:05.079032+00:00",
-    "extraction_job_id": "16392155",
-    "extraction": "FAILED",
-    "extraction_exit_code": "0:9",
-    "extraction_elapsed": "00:01:23",
-    "annotation_job_id": "16387450",
-    "annotation": "PENDING",
-    "annotation_reason": "DependencyNeverSatisfied",
-    "annotation_dependency": "afterok:16392155",
-    "partial_output_rows": 533,
-    "partial_output_genomes": 495,
-    "partial_output_statuses": {
-      "recovered": 533
-    },
-    "partial_output_bytes": 11954555,
-    "partial_output_sha256": "c73d2e0610c5266421c2ff7ef04cdde7d5eb801db59413050021bbbce0ae6bb8",
-    "last_resource_snapshot": {
-      "stage": "extraction_progress",
-      "genomes": 475,
-      "loci_written": 512,
-      "statuses": {
-        "recovered": 512
-      },
-      "output_bytes": 11510300,
-      "max_rss_kib": 127192,
-      "process_memory": [
-        "VmSize:\t  104164 kB",
-        "VmHWM:\t  127192 kB",
-        "VmRSS:\t   93140 kB"
-      ],
-      "cgroup_memory": {
-        "memory.current": "1182326784",
-        "memory.peak": "4429361152",
-        "memory.max": "max",
-        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
-      }
-    },
-    "stderr_bytes": 0,
-    "slurm_reason": "None",
-    "slurm_comments": "empty",
-    "slurm_reported_max_rss": "0",
-    "slurm_accounted_total_cpu_seconds": 0.08,
-    "time_v_final_report_present": false,
-    "failure_cause": "unresolved SIGKILL; repeated without SquashFS, no observed process memory pressure or recorded cgroup OOM event at last snapshot",
-    "parent_cgroup_after_exit": "not available from login node after completed job; no new diagnostic allocation started",
-    "further_retry_submitted": false
+    "job_id": "16392840",
+    "state": "RUNNING",
+    "partition": "debug",
+    "exclusive_node": true,
+    "annotation_stage": "sameallocation afterextraction",
+    "blocked_previous_annotation_unchanged": "16387450",
+    "elapsed_at_check": "00:07:05",
+    "recovered_loci": 2513,
+    "completed_genomes": 2275,
+    "process_peak_rss_kib": 164416
   },
   "retry": {
     "job_id": "16392155",
@@ -172,5 +136,125 @@
     "memory_exhaustion_confirmed": false,
     "failure_cause": "unresolved SIGKILL; accounting does not provide reliable child-process RSS/CPU evidence",
     "retry_submitted": false
+  },
+  "controlled_node_trial": {
+    "state": "FAILED",
+    "node": "nid00016",
+    "placement_convention": "reserved by convention for this retron allocation; not a Slurm reservation; no other retro-gan jobs here concurrently",
+    "same_user_jobs_at_prepare": 0,
+    "cpus": 8,
+    "memory_gib": 8,
+    "walltime": "01:00:00",
+    "mode": "one allocation, sequential extraction then RNA and exact RT annotation",
+    "source_members": "/scratch/project/k10018/retro-gan/runs/spire_full5518_20261202/members/all_loci.jsonl",
+    "output": "/scratch/project/k10018/retro-gan/runs/spire_full5518_nid16_20261202",
+    "script": "scripts/hpc/shaheen_spire_harvest_annotation.sbatch",
+    "script_sha256": "f124e4e3a15c34b2a8ba999327fba60b816a8ba3b853b580931a69b025e3b4ca",
+    "previous_annotation_job": "16387450 remains blocked on failed16392155; no cancellation",
+    "job_id": "16392579",
+    "deployed_script_hash_verified": true,
+    "submitted_utc": "2026-12-02T09:58:31.205279+00:00",
+    "epilog_sha256_on_compute": "1ab4391d217a86cba8bf1b82f8b234f2599e6b26b95be1fb210709f371ea5daf",
+    "epilog_hash_matches_inspected_login_source": true,
+    "diagnosis": {
+      "mechanism": "configured per-job epilog sleeps20s then kills every process for finishing-job user onnode",
+      "support": "three independent retron SIGKILLs21-22seconds after other same-user jobended on same sharednode",
+      "accounting_sampling_interval_seconds": 600,
+      "policy_changes": false
+    },
+    "failure": {
+      "elapsed": "00:08:08",
+      "exit_code": "0:9",
+      "collocated_other_job": "16392577",
+      "other_job_end": "2026-12-02T13:06:11",
+      "extraction_kill": "2026-12-02T13:06:32",
+      "delay_seconds": 21,
+      "other_job_command": "sbatch --wait --dependency=afterany:16392572 -p shared -c 1 --mem=1G -t 00:01:00 -A k10018 -o /dev/null --wrap=true",
+      "partial_rows": 1289,
+      "partial_genomes": 1192,
+      "statuses": {
+        "recovered": 1289
+      },
+      "output_bytes": 26685089
+    }
+  },
+  "retry_failure_status": {
+    "checked_utc": "2026-12-02T09:46:05.079032+00:00",
+    "extraction_job_id": "16392155",
+    "extraction": "FAILED",
+    "extraction_exit_code": "0:9",
+    "extraction_elapsed": "00:01:23",
+    "annotation_job_id": "16387450",
+    "annotation": "PENDING",
+    "annotation_reason": "DependencyNeverSatisfied",
+    "annotation_dependency": "afterok:16392155",
+    "partial_output_rows": 533,
+    "partial_output_genomes": 495,
+    "partial_output_statuses": {
+      "recovered": 533
+    },
+    "partial_output_bytes": 11954555,
+    "partial_output_sha256": "c73d2e0610c5266421c2ff7ef04cdde7d5eb801db59413050021bbbce0ae6bb8",
+    "last_resource_snapshot": {
+      "stage": "extraction_progress",
+      "genomes": 475,
+      "loci_written": 512,
+      "statuses": {
+        "recovered": 512
+      },
+      "output_bytes": 11510300,
+      "max_rss_kib": 127192,
+      "process_memory": [
+        "VmSize:\t  104164 kB",
+        "VmHWM:\t  127192 kB",
+        "VmRSS:\t   93140 kB"
+      ],
+      "cgroup_memory": {
+        "memory.current": "1182326784",
+        "memory.peak": "4429361152",
+        "memory.max": "max",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    "stderr_bytes": 0,
+    "slurm_reason": "None",
+    "slurm_comments": "empty",
+    "slurm_reported_max_rss": "0",
+    "slurm_accounted_total_cpu_seconds": 0.08,
+    "time_v_final_report_present": false,
+    "failure_cause": "unresolved SIGKILL; repeated without SquashFS, no observed process memory pressure or recorded cgroup OOM event at last snapshot",
+    "parent_cgroup_after_exit": "not available from login node after completed job; no new diagnostic allocation started",
+    "further_retry_submitted": false
+  },
+  "exclusive_trial": {
+    "state": "submitted",
+    "partition": "debug",
+    "exclusive": true,
+    "nodelist": null,
+    "task_cpus": 8,
+    "memory_gib": 64,
+    "walltime": "02:00:00",
+    "scheduler_allocation_logical_processors": 384,
+    "output": "/scratch/project/k10018/retro-gan/runs/spire_full5518_exclusive_20261202",
+    "script": "scripts/hpc/shaheen_spire_harvest_exclusive.sbatch",
+    "script_sha256": "f82a13330019415376a5170c64b268e38af3ae7e9d58eb4b03c26dbf1b8d7275",
+    "test_only_prediction": "immediate debug availability; workq1h/2h forecasts approximately4hourwait",
+    "algorithm_changes": false,
+    "partition_override": "--partition=debug",
+    "job_id": "16392840",
+    "submitted_utc": "2026-12-02T10:12:08.444449+00:00",
+    "debug_max_jobs_per_user": 1,
+    "debug_user_running_jobs_at_submission": 0,
+    "debug_idle_nodes_at_submission": 4
+  },
+  "member_index_length_summary": {
+    "n_proteins": 5518,
+    "minimum_aa": 202,
+    "median_aa": 394,
+    "p95_aa": 582,
+    "maximum_aa": 915,
+    "above1022_aa": 0,
+    "contig_edge_loci": 310,
+    "source": "completed membership aa_len metadata; exact translation verified after extraction"
   }
 }
