@@ -1,0 +1,61 @@
+{
+  "status": "both_jobs_submitted_dependency_verified",
+  "utc": "2026-12-02T21:27:22.152253+00:00",
+  "plan_sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f",
+  "snapshot_sha256": "d22b3747bd3d284d0773ddfe6e3ea4a9e65236bec27d0080f19c71df5ae463ab",
+  "new_cases_verified": 10,
+  "new_outputs_have_no_execution_attempt_or_assessment": true,
+  "native_checkpoint_timestamp_matches": true,
+  "source_files_verified": 155,
+  "existing_RFD4_not_in_array": true,
+  "resource_rationale": {
+    "largest_native_parser_atoms": 15042,
+    "largest_parser_case_lengths": {
+      "protein": 467,
+      "RNA": 225
+    },
+    "previous_Eco2_atoms": 11890,
+    "previous_Eco2_reserved_bytes": 25589448704,
+    "naive_atom_square_bytes": 40955137566.42615,
+    "requested_A100_bytes_approximately": 80000000000,
+    "inference": "Headroom estimate only; exact capacity unproved. No source/settings/threshold changes."
+  },
+  "GPU_command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source/rf3-fixed10-array-v1/scripts/hpc/ibex_rf3_fixed10_predict.sbatch",
+    "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f",
+    "d22b3747bd3d284d0773ddfe6e3ea4a9e65236bec27d0080f19c71df5ae463ab"
+  ],
+  "GPU_returncode": 0,
+  "GPU_stdout": "56963245\n",
+  "GPU_stderr": "",
+  "GPU_job_id": "56963245",
+  "CPU_command": [
+    "sbatch",
+    "--parsable",
+    "--dependency=afterany:56963245",
+    "outputs/source/rf3-fixed10-array-v1/scripts/hpc/ibex_rf3_fixed10_assess.sbatch",
+    "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f",
+    "d22b3747bd3d284d0773ddfe6e3ea4a9e65236bec27d0080f19c71df5ae463ab"
+  ],
+  "CPU_returncode": 0,
+  "CPU_stdout": "56963246\n",
+  "CPU_stderr": "",
+  "CPU_job_id": "56963246",
+  "raw_submission_receipt": {
+    "path": "outputs/joint-rf3-fixed10-launch-v1/submission.json",
+    "sha256": "5bdf6f711a47539fb7f885aabdd31d264835bd123516a485dca77d6c9d5f1ac6"
+  },
+  "actual_dependency": "afterany:56963245_*(unfulfilled)",
+  "initial_states": {
+    "GPUarray56963245": "PENDING",
+    "CPU56963246": "PENDING Dependency"
+  },
+  "new_predictions": 10,
+  "fixed_refolding_subset": 104,
+  "maximum_simultaneous_array_GPUs": 1,
+  "existing_original_RFD4_GPU": "56959892 not duplicated",
+  "scientific_settings_unchanged": true,
+  "retries_or_quality_selection": false
+}
