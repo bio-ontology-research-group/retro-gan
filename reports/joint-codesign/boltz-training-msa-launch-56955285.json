@@ -1,0 +1,27 @@
+{
+  "job_id": 56955285,
+  "host": "ibex",
+  "status": "PENDING",
+  "reason": "Priority",
+  "submitted_local": "2026-12-02T22:06:27+03:00",
+  "start_time": "Unknown",
+  "ready_receipt": "reports/joint-codesign/boltz-training-msa-ready-433525.json",
+  "ready_receipt_sha256": "c3dada413f28f06782b8e58baf6ae6c34e398214858a157aa0a1eee6f6b56ca5",
+  "launcher": "scripts/hpc/ibex_boltz_training_msa_pilot.sbatch",
+  "launcher_sha256": "838064a30216164a74827d8d40d1cf1618aebc1aaafc36351fde2e51a3777e11",
+  "source_snapshot_sha256": "b10724cb81d6af390994d1acbc8dabfc4bdb3537663d4f8110fe4655ebcf1365",
+  "output": "outputs/joint-boltz-training-msa-v1",
+  "single_sample_seed": 17,
+  "resources": {
+    "A100": 1,
+    "minimum_actual_GPU_GB": 35,
+    "CPUs": 8,
+    "host_GiB": 32,
+    "minutes": 30
+  },
+  "condition": "TRAIN-only protein-MSA calibration; frozen noMSA49 condition preserved",
+  "comparison": "same original checkpoint/RT/RNA/steps/recycles/samplecount/filter; no quality-based sample selection",
+  "actual_prediction_result": "pending",
+  "CPUassessment": "Only after GPU completion, original quality policy unchanged",
+  "full49_MSA_extension_submitted": false
+}

@@ -1,0 +1,65 @@
+{
+  "status": "native_CPU_preparation_and_IBEX_staging_verified",
+  "CPU_job": 433525,
+  "host": "orix",
+  "slurm_status": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 23,
+  "max_RSS_KiB": 1334000,
+  "native_gate": {
+    "status": "native_protein_MSA_parser_verified",
+    "raw_A3M_rows": 442,
+    "native_deduplicated_rows": 442,
+    "query_columns": 586,
+    "all_native_residue_tokens_match_A3M": true,
+    "processed_MSA_matches_direct_native_parser": true,
+    "A3M_sha256": "63d4d94fd7a2bd835ff66718bb6a6a6ae2af9343f01c8bbb0ab089da3da09893",
+    "processed_MSA_path": "outputs/joint-boltz-training-msa-v1/boltz_results_native_input/processed/msa/native_input_0.npz",
+    "processed_MSA_sha256": "e8e36c6a1d818bc8caeffa04186b7644cdf7aaaa130515121378544c6a9bae8a",
+    "prediction_performed": false,
+    "protein_chain_native_MSA_id": "native_input_0",
+    "RNA_chain_native_MSA_id": -1,
+    "all_insertion_deletion_features_match_A3M": true,
+    "native_deletion_records": 1450
+  },
+  "native_gate_sha256": "219acdd35217f5afa390ba45df3794f441a01004ae71ba362f15f972121c8346",
+  "IBEX_verification": {
+    "status": "IBEX_MSA_staging_verified",
+    "actual_versions": {
+      "boltz": "2.2.1",
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "biopython": "1.84",
+      "click": "8.1.7"
+    },
+    "cache": {
+      "manifest_sha256": "e5a116a77451b67e9cf7d419cc203e5400598cfa0c271587089374634b3c58ad",
+      "cpu_verification_sha256": "e46eabb87f91b21073f2171189de7b672290bb05faaa57464213582020343127",
+      "checkpoint_sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1",
+      "runtime_policy": "CPU verifies all SHA256; inference checks manifest SHA and exact file size/mtime against private verified cache"
+    },
+    "prepared_sha256": "add7ab6128197f20059057110f9d6f9d363dd80c7b9cbfc189b199fa0d517f73",
+    "native_msa_gate_sha256": "219acdd35217f5afa390ba45df3794f441a01004ae71ba362f15f972121c8346",
+    "all_processed_files_and_source_snapshot_verified": true,
+    "native_A3M_parser_sha256": "2399c3d7a918556d4d3ca78b10c9bb2381a7110aed664f5b16dc70f3dc262a2d",
+    "prediction_exists": false
+  },
+  "IBEX_verification_sha256": "5dad8176f49a73d4eab6d078d38eb9bb8bf6713d63e9967550de4945dca81b1f",
+  "plan": "configs/joint_codesign/boltz_training_msa_calibration_v1.json",
+  "plan_sha256": "df65ce72ade02d2dd6b83f573fa55709c607fe9cbb7c57950b5152c8dec9bcf7",
+  "condition": "Separate posthoc TRAIN-only protein-MSA calibration; original noMSA49 preserved.",
+  "source_isolation": {
+    "frozen_train_rows": 990,
+    "unique_RT_donors": 988,
+    "nonquery_A3M_rows": 441,
+    "validation_or_test_donors": 0,
+    "own_query_first_once": true
+  },
+  "matched_comparison": "same586aa RT+133nt CMregion,checkpoint,seed17,3recycles,200steps,one sample and originalqualitypolicy; proteinMSA is soleaddedbiologicalinput",
+  "interpretation": "Preparation and native MSA loading verified; no calibration prediction quality measured yet.",
+  "files": {
+    "outputs/joint-boltz-training-msa-v1/prepared.json": "add7ab6128197f20059057110f9d6f9d363dd80c7b9cbfc189b199fa0d517f73",
+    "outputs/boltz-preparation/boltz-train-msa-prepare-433525.log": "037cb749d691970f0beead0469d4712e23abf3ec3a933c63ac7456ce038b4712",
+    "data/structure_reference/boltz_train_msa_calibration_v1/alignment_manifest.json": "49841bd79c85a71720087dc5c098b58badfe684efb9a713c400b564219e61c47"
+  }
+}

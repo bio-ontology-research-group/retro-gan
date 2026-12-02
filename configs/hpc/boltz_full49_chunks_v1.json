@@ -1,0 +1,103 @@
+{
+  "status": "scheduling_only_proposal_not_submitted",
+  "input_manifest": "data/structure_reference/boltz_panel_v1/manifest.json",
+  "output_root": "outputs/joint-boltz-panel-cli-v2",
+  "preserved_pilot": "train_a9d3ec82f5a81610",
+  "worker": "outputs/source/boltz-cli-v2/scripts/run_boltz_case.py",
+  "dispatcher": "outputs/source/boltz-chunks-v1/run_boltz_scheduled_chunk.py",
+  "settings": "outputs/source/boltz-cli-v2/configs/joint_codesign/boltz_prediction_v1.json",
+  "settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+  "pinned_files": {
+    "data/structure_reference/boltz_panel_v1/manifest.json": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae",
+    "outputs/source/boltz-cli-v2/scripts/run_boltz_case.py": "308ffaf435d738899b4e46be86986b42567b4b6f7fd76875b165323950c159ff",
+    "outputs/source/boltz-cli-v2/configs/joint_codesign/boltz_prediction_v1.json": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+    "outputs/source/boltz-cli-v2/configs/joint_codesign/boltz_quality_filter_v1.json": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+    "outputs/joint-boltz-panel-cli-v2/cases/train_a9d3ec82f5a81610/execution.json": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+    "outputs/joint-boltz-panel-cli-v2/cases/train_a9d3ec82f5a81610/quality_assessment.json": "4e555145eb3eb28e3e4868e08179a2544d98758b40d2ebac9357cd5d18858467",
+    "outputs/source/boltz-chunks-v1/run_boltz_scheduled_chunk.py": "3e86baf8ba729c3b3890515a07e9a63abddbec07f81055d680c9d92dda4fbbac"
+  },
+  "chunks": [
+    [
+      "train_1894088f541eeeab",
+      "train_5013749b33b9ca71",
+      "train_9777ef885eb2c375",
+      "train_57844d7b4544021f",
+      "train_3648e521799b6181",
+      "train_8eecee1bff4971a3"
+    ],
+    [
+      "train_c1bfdbd83c965b78",
+      "train_9a859facd81df6ad",
+      "train_5d7ae68650149840",
+      "train_8d3a2d23dbed6f0d",
+      "train_697392cb63bbdcba",
+      "train_5f8b5c6a60e33c2e"
+    ],
+    [
+      "train_1f080e85ee850b5a",
+      "train_324d1ecd2df66f7a",
+      "train_81a71528138c394f",
+      "train_cafc4234fef324e6",
+      "train_e1f090ecbee44ac5",
+      "train_aba026478acf040a"
+    ],
+    [
+      "train_06ccc323d89d8db1",
+      "train_859d88b010f059d2",
+      "train_dfe5b896297b206b",
+      "train_82d15b39ef91fe0c",
+      "train_96dcac7cc8df887d",
+      "train_0f5f23b7eb206eca"
+    ],
+    [
+      "train_db287dd7bbd267b1",
+      "train_c0782cf0e252dc2f",
+      "train_82009dcc1b5a7867",
+      "train_891527518d913ed7",
+      "train_4a4353763a6e7f4d",
+      "train_c477ae4c7abf23c9"
+    ],
+    [
+      "train_1875b5b29ef6ec61",
+      "train_11fc923c0b8e9857",
+      "validation_4e6325259771f0b2",
+      "validation_227028c0ebe3af69",
+      "validation_8e8302a15da7edd9",
+      "validation_4b2f7cb172fd7037"
+    ],
+    [
+      "validation_87d2bbc4812354a1",
+      "validation_4fd643ba414eafcf",
+      "validation_790ca116ad1ef1c6",
+      "validation_a24f0871fea44ccc",
+      "validation_44c8ce27b75daf37",
+      "validation_9e491140d017f693"
+    ],
+    [
+      "validation_32e1d8b58b5ed25e",
+      "validation_d5c71d17439a644a",
+      "validation_b37c05ba476c0d09",
+      "validation_206b9643eeade444",
+      "validation_157c2a6f761c6cf2",
+      "validation_710ee5d145cf48e2"
+    ]
+  ],
+  "resources": {
+    "A100": 1,
+    "minimum_actual_GPU_bytes": 35000000000,
+    "CPUs": 8,
+    "host_GiB": 32,
+    "minutes_per_task": 20,
+    "array_concurrency": 1
+  },
+  "resource_basis": "Largest trainingpilot719tokens took~79native seconds. Largest validation751tokens unmeasured; cubic heuristic~106seconds/case gives~10.6min per6cases, plusstartup overhead below20min cap; this is an estimate, not guaranteed capacity.",
+  "frozen_worker_unchanged": true,
+  "scientific_settings_changed": false,
+  "thresholds_changed": false,
+  "failure_policy": "Exclusive durable failed_process marker before launching frozenworker; preserve all existingexecution/failure receipts; no retries. Completed execution overrides dispatch marker in unchanged reporter. Interrupted startup remains failed attempt, later untouched cases remain not_started.",
+  "assessment_launcher": "scripts/hpc/ibex_boltz_full49_assess.sbatch",
+  "assessment_launcher_sha256": "c24f611f7805ee8c59de2635d7aea5fbed1b5fb05c63303ec3046f5455c4738e",
+  "assessment_dependency": "afterany entire newarray, onlyafterparentapprovedrouting; currentjobsuntouched",
+  "current_GPU_job": 56952881,
+  "current_CPU_assessment_job": 56952885
+}
