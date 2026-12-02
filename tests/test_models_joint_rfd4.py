@@ -1,10 +1,34 @@
 import tempfile
 import unittest
+import os
 from pathlib import Path
 from unittest.mock import patch
 from retro_gan.models.joint_rfd4 import placeholder_pdb, verify_release
 
 class RFD4InputGate(unittest.TestCase):
+    def test_hf_diagnostic_ignores_only_native_unused_checkpoint_paths(self):
+        try:
+            from omegaconf import OmegaConf
+            from omegaconf.errors import InterpolationResolutionError
+        except ImportError:self.skipTest('Optional native OmegaConf dependency is unavailable')
+        from retro_gan.models.joint_rfd4_run import diagnostic_configs
+        with patch.dict(os.environ,{},clear=True):
+            cfg=OmegaConf.create({'hf_ckpt_path':'verified-local-bundle','ckpt_path':'${oc.env:DATA_PATH}/flow_checkpoints',
+                'ckpt_name':'legacy.ckpt','autoencoder_ckpt_path':'${oc.env:DATA_PATH}/ae.ckpt',
+                'steps':60,'effective_steps':'${steps}'})
+            before=OmegaConf.to_container(cfg,resolve=False)
+            with self.assertRaises(InterpolationResolutionError):OmegaConf.to_container(cfg,resolve=True)
+            receipt=diagnostic_configs(cfg,OmegaConf.create({'model_width':384}))
+            self.assertEqual(receipt['unresolved_inference_config'],before)
+            self.assertEqual(OmegaConf.to_container(cfg,resolve=False),before)
+            self.assertEqual(receipt['resolved_inference_config']['effective_steps'],60)
+            self.assertEqual(set(receipt['unused_legacy_checkpoint_fields']),{'ckpt_path','ckpt_name','autoencoder_ckpt_path'})
+            self.assertNotIn('DATA_PATH',os.environ)
+            cfg.steps='${oc.env:MISSING_EFFECTIVE_SETTING}'
+            with self.assertRaises(InterpolationResolutionError):diagnostic_configs(cfg,OmegaConf.create({}))
+            cfg.steps=60;cfg.hf_ckpt_path=None
+            with self.assertRaises(InterpolationResolutionError):diagnostic_configs(cfg,OmegaConf.create({}))
+
     def test_placeholder_has_only_requested_polymers(self):
         lines=placeholder_pdb(80,40).splitlines()
         atoms=[x for x in lines if x.startswith('ATOM')]

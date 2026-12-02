@@ -21,6 +21,19 @@ def consume_loaded_model_overrides(cfg):
     return requested
 
 
+def diagnostic_configs(cfg, model_cfg):
+    """Mirror the pinned native HF diagnostic view; retain all original expressions."""
+    from omegaconf import OmegaConf
+    excluded={'ckpt_path','ckpt_name','autoencoder_ckpt_path'} if cfg.get('hf_ckpt_path') else set()
+    effective=OmegaConf.masked_copy(cfg,[key for key in cfg if key not in excluded])
+    unresolved=OmegaConf.to_container(cfg,resolve=False)
+    return {'unresolved_inference_config':unresolved,
+        'unused_legacy_checkpoint_fields':{key:unresolved[key] for key in sorted(excluded) if key in unresolved},
+        'checkpoint_resolution_policy':'Pinned native generate.main_hydra HF-bundle diagnostic exclusions; embedded model and AE loaded from verified local bundle',
+        'resolved_inference_config':OmegaConf.to_container(effective,resolve=True),
+        'loaded_model_config':OmegaConf.to_container(model_cfg,resolve=True)}
+
+
 def native(args):
     import torch
     from hydra import compose, initialize_config_dir
@@ -35,8 +48,7 @@ def native(args):
         raise ValueError('Unconditional baseline must start from native full noise')
     model=Proteina.from_pretrained(cfg.hf_ckpt_path,local_files_only=True,device='cpu',nn_overrides={'attention_type':'torch'})
     load_time_overrides=consume_loaded_model_overrides(cfg)
-    runtime={'load_time_nn_overrides':load_time_overrides,'resolved_inference_config':OmegaConf.to_container(cfg,resolve=True),
-             'loaded_model_config':OmegaConf.to_container(model.cfg_exp,resolve=True),
+    runtime={'load_time_nn_overrides':load_time_overrides,**diagnostic_configs(cfg,model.cfg_exp),
              'full_simulation_calls':0,'partial_simulation_calls':0,
              'parameter_dtypes':sorted({str(p.dtype) for p in model.parameters()})}
     original_full=model.fm.full_simulation
