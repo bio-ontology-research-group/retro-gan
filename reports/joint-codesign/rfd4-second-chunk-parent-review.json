@@ -1,0 +1,35 @@
+{
+  "status": "parent_independently_verified",
+  "source_report": {
+    "path": "reports/joint-codesign/rfd4-second-chunk-56959706-review.json",
+    "sha256": "c49e95e2553da61c09d8ccca8dded6f9398e5e8ad4381d4da683607e7ff06491"
+  },
+  "source_files_verified": 60,
+  "checks": [
+    {
+      "attempt_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+      "structure_sha256": "ad00268d704ffbf68fd80547258a14a0c15bbd57991b2e5b4a33f635f1809110",
+      "geometry_sha256": "8fc62f842c73b49c03aa298b0725cde67868c4acb394295f8882dcc035ffc069",
+      "independent_geometry_exact": true
+    },
+    {
+      "attempt_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:23",
+      "structure_sha256": "fd3fbdaf97902e125fd43a251101373970222e3569d397d3c10ee13724ebb62a",
+      "geometry_sha256": "7dfb18556319b200ba7cac1e2b0af5fc77cda5eacba0eb20871d2d0eaf65bd17",
+      "independent_geometry_exact": true
+    },
+    {
+      "attempt_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:41",
+      "structure_sha256": "76488cd87f7c8dc410dce74c8b47031d94c2bc9036dcf8fb7d8f52fd83543064",
+      "geometry_sha256": "89c06968986bdabeee9e8602f66039ed13460bc225e79e7dfd8311108d1fc173",
+      "independent_geometry_exact": true
+    },
+    {
+      "attempt_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:59",
+      "structure_sha256": "a66780c32012ee27f8fc070e418c99ce4d007b884ba08c6498629c2e368bb058",
+      "geometry_sha256": "a4d55944b3c5273dda562cee1ce411d05c076a467a3709d40c0046624d9b512f",
+      "independent_geometry_exact": true
+    }
+  ],
+  "scope": "Original CIFs reparsed; all four geometry JSON outputs and discarded-atom lists exactly reproduced, normalizing tuples to JSON lists only. No generation or thresholds changed."
+}

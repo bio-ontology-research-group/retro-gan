@@ -1,0 +1,34 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T21:59:33.646299+00:00",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/rna-geometry-smoke-v1/scripts/hpc/ibex_rna_geometry_smoke.sbatch",
+    "ec2fa0e461b717d63d5fdc797ebb427176ea654e5523fcfcbeceb0c84fa88819"
+  ],
+  "source_manifest_sha256": "ec2fa0e461b717d63d5fdc797ebb427176ea654e5523fcfcbeceb0c84fa88819",
+  "resources": {
+    "CPU": 2,
+    "memory_GiB": 4,
+    "minutes": 10,
+    "GPU": 0
+  },
+  "authorization": "Parent approved exactly one two-input CPU diagnostic smoke; no resampling, retries, installation or frozen worker changes",
+  "returncode": 0,
+  "stdout": "56964870\n",
+  "stderr": "",
+  "job_id": 56964870,
+  "files_sha256": {
+    "src/retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+    "src/retro_gan/evaluation/__init__.py": "65a86f71f5316457f20be8d466e4b0c5124f407803e0281bc7e5966aab219391",
+    "src/retro_gan/evaluation/rna_geometry.py": "238042034eecb42267cfeeae49ae740ad15b654777fef0f9efd72d0f18e8b76c",
+    "src/retro_gan/evaluation/joint_structure.py": "27327b632db33de1d3ad3b0ac08860b856dc894829828e098beec5e7737e21cc",
+    "scripts/hpc/ibex_rna_geometry_smoke.sbatch": "9db84e93acf43dfc35193ef3ba5eff11ca9ada91c720368a3b5945a0e8f8cea0",
+    "configs/joint_codesign/rna_geometry_smoke_v1.json": "cb162b3764d1f91780818b26a617e9cea512b3936d37f04c273393918186d00c",
+    "tests/test_rna_geometry.py": "abbf9d5f1b5d3bb720c46f9af31142c1732657ed7d08b98ccd77358f38724835"
+  },
+  "initial_scheduler_state": "PENDING",
+  "initial_scheduler_reason": "Priority",
+  "pre_submission_missing_input_resolved": "reports/joint-codesign/rna-geometry-staging-precheck-v1.json"
+}

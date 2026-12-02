@@ -49,5 +49,19 @@
     "utc": "2026-12-02T21:51:20.103726+00:00",
     "returncode": 0,
     "stdout": "56964485|PENDING|(Priority)|0:00|\n"
-  }
+  },
+  "bounded_followup_observations": [
+    {
+      "utc": "2026-12-02T22:00:01.479659+00:00",
+      "boundary_job": 56964485,
+      "boundary_state": "PENDING",
+      "boundary_reason": "Priority",
+      "boundary_receipt_exists": false,
+      "strict_job": 56962762,
+      "strict_state": "PENDING",
+      "strict_reason": "Priority",
+      "strict_comparison_exists": false,
+      "job_mutations": false
+    }
+  ]
 }

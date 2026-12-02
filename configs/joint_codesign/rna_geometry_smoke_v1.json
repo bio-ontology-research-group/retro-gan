@@ -1,0 +1,36 @@
+{
+  "status": "prepared_for_review_not_submitted",
+  "purpose": "Posthoc descriptive RNA geometry software smoke; no model selection or quality threshold",
+  "resources": {"cpu": 2, "memory_gib": 4, "minutes": 10, "gpu": 0},
+  "runtime": "outputs/envs/rfd3na-cached-v2/.pixi/envs/default/bin/python",
+  "PYTHONPATH": "IMMUTABLE_REVIEWED_SNAPSHOT/src:outputs/envs/rf3-structure-deps",
+  "PYTHONNOUSERSITE": "1",
+  "module": "retro_gan.evaluation.rna_geometry",
+  "implementation_sha256": "238042034eecb42267cfeeae49ae740ad15b654777fef0f9efd72d0f18e8b76c",
+  "biotite_version": "1.6.0",
+  "biotite_basepairs_sha256": "5f984be24b219c76cae05a863c18671657e345eede0eae1ec3d4e16b43de0075",
+  "output_root": "outputs/software-validation/rna-geometry-smoke-v1",
+  "cases": [
+    {
+      "case_id": "observed_9e8z_development",
+      "structure": "data/structure_reference/pilot_9e8z/input.pdb",
+      "structure_sha256": "a35d1f1c92e17fdb43a833915f76b9e78e93d892e551419cb8fc35d101927c82",
+      "rna_chain": "B",
+      "rna_residue_offset": 0,
+      "expected_observed_RNA_residues": 38,
+      "scope": "Development scaffold; observed deposited processed RNA, not precursor or independent holdout"
+    },
+    {
+      "case_id": "generated_rfd4_unchanged_original_full_seed17",
+      "structure": "outputs/joint-rfd4-full-56953435/design/native/inference_samples/input/input_generated.cif",
+      "structure_sha256": "21507939a5e160ae0b4609863c14af3e7c4e0fe24f35129d944ef98425f0b149",
+      "rna_chain": "B",
+      "rna_residue_offset": 0,
+      "expected_observed_RNA_residues": 129,
+      "scope": "Existing unchanged length-only joint generator output; no additional generation"
+    }
+  ],
+  "launch_checks": ["Verify input and implementation hashes before invocation", "Pinned backend verification executes before structure analysis", "Require new output files; preserve failures without retry"],
+  "smoke_acceptance": ["Both reports retain explicit residue mapping and original observed counts", "Native pairing and stacking calls complete, with any library warnings retained", "No minimum edge count or plausible-geometry success criterion"],
+  "scope_limits": ["No hydrogen addition or missing-coordinate completion", "No changes to frozen model, teacher or RF3 workers", "Not a uniform final benchmark; later apply identical code to every available method and experimental control"]
+}

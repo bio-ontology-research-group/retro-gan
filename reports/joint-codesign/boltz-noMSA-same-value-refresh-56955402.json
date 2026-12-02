@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-02T22:02:45.032202+00:00",
+  "array_id": 56955402,
+  "guards": {
+    "reads_successful": true,
+    "only_final_pending_task": true,
+    "no_active_accounting": true,
+    "prior_tasks_completed": true,
+    "throttle_one": true,
+    "reason_task_limit": true,
+    "no_dependency": true,
+    "not_held": true,
+    "correct_array": true
+  },
+  "command": [
+    "scontrol",
+    "update",
+    "JobId=56955402",
+    "ArrayTaskThrottle=1"
+  ],
+  "command_returncode": 0,
+  "executed_exactly_once": true,
+  "before_reason": "JobArrayTaskLimit",
+  "before_and_after_concurrency": 1,
+  "raw_receipt": "outputs/scheduler-audit/boltz-noMSA-same-value-refresh-56955402.json",
+  "raw_receipt_sha256": "14a11f639589380f09a80225d89f388f33fad851c508b146706b30582d46428e",
+  "interpretation": "Same-value refresh accepted. The immediate scontrol snapshot reported reason None, while squeue reported Priority at its separately recorded time. The prospective start time is only a scheduler estimate. These observations do not establish the underlying scheduler cause or an actual start. No priority, resources, scientific settings, attempts or other arrays were changed.",
+  "prior_completed_chunks": 7,
+  "remaining_pending_chunks": 1,
+  "after_scontrol_state": "PENDING",
+  "after_scontrol_reason": "None",
+  "after_scontrol_recorded_utc": "2026-12-02T22:02:44.949082+00:00",
+  "after_squeue_state": "PENDING",
+  "after_squeue_reason": "Priority",
+  "after_squeue_recorded_utc": "2026-12-02T22:02:45.032167+00:00",
+  "scontrol_prospective_start_local": "2026-12-03T01:08:31",
+  "scontrol_prospective_start_utc": "2026-12-02T22:08:31+00:00",
+  "start_time_is_scheduler_estimate_not_actual": true
+}

@@ -1,0 +1,8 @@
+{
+  "status": "pre_submission_input_missing",
+  "job_submitted": false,
+  "missing_remote_input": "data/structure_reference/pilot_9e8z/input.pdb",
+  "action": "Stage exact already-approved local input then repeat pre-submission identity checks only",
+  "recorded_exception": "FileNotFoundError: [Errno 2] No such file or directory: '/ibex/scratch/projects/c2014/retro-gan/data/structure_reference/pilot_9e8z/input.pdb'",
+  "evidence_scope": "Exception transcribed from tool output; initial stderr file was overwritten during later successful pre-submission check. No job or analysis had run."
+}

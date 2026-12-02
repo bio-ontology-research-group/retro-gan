@@ -1,0 +1,88 @@
+{
+  "status": "native_CPU_smoke_passed_with_report_and_mapping_checks",
+  "job_id": 56964870,
+  "source_manifest_sha256": "ec2fa0e461b717d63d5fdc797ebb427176ea654e5523fcfcbeceb0c84fa88819",
+  "plan_sha256": "cb162b3764d1f91780818b26a617e9cea512b3936d37f04c273393918186d00c",
+  "raw_files_sha256": {
+    "outputs/software-validation/rna-geometry-smoke-v1/observed_9e8z_development.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/software-validation/rna-geometry-smoke-v1/observed_9e8z_development.json": "9024b56f001598c3e9e0986a43f0fd2e1d35cea4f6a3b53650fb3d9c83741dc6",
+    "outputs/software-validation/rna-geometry-smoke-v1/execution.json": "807b9ac6d8112f42d88832d8dbe9aa78805a093c609aa8b3ccadea3ff05ff2ba",
+    "outputs/software-validation/rna-geometry-smoke-v1/generated_rfd4_unchanged_original_full_seed17.json": "e76a7c7bed010e448ab415593781dbfa3593a8d4cb07ab1de8b63264bc293272",
+    "outputs/software-validation/rna-geometry-smoke-v1/generated_rfd4_unchanged_original_full_seed17.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/software-validation/rna-geometry-smoke-v1/resource-time.txt": "2a3ade2e119101a3d54bf92bf260ce38841093edb3582b44c4f7a22c8f0535c8",
+    "logs/rna-geometry-smoke-56964870.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "execution_sha256": "807b9ac6d8112f42d88832d8dbe9aa78805a093c609aa8b3ccadea3ff05ff2ba",
+  "software": {
+    "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+    "numpy": "2.5.5",
+    "biopython": "1.86",
+    "library": {
+      "version": "1.6.0",
+      "basepairs_source_sha256": "5f984be24b219c76cae05a863c18671657e345eede0eae1ec3d4e16b43de0075"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "observed_9e8z_development",
+      "report_path": "outputs/software-validation/rna-geometry-smoke-v1/observed_9e8z_development.json",
+      "report_sha256": "9024b56f001598c3e9e0986a43f0fd2e1d35cea4f6a3b53650fb3d9c83741dc6",
+      "observed_residues": 38,
+      "wall_seconds": 1.2499824883416295,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 38,
+        "edge_count": 7,
+        "involved_residues": 14,
+        "fraction_of_eligible_residues": 0.3684210526315789,
+        "warnings": [],
+        "coordinate_conversion_max_absolute_error_angstrom": 7.568359364995558e-06
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 38,
+        "edge_count": 11,
+        "involved_residues": 16,
+        "fraction_of_eligible_residues": 0.42105263157894735,
+        "warnings": [],
+        "coordinate_conversion_max_absolute_error_angstrom": 7.568359364995558e-06
+      }
+    },
+    {
+      "case_id": "generated_rfd4_unchanged_original_full_seed17",
+      "report_path": "outputs/software-validation/rna-geometry-smoke-v1/generated_rfd4_unchanged_original_full_seed17.json",
+      "report_sha256": "e76a7c7bed010e448ab415593781dbfa3593a8d4cb07ab1de8b63264bc293272",
+      "observed_residues": 129,
+      "wall_seconds": 1.7638946631923318,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edge_count": 59,
+        "involved_residues": 117,
+        "fraction_of_eligible_residues": 0.9069767441860465,
+        "warnings": [],
+        "coordinate_conversion_max_absolute_error_angstrom": 1.8920898412488896e-06
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edge_count": 95,
+        "involved_residues": 118,
+        "fraction_of_eligible_residues": 0.9147286821705426,
+        "warnings": [],
+        "coordinate_conversion_max_absolute_error_angstrom": 1.8920898412488896e-06
+      }
+    }
+  ],
+  "resources": {
+    "slurm_wall_seconds": 5,
+    "process_wall_seconds": 4.76,
+    "process_max_RSS_KiB": 303236,
+    "Slurm_max_RSS_KiB": 557876,
+    "allocated_CPUs": 2,
+    "allocated_memory_GiB": 4,
+    "GPU": 0
+  },
+  "verification": "All source/library/input/report hashes checked; source atoms reparsed locally, coverage/edge endpoints/fractions and float32 conversion recomputed. Native graph calls were not repeated.",
+  "interpretation": "Two-input software smoke, not uniform method comparison. Unequal-length observed processed RNA versus generated RNA; plausible geometric edges are not hydrogen-bond, identity, affinity or function evidence. No thresholds or model selection changed."
+}
