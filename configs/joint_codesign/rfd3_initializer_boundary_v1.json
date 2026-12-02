@@ -1,0 +1,19 @@
+{
+  "protocol": "initializer-boundary-v1",
+  "status": "prospective_pending_parent_review",
+  "source_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "checkpoint_sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+  "helper_sha256": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824",
+  "development_lengths": {"protein": 80, "rna": 40},
+  "branch_order": ["original_a", "original_b", "shortcut"],
+  "actual_feature_dtype": "torch.bfloat16",
+  "native_precision": "bf16-mixed",
+  "seed": 17,
+  "configured_steps": 200,
+  "executed_denoiser_calls": 0,
+  "samples_generated": 0,
+  "low_memory_mode": false,
+  "acceptance": "Exact full initializer outputs including dtype, shape, stride and bytes; unchanged inputs, model state and RNG; original repeat passes; shortcut exactly once; dense correction retained; overrides restored.",
+  "historical_gpu_proofs": "Retain v1 and v2 outcomes under their original strict whole-sampler criteria.",
+  "capacity_amendment": "A separately reviewed capacity trial may require this exact boundary proof instead of whole-sampler bit equality, while disclosing native downstream nondeterminism and optimization identity. This proposal grants no capacity or production authorization."
+}

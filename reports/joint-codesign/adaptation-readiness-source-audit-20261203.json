@@ -1,0 +1,57 @@
+{
+  "status": "read_only_source_review_no_new_blocking_implementation_gap",
+  "recorded_utc": "2026-12-02T21:30:43.669378+00:00",
+  "sources": [
+    {
+      "path": "src/retro_gan/models/joint_rfd4_training.py",
+      "sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60"
+    },
+    {
+      "path": "src/retro_gan/models/joint_msa_provenance.py",
+      "sha256": "5131299f1a77dd28c8131b84ce1990fb28d32c4fad1b79d212fccaee8ef8812d"
+    },
+    {
+      "path": "scripts/report_boltz_training_msa_panel.py",
+      "sha256": "79569bd2a4e8cd4144f3f6e21294742c973f3480d9902aafdb1b0774df7f1514"
+    },
+    {
+      "path": "scripts/run_rfd4_adaptation_stage.py",
+      "sha256": "0a6954bac3738848dc61382035c423bf067f8123d019ed73207f93d3a2f2e9d1"
+    },
+    {
+      "path": "configs/joint_codesign/rfd4_adaptation_execution_v1.pending.json",
+      "sha256": "4a870b99afd71870ccad3fc8f24ccddba550791f1797e4184659c0875060017e"
+    },
+    {
+      "path": "docs/joint-adaptation-msa-amendment.md",
+      "sha256": "d42e12682520416b750e8878ed50da7c88f0b7c94e5771b141bf821c1c306a4f"
+    }
+  ],
+  "declared_primary_training_condition": "boltz2_train_donor_protein_msa_v1",
+  "noMSA_role": "Preserved comparison-only teacher condition, never an automatic fallback or per-case substitute. Core preparer retains legacy no-MSA support; reviewed execution wrapper intentionally accepts only globally declared MSA.",
+  "reviewed_contract": {
+    "joint_rfd4_training.prepare": "Verifies frozen pairs/split/panel/policy; invokes derived condition, exact all-passing inventory, native execution/input/filter checks; preserves actual calibration input identity; exact native sequences and both-polymer tokens; all conditions free.",
+    "joint_msa_provenance.load_condition": "Requires complete49-case manifest, fixed33/16 source partition, exact990TRAIN donor provenance (988unique RTs), pinned alignment/native parser/gate implementation.",
+    "joint_msa_provenance.verify_qualified_inventory": "Requires exactly every passing case from single global condition, no omitted passing cases or failure cherry-picking.",
+    "joint_msa_provenance.verify_qualified_case": "Binds actual consumed input, processed native features, unchanged worker/checkpoint/seed/rank, structure/confidence/assessment and unchanged quality policy.",
+    "joint_msa_provenance.verify_reuse": "Requires original calibration job and exact source/derived feature equivalence without a new draw.",
+    "joint_rfd4_training.validated_cases": "Requires nonempty training and validation, original group/split identities, no transfer cases.",
+    "run_rfd4_adaptation_stage.verify_config": "Rejects pending/unreviewed data and missing hashes; globalMSA-only; binds actual prepared/source manifests and preserved unchanged baseline.",
+    "run_rfd4_adaptation_stage.command": "Uses existing prepare/train/select implementation; original twoLR trials, bounded first25-update pilot and exact-state continuation."
+  },
+  "tests_reviewed_not_rerun": [
+    "tests/test_models_joint_msa_provenance.py",
+    "tests/test_models_joint_rfd4_training.py",
+    "tests/test_rfd4_adaptation_launch.py"
+  ],
+  "remaining_actual_gates": [
+    "Complete both fixed49-condition prediction/assessment reports, retaining failures.",
+    "Review actual global-MSA qualified train/validation manifests; empty partition means route failure, not threshold relaxation.",
+    "Fill reviewed execution manifest only with real finalized data/source hashes; run actual native featurization and measured adaptation pilot before continuation."
+  ],
+  "scope_limits": [
+    "No partial prediction quality inspected or used for condition selection.",
+    "No scientific training, new tests, job mutations or code changes performed for this review.",
+    "Code review does not establish real full-case featurization or training resource success."
+  ]
+}
