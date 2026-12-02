@@ -1,5 +1,5 @@
 {
-  "status": "staged_verified_awaiting_parent_review_and_submit_slot",
+  "status": "IBEX_restored_ORIX_preserved_held",
   "checked_utc": "2026-12-02T19:34:04.520756+00:00",
   "launcher": "scripts/hpc/orix_rfd4_full_h100_pilot.sbatch",
   "launcher_sha256": "08437d314a9aff5aacfedbeec87f1f9ad192eda42eb3788388fa96d04fb5c24e",
@@ -33,11 +33,114 @@
   "runtime_provenance": "Existing verifiedORIXPython3.12/Torch2.11cu128/AtomWorks3.0.4; no environment mutation or repeatedloadonlytest",
   "GPU_telemetry_interval_seconds": 2,
   "capacity_evidence": "reports/joint-codesign/orix-batch-capacity-20261202.json",
-  "current_test_only_result": "AssocMaxSubmitJobLimit",
+  "current_test_only_result": "Accepted; predicted immediate 2026-12-02T19:45:22 UTC on orix-worker-h100-1",
   "association_MaxSubmitJobs": 16,
-  "current_user_jobs": 16,
+  "current_user_jobs": 15,
   "new_CPU_job_using_last_slot": 433623,
   "route_requirement": "Onlyafterparentapprovalandsubmit-slotavailability: confirmIBEX56953435stillpending, holdandverify beforeoneORIXsubmission; preserveheldsmallORIX433056 andRFD3route. No cancellations.",
-  "jobs_changed": false,
-  "long_GPU_job_authorization": false
+  "jobs_changed": true,
+  "long_GPU_job_authorization": false,
+  "parent_approved": true,
+  "completed_CPU_freed_slot": 433623,
+  "routing_commands": [
+    {
+      "utc": "2026-12-02T19:45:45.608026+00:00",
+      "host": "ibex",
+      "command": "scontrol show job 56953435 -o",
+      "returncode": 0,
+      "stdout": "JobId=56953435 JobName=retro-rfd4-full UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=576 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T21:39:40 EligibleTime=2026-12-02T21:39:40 AccrueTime=2026-12-02T21:39:40 StartTime=2026-12-02T23:36:26 EndTime=2026-12-03T00:06:26 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T22:45:44 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:1627550 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu203-02-l NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rfd4_full_pilot.sbatch WorkDir=/ibex/project/c2014/retro-gan StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8 \n",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    },
+    {
+      "utc": "2026-12-02T19:45:48.094846+00:00",
+      "host": "ibex",
+      "command": "scontrol hold 56953435",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    },
+    {
+      "utc": "2026-12-02T19:45:51.301718+00:00",
+      "host": "ibex",
+      "command": "scontrol show job 56953435 -o",
+      "returncode": 0,
+      "stdout": "JobId=56953435 JobName=retro-rfd4-full UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=0 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T21:39:40 EligibleTime=Unknown AccrueTime=Unknown StartTime=2026-12-02T23:36:26 EndTime=2026-12-03T00:06:26 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T22:45:47 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:1627550 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu203-02-l NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rfd4_full_pilot.sbatch WorkDir=/ibex/project/c2014/retro-gan Comment=***No Comment***  StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8 \n",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    },
+    {
+      "utc": "2026-12-02T19:45:52.975570+00:00",
+      "host": "orix",
+      "command": "cd /mnt/data/u/hohndor/retro-gan && printf '%s  %s\\n' 08437d314a9aff5aacfedbeec87f1f9ad192eda42eb3788388fa96d04fb5c24e scripts/hpc/orix_rfd4_full_h100_pilot.sbatch | sha256sum -c - && sbatch --parsable scripts/hpc/orix_rfd4_full_h100_pilot.sbatch",
+      "returncode": 0,
+      "stdout": "scripts/hpc/orix_rfd4_full_h100_pilot.sbatch: OK\n433667\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-02T19:45:54.579579+00:00",
+      "host": "orix",
+      "command": "scontrol show job 433667 -o",
+      "returncode": 0,
+      "stdout": "JobId=433667 JobName=retro-rfd4-h100 UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=4286 Nice=0 Account=pi-hohndor QOS=batch JobState=PENDING Reason=MaxGRESPerAccount Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T19:45:52 EligibleTime=2026-12-02T19:45:52 AccrueTime=2026-12-02T19:45:52 StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T19:45:53 Scheduler=Main Partition=batch-h100 AllocNode:Sid=10-3-28-141:851881 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=1,gres/gpu=1,gres/gpu:nvidia_h100_80gb_hbm3=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryTRES=128G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/mnt/data/u/hohndor/retro-gan/scripts/hpc/orix_rfd4_full_h100_pilot.sbatch SubmitLine=sbatch --parsable scripts/hpc/orix_rfd4_full_h100_pilot.sbatch WorkDir=/mnt/data/u/hohndor/retro-gan StdErr= StdIn=/dev/null StdOut=/mnt/data/u/hohndor/retro-gan/logs/rfd4-full-h100-433667.log MemPerTres=gpu:131072 TresPerNode=gres/gpu:nvidia_h100_80gb_hbm3:1 TresPerTask=cpu=8\n",
+      "stderr": ""
+    }
+  ],
+  "held_IBEX_job": 56953435,
+  "ORIX_job_id": 433667,
+  "initial_ORIX_state": "PENDING",
+  "initial_ORIX_reason": "MaxGRESPerAccount",
+  "scheduler_normalized_host_GiB": 128,
+  "test_only_forecast_was_not_start_guarantee": true,
+  "restoration_commands": [
+    {
+      "utc": "2026-12-02T19:47:16.617456+00:00",
+      "host": "orix",
+      "command": "scontrol show job 433667 -o",
+      "returncode": 0,
+      "stdout": "JobId=433667 JobName=retro-rfd4-h100 UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=4286 Nice=0 Account=pi-hohndor QOS=batch JobState=PENDING Reason=MaxGRESPerAccount Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T19:45:52 EligibleTime=2026-12-02T19:45:52 AccrueTime=2026-12-02T19:45:52 StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T19:47:02 Scheduler=Main Partition=batch-h100 AllocNode:Sid=10-3-28-141:851881 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=1,gres/gpu=1,gres/gpu:nvidia_h100_80gb_hbm3=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryTRES=128G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/mnt/data/u/hohndor/retro-gan/scripts/hpc/orix_rfd4_full_h100_pilot.sbatch SubmitLine=sbatch --parsable scripts/hpc/orix_rfd4_full_h100_pilot.sbatch WorkDir=/mnt/data/u/hohndor/retro-gan StdErr= StdIn=/dev/null StdOut=/mnt/data/u/hohndor/retro-gan/logs/rfd4-full-h100-433667.log MemPerTres=gpu:131072 TresPerNode=gres/gpu:nvidia_h100_80gb_hbm3:1 TresPerTask=cpu=8\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-02T19:47:18.235453+00:00",
+      "host": "orix",
+      "command": "scontrol hold 433667",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-02T19:47:19.877483+00:00",
+      "host": "orix",
+      "command": "scontrol show job 433667 -o",
+      "returncode": 0,
+      "stdout": "JobId=433667 JobName=retro-rfd4-h100 UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=0 Nice=0 Account=pi-hohndor QOS=batch JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T19:45:52 EligibleTime=Unknown AccrueTime=Unknown StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T19:47:02 Scheduler=Main Partition=batch-h100 AllocNode:Sid=10-3-28-141:851881 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=1,gres/gpu=1,gres/gpu:nvidia_h100_80gb_hbm3=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryTRES=128G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/mnt/data/u/hohndor/retro-gan/scripts/hpc/orix_rfd4_full_h100_pilot.sbatch SubmitLine=sbatch --parsable scripts/hpc/orix_rfd4_full_h100_pilot.sbatch WorkDir=/mnt/data/u/hohndor/retro-gan StdErr= StdIn=/dev/null StdOut=/mnt/data/u/hohndor/retro-gan/logs/rfd4-full-h100-433667.log MemPerTres=gpu:131072 TresPerNode=gres/gpu:nvidia_h100_80gb_hbm3:1 TresPerTask=cpu=8\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-02T19:47:20.942269+00:00",
+      "host": "ibex",
+      "command": "scontrol show job 56953435 -o",
+      "returncode": 0,
+      "stdout": "JobId=56953435 JobName=retro-rfd4-full UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=0 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T21:39:40 EligibleTime=Unknown AccrueTime=Unknown StartTime=2026-12-02T23:36:26 EndTime=2026-12-03T00:06:26 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T22:45:47 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:1627550 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu203-02-l NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rfd4_full_pilot.sbatch WorkDir=/ibex/project/c2014/retro-gan Comment=***No Comment***  StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8 \n",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    },
+    {
+      "utc": "2026-12-02T19:47:22.516590+00:00",
+      "host": "ibex",
+      "command": "scontrol release 56953435",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    },
+    {
+      "utc": "2026-12-02T19:47:23.534846+00:00",
+      "host": "ibex",
+      "command": "scontrol show job 56953435 -o",
+      "returncode": 0,
+      "stdout": "JobId=56953435 JobName=retro-rfd4-full UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=576 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T21:39:40 EligibleTime=2026-12-02T22:47:23 AccrueTime=2026-12-02T22:47:23 StartTime=2026-12-02T23:36:26 EndTime=2026-12-03T00:06:26 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T22:47:23 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:1627550 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu203-02-l NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rfd4_full_pilot.sbatch WorkDir=/ibex/project/c2014/retro-gan Comment=***No Comment***  StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rfd4-full-56953435.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8 \n",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    }
+  ],
+  "restoration_reason": "Eight other group-user batch GPU allocations exhaust batch MaxTRESPA gres/gpu=8; earliest advertised allocation end 20:13:47 UTC was about27minutes away atcheck. Accepted test-only forecast failed to account for this active limit.",
+  "runnable_full_RFD4_job": 56953435,
+  "held_ORIX_job": 433667
 }

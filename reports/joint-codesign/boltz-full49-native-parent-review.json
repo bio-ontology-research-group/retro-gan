@@ -1,0 +1,18 @@
+{
+  "status": "parent_verified_native49",
+  "native_manifest_sha256": "4acb0daa96645436dc28010c400ef0e48be6190a893fdd7b093ef146b971328e",
+  "cases": 49,
+  "splits": {
+    "train": 33,
+    "validation": 16
+  },
+  "processed_files_verified": 294,
+  "native_MSA_rows_range": [
+    296,
+    987
+  ],
+  "all_sequences_inputs_gate_receipts_and_processed_file_hashes_verified": true,
+  "original_calibration_molecular_feature_hashes_equal": true,
+  "no_new_prediction": true,
+  "limitations": "Does not establish predicted structural quality; calibration actual execution reuse still requires original completed GPU draw."
+}

@@ -1,0 +1,34 @@
+{
+  "job_id": 433623,
+  "scheduler_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 795,
+  "peak_RSS_KiB": 1087776,
+  "native_manifest": {
+    "path": "outputs/joint-boltz-full49-training-msa-v1/native_preparation_manifest.json",
+    "sha256": "4acb0daa96645436dc28010c400ef0e48be6190a893fdd7b093ef146b971328e"
+  },
+  "verified_cases": 49,
+  "split_counts": {
+    "train": 33,
+    "validation": 16
+  },
+  "verified_processed_files": 294,
+  "verified_processed_bytes": 7211000,
+  "native_feature_array_and_normalized_metadata_hashes_recomputed": true,
+  "all_processed_paths_project_relative": true,
+  "source_attestation": {
+    "path": "outputs/joint-boltz-full49-training-msa-v1/calibration_reuse/source_native_feature_attestation.json",
+    "sha256": "b613f18c2810fc7b36c560ad34ede466d51d12c810abca4122a50fe8d8899a85"
+  },
+  "pilot_derived_gate": {
+    "path": "outputs/joint-boltz-full49-training-msa-v1/cases/train_a9d3ec82f5a81610/native_msa_gate.json",
+    "sha256": "4fa46ee9233b018c559183076a6a53490965a39d7799dbcfa9bfca6f5dc8b758"
+  },
+  "calibration_native_features_equal": true,
+  "original_prediction_execution_binding_pending": true,
+  "native_rows_min": 296,
+  "native_rows_max": 987,
+  "prediction_performed": false,
+  "all_failures_retained": true
+}
