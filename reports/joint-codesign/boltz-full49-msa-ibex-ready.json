@@ -1,0 +1,38 @@
+{
+  "status": "all49_staged_verified_no_predictions_started",
+  "host": "IBEX",
+  "inventory_sha256": "5bba3c5825217f1e53e119b5f304cb1e7a1c11ca3c3914bcd56c202cbde629b2",
+  "verified_files": 737,
+  "verified_bytes": 153025555,
+  "verified_native_cases": 49,
+  "all49_processed_artifacts_verified": true,
+  "native_parser_source_sha256": {
+    "boltz.main": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3",
+    "boltz.data.parse.a3m": "2399c3d7a918556d4d3ca78b10c9bb2381a7110aed664f5b16dc70f3dc262a2d",
+    "boltz.data.parse.schema": "c0dae4c89c4c4a22175a433b5a0c68860329d2a292c76224328bdde19b73b743"
+  },
+  "cache_identity": {
+    "manifest_sha256": "e5a116a77451b67e9cf7d419cc203e5400598cfa0c271587089374634b3c58ad",
+    "cpu_verification_sha256": "e46eabb87f91b21073f2171189de7b672290bb05faaa57464213582020343127",
+    "checkpoint_sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1",
+    "runtime_policy": "CPU verifies all SHA256; inference checks manifest SHA and exact file size/mtime against private verified cache"
+  },
+  "cache_verification": "Reused prior CPU full-checksum receipt; all cache file size and nanosecond mtime unchanged; no checkpoint loaded",
+  "software": {
+    "boltz": "2.2.1",
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "biopython": "1.84",
+    "rdkit": "2026.3.3",
+    "pytorch-lightning": "2.5.0",
+    "click": "8.1.7"
+  },
+  "python": "3.12.16",
+  "assessment_snapshot_sha256": "140d0d74db400584b350db6f3c61e267988ba84d5f199a083c2e3b8f1022e336",
+  "native_snapshot_sha256": "6814c1678416ca28afe2404348404518a6ab02ef18131e6be6e2bcf018e8eb12",
+  "mapping_sha256": "44fcd8a1267b81461f277efce8bb558f48a8ef84ec8fd2c28dea9ff59e7ef118",
+  "assessment_dependency": "afterany:<whole_MSA_array>:56952885",
+  "calibration_resource_review_pending": true,
+  "prediction_performed": false,
+  "verifier_sha256": "c426cfcb689413e3c4f4a90ca73ee640548d336b56a41d03685d290f7b585290"
+}
