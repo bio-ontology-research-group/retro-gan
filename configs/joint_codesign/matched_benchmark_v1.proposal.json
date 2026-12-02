@@ -236,24 +236,26 @@
     ],
     "seed_derivation": "SHA256(case_id:polymer:17) first32bits; matched across all models",
     "total_monomer_attempts": 48,
-    "paired_output_count": 24,
+    "paired_output_count": 32,
     "no_posthoc_pair_selection": true,
-    "assembly_metric": "Refold independently generated sequence pairs with identical frozen predictor; independent monomers do not define a joint orientation"
+    "assembly_metric": "Refold independently generated sequence pairs with identical frozen predictor; independent monomers do not define a joint orientation",
+    "downstream_protein_redesign_components": 8,
+    "reused_RNA_components": 8
   },
   "partner_swap_control": {
     "per_case_per_model": 1,
     "pairing": "protein from joint seed17 with RNA from joint seed23; same exact length case",
-    "pair_count": 24,
+    "pair_count": 32,
     "biological_label": "unmeasured alternative, not a verified nonbinder",
     "no_model_rescoring_selection": true
   },
   "independent_refolding_subset": {
     "joint_samples": "seed17 for each case/model, regardless output quality",
-    "joint_pairs": 24,
-    "independent_pairs": 24,
-    "swapped_pairs": 24,
+    "joint_pairs": 32,
+    "independent_pairs": 32,
+    "swapped_pairs": 32,
     "native_genomic_pairs": 8,
-    "maximum_refolds": 80,
+    "maximum_refolds": 104,
     "predictor": {
       "model": "RF3",
       "settings_file": "configs/joint_codesign/rf3_evaluation_v1.json",
@@ -298,5 +300,35 @@
   "uncertainty": "Report all eight independent length-source groups; do not count four seeds as four biological systems",
   "experimental_structures": "Separate development/temporal-overlap-audited transfer panel, not mixed with length-only generation or used for selection",
   "input_preparation": "RFD3NA native de novo input. RFD4 fully masked physical chain fragments of matching lengths; require native encoded-condition invariance and full-noise initialization. Reusable train-derived placeholders may be used after physical validation; no visible template conditions.",
-  "resource_gate": "Full-size real-work pilot before long allocation; native failed attempts retained; no duplication or padding"
+  "resource_gate": "Full-size real-work pilot before long allocation; native failed attempts retained; no duplication or padding",
+  "downstream_methods": [
+    "rfd3na_ligandmpnn"
+  ],
+  "downstream_stage": {
+    "method": "rfd3na_ligandmpnn",
+    "role": "Published protein-redesign stage after unchanged RFD3NA; not a new diffusion generator or exact retron-paper reproduction",
+    "source_repository": "https://github.com/dauparas/LigandMPNN",
+    "source_revision": "26ec57ac976ade5379920dbd43c7f97a91cf82de",
+    "checkpoint": "ligandmpnn_v_32_010_25.pt",
+    "checkpoint_sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970",
+    "model_type": "ligand_mpnn",
+    "temperature": 0.1,
+    "seed": 17,
+    "batch_size": 1,
+    "number_of_batches": 1,
+    "joint_atom_context": 1,
+    "independent_protein_atom_context": 0,
+    "side_chain_context": 0,
+    "pack_side_chains": 0,
+    "joint_protein_redesigns": 32,
+    "independent_protein_redesigns": 8,
+    "reused_independent_RNA_components": 8,
+    "new_RNA_generation": false,
+    "selection_or_retries": false,
+    "output_geometry": "Redesigned protein backbone-only scaffold plus exactly unchanged full RNA coordinates; original all-atom parent retained separately",
+    "missing_parent_policy": "Retain planned failed row; no replacement"
+  },
+  "paired_index_rows": 200,
+  "monomer_component_rows": 56,
+  "raw_monomer_diffusion_attempts": 48
 }

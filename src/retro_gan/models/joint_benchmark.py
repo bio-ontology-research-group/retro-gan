@@ -6,11 +6,14 @@ import json
 from pathlib import Path
 
 from .joint_diffusion import file_sha, fresh, write_json
+from .joint_cascade_policy import LIGANDMPNN_STAGE_POLICY
 
 GENERATORS = {'rfd3na_unchanged', 'rfd4_unchanged', 'rfd4_retron_validation_selected'}
+CASCADE_METHOD = 'rfd3na_ligandmpnn'
 
 
 def generator_backend(label):
+    if label == CASCADE_METHOD:raise ValueError('Downstream protein-redesign stage cannot be run as a diffusion generator')
     if label == 'rfd3na_unchanged':return 'rfd3na'
     if label in {'rfd4_unchanged', 'rfd4_retron_validation_selected'}:return 'rfd4'
     raise ValueError(f'Unknown generator label: {label}')
@@ -24,6 +27,10 @@ def build_plan(protocol):
     if len(cases)!=8 or len(models)!=3 or seeds!=[17,23,41,59]:raise ValueError('Reviewed benchmark counts or seeds changed')
     for model in models:generator_backend(model)
     if set(models)!=GENERATORS:raise ValueError('Reviewed generator set changed')
+    cascade=protocol.get('downstream_methods',[])
+    if cascade not in [[],[CASCADE_METHOD]]:raise ValueError('Unreviewed downstream method')
+    if cascade and json.dumps(protocol.get('downstream_stage'),sort_keys=True)!=json.dumps(LIGANDMPNN_STAGE_POLICY,sort_keys=True):
+        raise ValueError('Downstream stage pins/settings/counts differ from the reviewed execution policy')
     if len({r['case_id'] for r in cases})!=8 or len({r['evaluation_group'] for r in cases})!=8:
         raise ValueError('Cases must preserve eight independent groups')
     attempts=[];monomers=[]
@@ -53,14 +60,38 @@ def build_plan(protocol):
                 'generator':model,'mode':'partner_swap','seed':17,
                 'component_attempts':[f'{prefix}:joint:17',f'{prefix}:joint:23'],
                 'independent_refolding_selected':True,'alternative_partner_status':'unmeasured'})
+        if cascade:
+            prefix=case['case_id']+':'+CASCADE_METHOD;raw=case['case_id']+':rfd3na_unchanged'
+            stage={'generator':CASCADE_METHOD,'stage':'protein_redesign','diffusion_generator':'rfd3na_unchanged',
+                'redesign_seed':LIGANDMPNN_STAGE_POLICY['seed'],'newly_generated_polymers':['protein'],'reused_polymers':['rna']}
+            for seed in seeds:
+                identifier=f'{prefix}:joint:{seed}'
+                attempts.append({**common,**stage,'design_id':identifier,'attempt_id':identifier,'condition':CASCADE_METHOD,
+                    'mode':'joint_redesign','seed':seed,'parent_attempt_id':f'{raw}:joint:{seed}',
+                    'rna_parent_attempt_id':f'{raw}:joint:{seed}','independent_refolding_selected':seed==17})
+            protein_id=f'{prefix}:independent:protein';rna_id=f'{raw}:independent:rna'
+            monomers.append({**common,**stage,'reused_polymers':[],'design_id':protein_id,'attempt_id':protein_id,
+                'condition':CASCADE_METHOD+'_independent','mode':'protein_only_redesign','polymer':'protein',
+                'seed':int(digest(f'{case["case_id"]}:protein:17')[:8],16),'parent_attempt_id':f'{raw}:independent:protein'})
+            identifier=prefix+':independent_pair'
+            attempts.append({**common,**stage,'design_id':identifier,'attempt_id':identifier,'condition':CASCADE_METHOD+'_independent',
+                'mode':'independent_pair','seed':17,'component_attempts':[protein_id,rna_id],
+                'rna_parent_attempt_id':rna_id,'independent_refolding_selected':True})
+            identifier=prefix+':partner_swap'
+            attempts.append({**common,**stage,'design_id':identifier,'attempt_id':identifier,'condition':CASCADE_METHOD+'_swapped',
+                'mode':'partner_swap','seed':17,'component_attempts':[f'{prefix}:joint:17',f'{raw}:joint:23'],
+                'rna_parent_attempt_id':f'{raw}:joint:23','independent_refolding_selected':True,'alternative_partner_status':'unmeasured'})
         identifier=case['case_id']+':native_genomic_pair'
         attempts.append({**common,'design_id':identifier,'attempt_id':identifier,'condition':'native_genomic_pair',
             'generator':None,'mode':'native_genomic_pair','seed':None,'independent_refolding_selected':True})
     ids=[r['design_id'] for r in attempts+monomers]
-    if len(ids)!=len(set(ids)) or len(attempts)!=152 or len(monomers)!=48:raise ValueError('Attempt denominator mismatch')
-    if sum(r['independent_refolding_selected'] for r in attempts)!=80:raise ValueError('Refolding denominator mismatch')
+    paired_count=200 if cascade else 152;component_count=56 if cascade else 48;refold_count=104 if cascade else 80
+    if len(ids)!=len(set(ids)) or len(attempts)!=paired_count or len(monomers)!=component_count:raise ValueError('Attempt denominator mismatch')
+    if sum(r['independent_refolding_selected'] for r in attempts)!=refold_count:raise ValueError('Refolding denominator mismatch')
     return {'status':'planned_before_benchmark_sampling','attempts':attempts,'monomer_attempts':monomers,
-        'paired_attempt_count':152,'raw_monomer_attempt_count':48,'fixed_refolding_attempt_count':80,
+        'paired_attempt_count':paired_count,'raw_joint_diffusion_attempt_count':96,'raw_monomer_attempt_count':48,
+        'monomer_component_count':component_count,'joint_protein_redesign_count':32 if cascade else 0,
+        'protein_only_redesign_count':8 if cascade else 0,'fixed_refolding_attempt_count':refold_count,
         'runtime_gate':protocol['resource_gate'],'protocol':protocol}
 
 
@@ -79,7 +110,7 @@ def empty_record(planned, reason):
 
 def audit_sequence_lengths(row):
     """Hash corruption stops indexing; malformed generated lengths remain failed attempts."""
-    required={'rt'} if row['mode']=='protein_only' else {'rna'} if row['mode']=='rna_only' else {'rt','rna'}
+    required={'rt'} if row['mode'] in {'protein_only','protein_only_redesign'} else {'rna'} if row['mode']=='rna_only' else {'rt','rna'}
     for prefix in ['rt','rna']:
         sequence=row.get(prefix+'_sequence')
         if sequence is not None and (not isinstance(sequence,str) or digest(sequence)!=row.get(prefix+'_sha256')):
@@ -99,11 +130,11 @@ def audit_sequence_lengths(row):
 def combine(planned, protein, rna):
     result=empty_record(planned,'component_attempt_missing_or_invalid')
     result['component_receipts']=[r.get('execution_receipt_sha256') if r else None for r in [protein,rna]]
-    if not protein or not rna:return result
     # Preserve available sequences even when geometric validity failed; diagnostics retain this distinction.
     for prefix,source in [('rt',protein),('rna',rna)]:
+        if source is None:continue
         for suffix in ['sequence','sha256']:result[prefix+'_'+suffix]=source.get(prefix+'_'+suffix)
-    if protein.get('valid') and rna.get('valid') and result['rt_sequence'] and result['rna_sequence']:
+    if protein and rna and protein.get('valid') and rna.get('valid') and result['rt_sequence'] and result['rna_sequence']:
         result['valid']=True;result['failure_reasons']=[]
     return result
 
@@ -116,7 +147,7 @@ def index(args):
         raise ValueError('Planned attempts differ from deterministic protocol')
     if file_sha(args.pairs)!=protocol['source_pairs_sha256']:raise ValueError('Frozen native pairs changed')
     pairs={r['pair_id']:r for r in map(json.loads,args.pairs.read_text().splitlines())}
-    actual={}
+    actual={};raw_record_hashes={}
     allowed={r['design_id']:r for r in planned['attempts']+planned['monomer_attempts']}
     for path in args.records:
         for row in map(json.loads,path.read_text().splitlines()):
@@ -127,10 +158,23 @@ def index(args):
             if identifier not in allowed or identifier in actual:raise ValueError('Duplicate or unplanned output record')
             for key,value in allowed[identifier].items():
                 if row.get(key)!=value:raise ValueError(f'Output changed planned metadata: {key}')
+            raw_record_hashes[identifier]=digest(json.dumps(row,sort_keys=True,separators=(',',':')))
             audit_sequence_lengths(row)
             if row.get('structure_path') and file_sha(Path(row['structure_path']))!=row.get('structure_sha256'):
                 raise ValueError('Output structure changed')
             actual[identifier]=row
+    for row in actual.values():
+        if row.get('generator')!=CASCADE_METHOD:continue
+        parent_id=row.get('parent_attempt_id');parent=actual.get(parent_id)
+        if parent is None or not parent.get('valid'):
+            row['valid']=False;row['failure_reasons']=sorted(set(row['failure_reasons']+['parent_attempt_missing_or_invalid']))
+        elif row.get('parent_record_sha256')!=raw_record_hashes[parent_id]:
+            raise ValueError('Protein-redesign output is bound to a different parent record')
+        elif row.get('valid'):
+            if row.get('source_all_atom_structure_sha256')!=parent.get('structure_sha256'):
+                raise ValueError('Protein-redesign scaffold is bound to another source structure')
+            if row['mode']=='joint_redesign' and any(row.get(key)!=parent.get(key) for key in ['rna_sequence','rna_sha256']):
+                raise ValueError('Protein-redesign stage changed its reused RNA')
     records=[]
     for row in planned['attempts']:
         if row['mode']=='native_genomic_pair':
@@ -154,7 +198,9 @@ def index(args):
     (out/'monomer_index.jsonl').write_text(''.join(json.dumps(r,sort_keys=True)+'\n' for r in monomers))
     write_json(out/'design_index_manifest.json',{'planned_attempts_sha256':file_sha(args.planned),
         'design_index_sha256':file_sha(out/'design_index.jsonl'),'monomer_index_sha256':file_sha(out/'monomer_index.jsonl'),
-        'paired_attempts':len(records),'raw_monomer_attempts':len(monomers),
+        'paired_attempts':len(records),'raw_joint_diffusion_attempts':96,'raw_monomer_attempts':48,
+        'monomer_components':len(monomers),'joint_protein_redesigns':expected['joint_protein_redesign_count'],
+        'protein_only_redesigns':expected['protein_only_redesign_count'],
         'valid_paired_attempts':sum(r['valid'] for r in records),'implementation_sha256':file_sha(Path(__file__))})
 
 

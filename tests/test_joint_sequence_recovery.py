@@ -49,7 +49,7 @@ class DescriptiveRecovery(unittest.TestCase):
             with patch('retro_gan.evaluation.joint_sequence_recovery.fixture_sequences',fixture):
                 evaluate(SimpleNamespace(index=index_path,index_manifest=binding,planned=planned,pairs=pairs_path,fixtures=fixtures,output=work/'result'))
             actual=[json.loads(s) for s in (work/'result/records.jsonl').read_text().splitlines()]
-            self.assertEqual(len(actual),152)
+            self.assertEqual(len(actual),200)
             row=next(r for r in actual if r['design_id']==selected[0]['design_id'])
             protein=row['comparisons']['protein']
             self.assertEqual(protein['native_length_source']['positional_identity_fraction'],0.)
@@ -74,3 +74,6 @@ class DescriptiveRecovery(unittest.TestCase):
             self.assertEqual(inapplicable['all_planned_denominator'],32)
             self.assertEqual(inapplicable['both_assessable_denominator'],0)
             self.assertIsNone(inapplicable['both_sequences_changed_fraction_of_all_planned'])
+            cascade=report['conditions']['rfd3na_ligandmpnn']
+            self.assertIn('no new RNA sampling',cascade['sequence_origin']['rna'])
+            self.assertEqual(cascade['paired_comparisons']['hidden_parsing_fixture']['status'],'not_applicable')

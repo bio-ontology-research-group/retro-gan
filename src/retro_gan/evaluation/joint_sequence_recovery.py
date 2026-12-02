@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from retro_gan.models.joint_diffusion import AA,RNA,file_sha,fresh,write_json
-from retro_gan.models.joint_benchmark import build_plan,digest
+from retro_gan.models.joint_benchmark import build_plan,digest,CASCADE_METHOD
 from retro_gan.models.joint_benchmark_inputs import fixture_lines
 
 
@@ -65,6 +65,11 @@ def evaluate(args):
             if row.get(key)!=value:raise ValueError(f'Index changed planned metadata: {key}')
         source=pairs[row['source_pair_id']]
         result={key:row[key] for key in ['design_id','case_id','condition','generator','mode','seed','source_pair_id','evaluation_group','valid']}
+        result['sequence_origin']={
+            'protein':'LigandMPNN downstream redesign' if row['generator']==CASCADE_METHOD else 'native control' if row['generator'] is None else 'diffusion output',
+            'rna':'unchanged reuse from parent RFD3 output; no new RNA sampling' if row['generator']==CASCADE_METHOD else 'native control' if row['generator'] is None else 'diffusion output'}
+        if row['generator']==CASCADE_METHOD:
+            result['parent_attempt_id']=row.get('parent_attempt_id');result['rna_parent_attempt_id']=row.get('rna_parent_attempt_id')
         result['comparisons']={}
         for polymer,prefix in [('protein','rt'),('rna','rna')]:
             sequence=row.get(prefix+'_sequence')
@@ -75,7 +80,7 @@ def evaluate(args):
                 fixture=compare_sequence(sequence,fixtures[row['case_id']][polymer],polymer)
                 fixture['role']='fully_hidden_public_physical_parsing_fixture'
             else:
-                fixture={'status':'not_applicable','reason':'RFD3 native de novo contigs retain no parser fixture atoms' if row['generator']=='rfd3na_unchanged' else 'Native genomic control is not a generated design'}
+                fixture={'status':'not_applicable','reason':'RFD3 native de novo contigs retain no parser fixture atoms; downstream redesign, if present, conditions on the generated backbone' if row['generator'] in {'rfd3na_unchanged',CASCADE_METHOD} else 'Native genomic control is not a generated design'}
             result['comparisons'][polymer]={'native_length_source':native,'hidden_parsing_fixture':fixture}
         results.append(result)
     by_condition=defaultdict(list)
@@ -83,6 +88,7 @@ def evaluate(args):
     summaries={}
     for condition,records in sorted(by_condition.items()):
         summary={'all_planned_attempts':len(records),'comparisons':{},'paired_comparisons':{}}
+        summary['sequence_origin']=records[0]['sequence_origin']
         for polymer in ['protein','rna']:
             summary['comparisons'][polymer]={}
             for reference in ['native_length_source','hidden_parsing_fixture']:
@@ -107,7 +113,7 @@ def evaluate(args):
     out=fresh(args.output)
     (out/'records.jsonl').write_text(''.join(json.dumps(r,sort_keys=True)+'\n' for r in results))
     report={'all_planned_attempts':len(results),'conditions':summaries,
-        'interpretation':'Descriptive equal-length positional sequence identity and differences only. Native length-source sequences were not generation targets; parsing fixtures were hidden. Neither recovery nor difference establishes designability, structural correctness, binding, function or sequence novelty.',
+        'interpretation':'Descriptive equal-length positional sequence identity and differences only. Native length-source sequences were not generation targets; parsing fixtures were hidden. LigandMPNN cascades redesign protein only and reuse parent RNA unchanged: both-sequences-changed versus a reference does not mean both sequences were newly sampled in that stage. Neither recovery nor difference establishes designability, structural correctness, binding, function or sequence novelty.',
         'length_mismatch_policy':'Retained as unassessable positional comparison; no truncation, padding or replacement',
         'source_files':{str(path):file_sha(path) for path in [args.index,args.index_manifest,args.planned,args.pairs,args.fixtures/'manifest.json']},
         'physical_fixture_provenance':fixture_provenance,'records_sha256':file_sha(out/'records.jsonl'),

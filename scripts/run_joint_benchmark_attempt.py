@@ -20,6 +20,7 @@ def main():
     matches=[r for r in plan['attempts']+plan['monomer_attempts'] if r['design_id']==args.attempt_id]
     if len(matches)!=1:raise ValueError('Unknown/duplicate attempt identifier')
     row=matches[0]
+    if row.get('stage')=='protein_redesign':raise ValueError('Downstream protein redesign must use the separately audited cascade wrapper')
     if row['mode'] not in ['joint','protein_only','rna_only']:raise ValueError('Derived controls are assembled, never sampled')
     backend=generator_backend(row['generator'])
     if plan['protocol']['status']!='frozen_after_full_size_resource_gate':

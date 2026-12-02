@@ -1,0 +1,49 @@
+{
+  "scope": "Independent parent review of the added original LigandMPNN stage before any main benchmark outcomes",
+  "source_hashes": {
+    "src/retro_gan/models/joint_ligandmpnn.py": "1117b5b84465e74d762a71a43abed1a42c67c464cb82ec9f60112941f0f1b9f4",
+    "src/retro_gan/models/joint_benchmark.py": "f9b9c34a08864b7b0bfb9d009bad7220577c64a4483bd3b64784b750e41417a8",
+    "src/retro_gan/evaluation/joint_sequence_recovery.py": "5cd35ca4e76faaf055cc3afb3555d69223e2a35fe5b3f6cf2b2bd12edd0c207c",
+    "scripts/run_joint_benchmark_attempt.py": "dff627f25557bee7505b4315536e39c5cb2c54cb06b3385c54dffd8bb8ee0a0f",
+    "configs/joint_codesign/matched_benchmark_v1.proposal.json": "9fd1da7d31df95dc2bb848ac40b075b109820d671da909947f03b7c7667d1005",
+    "docs/joint-codesign-protocol.md": "22fb9f2b36fb971a3840d1a44281e16d7abaeb68c13f25b5a4f9e88a6c3dc619",
+    "docs/joint-sequence-diagnostics.md": "402e2f4205bfe2a4ad03a2799609a3532a751cb8b537848b323f8d6cdf74481a",
+    "tests/test_models_joint_ligandmpnn.py": "6bd44d4e235f29667318eb41e2acbf7aadd281cc24dc553a5f0fce64b9bb2821",
+    "tests/test_models_joint_benchmark.py": "fe197a10bb99daa57bd039d59fb223295e0277cf1489869bd0b755d1b23b2e8c",
+    "tests/test_joint_sequence_recovery.py": "1583c581abca287e8c06583526849b661a0aee93783860f9cab455019953ffcb",
+    "src/retro_gan/models/joint_cascade_policy.py": "5cc6b6a5fcbc17553817e3f6bec3a973073b8f6d74701bfdc2cea7e3a6d33eea",
+    "scripts/audit_ligandmpnn_install.py": "0553463fdb15cd17d86c87c2f56d6fbd6fa649dd4f4085ee8f7e0c483e3e895b",
+    "scripts/hpc/orix_ligandmpnn_prepare.sbatch": "0e7ba0dd2f93713a36c8ea8ad2add3a8be9ae93964ade378a3fcb0a8aafd01d0",
+    "scripts/hpc/ibex_ligandmpnn_prepare.sbatch": "e7260a67f9dddef108c4cc635326609970730feb137b811c2d7cb7ef91e654d3",
+    "scripts/hpc/ibex_ligandmpnn_gate.sbatch": "dec9c9266d6278c4e837a635a2754c2d2408aa6d3ddf72baacb8b142f594bc5c",
+    "docs/ligandmpnn-cascade-audit.md": "7870aad7cf948b4f3cb069bb8ec704da6913898d8127334fc8e5160f2209a8c6",
+    "scripts/hpc/ibex_ligandmpnn_development_cascade.sbatch": "a47dea055cca48be55cbb35cb8fa2e0458aa0683eaccf3d881d8d12be80533c4"
+  },
+  "tests": {
+    "passed": 169,
+    "skipped_optional_dependencies": 4,
+    "subtests_passed": 61
+  },
+  "raw_joint_diffusion_attempts": 96,
+  "raw_monomer_diffusion_attempts": 48,
+  "additional_joint_protein_redesigns": 32,
+  "additional_protein_only_redesigns": 8,
+  "paired_index_rows": 200,
+  "monomer_component_rows": 56,
+  "fixed_RF3_evaluations": 104,
+  "main_benchmark_frozen": false,
+  "main_benchmark_executed": false,
+  "native_LigandMPNN_runtime_and_development_inference_verified": false,
+  "pending_jobs": {
+    "environment_gate": 56946642,
+    "development_cascade_afterok": 56947388
+  },
+  "review_findings_addressed": [
+    "Strict shared operational settings policy binds plan to execution",
+    "Exact parent case/seed/source/checkpoint/structure lineage",
+    "RNA retained when downstream protein sampling fails",
+    "Original protein sidechains removed; RNA/backbone coordinates preserved",
+    "Redesigned RNA is not claimed: it is explicitly reused",
+    "Backbone-only and all-atom contact-recovery endpoints must not be pooled"
+  ]
+}
