@@ -1,0 +1,24 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T22:16:35.506344+00:00",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/rna-geometry-batch-v1/scripts/hpc/ibex_rna_geometry_batch.sbatch",
+    "e0cb5de0d234a0129a7fc8782c3ac250737f00c6244b594b6ed179fa58dfe39a",
+    "19415ab88750258bd9b4aa7956a3989d577b8072d490824e85b6f06fc1ab4492"
+  ],
+  "source_manifest_sha256": "e0cb5de0d234a0129a7fc8782c3ac250737f00c6244b594b6ed179fa58dfe39a",
+  "batch_manifest_sha256": "19415ab88750258bd9b4aa7956a3989d577b8072d490824e85b6f06fc1ab4492",
+  "resources": {
+    "CPU": 2,
+    "memory_GiB": 4,
+    "minutes": 10,
+    "GPU": 0
+  },
+  "authorization": "Parent approved exactly one frozen RNA-sidecar CPU batch;318rows; no new predictions or retry",
+  "returncode": 0,
+  "stdout": "56966233\n",
+  "stderr": "",
+  "job_id": 56966233
+}

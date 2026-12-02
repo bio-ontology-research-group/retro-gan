@@ -1,0 +1,14 @@
+{
+  "status": "parent_verified",
+  "result_report_sha256": "e7ac9b2c507352fadc92db4d3cbfad219f3a60cf2323c5ba0323bbbd8b363a00",
+  "verified_artifact_hashes": 47,
+  "planned_rows": 200,
+  "requested": 4,
+  "unrequested_null": 196,
+  "raw_RT_hits": 0,
+  "raw_CM_hits": 0,
+  "complete_CM_models": 21,
+  "native_completion_marker": true,
+  "strict_compatible_pairs": 0,
+  "limitations": "Descriptive partial batch; protein Z24 differs from first-batch Z19; no pooled E-value comparison, training novelty or functional claim."
+}
