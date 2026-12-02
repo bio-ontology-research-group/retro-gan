@@ -1,0 +1,59 @@
+{
+  "snapshot_utc": "2026-12-02T17:34:29.568652+00:00",
+  "ibex_gpu_job": "56941641",
+  "before": "JobId=56941641 JobName=retro-rf3-pilot UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=576 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T18:27:06 EligibleTime=2026-12-02T18:30:07 AccrueTime=2026-12-02T18:30:07 StartTime=2026-12-02T20:40:10 EndTime=2026-12-02T21:10:10 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T20:34:29 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:777660 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu102-23 NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rf3_evaluator_pilot_fallback.sbatch WorkDir=/ibex/project/c2014/retro-gan StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8",
+  "cancelled": false,
+  "other_jobs_modified": false,
+  "status": "GPU_primary_released_CPU_preserved_or_held_per_actual_state",
+  "after": "JobId=56941641 JobName=retro-rf3-pilot UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=0 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T18:27:06 EligibleTime=Unknown AccrueTime=Unknown StartTime=2026-12-02T20:40:10 EndTime=2026-12-02T21:10:10 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T20:34:32 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:777660 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu102-23 NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rf3_evaluator_pilot_fallback.sbatch WorkDir=/ibex/project/c2014/retro-gan Comment=***No Comment***  StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8",
+  "orix_cpu_job": "433306",
+  "launcher_sha256": "efaf89546b96d468bad3f3f100d7746bbd84203fce48249a3cd6b55cb29d47f8",
+  "cpu_entrypoint_sha256": "ce8e618f0a8dfd11650f263b78aac9c7380fd06c26ce7c63fb42a56a393d8c47",
+  "fallback_policy": "GPU is the primary planned prediction; already running CPU remains distinct FP32 hardware validation, both retained without outcome selection",
+  "routing_updates": [
+    {
+      "utc": "2026-12-02T17:35:55.267226+00:00",
+      "reason": "Parent observed GPU forecast advanced from hours to minutes; GPU remains primary and CPU is separately labeled hardware validation",
+      "original_prehold_GPU_forecast": "2026-12-02T20:40:10",
+      "cpu_before": "JobId=433306 JobName=retro-rf3-cpu-predict UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=4286 Nice=0 Account=pi-hohndor QOS=cpu-only JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:01:17 TimeLimit=01:30:00 TimeMin=N/A SubmitTime=2026-12-02T17:34:35 EligibleTime=2026-12-02T17:34:35 AccrueTime=2026-12-02T17:34:35 StartTime=2026-12-02T17:34:36 EndTime=2026-12-02T19:04:36 Deadline=N/A PreemptEligibleTime=2026-12-02T17:34:36 PreemptTime=None SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T17:34:36 Scheduler=Main Partition=cpu-only AllocNode:Sid=10-3-217-141:2723231 ReqNodeList=(null) ExcNodeList=(null) NodeList=orix-worker-cpu-1 BatchHost=orix-worker-cpu-1 NumNodes=1 NumCPUs=16 NumTasks=1 CPUs/Task=16 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=16,mem=64G,node=1 AllocTRES=cpu=16,mem=64G,node=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=16 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/mnt/data/u/hohndor/retro-gan/scripts/hpc/orix_rf3_cpu_prediction.sbatch SubmitLine=sbatch --parsable scripts/hpc/orix_rf3_cpu_prediction.sbatch WorkDir=/mnt/data/u/hohndor/retro-gan StdErr= StdIn=/dev/null StdOut=/mnt/data/u/hohndor/retro-gan/logs/rf3-cpu-predict-433306.log TresPerTask=cpu=16",
+      "gpu_before": "JobId=56941641 JobName=retro-rf3-pilot UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=0 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T18:27:06 EligibleTime=Unknown AccrueTime=Unknown StartTime=2026-12-02T20:40:10 EndTime=2026-12-02T21:10:10 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T20:34:32 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:777660 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu102-23 NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rf3_evaluator_pilot_fallback.sbatch WorkDir=/ibex/project/c2014/retro-gan Comment=***No Comment***  StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8",
+      "cancelled": false,
+      "cpu_action": "preserved_existing_RUNNING",
+      "gpu_action": "released_primary_GPU",
+      "cpu_after": "JobId=433306 JobName=retro-rf3-cpu-predict UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=4286 Nice=0 Account=pi-hohndor QOS=cpu-only JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:01:22 TimeLimit=01:30:00 TimeMin=N/A SubmitTime=2026-12-02T17:34:35 EligibleTime=2026-12-02T17:34:35 AccrueTime=2026-12-02T17:34:35 StartTime=2026-12-02T17:34:36 EndTime=2026-12-02T19:04:36 Deadline=N/A PreemptEligibleTime=2026-12-02T17:34:36 PreemptTime=None SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T17:34:36 Scheduler=Main Partition=cpu-only AllocNode:Sid=10-3-217-141:2723231 ReqNodeList=(null) ExcNodeList=(null) NodeList=orix-worker-cpu-1 BatchHost=orix-worker-cpu-1 NumNodes=1 NumCPUs=16 NumTasks=1 CPUs/Task=16 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=16,mem=64G,node=1 AllocTRES=cpu=16,mem=64G,node=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=16 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/mnt/data/u/hohndor/retro-gan/scripts/hpc/orix_rf3_cpu_prediction.sbatch SubmitLine=sbatch --parsable scripts/hpc/orix_rf3_cpu_prediction.sbatch WorkDir=/mnt/data/u/hohndor/retro-gan StdErr= StdIn=/dev/null StdOut=/mnt/data/u/hohndor/retro-gan/logs/rf3-cpu-predict-433306.log TresPerTask=cpu=16",
+      "gpu_after": "JobId=56941641 JobName=retro-rf3-pilot UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=576 Nice=0 Account=pi-hohndor QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T18:27:06 EligibleTime=2026-12-02T20:35:59 AccrueTime=2026-12-02T20:35:59 StartTime=2026-12-02T20:40:10 EndTime=2026-12-02T21:10:10 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T20:35:59 Scheduler=Main Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:777660 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=gpu102-23 NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/ibex/project/c2014/retro-gan/scripts/hpc/ibex_rf3_evaluator_pilot_fallback.sbatch WorkDir=/ibex/project/c2014/retro-gan Comment=***No Comment***  StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log StdIn=/dev/null StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-pilot-56941641.log TresPerNode=gres/gpu:a100:1 TresPerTask=cpu=8"
+    }
+  ],
+  "CPU_startup_verification": {
+    "state": "running",
+    "execution_path": "outputs/rf3-cpu-startup-433306/execution.json",
+    "execution_sha256": "b9c39323280d27d9d230f4525491a06f22381681c907ea7f747739f0f7819fe5",
+    "effective_runtime": {
+      "accelerator": "cpu",
+      "precision": "32-true",
+      "parameter_device_dtypes": [
+        [
+          "cpu",
+          "torch.float32"
+        ]
+      ],
+      "fabric_precision_plugin": "Precision",
+      "steps": 50,
+      "recycles": 10,
+      "samples": 1,
+      "early_stopping": null,
+      "torch": "2.11.0+cu128"
+    },
+    "observed_native_forward": {
+      "cpu_autocast": false,
+      "cuda_autocast": false,
+      "input_device_dtypes": [
+        [
+          "cpu",
+          "torch.float32"
+        ]
+      ]
+    },
+    "completed_structure_claimed": false
+  }
+}
