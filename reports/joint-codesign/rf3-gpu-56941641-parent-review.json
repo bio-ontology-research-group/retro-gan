@@ -23,5 +23,7 @@
     "Binary sequence-only prediction omits DNA and other experimental assembly context",
     "RF3 pretraining exposure to this case is unknown",
     "Poor control recovery limits interpretation of RF3 refolding metrics as evidence of RT-RNA interface accuracy; no binding/activity measurement"
-  ]
+  ],
+  "all_observed_atom_residue_names_match_prediction_at_mapped_positions": true,
+  "mapped_observed_heavy_atoms": 3222
 }
