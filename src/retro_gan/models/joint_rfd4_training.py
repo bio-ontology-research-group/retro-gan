@@ -99,6 +99,14 @@ def prepare(args):
     for row in pairs:
         assignment=splits['assignments'][row['pair_id']]
         if any(row[k]!=assignment[k] for k in assignment):raise ValueError('Pair metadata differs from frozen partition')
+    derived_context=None
+    if getattr(args,'derived_condition_manifest',None) is not None:
+        from .joint_msa_provenance import load_condition,verify_qualified_case,verify_qualified_inventory,CONDITION_ID
+        derived_context=load_condition(args.derived_condition_manifest,args.source_panel,args.pairs,args.split_manifest,pairs)
+        if (manifest['identity'].get('derived_condition_manifest_sha256')!=derived_context['manifest_sha256']
+                or manifest['identity'].get('condition_id')!=CONDITION_ID):
+            raise ValueError('Qualified subset does not bind the global derived teacher condition')
+        verify_qualified_inventory(derived_context,cases)
     out=fresh(args.output);records=[]
     torch.set_num_threads(args.threads)
     for case in cases:
@@ -107,7 +115,12 @@ def prepare(args):
             raise ValueError('Qualified structure/filter receipt hash mismatch')
         panel_case=panel_index[case['case_id']]
         if file_sha(args.source_panel.parent/panel_case['input_path'])!=panel_case['input_sha256']:raise ValueError('Original prediction input changed')
-        validate_filter_receipt(case,json.loads(filter_path.read_text()),panel_case,QUALITY_POLICY_SHA)
+        filter_receipt=json.loads(filter_path.read_text());condition_provenance=None
+        if derived_context is not None:
+            condition_provenance=verify_qualified_case(derived_context,case,filter_receipt)
+            expected_case={**panel_case,'input_sha256':condition_provenance['actual_input_sha256']}
+        else:expected_case=panel_case
+        validate_filter_receipt(case,filter_receipt,expected_case,QUALITY_POLICY_SHA)
         atoms=as_atom_array_plus(parse(path,config=ANNOTATED_CIF)['assemblies']['1'][0])
         sequences=structure_sequences(atoms)
         if sequences!={'protein':original['rt_sequence'],'rna':original['rna_sequence']}:
@@ -127,9 +140,16 @@ def prepare(args):
         torch.save(batch,case_dir/'batch.pt')
         records.append({**case,'cache':str((case_dir/'batch.pt').relative_to(out)),'cache_sha256':file_sha(case_dir/'batch.pt'),
             'unconditional_input_sha256':file_sha(case_dir/'input.cif'),'supervised_tokens':counts})
+        if condition_provenance is not None:records[-1]['input_condition_provenance']=condition_provenance
     receipt={'release':release,'source_manifest_sha256':file_sha(args.manifest),'pairs_sha256':file_sha(args.pairs),'split_manifest_sha256':FROZEN_SPLIT_SHA,'quality_policy_sha256':QUALITY_POLICY_SHA,'source_panel_sha256':SOURCE_PANEL_SHA,
         'protocol':PROTOCOL,'cases':records,'scope':'Native inference featurization with all conditions free; full complexes; no random crops or atomization',
         'implementation_sha256':file_sha(Path(__file__))}
+    if derived_context is not None:
+        from . import joint_msa_provenance
+        receipt['input_condition_provenance']={'condition_id':CONDITION_ID,
+            'derived_condition_manifest_sha256':derived_context['manifest_sha256'],
+            'provenance_adapter_sha256':file_sha(joint_msa_provenance.__file__),
+            'scope':'One globally declared TRAIN-donor MSA teacher condition; original no-MSA results retained separately.'}
     write_json(out/'manifest.json',receipt)
     print(json.dumps({'prepared_cases':len(records),'splits':dict(Counter(x['split'] for x in records))}),flush=True)
 
@@ -400,6 +420,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     q=sub.add_parser('prepare')
     for field in ['source','bundle','manifest','pairs','split-manifest','source-panel','policy','output']:q.add_argument('--'+field,type=Path,required=True)
+    q.add_argument('--derived-condition-manifest',type=Path)
     q.add_argument('--threads',type=int,default=2);q.set_defaults(func=prepare)
     q=sub.add_parser('train')
     for field in ['source','bundle','prepared','baseline-execution','output']:q.add_argument('--'+field,type=Path,required=True)

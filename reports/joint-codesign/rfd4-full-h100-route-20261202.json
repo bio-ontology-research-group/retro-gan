@@ -1,0 +1,43 @@
+{
+  "status": "staged_verified_awaiting_parent_review_and_submit_slot",
+  "checked_utc": "2026-12-02T19:34:04.520756+00:00",
+  "launcher": "scripts/hpc/orix_rfd4_full_h100_pilot.sbatch",
+  "launcher_sha256": "08437d314a9aff5aacfedbeec87f1f9ad192eda42eb3788388fa96d04fb5c24e",
+  "resources": {
+    "partition": "batch-h100",
+    "qos": "batch",
+    "account": "pi-hohndor",
+    "GPU": "gpu:nvidia_h100_80gb_hbm3:1",
+    "GPU_minimum_bytes": 70000000000,
+    "CPU": 8,
+    "host_GiB_requested": 64,
+    "minutes": 30
+  },
+  "sampling": {
+    "protein_residues": 585,
+    "rna_residues": 129,
+    "steps": 60,
+    "trunk_passes": 180,
+    "seed": 17,
+    "samples": 1
+  },
+  "source_snapshot": "outputs/source-audit/rfd4-corrected-baseline-v2",
+  "runner_sha256": "40e097c8df143aa5a5e5b62518dcd95baaef06563a1e162ecdb0d543cca67e51",
+  "helper_sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+  "prepared": "outputs/joint-benchmark-inputs-56941647/joint",
+  "prepared_receipt_sha256": "6bc53b1147ba0c6829eeb12f07100c99bd387403ba3e3733623eeca4f82f3cd8",
+  "input_sha256": "aeb71c630c3f5cc4157137abc71a9b7a1ab485d907c5b72684e21989539af551",
+  "actual_ORIX_source_input_encoder_gate_passed": true,
+  "actual_ORIX_upstream_pristine_revision": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+  "runtime_prefix": "outputs/envs/rfd4/.pixi/envs/default/bin/python",
+  "runtime_provenance": "Existing verifiedORIXPython3.12/Torch2.11cu128/AtomWorks3.0.4; no environment mutation or repeatedloadonlytest",
+  "GPU_telemetry_interval_seconds": 2,
+  "capacity_evidence": "reports/joint-codesign/orix-batch-capacity-20261202.json",
+  "current_test_only_result": "AssocMaxSubmitJobLimit",
+  "association_MaxSubmitJobs": 16,
+  "current_user_jobs": 16,
+  "new_CPU_job_using_last_slot": 433623,
+  "route_requirement": "Onlyafterparentapprovalandsubmit-slotavailability: confirmIBEX56953435stillpending, holdandverify beforeoneORIXsubmission; preserveheldsmallORIX433056 andRFD3route. No cancellations.",
+  "jobs_changed": false,
+  "long_GPU_job_authorization": false
+}

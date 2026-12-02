@@ -1,0 +1,86 @@
+{
+  "status": "read_only_concrete_alternative_parent_review_required",
+  "checked_utc": "2026-12-02T19:31:52.351904+00:00",
+  "account": "pi-hohndor",
+  "association_allowed_qos": [
+    "batch",
+    "cpu-only",
+    "freecycle",
+    "pi-hohndor"
+  ],
+  "default_qos": "batch",
+  "per_account_QOS_limits": {
+    "pi-hohndor": {
+      "CPU": 64,
+      "GPU": 4,
+      "memory_GiB": 719
+    },
+    "batch": {
+      "CPU": 128,
+      "GPU": 8,
+      "memory_GiB": 1438
+    },
+    "freecycle": {
+      "CPU": 1024,
+      "GPU": 32,
+      "memory": "6T"
+    }
+  },
+  "observed_own_usage": {
+    "pi-hohndor": "4runningGPUjobs\u00d716CPU=64CPU/4GPU",
+    "freecycle": "6runningGPUjobs\u00d716CPU=96CPU/6GPU",
+    "batch": "none"
+  },
+  "candidate_node": {
+    "name": "orix-worker-h100-1",
+    "GPU_allocated": 7,
+    "GPU_total": 8,
+    "CPU_allocated": 64,
+    "CPU_total": 128,
+    "memory_allocated_GiB": 672,
+    "memory_total_GiB": 1438,
+    "state": "MIXED+CLOUD+PLANNED"
+  },
+  "test_only": {
+    "parameters": "accountpi-hohndor,1GPU8CPU64GiB30min, existingfullRFD3script (submissiontestonly; H200runtimeguardmustchangeforactualH100launch)",
+    "batch-h100": {
+      "qos": "batch",
+      "GPU": "gpu:nvidia_h100_80gb_hbm3:1",
+      "estimated_start_UTC": "2026-12-02T19:30:13",
+      "node": "orix-worker-h100-1"
+    },
+    "batch-h200": {
+      "qos": "batch",
+      "estimated_start_UTC": "2026-12-04T11:07:45"
+    },
+    "freecycle-h100": {
+      "qos": "freecycle",
+      "estimated_start_UTC": "2026-12-04T21:22:13"
+    },
+    "freecycle-h200": {
+      "qos": "freecycle",
+      "estimated_start_UTC": "2026-12-03T17:09:13"
+    }
+  },
+  "policy_sources": {
+    "cluster_info": {
+      "url": "https://orix.kaust.edu.sa/cluster_info/",
+      "sha256": "9e4cc2fa66569f38c223f82afc3bda036010270dae2e38bb6e43bbf38ff52280"
+    },
+    "cluster_policy": {
+      "url": "https://orix.kaust.edu.sa/cluster_policy/",
+      "sha256": "332aef051f373186100e4ab2f4e7b0d5745dcfd456dc0adfb696b10023dd17db"
+    },
+    "efficient_resource_usage": {
+      "url": "https://orix.kaust.edu.sa/efficient_resource_usage/",
+      "sha256": "0d0ff835dbeca59368ff8080437c5b1ffd3fce4b1108aaad4a829e168a6c739d"
+    },
+    "preemption": {
+      "url": "https://orix.kaust.edu.sa/preemption/",
+      "sha256": "5651f53fbe3f4e0e0a5a87b5afed44613650491a163721622d60a451615fc904"
+    }
+  },
+  "read_only_only": true,
+  "jobs_changed": false,
+  "recommendation": "Prepareonefixed30minuteH100fullpilot forparentreview; verifyfrozeninputs/runtime andH100guard, thenholdcorrespondingIBEXpendingjobbeforeonesubmission. No simultaneoussecondGPUassumption. No policybypass,manualpreemption,reservednodeconstraint orchangedscientificbudget."
+}
