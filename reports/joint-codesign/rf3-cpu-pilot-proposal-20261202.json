@@ -1,0 +1,31 @@
+{
+  "status": "prepared_for_parent_review_not_submitted",
+  "native_cpu_support": "pinned rf3/_core/utils/ddp.py:38-49 FOUNDRY_DEVICE=cpu selects CPU and32-true",
+  "case": "Ec83_development",
+  "protein_residues": 312,
+  "rna_residues": 38,
+  "native_atoms": 6423,
+  "unchanged_budget": {
+    "seed": 17,
+    "steps": 50,
+    "recycles": 10,
+    "samples": 1,
+    "early_stop": null,
+    "MSA": false,
+    "templates": false
+  },
+  "only_execution_mode_change": "CPU FP32 plus CPU resource/thread allocation; unchanged model and scientific settings",
+  "resource_cap": {
+    "cpus": 16,
+    "memory_GiB": 64,
+    "wall_minutes": 90
+  },
+  "runtime_feasibility": "Unmeasured; bounded actual prediction trial, not a claim it will complete",
+  "capacity_snapshot": "ORIX cpu-only has56idleCPU overall; nodecpu3 had24idle of32; Slurmtest forecast immediate16CPU/64GiB availability, no real job submitted",
+  "pending_GPU_copy": "IBEX56941641 must be verifiedPENDING and reversiblyheld afterapproval immediatelybeforeCPUsubmission",
+  "source_hashes": {
+    "scripts/run_rf3_cpu_pilot.py": "ce8e618f0a8dfd11650f263b78aac9c7380fd06c26ce7c63fb42a56a393d8c47",
+    "scripts/hpc/orix_rf3_cpu_prediction.sbatch": "efaf89546b96d468bad3f3f100d7746bbd84203fce48249a3cd6b55cb29d47f8"
+  },
+  "cpu_snapshot_manifest_sha256": "386aa330257588aaab0598c1f48428ba88ab509ba257ba0ac339344a2258fab8"
+}

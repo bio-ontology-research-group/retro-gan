@@ -1,0 +1,26 @@
+{
+  "status": "approved_for_bounded_native_development_prediction",
+  "source_hashes": {
+    "scripts/run_rf3_cpu_pilot.py": "ce8e618f0a8dfd11650f263b78aac9c7380fd06c26ce7c63fb42a56a393d8c47",
+    "scripts/hpc/orix_rf3_cpu_prediction.sbatch": "efaf89546b96d468bad3f3f100d7746bbd84203fce48249a3cd6b55cb29d47f8"
+  },
+  "reviewed": [
+    "Native BaseInferenceEngine resolves FOUNDRY_DEVICE=cpu before constructing Fabric, selecting32-true",
+    "Unchanged pinned model, checkpoint and audited input/settings helper",
+    "Frozen Ec83 native sequence and observed-reference identity; reference coordinates not supplied to predictor",
+    "Fixed50steps10recycles1sample, seed17, no early stopping, MSA or templates",
+    "Actual Fabric/parameter/first-linear-forward CPU FP32 checks",
+    "16CPU64GiB90minute cap; preserve failed/partial attempts",
+    "Reversibly hold pending GPU duplicate before CPU submission; release fallback if CPU route fails"
+  ],
+  "validation": [
+    "Python AST syntax",
+    "bash -n",
+    "frozen entrypoint and launcher SHA256"
+  ],
+  "limitations": [
+    "Runtime and completion are unmeasured before submission",
+    "CPU FP32 result is separate from the planned GPU benchmark",
+    "Structural prediction is not experimental binding or activity"
+  ]
+}
