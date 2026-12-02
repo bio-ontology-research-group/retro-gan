@@ -1,0 +1,543 @@
+{
+  "status": "partial_native_receipt_audit",
+  "array_job_id": 56955045,
+  "plan_sha256": "dd533f9e6c28feafe6634c80390563cfd054bd43931e0be55b181927022825b7",
+  "planned_unique_tasks": 46,
+  "planned_reused": 6,
+  "planned_new": 40,
+  "verified_tasks": 18,
+  "retrieved_owner_case_indices": [
+    0,
+    1,
+    2
+  ],
+  "all_planned_tasks_retained": true,
+  "source_gate": "scripts/hpc/prepare_matched_joint_inputs.py:validate_receipt unchanged",
+  "sampling_executed": false,
+  "cases": [
+    {
+      "task_id": "rfd3na-joint-328-183",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 328,
+        "rna": 183
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "0e48d600f5acf020d9132b494506d390709187dd817980c57ff7fb7f067b995b"
+    },
+    {
+      "task_id": "rfd3na-protein_only-328-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 328,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "2713b835f4aa6a99f54773bce142a9aff90fa671216ffaeee56f903915bdc439"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-183",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 183
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "2421843fd129bfc7fdecd93625cff913be38133db2aaf8c4fdb40af307e2b145"
+    },
+    {
+      "task_id": "rfd4-joint-328-183",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 328,
+        "rna": 183
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "2da3bf9fdb44646471eb7d4f94add82bfd10bbb5a05dc44838e7dc401b611a57"
+    },
+    {
+      "task_id": "rfd4-protein_only-328-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 328,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "59e025862764c2400065961841fc2c2e6ed9888fcae05ff0b7d4ba0f0d106de0"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-183",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 183
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "4ac89b26055a35b269552a26d39d2ee35760012a2860447d9d5e6c78d249001e"
+    },
+    {
+      "task_id": "rfd3na-joint-442-129",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 442,
+        "rna": 129
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "74c0cbb72e4d44eaa89dba2e41cb0e93d7015b9d66715bd516dbf7d64f4b5171"
+    },
+    {
+      "task_id": "rfd3na-protein_only-442-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 442,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "93e0355104727c7c97661c47d251c592061f71ba9a65f5effb92d283ec462bcd"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-129",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 129
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "14b6e313bbd8b9cc3ec658a35e864b5449701a62af011a0373caceee8fa429e4"
+    },
+    {
+      "task_id": "rfd4-joint-442-129",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 442,
+        "rna": 129
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "375a819151258ef94012c8188add30d2eba9e2a66abd9614a74662f340b9f846"
+    },
+    {
+      "task_id": "rfd4-protein_only-442-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 442,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "9c9009b827df84507d7fae2df8e705700a6734ae7f6e5c9c9419b989376f7e6f"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-129",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 129
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "3e7652c49909755de4dd55bc0fee42c230b010b3fc5c7826eee6a7ab5d3aee3b"
+    },
+    {
+      "task_id": "rfd3na-joint-323-162",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "4148637c41ff2154766e224453334c63ef35f26d447bd1e3c950a5394e98f350"
+    },
+    {
+      "task_id": "rfd3na-protein_only-323-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 323,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "b7a7632ab4288b60a89a308293bffbe6244597367de84d8dd333b49bc9a9e1f9"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-162",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 162
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "5cbf214d69124044e2ecaadad90eddc6ea1c22f25d536b11bf4c39650af3836c"
+    },
+    {
+      "task_id": "rfd4-joint-323-162",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "86c20b210de8b26546cb39e3478a1d85ec6d1511ab1c0516a2fa90176fb71a00"
+    },
+    {
+      "task_id": "rfd4-protein_only-323-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 323,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "22422eb26e50e82e33e4ad1a3aa7c42e02de6be83fcc7bf2e42ad8af922dbf48"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-162",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 162
+      },
+      "reuse": false,
+      "status": "verified_passed",
+      "receipt_sha256": "bd92531c6541a457999efe098c3eda86000379bf7223734fdd7542d45193ae55"
+    },
+    {
+      "task_id": "rfd3na-joint-467-225",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-protein_only-467-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 467,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-225",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 225
+      },
+      "reuse": true,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-joint-467-225",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-protein_only-467-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 467,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-225",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 225
+      },
+      "reuse": true,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-joint-585-129",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 585,
+        "rna": 129
+      },
+      "reuse": true,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-protein_only-585-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 585,
+        "rna": 0
+      },
+      "reuse": true,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-joint-585-129",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 585,
+        "rna": 129
+      },
+      "reuse": true,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-protein_only-585-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 585,
+        "rna": 0
+      },
+      "reuse": true,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-joint-341-167",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-protein_only-341-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 341,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-167",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 167
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-joint-341-167",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-protein_only-341-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 341,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-167",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 167
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-joint-428-148",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-protein_only-428-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 428,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-148",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 148
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-joint-428-148",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-protein_only-428-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 428,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-148",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 148
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-joint-496-197",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-protein_only-496-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 496,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd3na-rna_only-0-197",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 197
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-joint-496-197",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-protein_only-496-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 496,
+        "rna": 0
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    },
+    {
+      "task_id": "rfd4-rna_only-0-197",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 197
+      },
+      "reuse": false,
+      "status": "not_retrieved_in_this_bounded_check"
+    }
+  ]
+}
