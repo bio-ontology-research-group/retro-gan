@@ -1,0 +1,696 @@
+{
+  "status": "retained_row_and_graph_audit_completed",
+  "job_id": 56966233,
+  "manifest_sha256": "19415ab88750258bd9b4aa7956a3989d577b8072d490824e85b6f06fc1ab4492",
+  "raw_files_sha256": {
+    "outputs/joint-rna-geometry-batch-v1-results/306.json": "edfa7b4990e78e739bafa91180d9a5bd0409285c3a6ee4edbdeb06124115a60e",
+    "outputs/joint-rna-geometry-batch-v1-results/summary.json": "521ce63e963d4ffc33786b567e2326bac108b4d7547d870eac0808be11cc5928",
+    "outputs/joint-rna-geometry-batch-v1-results/313.json": "191b5c3de84bb4ad1b3e719cde719741b3f96c428687439c2eb2bd1b488f1393",
+    "outputs/joint-rna-geometry-batch-v1-results/008.json": "3a1c1536b23b2e57d3cb0d331c9533f17800774f76192740eedd66fc2c2a9dbc",
+    "outputs/joint-rna-geometry-batch-v1-results/009.json": "764e6c715b96edf9c29a7aeae8d13bded8c4f290cb0e9a753e300ca8bc5750dc",
+    "outputs/joint-rna-geometry-batch-v1-results/032.json": "a4704002fdb5bfedf6d80024c383a60cddb92b2af36b05f9b09d8e7f13ac7fa6",
+    "outputs/joint-rna-geometry-batch-v1-results/031.json": "dc445b14931369a7dfc0dd7dd4285eb0251624d91068b4949b591b00a6270315",
+    "outputs/joint-rna-geometry-batch-v1-results/033.json": "d1643bd251d82f98bc0bad8ed42e89da416335ede95cb99a2c064b04fc84a2a4",
+    "outputs/joint-rna-geometry-batch-v1-results/307.json": "d8ceec4c36051f6183b369e9bc061b5a9a82987a451f5a3475e19eed2013a1f1",
+    "outputs/joint-rna-geometry-batch-v1-results/106.json": "e76a7c7bed010e448ab415593781dbfa3593a8d4cb07ab1de8b63264bc293272",
+    "outputs/joint-rna-geometry-batch-v1-results/309.json": "67a34a1e83d914464c7db4403d150c3572452783f8d4edd517ff366dc2b382c6",
+    "outputs/joint-rna-geometry-batch-v1-results/315.json": "71432cef2a59ed8bc91d73fbb7c1e3848636a26732e3e984f596340d096868d5",
+    "outputs/joint-rna-geometry-batch-v1-results/rows.jsonl": "959dc7608374c8d15d13b80ae8a093b3e38dd57befbc752c47859979cb578109",
+    "outputs/joint-rna-geometry-batch-v1-results/311.json": "62b776975014bdca3385cebf2bae2668f4ca65edd4d222165827df613357fa4b",
+    "outputs/joint-rna-geometry-batch-v1-results/308.json": "af7ee0f4f215347c8078efe009b913d8837e4f79b54ebd3411c9e89648a5f10e",
+    "outputs/joint-rna-geometry-batch-v1-results/304.json": "08255cb2a88eafc304afe7d5d80fef87190d57844ff6355f61ba4dfd932dccd8",
+    "outputs/joint-rna-geometry-batch-v1-results/310.json": "378be37a3236dcf6da084a1150997d2e0ebcf3a5523dad54fb33cea0bf1660ff",
+    "outputs/joint-rna-geometry-batch-v1-results/100.json": "956b13ba7e0ef5328bc848edec67dc435841328644841cb2b4fadf499acc8868",
+    "outputs/joint-rna-geometry-batch-v1-results/006.json": "5db3358cdf4ffea6c8478e219db9e518ea1149cd5987efc0fdc21b9ec17e5451",
+    "outputs/joint-rna-geometry-batch-v1-results/314.json": "a6fc4f1159887ee936f26d84d3821c90eac135a30b2aa2c81839712d774e86aa",
+    "outputs/joint-rna-geometry-batch-v1-results/007.json": "ab625ba42517c0cd46cfa4b88a2f36f6706a6772da98e2c892eb7fe10e100ebf",
+    "outputs/joint-rna-geometry-batch-v1-results/034.json": "d687c69d688bbe43ee53293290ebb4005461d72c411ed381fafd53d09367052a",
+    "outputs/joint-rna-geometry-batch-v1-results/317.json": "499b96ed86dd6e797615d6c4ebb59c4c9c3e2df45bfb4c9b355380beb008afcc",
+    "outputs/joint-rna-geometry-batch-v1-results/305.json": "33af838266e10e2b136d5685a99402b7c6293ab1e7d450d1a1eab61ae7772587",
+    "outputs/joint-rna-geometry-batch-v1-results/118.json": "5a01a78a955ab78340e368a1b204dd7006694d94021c9abd8c822fa17cba3560",
+    "outputs/joint-rna-geometry-batch-v1-results/312.json": "68a8b8e900c03e5ff34f14517a094d8fd718102434ad57019c1cff0460ba28f5",
+    "outputs/joint-rna-geometry-batch-v1-results/316.json": "5a98eb94b18cfbd8d781f57cc18751f705e61fcf68938dd05a5521839305150a",
+    "outputs/joint-rna-geometry-batch-v1-execution/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/joint-rna-geometry-batch-v1-execution/execution.json": "ce00d74d73565848adbd514e88a58dea7a88b7d7bc47c18d02b34d191dcca614",
+    "outputs/joint-rna-geometry-batch-v1-execution/resource-time.txt": "61ebbf62235c9dce6961eae4169700304cb89cf90980803fbe10741670034dc8",
+    "logs/rna-geometry-batch-56966233.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scheduler": "JobID|State|ExitCode|Elapsed|MaxRSS\n56966233|COMPLETED|0:0|00:00:19|\n56966233.batch|COMPLETED|0:0|00:00:19|617100K\n56966233.extern|COMPLETED|0:0|00:00:19|\n",
+  "execution_sha256": "ce00d74d73565848adbd514e88a58dea7a88b7d7bc47c18d02b34d191dcca614",
+  "summary": {
+    "manifest": {
+      "path": "outputs/joint-rna-geometry-batch-v1-reviewed-draft/manifest.json",
+      "sha256": "19415ab88750258bd9b4aa7956a3989d577b8072d490824e85b6f06fc1ab4492"
+    },
+    "planned_rows": 318,
+    "retained_rows": 318,
+    "status_counts": {
+      "unavailable": 293,
+      "assessed": 25
+    },
+    "by_category": {
+      "planned_source": {
+        "unavailable": 189,
+        "assessed": 11
+      },
+      "fixed_RF3": {
+        "unavailable": 104
+      },
+      "experimental_observed": {
+        "assessed": 7
+      },
+      "experimental_RF3": {
+        "assessed": 7
+      }
+    },
+    "graph_status_counts": {
+      "pairs": {
+        "unavailable": 293,
+        "assessed": 25
+      },
+      "stacking": {
+        "unavailable": 293,
+        "assessed": 25
+      }
+    },
+    "exact_structure_and_mapping_cache_hits": 1,
+    "scope": "Intrinsic geometry only; no inferred gap/orientation correspondence or cross-structure ranking. Availability frozen at preparation; no prediction reruns."
+  },
+  "available_structure_details": [
+    {
+      "id": "source:length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 183,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 81,
+        "involved_residues": 155,
+        "fraction_of_eligible_residues": 0.8469945355191257,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 112,
+        "involved_residues": 146,
+        "fraction_of_eligible_residues": 0.7978142076502732,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_01fe6ce53f62cc0d:rfd4_unchanged:joint:23",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 183,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 86,
+        "involved_residues": 160,
+        "fraction_of_eligible_residues": 0.8743169398907104,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 110,
+        "involved_residues": 146,
+        "fraction_of_eligible_residues": 0.7978142076502732,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_01fe6ce53f62cc0d:rfd4_unchanged:joint:41",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 183,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 82,
+        "involved_residues": 158,
+        "fraction_of_eligible_residues": 0.8633879781420765,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 113,
+        "involved_residues": 144,
+        "fraction_of_eligible_residues": 0.7868852459016393,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_01fe6ce53f62cc0d:rfd4_unchanged:joint:59",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 183,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 83,
+        "involved_residues": 154,
+        "fraction_of_eligible_residues": 0.8415300546448088,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 183,
+        "edges": 113,
+        "involved_residues": 143,
+        "fraction_of_eligible_residues": 0.7814207650273224,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 129,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 56,
+        "involved_residues": 111,
+        "fraction_of_eligible_residues": 0.8604651162790697,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 80,
+        "involved_residues": 111,
+        "fraction_of_eligible_residues": 0.8604651162790697,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_44f12d3e47dd2dcc:rfd4_unchanged:joint:23",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 129,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 58,
+        "involved_residues": 115,
+        "fraction_of_eligible_residues": 0.8914728682170543,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 73,
+        "involved_residues": 98,
+        "fraction_of_eligible_residues": 0.7596899224806202,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_44f12d3e47dd2dcc:rfd4_unchanged:joint:41",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 129,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 58,
+        "involved_residues": 110,
+        "fraction_of_eligible_residues": 0.8527131782945736,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 90,
+        "involved_residues": 113,
+        "fraction_of_eligible_residues": 0.875968992248062,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_44f12d3e47dd2dcc:rfd4_unchanged:joint:59",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 129,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 65,
+        "involved_residues": 118,
+        "fraction_of_eligible_residues": 0.9147286821705426,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 86,
+        "involved_residues": 110,
+        "fraction_of_eligible_residues": 0.8527131782945736,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_a3466609b01fd31f:rfd3na_unchanged:joint:17",
+      "category": "planned_source",
+      "condition": "rfd3na_unchanged",
+      "observed_residues": 129,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 66,
+        "involved_residues": 120,
+        "fraction_of_eligible_residues": 0.9302325581395349,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 85,
+        "involved_residues": 110,
+        "fraction_of_eligible_residues": 0.8527131782945736,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+      "category": "planned_source",
+      "condition": "rfd4_unchanged",
+      "observed_residues": 129,
+      "status": "assessed",
+      "reused": true,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 59,
+        "involved_residues": 117,
+        "fraction_of_eligible_residues": 0.9069767441860465,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 95,
+        "involved_residues": 118,
+        "fraction_of_eligible_residues": 0.9147286821705426,
+        "warnings": []
+      }
+    },
+    {
+      "id": "source:length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+      "category": "planned_source",
+      "condition": "rfd3na_ligandmpnn",
+      "observed_residues": 129,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 66,
+        "involved_residues": 120,
+        "fraction_of_eligible_residues": 0.9302325581395349,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 129,
+        "edges": 85,
+        "involved_residues": 110,
+        "fraction_of_eligible_residues": 0.8527131782945736,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental:Ec83_development",
+      "category": "experimental_observed",
+      "condition": "development",
+      "observed_residues": 38,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 38,
+        "edges": 7,
+        "involved_residues": 14,
+        "fraction_of_eligible_residues": 0.3684210526315789,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 38,
+        "edges": 11,
+        "involved_residues": 16,
+        "fraction_of_eligible_residues": 0.42105263157894735,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental_refold:Ec83_development",
+      "category": "experimental_RF3",
+      "condition": "development",
+      "observed_residues": 38,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 38,
+        "edges": 12,
+        "involved_residues": 22,
+        "fraction_of_eligible_residues": 0.5789473684210527,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 38,
+        "edges": 25,
+        "involved_residues": 32,
+        "fraction_of_eligible_residues": 0.8421052631578947,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental:Eco1_Ec86",
+      "category": "experimental_observed",
+      "condition": "structural_transfer",
+      "observed_residues": 58,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 58,
+        "edges": 15,
+        "involved_residues": 28,
+        "fraction_of_eligible_residues": 0.4827586206896552,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 58,
+        "edges": 30,
+        "involved_residues": 39,
+        "fraction_of_eligible_residues": 0.6724137931034483,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental_refold:Eco1_Ec86",
+      "category": "experimental_RF3",
+      "condition": "structural_transfer",
+      "observed_residues": 81,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 81,
+        "edges": 29,
+        "involved_residues": 56,
+        "fraction_of_eligible_residues": 0.691358024691358,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 81,
+        "edges": 48,
+        "involved_residues": 63,
+        "fraction_of_eligible_residues": 0.7777777777777778,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental:Eco2_Ec67",
+      "category": "experimental_observed",
+      "condition": "structural_transfer",
+      "observed_residues": 57,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 57,
+        "edges": 10,
+        "involved_residues": 20,
+        "fraction_of_eligible_residues": 0.3508771929824561,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 57,
+        "edges": 29,
+        "involved_residues": 44,
+        "fraction_of_eligible_residues": 0.7719298245614035,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental_refold:Eco2_Ec67",
+      "category": "experimental_RF3",
+      "condition": "structural_transfer",
+      "observed_residues": 62,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 62,
+        "edges": 26,
+        "involved_residues": 44,
+        "fraction_of_eligible_residues": 0.7096774193548387,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 62,
+        "edges": 42,
+        "involved_residues": 49,
+        "fraction_of_eligible_residues": 0.7903225806451613,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental:Eco7_Ec78",
+      "category": "experimental_observed",
+      "condition": "structural_transfer",
+      "observed_residues": 41,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 41,
+        "edges": 8,
+        "involved_residues": 16,
+        "fraction_of_eligible_residues": 0.3902439024390244,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 41,
+        "edges": 21,
+        "involved_residues": 30,
+        "fraction_of_eligible_residues": 0.7317073170731707,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental_refold:Eco7_Ec78",
+      "category": "experimental_RF3",
+      "condition": "structural_transfer",
+      "observed_residues": 146,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 146,
+        "edges": 68,
+        "involved_residues": 126,
+        "fraction_of_eligible_residues": 0.863013698630137,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 146,
+        "edges": 91,
+        "involved_residues": 120,
+        "fraction_of_eligible_residues": 0.821917808219178,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental:Eco8",
+      "category": "experimental_observed",
+      "condition": "structural_transfer",
+      "observed_residues": 65,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 65,
+        "edges": 16,
+        "involved_residues": 32,
+        "fraction_of_eligible_residues": 0.49230769230769234,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 65,
+        "edges": 26,
+        "involved_residues": 39,
+        "fraction_of_eligible_residues": 0.6,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental_refold:Eco8",
+      "category": "experimental_RF3",
+      "condition": "structural_transfer",
+      "observed_residues": 81,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 81,
+        "edges": 27,
+        "involved_residues": 52,
+        "fraction_of_eligible_residues": 0.6419753086419753,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 81,
+        "edges": 49,
+        "involved_residues": 62,
+        "fraction_of_eligible_residues": 0.7654320987654321,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental:ATPase_associated_IA",
+      "category": "experimental_observed",
+      "condition": "structural_transfer",
+      "observed_residues": 41,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 41,
+        "edges": 3,
+        "involved_residues": 6,
+        "fraction_of_eligible_residues": 0.14634146341463414,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 41,
+        "edges": 13,
+        "involved_residues": 20,
+        "fraction_of_eligible_residues": 0.4878048780487805,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental_refold:ATPase_associated_IA",
+      "category": "experimental_RF3",
+      "condition": "structural_transfer",
+      "observed_residues": 63,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 63,
+        "edges": 19,
+        "involved_residues": 34,
+        "fraction_of_eligible_residues": 0.5396825396825397,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 63,
+        "edges": 34,
+        "involved_residues": 43,
+        "fraction_of_eligible_residues": 0.6825396825396826,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental:Kva2_IX",
+      "category": "experimental_observed",
+      "condition": "structural_transfer",
+      "observed_residues": 37,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 37,
+        "edges": 8,
+        "involved_residues": 14,
+        "fraction_of_eligible_residues": 0.3783783783783784,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 37,
+        "edges": 7,
+        "involved_residues": 14,
+        "fraction_of_eligible_residues": 0.3783783783783784,
+        "warnings": []
+      }
+    },
+    {
+      "id": "experimental_refold:Kva2_IX",
+      "category": "experimental_RF3",
+      "condition": "structural_transfer",
+      "observed_residues": 173,
+      "status": "assessed",
+      "reused": false,
+      "pairs": {
+        "status": "assessed",
+        "eligible_residues": 173,
+        "edges": 85,
+        "involved_residues": 151,
+        "fraction_of_eligible_residues": 0.8728323699421965,
+        "warnings": []
+      },
+      "stacking": {
+        "status": "assessed",
+        "eligible_residues": 173,
+        "edges": 131,
+        "involved_residues": 157,
+        "fraction_of_eligible_residues": 0.9075144508670521,
+        "warnings": []
+      }
+    }
+  ],
+  "audit": "All318 IDs/source metadata, remote artifact hashes, source/library bindings, observed residue inventories, eligibility, every edge endpoint and fraction verified without repeating native graph computation.",
+  "limitations": "Frozen availability snapshot, not complete generated benchmark. Intrinsic geometric plausibility only; no comparison ranking across unequal lengths/scopes, no binding/function claims. Missing structures are unavailable, not failed geometric tests.",
+  "resources": {
+    "Slurm_wall_seconds": 19,
+    "process_wall_seconds": 17.98,
+    "Slurm_max_RSS_KiB": 617100,
+    "process_max_RSS_KiB": 322636,
+    "CPUs": 2,
+    "allocated_memory_GiB": 4,
+    "GPU": 0
+  },
+  "verified_exact_cache_reuse_ids": [
+    "source:length_a3466609b01fd31f:rfd4_unchanged:joint:17"
+  ],
+  "library_warning_count": 0
+}

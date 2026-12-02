@@ -1,0 +1,12 @@
+{
+  "status": "parent_verified",
+  "review_sha256": "76df585ee49ab7718fd31927af04cac7f8102b5937ba3bb68dced5b485137107",
+  "verified_raw_files": 31,
+  "retained_rows": 318,
+  "status_counts": {
+    "unavailable": 293,
+    "assessed": 25
+  },
+  "validation": "Source and output hashes, exact planned row metadata/order, every source residue inventory, all eligible sets, mapped graph endpoints and involved fractions independently checked. Native graph inference was not rerun.",
+  "limits": "No cross-structure ranking, new quality gate or binding/function inference."
+}

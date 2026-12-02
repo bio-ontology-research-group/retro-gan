@@ -1,0 +1,23 @@
+{
+  "status": "parent_approved_single_capacity_submission",
+  "utc": "2026-12-02T22:19:13.570469+00:00",
+  "snapshot_manifest_sha256": "4ca08515eebd5ae5a19cc1b1e6596f7a89e2f13dc213e1687b3aeb74dc21a1b0",
+  "launcher_sha256": "70ef3e5e72ab87c3dcd987008a9df01228d87cc26a15595fd962b74475eece62",
+  "active_config_sha256": "e667b8cf29428e2666299a709cc30c58479aac3d1353dd541ba51fef17f2961d",
+  "resources": {
+    "GPU": "one A10080GB on gpu101-16-l",
+    "CPU_cores": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 30,
+    "requeue": false
+  },
+  "scientific_budget": {
+    "protein_residues": 467,
+    "RNA_residues": 225,
+    "seed": 17,
+    "steps": 200,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "scope": "One capacity draw; no automatic retry or production gate activation; frozen config pending status retained as historical bytes."
+}

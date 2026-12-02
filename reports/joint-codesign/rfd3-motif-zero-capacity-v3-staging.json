@@ -1,0 +1,34 @@
+{
+  "status": "immutable_capacity_v3_staged_pending_parent_launcher_review",
+  "utc": "2026-12-02T22:18:48.489860+00:00",
+  "snapshot": "outputs/source-audit/rfd3-motif-zero-capacity-v3",
+  "snapshot_manifest_sha256": "4ca08515eebd5ae5a19cc1b1e6596f7a89e2f13dc213e1687b3aeb74dc21a1b0",
+  "launcher": "scripts/hpc/ibex_rfd3_motif_zero_capacity_v3.sbatch",
+  "launcher_sha256": "70ef3e5e72ab87c3dcd987008a9df01228d87cc26a15595fd962b74475eece62",
+  "active_config": "configs/joint_codesign/rfd3_motif_zero_capacity_v3.json",
+  "active_config_sha256": "e667b8cf29428e2666299a709cc30c58479aac3d1353dd541ba51fef17f2961d",
+  "wrapper_sha256": "ffd631fa66f625509cf0d864e6f3dc0d49c419d0fa533be0d943eeaf9af3cf5f",
+  "remote_verification": {
+    "source_files_verified": 13,
+    "external_reference_files_verified": 9,
+    "no_capacity_job_output_reservation": true
+  },
+  "submission_command": "sbatch --parsable outputs/source-audit/rfd3-motif-zero-capacity-v3/scripts/hpc/ibex_rfd3_motif_zero_capacity_v3.sbatch 4ca08515eebd5ae5a19cc1b1e6596f7a89e2f13dc213e1687b3aeb74dc21a1b0",
+  "submitted": false,
+  "production_gate_changed": false,
+  "old_proposals_preserved": true,
+  "staging_missing_common_file_resolved_without_overwrite": [
+    "configs/joint_codesign/matched_benchmark_v1.common.json"
+  ],
+  "node_selection_review": {
+    "queried_nodes": [
+      "gpu101-16-l",
+      "gpu108-16-l",
+      "gpu108-09-l"
+    ],
+    "all_available_features_equal": true,
+    "VRAM_specific_feature_present": false,
+    "all_12_GPUs_allocated_at_check": true,
+    "decision": "Retain single verified80GB node; nodelist requires all named nodes, no reliable explicit ANY-ONE subset feature available."
+  }
+}
