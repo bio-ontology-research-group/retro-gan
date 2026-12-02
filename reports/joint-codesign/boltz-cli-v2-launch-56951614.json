@@ -1,0 +1,43 @@
+{
+  "job_id": 56951614,
+  "host": "ibex",
+  "submitted_local_time": "2026-12-02T21:07:19+03:00",
+  "state_observed_utc": "2026-12-02T18:07:26Z",
+  "state": "PENDING",
+  "reason": "Priority",
+  "start_time": "Unknown",
+  "ready_receipt": "reports/joint-codesign/boltz-cli-v2-ready-433336.json",
+  "ready_receipt_sha256": "1bb52f57b69ad8f619a422b8190f94bf315297edde13483e2fb8f25863d78641",
+  "launcher": "scripts/hpc/ibex_boltz_cli_v2_pilot.sbatch",
+  "launcher_sha256": "89f746f23767c6a22f98f1b465863cae10a3e7ad2eb02d0043a3f649185cbcad",
+  "snapshot": "outputs/source/boltz-cli-v2",
+  "snapshot_sha256": "ccb59e4a62d829a37adad7c1b2e85ff3272e4b1aeef687a868db96945e9c9e58",
+  "case_id": "train_a9d3ec82f5a81610",
+  "output_root": "outputs/joint-boltz-panel-cli-v2",
+  "settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+  "quality_policy_sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+  "seed": 17,
+  "recycles": 3,
+  "sampling_steps": 200,
+  "samples": 1,
+  "resources": {
+    "A100_GPUs": 1,
+    "minimum_actual_GPU_GB": 35,
+    "CPUs": 8,
+    "memory_GiB": 32,
+    "wall_minutes": 30
+  },
+  "submission_requested_partition": "batch",
+  "scheduler_routed_partitions": [
+    "gpu",
+    "gpu1",
+    "gpu4",
+    "gpu24",
+    "gpu72"
+  ],
+  "approved_scope": "One largest-training-case prediction; no full panel without successful measured resource pilot and parent review.",
+  "required_success": "Actual case execution.status completed plus matching CIF/confidence JSON/pLDDT NPZ hashes; scheduler exit alone insufficient.",
+  "CPU_assessment": "After prediction using unchanged frozen quality policy; no threshold tuning.",
+  "historical_failed_attempt_56941639_preserved": true,
+  "gpu_execution_result": "not_yet_available"
+}
