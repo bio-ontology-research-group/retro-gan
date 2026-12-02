@@ -169,6 +169,8 @@ def load_condition(path, source_panel, pairs_path, split_path, pairs):
     if (manifest.get('schema_version') != 'retro_gan.derived_teacher.v1'
             or manifest.get('condition_id') != CONDITION_ID):
         raise ValueError('Undeclared derived teacher condition')
+    if manifest.get('status') != 'assessment_complete' or manifest.get('ready_for_qualification') is not True:
+        raise ValueError('Derived teacher assessment/provenance is incomplete')
     if GATE_IMPLEMENTATION_SHA is None or NATIVE_PARSER_SHA is None:
         raise ValueError('Native-feature implementation has not been pinned after review')
     if sha(reference(manifest.get('gate_implementation'), 'gate_implementation')) != GATE_IMPLEMENTATION_SHA:

@@ -104,6 +104,13 @@ class DerivedMSAProvenanceTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'original frozen case'):
                 msa.verify_qualified_case(context, {**original, change: 'foreign'}, {})
 
+    def test_incomplete_condition_cannot_enter_training_provenance(self):
+        for status, ready in [('assessment_complete', False), ('verification_incomplete', True), ('verification_incomplete', False)]:
+            path=self.write('incomplete.json', {'schema_version':'retro_gan.derived_teacher.v1',
+                'condition_id':msa.CONDITION_ID,'status':status,'ready_for_qualification':ready})
+            with self.subTest(status=status,ready=ready), self.assertRaisesRegex(ValueError,'assessment/provenance is incomplete'):
+                msa.load_condition(path,None,None,None,[])
+
     def test_qualified_subset_is_all_passing_cases_and_missing_assessment_is_not_failure(self):
         rows = {}
         for label, status, passes in [('pass1', 'assessed', True), ('pass2', 'assessed', True),

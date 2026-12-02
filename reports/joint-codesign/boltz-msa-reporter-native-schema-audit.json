@@ -1,0 +1,38 @@
+{
+  "scope": "Read-only native receipt/schema and cross-host portability audit; no final scientific report or prediction created",
+  "full49_first_case": {
+    "case_id": "train_1894088f541eeeab",
+    "prepared_sha256": "bb5a2aa8165541734f9e266516cb75274c856111aeed7ed12c041d4bd84ffaa3",
+    "native_gate_sha256": "2637c9e8e2d4ca7ef295abb5adc1b950a2e550e89d15cbfc01c03d5e1205033e",
+    "processed_MSA_path": "outputs/joint-boltz-full49-training-msa-v1/cases/train_1894088f541eeeab/boltz_results_native_input/processed/msa/native_input_0.npz",
+    "path_is_project_relative": true,
+    "unmodified_training_provenance_verifier_passed": true,
+    "all_processed_files_hash_verified": 6,
+    "native_rows": 986,
+    "query_columns": 327,
+    "receipt_bytes_rewritten": false
+  },
+  "cross_host_strategy": "Copy identical project-relative artifact tree; execute from destination project root. No ORIX absolute-prefix mapping, receipt rebasing, symlinks or input hash rewrites.",
+  "original_calibration": {
+    "prepared_sha256": "add7ab6128197f20059057110f9d6f9d363dd80c7b9cbfc189b199fa0d517f73",
+    "actual_input_sha256": "51144b6d29689fd750b83bd4b89ec51da8cd7499c64887e219b98190314c7315",
+    "processed_MSA_path": "outputs/joint-boltz-training-msa-v1/boltz_results_native_input/processed/msa/native_input_0.npz",
+    "complete_reuse_verification": "Still requires original completed execution and source/derived feature equivalence; not asserted by this audit."
+  },
+  "no_MSA_real_pilot": {
+    "execution_sha256": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+    "reporter_execution_artifact_assessment_verification_passed": true,
+    "status": "completed/assessed",
+    "joint_quality_pass": false,
+    "protein_mean_plddt": 0.3005948122866894,
+    "rna_mean_plddt": 0.4189784210526316,
+    "minimum_directed_pair_iptm": 0.1363791823387146
+  },
+  "assessor_invalid_geometry_software_test": {
+    "subprocess_returncode": 0,
+    "assessment_status": "invalid_or_unassessable",
+    "metrics": "all null",
+    "qualification": false
+  },
+  "readiness_gate_regression": "ready_for_qualification=false and incomplete status rejected before training provenance consumption"
+}
