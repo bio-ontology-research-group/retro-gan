@@ -1,5 +1,5 @@
 {
-  "status": "CPU_preparation_submitted_GPU_not_submitted",
+  "status": "six_input_gates_verified_GPU_array_and_CPU_assessment_submitted",
   "snapshot": "outputs/source-audit/rf3-transfer-controls-54e03bfd",
   "snapshot_manifest_sha256": "ad5710a509aca3b2f4555548398af7775ae172bc5942d610584aaf44aa14c43a",
   "launchers": {
@@ -35,8 +35,18 @@
     "action": "No submission or routing change"
   },
   "preparation_job_id": 56951362,
-  "gpu_job_id": null,
-  "assessment_job_id": null,
+  "gpu_job_id": 56951821,
+  "assessment_job_id": 56951822,
   "submission_utc": "2026-12-02T18:03:21.340036+00:00",
-  "submission_gate": "GPU array only after all six actual prepared receipts and completed successful CPU job verified"
+  "submission_gate": "GPU array only after all six actual prepared receipts and completed successful CPU job verified",
+  "actual_dependencies": {
+    "GPU_array": "afterok:56951362",
+    "CPU_assessment": "afterany:56951821"
+  },
+  "preparation_verification": "reports/joint-codesign/rf3-controls-preparation-56951362.json",
+  "prediction_submission_utc": "2026-12-02T18:10:05.450217+00:00",
+  "initial_scheduler_states": {
+    "56951821": "PENDING Priority; ArrayTaskThrottle=1; preparation afterok satisfied and cleared by scheduler",
+    "56951822": "PENDING Dependency; afterany:56951821_*(unfulfilled)"
+  }
 }

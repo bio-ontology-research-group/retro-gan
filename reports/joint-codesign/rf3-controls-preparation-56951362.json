@@ -1,0 +1,85 @@
+{
+  "job_id": 56951362,
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 74,
+  "max_rss_kib": 7408160,
+  "plan_sha256": "fd9204bdec44e1d02f28e4aa8c46c072c319f21d5da7ae5410396a67b5c1da07",
+  "source_matches_completed_Ec83": true,
+  "checkpoint_stat_matches_completed_Ec83": true,
+  "all_exact_native_sequences_verified": true,
+  "settings_sha256": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a",
+  "orchestrator_sha256": "54e03bfd70dbdcaa93938001447a40f2193c775e57475fb4c79160ad35060de5",
+  "checkpoint_stat": {
+    "bytes": 3038876446,
+    "mtime_ns": 1796221470513362257
+  },
+  "cases": [
+    {
+      "case_id": "Eco1_Ec86",
+      "protein_residues": 330,
+      "rna_residues": 81,
+      "prepared_sha256": "1738769c4a4e5940a59f0c60cc847711a24b2f1f37e04284f03e204ba95b7916",
+      "input_sha256": "359edd3a4b503efa4383472a30c51d0266b6e110b8d93c5b30b99fdb9c38b537",
+      "attempt_sha256": "ba17507334ca0a094fb2e3e47bbe55e16c20b8515c852251827f6862bf7b1238",
+      "status": "CPU_input_gate_passed"
+    },
+    {
+      "case_id": "Eco2_Ec67",
+      "protein_residues": 596,
+      "rna_residues": 62,
+      "prepared_sha256": "171b92c6c1073a1fa0fcc4a743805ccac346dba7b657f7503626dc707c3dd23a",
+      "input_sha256": "95d232942e06bb0ba2e4c146091cd4324e944075a7924487a2f7af071259ffcb",
+      "attempt_sha256": "ed23b6a7a857304c44fdbd39e1972183d6122749cccdd8cc652a5fd9c2bdcd71",
+      "status": "CPU_input_gate_passed"
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "protein_residues": 322,
+      "rna_residues": 146,
+      "prepared_sha256": "e6421a05fad4413912d9b30a465666b9838973ce2002840e395d586e26e84f96",
+      "input_sha256": "ff023669bd2abde79c05d61d09b4cc9ced004077f20876736410f272a74f83f9",
+      "attempt_sha256": "9dab26b7c23276bcb7cbf8b2862a1766d61eae224e6d0d7a74291d8f862533c3",
+      "status": "CPU_input_gate_passed"
+    },
+    {
+      "case_id": "Eco8",
+      "protein_residues": 381,
+      "rna_residues": 81,
+      "prepared_sha256": "52dd6f9b7d558aebd696074c300886039c5c7ffba3053212cccafa944b4729b6",
+      "input_sha256": "be2d9e00656e956f6ae070da9c07ac6a7196251f12b4ff222e1cda9d6cf12ca9",
+      "attempt_sha256": "2bccf076dc5231fab158124503bcd4c8ca8176a42b2d6f899860b0e801be8f29",
+      "status": "CPU_input_gate_passed"
+    },
+    {
+      "case_id": "ATPase_associated_IA",
+      "protein_residues": 311,
+      "rna_residues": 63,
+      "prepared_sha256": "8a70f94993fe89f4302c459dc9a1727590f2daae95aa6c5958207d68b19362c9",
+      "input_sha256": "dec797e8ec46a7a84239470ea9cabc4c43692f0b7e98f10823817a399fe786fd",
+      "attempt_sha256": "684c3d1fe5164cb3d857084379f2053bf83ffe9e345e0a599a2fd5e3882204b5",
+      "status": "CPU_input_gate_passed"
+    },
+    {
+      "case_id": "Kva2_IX",
+      "protein_residues": 327,
+      "rna_residues": 173,
+      "prepared_sha256": "ee13aadcc8e29babe8dc8adcd135ddb78f8aadbfe9f86d7485affab6e7ebc42a",
+      "input_sha256": "e02a5dc0513b08baeaf24abce2fdcc5131cb62c74e27416cd85af9bc24597249",
+      "attempt_sha256": "be6e4cf03023a83982c898b8f5d69e65d22c05c12451ef654b22ca97183f21a5",
+      "status": "CPU_input_gate_passed"
+    }
+  ],
+  "reused_case": "Ec83_development original GPU only",
+  "new_cases_verified": 6,
+  "final_denominator": 7,
+  "parent_verification": {
+    "passed": true,
+    "all_six_receipt_and_native_input_hashes_verified": true,
+    "exact_native_sequences_and_input_source_hashes_verified": true,
+    "prepared_source_identity_matches_completed_primary_control": true,
+    "checkpoint_stat_matches_completed_primary_control": true,
+    "fixed_helper_settings_orchestrator_hashes_verified": true,
+    "seven_case_preparation_summary_verified": true
+  }
+}
