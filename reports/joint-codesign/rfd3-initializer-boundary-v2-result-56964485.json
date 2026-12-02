@@ -1,0 +1,250 @@
+{
+  "status": "independently_verified_boundary_pass_pending_parent_review",
+  "job": 56964485,
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:02:41",
+    "MaxRSS_KiB": 14145660,
+    "node": "gpu108-16-l"
+  },
+  "receipt_path": "outputs/software-validation/rfd3-initializer-boundary-v2-56964485/validation/receipt.json",
+  "receipt_sha256": "2c1b3e652c99f4c1f0268c1341fdb497bb5f7aa2cf8231c6d95dcb249c592688",
+  "raw_artifacts": [
+    {
+      "path": "outputs/software-validation/rfd3-initializer-boundary-v2-56964485/launch-sha256.txt",
+      "sha256": "cfa7a9a36e903b27656e8e544e1f48030a2d1ddc4de95af153b40329a8855187",
+      "bytes": 371
+    },
+    {
+      "path": "outputs/software-validation/rfd3-initializer-boundary-v2-56964485/gpu-utilization.csv",
+      "sha256": "931e0f397021dab253e6f73c60e6bafe1b8e2eeef61454874d060dffd4883130",
+      "bytes": 7177
+    },
+    {
+      "path": "outputs/software-validation/rfd3-initializer-boundary-v2-56964485/resource-time.txt",
+      "sha256": "409ff8758415097dda13dadb526886c3d9e17cd6fd2f683db4bf383f66d4ee2a",
+      "bytes": 1542
+    },
+    {
+      "path": "outputs/software-validation/rfd3-initializer-boundary-v2-56964485/gpu.csv",
+      "sha256": "640a414a0529a8c28a9096eb91ba6c29ea6d5a5781f9d09597589564f8ea9346",
+      "bytes": 133
+    },
+    {
+      "path": "outputs/software-validation/rfd3-initializer-boundary-v2-56964485/validation/receipt.json",
+      "sha256": "2c1b3e652c99f4c1f0268c1341fdb497bb5f7aa2cf8231c6d95dcb249c592688",
+      "bytes": 361009
+    },
+    {
+      "path": "logs/rfd3-init-boundary-v2-56964485.log",
+      "sha256": "dce493559f7138d0627fc1d9d5a833eab44285721d215e8bad3455ca71b90fd8",
+      "bytes": 2318
+    }
+  ],
+  "implementation_sha256": "ca2a3024655c7819fe9fa36593dfc5a55ae15baadc1aaf126fc570157efb142d",
+  "helper_sha256": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824",
+  "protocol_sha256": "ff6e65bb3d2515d3039914539b2b496f9c2a2d11ffdb9a6d5c32ed12ec3494b9",
+  "source_manifest_sha256": "7975a26d415504eb5b4ccd5508963647ee7518c360c547f87c8442dddb367a99",
+  "source": {
+    "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+    "repository": "https://github.com/RosettaCommons/foundry"
+  },
+  "checkpoint": {
+    "bytes": 2690139762,
+    "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license": "BSD-3-Clause",
+    "pristine_baseline": true,
+    "sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+    "slurm_job_id": "432628",
+    "source_url": "https://files.ipd.uw.edu/pub/rfdiffusion3na/rfd3na-1190.ckpt",
+    "upstream_checksum_available": false
+  },
+  "torch_version": "2.11.0+cu128",
+  "GPU": "NVIDIA A100-SXM4-80GB",
+  "elapsed_harness_seconds": 132.63606671988964,
+  "peak_gpu_allocated_bytes": 4800590336,
+  "peak_gpu_reserved_bytes": 4898947072,
+  "branch_order": [
+    "original_a",
+    "original_b",
+    "shortcut"
+  ],
+  "five_exact_initializer_outputs": {
+    "Q_L_init": {
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "finite": true,
+      "kind": "tensor",
+      "layout": "torch.strided",
+      "requires_grad": false,
+      "sha256": "cc3ede9ae91a8f2edfc60ae858e2ea18f36220e38d133041d06dc4981d0ec173",
+      "shape": [
+        2040,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        128,
+        1
+      ]
+    },
+    "C_L": {
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "finite": true,
+      "kind": "tensor",
+      "layout": "torch.strided",
+      "requires_grad": false,
+      "sha256": "cd78819b8fd3cf6df8ac39d76ad75561b95da4f025a8311aeb485fb66a4bb02f",
+      "shape": [
+        2040,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        128,
+        1
+      ]
+    },
+    "P_LL": {
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "finite": true,
+      "kind": "tensor",
+      "layout": "torch.strided",
+      "requires_grad": false,
+      "sha256": "8e1d2c694fd41d7724b4dad4a92c9066090387f066676ae6087b045e48c1c769",
+      "shape": [
+        2040,
+        2040,
+        16
+      ],
+      "storage_offset": 0,
+      "stride": [
+        32640,
+        16,
+        1
+      ]
+    },
+    "S_I": {
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "finite": true,
+      "kind": "tensor",
+      "layout": "torch.strided",
+      "requires_grad": false,
+      "sha256": "fc64760ed38e1966a7dabcba7d6f4f184f962a93ddc0df9553f020bd6a4f70c6",
+      "shape": [
+        120,
+        384
+      ],
+      "storage_offset": 0,
+      "stride": [
+        384,
+        1
+      ]
+    },
+    "Z_II": {
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "finite": true,
+      "kind": "tensor",
+      "layout": "torch.strided",
+      "requires_grad": false,
+      "sha256": "9f32b65e1e9539666ddec31cd68d5f73cc4186645d46ef92969739e20b3c9a96",
+      "shape": [
+        120,
+        120,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        15360,
+        128,
+        1
+      ]
+    }
+  },
+  "all_three_original_inputs_exact": true,
+  "all_three_native_poststates_exact": true,
+  "permitted_native_reshape_only": {
+    "feature": "ref_atom_name_chars",
+    "before_shape": [
+      2040,
+      4,
+      64
+    ],
+    "after_shape": [
+      2040,
+      256
+    ],
+    "before_stride": [
+      256,
+      64,
+      1
+    ],
+    "after_stride": [
+      256,
+      1
+    ]
+  },
+  "original_source_tree_unchanged": true,
+  "independent_storage_all_branches": true,
+  "model_states_equal_and_unchanged": true,
+  "RNG_states_equal_and_unchanged": true,
+  "per_branch_dense_calls": {
+    "original_a": {
+      "process_pll": 1,
+      "project_pll": 1
+    },
+    "original_b": {
+      "process_pll": 1,
+      "project_pll": 1
+    },
+    "shortcut": {
+      "process_pll": 1,
+      "project_pll": 1
+    }
+  },
+  "shortcut": {
+    "blocks_sha256": "0d46006a53adf7b5e6d01fca4b704365f0448dcd092ab095a9ebf9aeee3b7244",
+    "dense_downstream_operations_changed": false,
+    "encoders_sha256": "32b33529a7391d2831f08d645d858f952ab6f82c7e52b23f7a407ae8ddb50469",
+    "fallback_calls": 0,
+    "fallback_reasons": {},
+    "fast_calls": 1,
+    "low_memory_mode_enabled": false,
+    "optimization": "exact_zero_coordinate_all_false_boolean_mask",
+    "output_dtypes": [
+      "torch.bfloat16"
+    ],
+    "output_shapes": [
+      [
+        2040,
+        2040,
+        16
+      ]
+    ],
+    "source": {
+      "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+      "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+      "repository": "https://github.com/RosettaCommons/foundry"
+    }
+  },
+  "all_overrides_restored": true,
+  "denoiser_calls": 0,
+  "scientific_samples": 0,
+  "current_capacity_gate_readonly_validation": {
+    "boundary_receipt_path": "/mnt/data2/leechuck/retro-gan/outputs/software-validation/rfd3-initializer-boundary-v2-56964485/validation/receipt.json",
+    "boundary_receipt_sha256": "2c1b3e652c99f4c1f0268c1341fdb497bb5f7aa2cf8231c6d95dcb249c592688",
+    "criterion": "exact_initializer_boundary_v2",
+    "torch_version": "2.11.0+cu128",
+    "full_sampler_bitwise_repeatability_claimed": false,
+    "historical_whole_sampler_outcomes_reclassified": false
+  },
+  "capacity_launched": false,
+  "capacity_parent_review_pending": true,
+  "historical_results": "Failed boundaryv1 and strict whole-samplerv1 unchanged; strict whole-samplerv2 stillPENDING/Priority at this check. No whole-sampler bitwise reproducibility claim."
+}

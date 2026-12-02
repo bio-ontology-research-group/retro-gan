@@ -1,0 +1,91 @@
+{
+  "scope": "posthoc_intrinsic_RNA_graphs_no_quality_threshold_or_model_selection",
+  "resources": {
+    "CPU": 2,
+    "memory_GiB": 4,
+    "minutes": 10,
+    "GPU": 0
+  },
+  "refs": {
+    "planned": {
+      "path": "outputs/matched-joint-final-plan-v1/planned_attempts.json",
+      "sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812"
+    },
+    "pairs": {
+      "path": "data/benchmark/full5518_model_v1/model_pairs.jsonl",
+      "sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca"
+    },
+    "source_index_snapshot": {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/manifest.json",
+      "sha256": "d783cceff2061a444ac4b5c7f51e97ec9f9fa6edc9b942a78d760637a5401c9a"
+    },
+    "refold_ledger": {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/refold_ledger.json",
+      "sha256": "05a303604448dce62a3969fc0a61f157c75c4f78c0700883c96c2aad0b0e9d60"
+    },
+    "experimental_panel": {
+      "path": "data/structure_reference/transfer_panel_v1/manifest.json",
+      "sha256": "b1636a9b8a39410edd0e3b049c2096952321753f5985b29e62c52466d63a5fdd"
+    },
+    "experimental_summary": {
+      "path": "outputs/joint-rf3-transfer-panel-v1/summary.json",
+      "sha256": "53196dfa9592479f3286a41385807a9632611662ddc7b422cb93a80499bed4e7"
+    }
+  },
+  "records": [
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/records/000.jsonl",
+      "sha256": "52e8dac823c71301030f20fb1990b19bb4c55b9f04f6ce5512a86f5953503b8b"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/records/001.jsonl",
+      "sha256": "4dab32b55f3f56022667349c1a0869fa442b0bbde429c133aaa034960e85e6c4"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/records/002.jsonl",
+      "sha256": "b93dc24e67dd8800f2d80671bb5ec20f08070d400c98f2834663e62ad1ecc19a"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/records/003.jsonl",
+      "sha256": "99bbfb8e9fb417e8900e059648b08c8ecc33f7340d9e916f37b40b6cf4dfe046"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/records/004.jsonl",
+      "sha256": "6ff796d037a7725263fe73471e44d2c67fd893f75380e8e9bb05ed02afbb9f6d"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/records/005.jsonl",
+      "sha256": "5b46c1a7d2d177ea2d46986916ecdd476938ab943c3e9e2e63b75363bf0be647"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v3/records/006.jsonl",
+      "sha256": "09619acb284f625c3631ffce85fa6436d700dc1315529069c1258813470b1d46"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/b76f2594ed845138998262e2/output_records.jsonl",
+      "sha256": "2b8041ead01dfcc7292b3eb95d1aa5e23fe51badb5d65c80770f149257d2c55f"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/6461c365fa8571bf06d8d861/output_records.jsonl",
+      "sha256": "2b2dc1e40b19b9a24371a7763ce5c1a17e5381e798e1d11dc89e9bae07ad5f62"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/7484e4c7a15c9e3adf3f79b0/output_records.jsonl",
+      "sha256": "4b361f8d36e67460c02834d7c8bfcf001ed076a9ba82df291a59074e43d83f05"
+    },
+    {
+      "path": "outputs/matched-joint-draws-v1/ca1889deadeb46e588b20243/output_records.jsonl",
+      "sha256": "6183ed8887994dc155d8d937e52039909ab0051045af46317b25b3051ddbc81d"
+    }
+  ],
+  "cache_reports": [
+    {
+      "path": "outputs/software-validation/rna-geometry-smoke-v1/observed_9e8z_development.json",
+      "sha256": "9024b56f001598c3e9e0986a43f0fd2e1d35cea4f6a3b53650fb3d9c83741dc6"
+    },
+    {
+      "path": "outputs/software-validation/rna-geometry-smoke-v1/generated_rfd4_unchanged_original_full_seed17.json",
+      "sha256": "e76a7c7bed010e448ab415593781dbfa3593a8d4cb07ab1de8b63264bc293272"
+    }
+  ]
+}

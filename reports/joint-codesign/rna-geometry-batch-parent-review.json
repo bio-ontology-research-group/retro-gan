@@ -1,0 +1,31 @@
+{
+  "status": "parent_reviewed_for_CPU_execution",
+  "manifest_path": "outputs/joint-rna-geometry-batch-v1-reviewed-draft/manifest.json",
+  "manifest_sha256": "19415ab88750258bd9b4aa7956a3989d577b8072d490824e85b6f06fc1ab4492",
+  "tests": "10 core and batch tests passed",
+  "verified": "All manifest refs, actual source/evidence hashes, exact curated observed atom masks for all seven references, unique IDs and source modes independently checked.",
+  "planned_rows": 318,
+  "available_source_structures": {
+    "rfd4_unchanged": 9,
+    "rfd3na_unchanged": 1,
+    "rfd3na_ligandmpnn": 1
+  },
+  "available_experimental_observed": 7,
+  "available_experimental_refolds": 7,
+  "available_benchmark_refolds": 0,
+  "missingness": "Native genomic, swapped and independently assembled sequences receive no invented source coordinates.",
+  "interpretation": "Posthoc intrinsic RNA geometry only; no new quality gate, cross-structure ranking, retron identity or binding claim.",
+  "implementation": {
+    "scripts/run_rna_geometry_batch.py": "ba10a242b50eca0caf2925ea826601563cf1b9a2bf0eb9fe3b17ccdefb838020",
+    "src/retro_gan/evaluation/rna_geometry.py": "238042034eecb42267cfeeae49ae740ad15b654777fef0f9efd72d0f18e8b76c",
+    "tests/test_rna_geometry_batch.py": "4c6f57ee0399ffb000a9177a2bf2ef795af7b84d6ca50d2bbe50f7fca7b6144b",
+    "configs/joint_codesign/rna_geometry_batch_v1.json": "0702ee0104acd4fcb740a64928e67589c37260d6415f8f8e73eea7638208fa92"
+  },
+  "resources": {
+    "cpus": 2,
+    "memory_GiB": 4,
+    "minutes": 10,
+    "gpus": 0
+  },
+  "execution": "Awaiting reviewed immutable launcher staging; no batch run yet."
+}

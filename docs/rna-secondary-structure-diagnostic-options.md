@@ -1,5 +1,7 @@
 # RNA coordinate-derived diagnostics: implementation recommendation
 
+The initial proposal and pre-execution smoke plan below are retained as history. The completed native smoke and subsequent uniform-batch proposal are recorded at the end.
+
 This is a read-only investigation and a proposed **posthoc descriptive diagnostic**, not a new acceptance threshold, training target or model-selection rule. No structural analysis, new prediction or installation was executed.
 
 ## Available implementation
@@ -25,3 +27,37 @@ Return a raw pairing edge list, stacking edge list, observed/eligible/unassessab
 Apply identical code to every available raw-generator, adapted-generator and LigandMPNN scaffold, plus RF3 refolds and the seven experimental controls. LigandMPNN preserves RNA, so cache identical RNA-coordinate hashes while retaining every planned row. Preserve missing and malformed outputs as unavailable rather than zero-edge structures. For generated-versus-refolded structures, compare residue-keyed pair/stack sets only on exact-sequence, jointly assessable positions and call this *self-consistency*. For experimental controls, use the existing observed-residue mapping and report reference coverage; comparisons concern the observed RNA conformation, not binding/activity. Do not convert all-atom or omitted-DNA context differences into an unseen-structure claim.
 
 A small CPU-only smoke test on one observed experimental RNA and one generated RNA would be the next implementation check, followed by uniform batch assessment. The native environment is available; no new dependency or GPU should be needed. Any thresholds above belong to the unchanged library or explicit assessability policy, and must be recorded prospectively before this new diagnostic is computed. Existing model rankings, quality filters and failed outputs remain unchanged.
+
+## Approved implementation, smoke awaiting review
+
+The separate `retro_gan.evaluation.rna_geometry` module implements this policy without changing any frozen prediction, teacher or assessment worker. It verifies the exact installed Biotite version and reviewed source checksum before analysis, uses the existing `joint_structure.read_atoms` occupancy/alternate-location policy, and requires an explicit RNA chain and optional residue-number offset. Reports retain original and mapped residue positions, internal gaps, unsupported chemistry, missing base atoms, separate pairing/stacking coverage, raw residue-keyed edges and library warnings. Terminal missingness remains unknown without external sequence mapping. Library failures are unavailable graph results, not zero-edge observations. Native coordinate conversion, if any, is measured and recorded; no coordinates are completed.
+
+Five focused tests cover noncontiguous numbering, multiple pairing partners, incomplete and modified residues, C1′-specific stacking eligibility, discarded-only residues, invalid returned indices, library failure retention and dependency identity rejection. These use a small backend test double to check orchestration; they do not establish native Biotite execution.
+
+`configs/joint_codesign/rna_geometry_smoke_v1.json` binds two existing inputs: the development 9E8Z scaffold's 38-nucleotide RNA and the original full-length RFD4 sample's 129-nucleotide RNA. Both use chain B with residue offset zero, verified from their original mappings. Proposed resources are two CPU cores, 4 GiB RAM and ten minutes in the existing pinned native environment; no installation or job has been performed. After hash verification and creation of a new output directory, each invocation is:
+
+```sh
+"$RFD3_PYTHON" -m retro_gan.evaluation.rna_geometry \
+  --structure "$STRUCTURE" --rna-chain B --rna-residue-offset 0 \
+  --output "$NEW_REPORT"
+```
+
+The smoke checks execution and explicit coverage, with no minimum pair/stack count and no new quality or selection threshold. Uniform all-method reporting and any reference-versus-refolded graph comparisons remain later work.
+
+## Completed native CPU smoke
+
+The approved two-input smoke completed once on IBEX (56964870), with both pairing and stacking calls assessed and no library warnings. All 38 observed development-RNA residues and all 129 generated-RNA residues met the explicit eligibility policy. The observed RNA had seven plausible pairing edges and 11 stacking edges; the generated RNA had 59 and 95. These unequal-length, differently scoped molecules are not a quality ranking, and the graph counts do not establish retron identity, hydrogen bonds, binding or function. The generated RNA's existing backbone-outlier findings remain unchanged.
+
+Seven raw artifact hashes, both original atom inventories, all edge endpoints, coverage and fractions were independently checked. Biotite's float32 coordinate conversion was recorded (maximum absolute differences approximately 0.00000757 Å and 0.00000189 Å). The CPU job took five seconds, with scheduler peak memory 557,876 KiB. No graph computation was repeated during the audit. See [the verified smoke receipt](../reports/joint-codesign/rna-geometry-smoke-56964870-review.json). The successful `rna_geometry.py` implementation remains byte-frozen.
+
+## Uniform batch prepared for review, not executed
+
+The separate `scripts/run_rna_geometry_batch.py` uses the existing deterministic index and explicit portable-record mapping to prepare a new RNA-only snapshot, leaving queued RF3 inputs untouched. It retains all 200 paired design rows, all 104 fixed RF3 rows, and seven observed experimental plus seven predicted experimental-control rows: 318 rows in total. A sequence-valid pair is not necessarily a joint structure. Native genomic sequences, partner swaps and independently assembled pairs acquire no fabricated coordinates; their separately recorded RF3 predictions are assessed only when actually available.
+
+The prepared inputs include the four newly retrieved second-batch RFD4 structures. Of the 200 source rows, 11 currently have actual joint structures: nine unchanged RFD4 draws, one unchanged RFD3 draw and its one downstream protein redesign. Fourteen additional structures are the seven observed experimental controls and their seven already-completed RF3 predictions. The 104 fixed benchmark refolds are not yet locally available at preparation; they remain unavailable in this immutable snapshot. Newly completed predictions require a later snapshot, not silent changes to this one.
+
+Experimental intrinsic graphs use their explicit original RNA chain and deposited-position numbering. A pre-computation check requires the selected original atoms to equal the curated observed reference exactly; this check passed for all seven references without calling either graph routine. Missing intervals and deposited-versus-observed lengths remain explicit. No cross-structure edge comparison or orientation correspondence is inferred.
+
+The runner reuses an existing smoke report only when the entire structure hash, explicit chain/offset, successful graph states, reader, implementation and library identity match exactly. Repeated identical structure/mapping inputs can share the same verified result while retaining every row. It does not treat matching RNA sequence alone as coordinate identity, and it does not currently cache different full structures merely because their RNA coordinates happen to match. Source failures, malformed structures, unassessable graph calls and absent outputs retain distinct statuses and null results rather than zero-edge scores.
+
+Proposed execution uses the existing pinned native environment, two CPU cores, 4 GiB RAM and ten minutes, without any installation or GPU. The manifest is prepared by `prepare --config configs/joint_codesign/rna_geometry_batch_v1.json --output NEW_DIRECTORY`; after parent review and immutable source/input staging, `run --manifest PREPARED/manifest.json --output NEW_RESULTS` performs only intrinsic graph assessment. No batch job has been submitted, no scientific threshold changed, and no model or prediction worker was modified.

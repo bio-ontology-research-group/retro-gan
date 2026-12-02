@@ -1,0 +1,18 @@
+{
+  "status": "parent_verified_boundary_equivalence",
+  "receipt_sha256": "2c1b3e652c99f4c1f0268c1341fdb497bb5f7aa2cf8231c6d95dcb249c592688",
+  "raw_artifact_hashes_verified": 6,
+  "all_three_full_outputs_exact": true,
+  "all_original_inputs_and_source_trees_exact": true,
+  "only_native_reshape_permitted": true,
+  "model_and_rng_states_exact": true,
+  "capacity_prerequisite": {
+    "boundary_receipt_path": "/mnt/data2/leechuck/retro-gan/outputs/software-validation/rfd3-initializer-boundary-v2-56964485/validation/receipt.json",
+    "boundary_receipt_sha256": "2c1b3e652c99f4c1f0268c1341fdb497bb5f7aa2cf8231c6d95dcb249c592688",
+    "criterion": "exact_initializer_boundary_v2",
+    "torch_version": "2.11.0+cu128",
+    "full_sampler_bitwise_repeatability_claimed": false,
+    "historical_whole_sampler_outcomes_reclassified": false
+  },
+  "scope": "Initializer only; no full-sampler bitwise reproducibility or large-case capacity claim."
+}
