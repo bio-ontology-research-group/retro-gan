@@ -1,0 +1,19 @@
+{
+  "scaffold_atoms_compared": 3222,
+  "maximum_coordinate_rounding_error_angstrom": 7.568359364995558e-06,
+  "scaffold_residue_counts": {
+    "A": 306,
+    "B": 38
+  },
+  "panel_input_count": 49,
+  "panel_counts": {
+    "train": 33,
+    "validation": 16
+  },
+  "train_validation_group_overlap": 0,
+  "status": "parent_independent_data_checks_passed",
+  "limits": [
+    "Processed RNA with DNA/effector context omitted; scaffold is exposed native template.",
+    "Predicted training panel has not been run."
+  ]
+}
