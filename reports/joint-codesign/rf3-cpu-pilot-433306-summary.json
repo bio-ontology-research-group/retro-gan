@@ -1,0 +1,172 @@
+{
+  "job": 433306,
+  "host": "orix",
+  "status": "prediction_and_assessment_completed",
+  "role": "separate_CPU_FP32_development_hardware_validation",
+  "GPU_primary_job": 56941641,
+  "output_root": "outputs/joint-rf3-cpu-pilot-433306",
+  "slurm_elapsed_seconds": 1175,
+  "slurm_total_CPU_seconds": 13236,
+  "slurm_max_rss_kib": 12174880,
+  "native_elapsed_seconds": 1170.9761114619905,
+  "process_peak_resident_bytes": 9831493632,
+  "effective_runtime": {
+    "accelerator": "cpu",
+    "precision": "32-true",
+    "parameter_device_dtypes": [
+      [
+        "cpu",
+        "torch.float32"
+      ]
+    ],
+    "fabric_precision_plugin": "Precision",
+    "steps": 50,
+    "recycles": 10,
+    "samples": 1,
+    "early_stopping": null,
+    "torch": "2.11.0+cu128"
+  },
+  "actual_native_forward": {
+    "cpu_autocast": false,
+    "cuda_autocast": false,
+    "input_device_dtypes": [
+      [
+        "cpu",
+        "torch.float32"
+      ]
+    ]
+  },
+  "artifact_hashes_verified": true,
+  "all_prediction_artifacts": {
+    "predictions/Ec83_development/Ec83_development_confidences.json": "1f9617987aed33e0fd87ef9b5b7a3c8139c64757f20a4c814c5adf09189d6e47",
+    "predictions/Ec83_development/Ec83_development_model.cif": "fbed894383b111e1ca092270d045bcfa341b28941c6a483be6083ebfb91201e4",
+    "predictions/Ec83_development/Ec83_development_ranking_scores.csv": "136329b054ea129a8c428b1a08d9c5857fc2d2ecd4a04f17a94b7d81b6900d3d",
+    "predictions/Ec83_development/Ec83_development_summary_confidences.json": "d4bf98c3e2283751aabe1b54fb3dad5bc2dee37971b734d405980c5b8e01b985",
+    "predictions/Ec83_development/seed-17_sample-0/Ec83_development_seed-17_sample-0_confidences.json": "1f9617987aed33e0fd87ef9b5b7a3c8139c64757f20a4c814c5adf09189d6e47",
+    "predictions/Ec83_development/seed-17_sample-0/Ec83_development_seed-17_sample-0_model.cif": "db4a1b75a81585b3a98707a5b0c9d712c5fde57c4080c5b4e9463c6a202201c6",
+    "predictions/Ec83_development/seed-17_sample-0/Ec83_development_seed-17_sample-0_summary_confidences.json": "d4bf98c3e2283751aabe1b54fb3dad5bc2dee37971b734d405980c5b8e01b985"
+  },
+  "execution_sha256": "8bfc2b557d6a39d0c38f7883319b6163a16bf1a502e98aaa7569527571ef67af",
+  "assessment_sha256": "bac6a11c06c54a768412944d8034627ff32914de7a423a7c0cb98bf00cef2d24",
+  "native_reference_binding": {
+    "panel_sha256": "b1636a9b8a39410edd0e3b049c2096952321753f5985b29e62c52466d63a5fdd",
+    "case_id": "Ec83_development",
+    "pdb_id": "9E8Z",
+    "role": "development",
+    "input_sha256": "155c0c3403648c54ee718c10e7afaf6f233c9d239b413256edc56c8cc2309a6f",
+    "observed_atoms_sha256": "5dcaa670bf6860fa6ed3863cfd2a6d69116628108518dec0cfef5d1dcf8136fd",
+    "scope": "only observed positive-occupancy heavy atoms; no coordinates imputed for gaps",
+    "omitted_context": "RNA and DNA present in original experimental assembly; omitted product DNA/effectors can affect binary prediction"
+  },
+  "same_input_settings_source_checkpoint_and_reference_as_GPU": true,
+  "confidence_summary": {
+    "chain_ptm": [
+      0.68,
+      0.67
+    ],
+    "chain_pair_pae_min": [
+      [
+        null,
+        13.53
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "chain_pair_pde_min": [
+      [
+        null,
+        6.14
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "chain_pair_pae": [
+      [
+        null,
+        21.02
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "chain_pair_pde": [
+      [
+        null,
+        9.01
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "overall_plddt": 0.6753,
+    "overall_pde": 7.9521,
+    "overall_pae": 19.5224,
+    "ptm": 0.4133482277393341,
+    "iptm": 0.3398036062717438,
+    "has_clash": true,
+    "ranking_score": -99.6455
+  },
+  "reference_comparison": {
+    "reference_coverage": {
+      "A": {
+        "reference_available_anchors": 306,
+        "mapped_anchors": 306,
+        "mapped_fraction": 1.0,
+        "missing_prediction_anchor_positions": []
+      },
+      "B": {
+        "reference_available_anchors": 38,
+        "mapped_anchors": 38,
+        "mapped_fraction": 1.0,
+        "missing_prediction_anchor_positions": []
+      }
+    },
+    "primary_accuracy_eligible": true,
+    "metric_scope": "complete_observed_anchor_coverage",
+    "fit": "one proper rigid transform, equal total weight per polymer; proteinCA andRNA C4prime anchors",
+    "mapped_anchors": {
+      "A": 306,
+      "B": 38
+    },
+    "chain_rmsd_angstrom": {
+      "A": 19.595479996614507,
+      "B": 20.183210020962964
+    },
+    "RNA_C4prime_RMSD_after_protein_only_fit_angstrom": 28.165635360385775,
+    "observed_atom_mask_contact_comparison": {
+      "native_contacts": 117,
+      "prediction_contacts": 118,
+      "shared_contacts": 5,
+      "recall": 0.042735042735042736,
+      "precision": 0.0423728813559322,
+      "scope": "same mapped observed heavy atoms only; unknown residues/atoms excluded"
+    },
+    "exact_input_sequence_verified": true
+  },
+  "geometry_summary": {
+    "chain_lengths": {
+      "A": 312,
+      "B": 38
+    },
+    "exact_sequences": true,
+    "missing_backbones": 0,
+    "backbone_bond_outliers": 0,
+    "interchain_heavy_atom_pairs_below_1p5A": 5
+  },
+  "resource_log_hashes": {
+    "outputs/rf3-cpu-startup-433306/rf3-cpu-time-433306.txt": "a4c069a9e218e66be488b1a185ad255242dc6a168ae02a911d8c930949a846e8",
+    "outputs/rf3-cpu-startup-433306/rf3-cpu-predict-433306.log": "565a123049573e85b4c65c2daf13e64a2c00b8bc85300079bed768d306016d7a"
+  },
+  "interpretation": [
+    "Both CPU and GPU are inaccurate for the Ec83 binary development case; GPU remains primary regardless of metric values.",
+    "The same numeric seed does not establish identical CPU/CUDA random draws. Differences cannot be assigned solely to precision.",
+    "The binary input omits experimental product DNA/effector context; no binding or general retron prediction accuracy claim."
+  ],
+  "independent_parent_review_pending": true
+}

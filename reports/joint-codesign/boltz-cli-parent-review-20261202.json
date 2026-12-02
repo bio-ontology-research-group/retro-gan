@@ -44,8 +44,8 @@
     "full_suite_optional_skips": 4,
     "full_suite_subtests_passed": 67,
     "both_launchers_bash_syntax": "passed",
-    "native_exact_Boltz2_2_1_parser": "all15emittedoptionsaccepted;originalmisspellingrejected;predictioncallbacknotinvoked"
+    "native_exact_Boltz2_2_1_parser": "All 15 emitted options accepted; original misspelling rejected; prediction callback not invoked."
   },
-  "dependency_note": "Testextra now declares exact Click8.1.7; lock also reconciles previouslydeclared structureextra with BioPython1.88. No existing locked package versionchanged; cluster model environments unchanged.",
+  "dependency_note": "The test extra now declares exact Click 8.1.7. The lock also reconciles the previously declared structure extra with BioPython 1.88. No existing locked package version changed; cluster model environments are unchanged.",
   "limits": "No successful Boltz model prediction yet; await fresh preparation and actual replacement resource pilot"
 }

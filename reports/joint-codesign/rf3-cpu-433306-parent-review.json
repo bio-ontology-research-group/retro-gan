@@ -1,0 +1,21 @@
+{
+  "status": "CPU_execution_independently_verified_poor_control_recovery",
+  "structure_sha256": "fbed894383b111e1ca092270d045bcfa341b28941c6a483be6083ebfb91201e4",
+  "execution_sha256": "8bfc2b557d6a39d0c38f7883319b6163a16bf1a502e98aaa7569527571ef67af",
+  "all_recorded_artifact_hashes_verified": true,
+  "same_input_model_settings_identity_as_primary_GPU": true,
+  "both_sequences_exact": true,
+  "all_observed_atom_residue_mappings_exact": true,
+  "mapped_observed_heavy_atoms": 3222,
+  "protein_CA_RMSD_after_protein_only_fit_angstrom": 16.29767684707912,
+  "RNA_C4prime_RMSD_after_protein_only_fit_angstrom": 28.165635360385707,
+  "native_contacts": 117,
+  "predicted_contacts_observed_atom_mask": 118,
+  "recovered_contacts": 5,
+  "role": "Separate CPU FP32 hardware execution check; GPU result remains primary regardless score",
+  "limitations": [
+    "No identical CPU/CUDA random draw guarantee from the shared numerical seed; this is not a controlled precision-only comparison",
+    "Experimental DNA and other assembly context omitted from binary prediction",
+    "No binding or activity measurement; no trained retron generator evaluation yet"
+  ]
+}
