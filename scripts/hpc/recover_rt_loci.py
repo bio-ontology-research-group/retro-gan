@@ -7,11 +7,13 @@ that assumption. Outputs are provenance-bearing discovery records, not positives
 """
 from __future__ import annotations
 import argparse
+from collections import Counter
 import csv
 import gzip
 import hashlib
 import json
 import os
+import resource
 from pathlib import Path
 import subprocess
 import tarfile
@@ -175,6 +177,25 @@ def export_members(args):
     print(json.dumps(summary), flush=True)
 
 
+def process_resources():
+    """Small Linux process/cgroup snapshot; missing accounting stays explicit."""
+    result = {'max_rss_kib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    try:
+        result['process_memory'] = [line for line in Path('/proc/self/status').read_text().splitlines()
+                                    if line.startswith(('VmRSS:', 'VmHWM:', 'VmSize:'))]
+        groups = Path('/proc/self/cgroup').read_text().splitlines()
+        for line in groups:
+            hierarchy, controllers, relative = line.split(':', 2)
+            if hierarchy == '0' and not controllers:
+                base = Path('/sys/fs/cgroup') / relative.lstrip('/')
+                result['cgroup_memory'] = {name: (base/name).read_text().strip()
+                    for name in ('memory.current', 'memory.peak', 'memory.max', 'memory.events')
+                    if (base/name).is_file()}
+    except (OSError, ValueError) as exc:
+        result['accounting_unavailable'] = str(exc)
+    return result
+
+
 def extract(args):
     args.output.mkdir(parents=True, exist_ok=False)
     wanted={}
@@ -182,8 +203,9 @@ def extract(args):
         row=json.loads(line)
         if row['source_db']!='spire_v1': raise ValueError('SPIRE extractor received non-SPIRE locus')
         wanted.setdefault(row['genome_id'],[]).append(row)
-    found=set();n=0; visited=0
+    found=set();n=0; visited=0; statuses=Counter()
     print(f'Opening SPIRE archive for {len(wanted)} genomes', flush=True)
+    print(json.dumps({'stage':'extraction_start', **process_resources()}), flush=True)
     with (args.output/'candidate_loci.jsonl').open('w') as output, tarfile.open(args.spire_tar, 'r:') as archive:
         for member in (archive if wanted else []):
             visited += 1
@@ -201,14 +223,26 @@ def extract(args):
                 record.update(source_archive=str(args.spire_tar),source_member=member.name,
                               source_member_sha256=hashlib.sha256(raw).hexdigest())
                 output.write(json.dumps(record)+'\n');n+=1
+                statuses[record['status']] += 1
+            # Lustre may choose a multi-MiB default Python buffer. Flush each
+            # genome so partial results remain visible after an external kill.
+            output.flush()
             found.add(genome)
+            if len(found) == 1 or len(found) % 25 == 0:
+                print(json.dumps({'stage':'extraction_progress', 'genomes':len(found),
+                    'loci_written':n, 'statuses':dict(statuses),
+                    'output_bytes':os.fstat(output.fileno()).st_size,
+                    **process_resources()}), flush=True)
             if len(found)==len(wanted):break
         missing=sorted(set(wanted)-found)
         for genome in missing:
             for row in wanted[genome]:
                 output.write(json.dumps({**row, 'status':'genome_missing_in_archive', 'rna_sequence':None, 'binding_label':None, 'source_archive':str(args.spire_tar)})+'\n')
+                n += 1
+                statuses['genome_missing_in_archive'] += 1
     summary={'stage':'bounded_spire_locus_extraction','n_requested_genomes':len(wanted),
              'n_found_genomes':len(found),'n_output_loci':n,'missing_genomes':missing,
+             'output_status_counts':dict(statuses), 'final_resources':process_resources(),
              'flank_nt':args.flank,'source_archive':str(args.spire_tar),
              'source_archive_bytes':args.spire_tar.stat().st_size,
              'source_archive_mtime_ns':args.spire_tar.stat().st_mtime_ns,

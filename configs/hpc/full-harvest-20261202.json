@@ -1,6 +1,6 @@
 {
   "host": "shaheen",
-  "state": "submitted",
+  "state": "system_python_retry_failed_annotation_blocked",
   "account": "k10018",
   "partition": "shared",
   "cpus_per_job": 8,
@@ -39,5 +39,138 @@
     "extraction_progress": "reading individual genome archive members; no stderr",
     "annotation": "PENDING",
     "annotation_reason": "Dependency"
+  },
+  "latest_status": {
+    "checked_utc": "2026-12-02T09:46:05.079032+00:00",
+    "extraction_job_id": "16392155",
+    "extraction": "FAILED",
+    "extraction_exit_code": "0:9",
+    "extraction_elapsed": "00:01:23",
+    "annotation_job_id": "16387450",
+    "annotation": "PENDING",
+    "annotation_reason": "DependencyNeverSatisfied",
+    "annotation_dependency": "afterok:16392155",
+    "partial_output_rows": 533,
+    "partial_output_genomes": 495,
+    "partial_output_statuses": {
+      "recovered": 533
+    },
+    "partial_output_bytes": 11954555,
+    "partial_output_sha256": "c73d2e0610c5266421c2ff7ef04cdde7d5eb801db59413050021bbbce0ae6bb8",
+    "last_resource_snapshot": {
+      "stage": "extraction_progress",
+      "genomes": 475,
+      "loci_written": 512,
+      "statuses": {
+        "recovered": 512
+      },
+      "output_bytes": 11510300,
+      "max_rss_kib": 127192,
+      "process_memory": [
+        "VmSize:\t  104164 kB",
+        "VmHWM:\t  127192 kB",
+        "VmRSS:\t   93140 kB"
+      ],
+      "cgroup_memory": {
+        "memory.current": "1182326784",
+        "memory.peak": "4429361152",
+        "memory.max": "max",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    "stderr_bytes": 0,
+    "slurm_reason": "None",
+    "slurm_comments": "empty",
+    "slurm_reported_max_rss": "0",
+    "slurm_accounted_total_cpu_seconds": 0.08,
+    "time_v_final_report_present": false,
+    "failure_cause": "unresolved SIGKILL; repeated without SquashFS, no observed process memory pressure or recorded cgroup OOM event at last snapshot",
+    "parent_cgroup_after_exit": "not available from login node after completed job; no new diagnostic allocation started",
+    "further_retry_submitted": false
+  },
+  "retry": {
+    "job_id": "16392155",
+    "submitted_utc": "2026-12-02T09:42:51.677877+00:00",
+    "system_python": "/usr/bin/python3.11",
+    "system_python_login_version": "3.11.17",
+    "output": "/scratch/project/k10018/retro-gan/runs/spire_full5518_system_retry_20261202",
+    "cpus": 8,
+    "memory_gib": 8,
+    "walltime": "01:00:00",
+    "script_sha256": {
+      "scripts/hpc/recover_rt_loci.py": "66f86a8c455929a58fc646c2cc5630fc9a9e73c7bd53db2bbd3aca261d1430a4",
+      "scripts/hpc/shaheen_spire_extract_system.sbatch": "611e122fef898885e977fee5ec06f89a4eaf663bb5a31db4dfc9c4a1331d9f72"
+    },
+    "source_hashes_verified_after_deployment": true,
+    "instrumentation": "per-genome flush; status counts and RSS/cgroup snapshots every25genomes; /usr/bin/time -v",
+    "annotation_dependency_unchanged": false,
+    "initial_health": {
+      "elapsed": "approximately25seconds",
+      "genomes_completed": 150,
+      "loci_written": 162,
+      "statuses": {
+        "recovered": 162
+      },
+      "output_bytes": 3730624,
+      "process_peak_rss_kib": 115476,
+      "process_current_rss_kib": 95164,
+      "cgroup_oom_events": 0
+    },
+    "annotation_dependency": "afterok:16392155",
+    "path_restoration": {
+      "failed_directory_preserved": "/scratch/project/k10018/retro-gan/runs/spire_full5518_20261202/loci-failed-16387440",
+      "original_path_symlink": "/scratch/project/k10018/retro-gan/runs/spire_full5518_20261202/loci",
+      "symlink_target": "/scratch/project/k10018/retro-gan/runs/spire_full5518_system_retry_20261202",
+      "guards": "old path real directory, no summary; preservation path absent; retry directory exists",
+      "verified_dependency": "afterok:16392155(unfulfilled)",
+      "restored_utc": "2026-12-02T09:44:00.145004+00:00",
+      "job_cancelled": false
+    },
+    "prior_running_status": {
+      "checked_utc": "2026-12-02T09:44:16.190874+00:00",
+      "extraction_job_id": "16392155",
+      "extraction": "RUNNING",
+      "extraction_elapsed_at_last_check": "00:00:53",
+      "annotation_job_id": "16387450",
+      "annotation": "PENDING",
+      "annotation_dependency": "afterok:16392155(unfulfilled)",
+      "retry_submitted": true,
+      "initial_health": {
+        "elapsed": "approximately25seconds",
+        "genomes_completed": 150,
+        "loci_written": 162,
+        "statuses": {
+          "recovered": 162
+        },
+        "output_bytes": 3730624,
+        "process_peak_rss_kib": 115476,
+        "process_current_rss_kib": 95164,
+        "cgroup_oom_events": 0
+      },
+      "final_outcomes_checked": false
+    },
+    "final_status": "FAILED",
+    "partial_outputs_preserved_locally": "data/results/spire_full5518_system_retry_20261202"
+  },
+  "failed_attempt_status": {
+    "checked_utc": "2026-12-02T09:40:18.149182+00:00",
+    "extraction": "FAILED",
+    "extraction_exit_code": "0:9",
+    "extraction_elapsed": "00:01:25",
+    "annotation": "PENDING",
+    "annotation_reason": "DependencyNeverSatisfied",
+    "successful_export_records": 5518,
+    "unique_export_gene_ids": 5518,
+    "logged_genome_reads": 93,
+    "last_genome_read": "Reading genome specI_v4_01415, compressed bytes=1290947",
+    "candidate_output_bytes": 0,
+    "extraction_summary_present": false,
+    "stderr_bytes": 0,
+    "max_rss_reported": "0",
+    "max_virtual_memory_step": "574812K",
+    "slurm_reason": "None",
+    "memory_exhaustion_confirmed": false,
+    "failure_cause": "unresolved SIGKILL; accounting does not provide reliable child-process RSS/CPU evidence",
+    "retry_submitted": false
   }
 }

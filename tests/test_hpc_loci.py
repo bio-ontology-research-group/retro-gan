@@ -3,6 +3,9 @@ from pathlib import Path
 import unittest
 import json
 import tempfile
+import gzip
+import io
+import tarfile
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -79,6 +82,56 @@ class LocusRecoveryTests(unittest.TestCase):
             args.expected_count=2
             with patch.object(loci, 'run_sql', return_value=[rows[0],rows[0]]), self.assertRaises(ValueError):
                 loci.export_members(args)
+
+    def test_completed_genome_is_visible_before_next_genome_failure(self):
+        scratch = SCRIPT.parents[2] / 'data' / 'test-tmp'
+        scratch.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as tmp:
+            root = Path(tmp)
+            rows = [dict(self.row(), gene_uid=genome, genome_id=genome, source_db='spire_v1')
+                    for genome in ('first','broken')]
+            inputs = root/'loci.jsonl'
+            inputs.write_text(''.join(json.dumps(row)+'\n' for row in rows))
+            archive = root/'genomes.tar'
+            with tarfile.open(archive, 'w') as handle:
+                for genome, content in [('first',gzip.compress(b'>c\nCCCATGAAATAAGGG\n')),('broken',b'invalid gzip')]:
+                    info=tarfile.TarInfo(genome+'.fa.gz');info.size=len(content)
+                    handle.addfile(info,io.BytesIO(content))
+            args=SimpleNamespace(loci=inputs,spire_tar=archive,flank=2,output=root/'out')
+            original=loci.gzip.decompress
+            def fail_after_checking_visible_output(raw):
+                if raw==b'invalid gzip':
+                    # This read occurs while the extraction writer is still
+                    # open: context-manager cleanup has not flushed it for us.
+                    records=[json.loads(line) for line in (args.output/'candidate_loci.jsonl').read_text().splitlines()]
+                    self.assertEqual(len(records),1)
+                    self.assertEqual(records[0]['status'],'recovered')
+                    self.assertEqual(records[0]['gene_uid'],'first')
+                    raise ValueError('simulated corrupt second genome')
+                return original(raw)
+            with patch.object(loci.gzip,'decompress',side_effect=fail_after_checking_visible_output), self.assertRaises(ValueError):
+                loci.extract(args)
+            self.assertFalse((args.output/'summary.json').exists())
+
+    def test_missing_genomes_count_as_explicit_output_records(self):
+        scratch = SCRIPT.parents[2] / 'data' / 'test-tmp'
+        scratch.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as tmp:
+            root=Path(tmp)
+            row=dict(self.row(),source_db='spire_v1')
+            inputs=root/'loci.jsonl';inputs.write_text(json.dumps(row)+'\n')
+            archive=root/'empty.tar'
+            with tarfile.open(archive,'w'):
+                pass
+            args=SimpleNamespace(loci=inputs,spire_tar=archive,flank=2,output=root/'out')
+            loci.extract(args)
+            summary=json.loads((args.output/'summary.json').read_text())
+            records=[json.loads(line) for line in (args.output/'candidate_loci.jsonl').read_text().splitlines()]
+            self.assertEqual(summary['n_output_loci'],len(records))
+            self.assertEqual(summary['n_output_loci'],1)
+            self.assertEqual(summary['output_status_counts'],{'genome_missing_in_archive':1})
+            self.assertEqual(records[0]['status'],'genome_missing_in_archive')
+            self.assertIsNone(records[0]['binding_label'])
 
 
 if __name__=='__main__':unittest.main()
