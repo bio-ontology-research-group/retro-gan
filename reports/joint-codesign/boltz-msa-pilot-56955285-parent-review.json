@@ -1,0 +1,29 @@
+{
+  "status": "parent_verified_original_MSA_prediction_and_reuse",
+  "job_id": "56955285",
+  "execution_sha256": "b0bd3e5b8566bd8a5da54ee40c61610a19e96ad6540201c53e76036828b7c22a",
+  "assessment_sha256": "44be80c4c193f1a17e8abb8cdf386409af7eaf727aba7bca5b399c7f882ad447",
+  "reuse_sha256": "39ec696133202e256670ea990fb3c7a767c3cf3bf184f802e435265bf983c37c",
+  "fixed_quality_recomputed_exactly_after_JSON_type_normalization": true,
+  "joint_quality_pass": false,
+  "failure_reasons": [
+    "A:low_mean_plddt",
+    "B:low_mean_plddt",
+    "low_bidirectional_pair_iptm",
+    "severe_interchain_clashes"
+  ],
+  "residue_mean_plddt": {
+    "A": 0.667889709897611,
+    "B": 0.40691330827067673
+  },
+  "directed_pair_iptm": [
+    0.7237637042999268,
+    0.44742411375045776
+  ],
+  "contacts": 213,
+  "severe_clashes": 2,
+  "original_calibration_reuse_verified_through_actual_execution_and_native_features": true,
+  "no_redraw": true,
+  "full48_resource_launch_approved_independent_of_quality": true,
+  "scope": "Single training calibration, not population accuracy; fixed failed-quality result excluded from adaptation."
+}

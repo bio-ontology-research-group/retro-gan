@@ -1,0 +1,103 @@
+{
+  "job_id": 56955285,
+  "status": "original_prediction_verified_and_fixed_CPU_assessment_completed",
+  "case_id": "train_a9d3ec82f5a81610",
+  "execution": {
+    "path": "outputs/joint-boltz-training-msa-v1/execution.json",
+    "sha256": "b0bd3e5b8566bd8a5da54ee40c61610a19e96ad6540201c53e76036828b7c22a"
+  },
+  "quality_assessment": {
+    "path": "outputs/joint-boltz-training-msa-v1/quality_assessment.json",
+    "sha256": "44be80c4c193f1a17e8abb8cdf386409af7eaf727aba7bca5b399c7f882ad447"
+  },
+  "reuse_equivalence": {
+    "path": "outputs/joint-boltz-full49-training-msa-v1/calibration_reuse/reuse_equivalence.json",
+    "sha256": "39ec696133202e256670ea990fb3c7a767c3cf3bf184f802e435265bf983c37c"
+  },
+  "native_worker_elapsed_seconds": 78.86329420655966,
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "total_bytes": 85095874560,
+    "uuid": "d84eac71-0b05-f77c-ca54-360f4f44ecd2"
+  },
+  "peak_gpu_allocated_bytes": 6703141888,
+  "peak_gpu_reserved_bytes": 8365539328,
+  "time_v_max_RSS_KiB": 5229404,
+  "telemetry": {
+    "allocated_GPU_samples_percent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      100.0,
+      100.0,
+      98.0,
+      98.0
+    ],
+    "mean_including_startup_percent": 55.111111111111114,
+    "scope": "10second samples include startup; not a steady-state efficiency claim"
+  },
+  "MSA_native_rows": 442,
+  "full49_native_MSA_depth_up_to": 987,
+  "largest_panel_residues": 751,
+  "deeper_panel_MSA_runtime_and_memory_unmeasured": true,
+  "quality_gate": {
+    "joint_quality_pass": false,
+    "failure_reasons": [
+      "A:low_mean_plddt",
+      "B:low_mean_plddt",
+      "low_bidirectional_pair_iptm",
+      "severe_interchain_clashes"
+    ],
+    "residue_mean_plddt": {
+      "A": 0.667889709897611,
+      "B": 0.40691330827067673
+    },
+    "directed_pair_iptm": [
+      0.7237637042999268,
+      0.44742411375045776
+    ]
+  },
+  "paired_descriptive_metrics": {
+    "no_MSA": {
+      "protein_mean_plddt": 0.3005948122866894,
+      "rna_mean_plddt": 0.4189784210526316,
+      "minimum_directed_pair_iptm": 0.1363791823387146,
+      "protein_to_rna_iptm": 0.1363791823387146,
+      "rna_to_protein_iptm": 0.1412009447813034,
+      "residue_contacts_4p5A": 134,
+      "heavy_atom_clashes_1p5A": 0,
+      "protein_bond_outliers": 0,
+      "rna_bond_outliers": 0
+    },
+    "TRAIN_donor_MSA": {
+      "protein_mean_plddt": 0.667889709897611,
+      "rna_mean_plddt": 0.40691330827067673,
+      "minimum_directed_pair_iptm": 0.44742411375045776,
+      "protein_to_rna_iptm": 0.7237637042999268,
+      "rna_to_protein_iptm": 0.44742411375045776,
+      "residue_contacts_4p5A": 213,
+      "heavy_atom_clashes_1p5A": 2,
+      "protein_bond_outliers": 0,
+      "rna_bond_outliers": 0
+    }
+  },
+  "CPU_assessment_python": "3.13.5",
+  "unchanged_policy_sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+  "native_source_and_derived_features_identical": true,
+  "new_draws_for_reuse": 0,
+  "full48_GPU_not_submitted": true,
+  "interpretation": "Confidence/geometry diagnostics only, not experimental binding or structure accuracy. Global MSA panel declared before this outcome; no quality-based condition choice.",
+  "slurm_state": "COMPLETED",
+  "slurm_exit_code": "0:0",
+  "slurm_elapsed_seconds": 93,
+  "slurm_TotalCPU_seconds": 111.756,
+  "slurm_MaxRSS_KiB": 11921720,
+  "CPU_assessment_BioPython": "1.86",
+  "CPU_assessment_numpy": "2.5.5",
+  "assessment_invocation": {
+    "path": "outputs/joint-boltz-training-msa-v1/assessment_execution.json",
+    "sha256": "d46a6a9ab306022131eea28a991e3225b9617ef682a2da5d33d4a8a356335c26"
+  }
+}

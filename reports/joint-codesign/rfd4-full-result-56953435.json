@@ -1,0 +1,213 @@
+{
+  "status": "completed_native_full_size_resource_gate",
+  "job_id": 56953435,
+  "slurm_state": "COMPLETED",
+  "slurm_exit_code": "0:0",
+  "slurm_elapsed_seconds": 185,
+  "native_elapsed_seconds": 159.99654791131616,
+  "retrieved_file_count": 13,
+  "sampling": {
+    "protein_residues": 585,
+    "rna_residues": 129,
+    "steps": 60,
+    "trunk_passes": 180,
+    "samples": 1,
+    "seed": 17
+  },
+  "output_valid": true,
+  "actual_conditions_all_unconditioned": true,
+  "full_simulation_calls": 1,
+  "partial_simulation_calls": 0,
+  "runtime_validation_passed": true,
+  "resource": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_bytes": 85095874560,
+    "cuda_peak_allocated_bytes": 6887137792,
+    "cuda_peak_reserved_bytes": 8365539328,
+    "max_RSS_KiB": 5843136,
+    "telemetry_samples": 89,
+    "telemetry_mean_util_percent": 64,
+    "telemetry_min_util_percent": 0,
+    "telemetry_max_util_percent": 100,
+    "samples_ge75": 57,
+    "observed_device_memory_max_MiB": 8499,
+    "note": "A100 measurement; does not establish H100/H200 utilization or long ORIX eligibility."
+  },
+  "output_root": "outputs/joint-rfd4-full-56953435",
+  "artifact_sha256": {
+    "design/execution.json": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838",
+    "design/resolved_runtime.json": "ae305d6711387c0f7b422b4da58f0ed00d54519f3841afbbf35fe8097785d9ea",
+    "design/design_verification.json": "6a21ed44b482ad14473f03bcf6c7fba220ed5f2a77eeb6d730632a3938b8264a",
+    "retrieval-56953435.json": "1b63623c8b75a54e99f52f56b493694406c1034edb67bea6d97f9d9b680294db"
+  },
+  "structure_sha256": "21507939a5e160ae0b4609863c14af3e7c4e0fe24f35129d944ef98425f0b149",
+  "normalized_runtime": {
+    "config": {
+      "adapter_path": null,
+      "batch_size": 1,
+      "bioir": {
+        "attention_backend": null,
+        "cuda_graph": true,
+        "cuda_graph_max_tokens": 511,
+        "dtype": "bfloat16",
+        "match_reference_rng": false,
+        "max_graphs": null
+      },
+      "compile_lengths": null,
+      "compress_outputs": false,
+      "delete_failing_pre_oracle": false,
+      "eval_njobs": 1,
+      "gen_njobs": 1,
+      "generation": {
+        "args": {
+          "bb_ca_only_trajectories": true,
+          "condition_decoder_on_sequence_prediction": true,
+          "couple_partial_t": false,
+          "dump_noisy_trajectories": false,
+          "guidance_w": 1.0,
+          "inverse_folding": false,
+          "inverse_folding_method": "resampled_forward_marginal",
+          "nsteps": 60,
+          "partial_t_backbone": null,
+          "partial_t_latent": null,
+          "partial_trajectory_fraction_steps": null,
+          "save_trajectory_every": 0
+        },
+        "condition_on_recycle_remaining": true,
+        "dataset": {
+          "num_replicates": 1,
+          "transform": {
+            "metrics_tags": []
+          }
+        },
+        "model": {
+          "bb_ca": {
+            "gt": {
+              "clamp_val": null,
+              "mode": "1/t",
+              "p": 1.0
+            },
+            "schedule": {
+              "mode": "log",
+              "p": 2.0,
+              "tail_step_multiplier": 2,
+              "tail_steps": 10
+            },
+            "simulation_step_params": {
+              "center_every_step": false,
+              "sampling_mode": "vf_tsr",
+              "sc_scale_noise": 1.0,
+              "t_lim_ode": 0.95,
+              "t_lim_ode_below": 0.02,
+              "tsr_k": 16.0,
+              "tsr_sigma": 3.0
+            }
+          },
+          "local_latents": {
+            "gt": {
+              "clamp_val": null,
+              "mode": "tan",
+              "p": 1.0
+            },
+            "schedule": {
+              "mode": "power",
+              "p": 2.0,
+              "tail_step_multiplier": 2,
+              "tail_steps": 10
+            },
+            "simulation_step_params": {
+              "center_every_step": false,
+              "sampling_mode": "vf_tsr",
+              "sc_scale_noise": 1.0,
+              "t_lim_ode": 0.95,
+              "t_lim_ode_below": 0.02,
+              "tsr_k": 4.0,
+              "tsr_sigma": 12.0
+            }
+          }
+        },
+        "n_recycle": 0,
+        "n_recycle_schedule": [
+          [
+            5,
+            6
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        "val_set_name_override": "<bound-per-attempt>"
+      },
+      "global_prefix": null,
+      "hardware": {
+        "accelerator": "gpu",
+        "ngpus_per_node_": 1,
+        "nnodes_": 1
+      },
+      "hf_ckpt_path": "<verified-pristine-bundle>",
+      "hf_ckpt_revision": null,
+      "inference_backend": "native",
+      "inputs": "<bound-per-attempt>",
+      "job_id": null,
+      "metrics_tags": [],
+      "ncpus_": 24,
+      "nn": {
+        "attention_type": null,
+        "torch_compile_fullgraph": null,
+        "torch_compile_mode": null,
+        "tri_mult_backend": null
+      },
+      "num_replicates": 1,
+      "num_workers": 2,
+      "out_dir": "<bound-per-attempt>",
+      "precision": "bf16-mixed",
+      "prevalidate_inputs": true,
+      "run_name_": "inference",
+      "save_chain_of_interest": false,
+      "search": {
+        "checkpoints": null,
+        "resume_from": null,
+        "resume_seed": null,
+        "save_states": false
+      },
+      "seed": "<bound-per-attempt>",
+      "skip_existing": false,
+      "subset_to_examples": null,
+      "torch_deterministic": false,
+      "verbose": false
+    },
+    "load_time_nn_overrides": {
+      "attention_type": "torch"
+    },
+    "parameter_dtypes": [
+      "torch.float32"
+    ]
+  },
+  "scope": "Pristine released joint-generator resource/structure-validity result; no RT or retron function demonstrated. Reuse this exact seed17 largest-case draw if parent freezes matched benchmark.",
+  "output_valid_scope": "Native parser, exact polymer lengths and backbone atom presence only; not geometric or functional validity.",
+  "parent_independent_geometry": {
+    "report": "reports/joint-codesign/rfd4-full-56953435-parent-review.json",
+    "rna_broad_backbone_bond_outliers": 23,
+    "protein_bond_outliers": 0,
+    "severe_interchain_clashes": 0,
+    "interchain_residue_contacts": 142,
+    "repair_or_resample": false
+  }
+}

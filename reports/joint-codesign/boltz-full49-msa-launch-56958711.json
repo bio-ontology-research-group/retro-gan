@@ -1,0 +1,55 @@
+{
+  "status": "both_jobs_submitted",
+  "mapping_sha256": "44fcd8a1267b81461f277efce8bb558f48a8ef84ec8fd2c28dea9ff59e7ef118",
+  "launchers_sha256": {
+    "scripts/hpc/ibex_boltz_full49_msa_array.sbatch": "a603c9f1f49b9a61dc459c4d4f8705ed25f2170dbf92ed6a7ecaf44223aaa986",
+    "scripts/hpc/ibex_boltz_full49_msa_assess.sbatch": "d10fd8622f94a79fa6aee05e776cdd35c839bb6ba2d798962fdd926f90ab353a"
+  },
+  "original_calibration_execution_sha256": "b0bd3e5b8566bd8a5da54ee40c61610a19e96ad6540201c53e76036828b7c22a",
+  "utc_started": "2026-12-02T20:03:21Z",
+  "prior_no_MSA_assessment_state": "56952885|PENDING|(Dependency)",
+  "array_cases": 48,
+  "pilot_reused_not_redrawn": true,
+  "new_draw_budget_percase": 1,
+  "condition_selection_by_quality": false,
+  "GPU_array_job_id": "56958711",
+  "GPU_command": [
+    "sbatch",
+    "--parsable",
+    "scripts/hpc/ibex_boltz_full49_msa_array.sbatch",
+    "44fcd8a1267b81461f277efce8bb558f48a8ef84ec8fd2c28dea9ff59e7ef118"
+  ],
+  "GPU_sbatch_stdout": "56958711\n",
+  "GPU_sbatch_stderr": "",
+  "CPU_assessment_job_id": "56958712",
+  "CPU_command": [
+    "sbatch",
+    "--parsable",
+    "--dependency=afterany:56958711:56952885",
+    "scripts/hpc/ibex_boltz_full49_msa_assess.sbatch",
+    "outputs/source/boltz-full49-msa-assessment-v1",
+    "140d0d74db400584b350db6f3c61e267988ba84d5f199a083c2e3b8f1022e336",
+    "56958711"
+  ],
+  "CPU_dependency": "afterany:56958711:56952885",
+  "CPU_sbatch_stdout": "56958712\n",
+  "CPU_sbatch_stderr": "",
+  "initial_queue": "                   JOBID        STATE                                             NODELIST(REASON)\n                56958712      PENDING                                                 (Dependency)\n       56958711_[0-47%1]      PENDING                                                       (None)\n",
+  "actual_dependency_verified": "afterany:56958711_*(unfulfilled),afterany:56952885(unfulfilled)",
+  "raw_submission_receipt": {
+    "path": "outputs/boltz-preparation/full49-msa-submission.json",
+    "sha256": "7861d85159ef673f3d2efb200b45415e660132559a991cd2878769d2d632a5d0"
+  },
+  "resources": {
+    "GPU_per_task": "1 A100 >=35GB",
+    "CPUs_per_GPU_task": 8,
+    "host_GiB": 32,
+    "minutes_per_task": 30,
+    "array_concurrency": 1,
+    "CPU_assessment_CPUs": 4,
+    "CPU_assessment_GiB": 8,
+    "CPU_assessment_minutes": 30
+  },
+  "original_calibration_quality_pass": false,
+  "quality_failure_preserved_not_used_to_select_condition": true
+}

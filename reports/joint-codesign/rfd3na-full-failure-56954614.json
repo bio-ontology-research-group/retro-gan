@@ -1,0 +1,39 @@
+{
+  "status": "failed_CUDA_out_of_memory_preserved",
+  "job_id": 56954614,
+  "slurm_state": "FAILED",
+  "slurm_exit_code": "1:0",
+  "slurm_elapsed_seconds": 40,
+  "native_elapsed_seconds": 26.00906028598547,
+  "native_exit_code": 1,
+  "sampling": {
+    "protein_residues": 585,
+    "rna_residues": 129,
+    "steps": 200,
+    "seed": 17,
+    "samples": 1
+  },
+  "failure_stage": "First native token initializer motif positional embedding output projection, before successful generation",
+  "exact_error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 14.84 GiB. GPU 0 has a total capacity of 79.25 GiB of which 1.60 GiB is free. Including non-PyTorch memory, this process has 77.65 GiB memory in use. Of the allocated memory 76.95 GiB is allocated by PyTorch, and 200.82 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "resource": {
+    "gpu": "A10080GB",
+    "reported_device_capacity_GiB": 79.25,
+    "reported_process_in_use_GiB": 77.65,
+    "reported_torch_allocated_GiB": 76.95,
+    "failed_allocation_request_GiB": 14.84,
+    "reported_free_GiB": 1.6,
+    "max_RSS_KiB": 8836332,
+    "note": "OOM error is authoritative instantaneous memory evidence;2-second device telemetry missed this spike. No evidence that allocator fragmentation was the main cause."
+  },
+  "retrieved_remote_files": 9,
+  "output_structures": 0,
+  "resubmitted": false,
+  "output_root": "outputs/joint-rfd3na-full-56954614",
+  "artifact_sha256": {
+    "design/execution.json": "685d73ddbe0cc2fb4da70c1e446bfee892567fdd4f6de4d1ea62665bf8f6b196",
+    "design/resolved_runtime.json": "92ef449c863fe62e53a3bbd14f419575dd0b8bc15bf1c7758b96ae689cc033bc",
+    "design/native.log": "f97480462043ac617116ca5b513f2e7d0623cfb7c2cbe417a790ee0512738919",
+    "retrieval-56954614.json": "1957b16cbfe741f7fafe7275286cb4f7e2c6dcf247d4ac0ad9327c2c05cbc271"
+  },
+  "scope": "Preserve as failed original full-size resource attempt; any larger-memory resource remediation requires parent review, same scientific input and sampling."
+}
