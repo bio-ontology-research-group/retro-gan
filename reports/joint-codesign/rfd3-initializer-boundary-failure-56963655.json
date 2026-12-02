@@ -1,0 +1,144 @@
+{
+  "status": "failed_preserved",
+  "job": 56963655,
+  "scheduler": {
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:00:36",
+    "MaxRSS_KiB": 11081068,
+    "node": "gpu110-16"
+  },
+  "receipt_sha256": "7c7c737455c127f606290c8a0a08243af6d3d7b5c22415c87f121208d9f48afd",
+  "error": "ValueError: State changed: original_a/input_before",
+  "all_output_records_equal": true,
+  "all_RNG_unchanged": true,
+  "all_model_states_unchanged": true,
+  "actual_shortcut": {
+    "blocks_sha256": "0d46006a53adf7b5e6d01fca4b704365f0448dcd092ab095a9ebf9aeee3b7244",
+    "dense_downstream_operations_changed": false,
+    "encoders_sha256": "32b33529a7391d2831f08d645d858f952ab6f82c7e52b23f7a407ae8ddb50469",
+    "fallback_calls": 0,
+    "fallback_reasons": {},
+    "fast_calls": 1,
+    "low_memory_mode_enabled": false,
+    "optimization": "exact_zero_coordinate_all_false_boolean_mask",
+    "output_dtypes": [
+      "torch.bfloat16"
+    ],
+    "output_shapes": [
+      [
+        2040,
+        2040,
+        16
+      ]
+    ],
+    "source": {
+      "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+      "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+      "repository": "https://github.com/RosettaCommons/foundry"
+    }
+  },
+  "input_difference": {
+    "original_a": {
+      "feature": "ref_atom_name_chars",
+      "before_shape": [
+        2040,
+        4,
+        64
+      ],
+      "after_shape": [
+        2040,
+        256
+      ],
+      "tensor_bytes_equal": true,
+      "dtype_unchanged": "torch.bfloat16",
+      "stride_changed": true
+    },
+    "original_b": null,
+    "shortcut": null
+  },
+  "interpretation": "Initializer mutates the feature dictionary by reshaping atom-name encoding. OriginalB and shortcut therefore received the already-flattened input; this is not a passed identical-original-input proof. Historical failed receipt retained unchanged.",
+  "denoiser_calls": 0,
+  "initializer_override_restored": true,
+  "motif_override_restored": true,
+  "no_retry": true,
+  "capacity_authorized": false,
+  "all_pairwise_comparisons": [
+    {
+      "branches": [
+        "original_a",
+        "original_b"
+      ],
+      "equal": {
+        "input_before": false,
+        "input_after": true,
+        "output": true,
+        "rng_before": true,
+        "rng_after": true,
+        "model_before": true,
+        "model_after": true,
+        "dense_calls": true
+      }
+    },
+    {
+      "branches": [
+        "original_a",
+        "shortcut"
+      ],
+      "equal": {
+        "input_before": false,
+        "input_after": true,
+        "output": true,
+        "rng_before": true,
+        "rng_after": true,
+        "model_before": true,
+        "model_after": true,
+        "dense_calls": true
+      }
+    },
+    {
+      "branches": [
+        "original_b",
+        "shortcut"
+      ],
+      "equal": {
+        "input_before": true,
+        "input_after": true,
+        "output": true,
+        "rng_before": true,
+        "rng_after": true,
+        "model_before": true,
+        "model_after": true,
+        "dense_calls": true
+      }
+    }
+  ],
+  "original_b_input_equals_original_a_poststate": true,
+  "shortcut_input_equals_original_a_poststate": true,
+  "per_branch_dense_calls": {
+    "original_a": {
+      "process_pll": 1,
+      "project_pll": 1
+    },
+    "original_b": {
+      "process_pll": 1,
+      "project_pll": 1
+    },
+    "shortcut": {
+      "process_pll": 1,
+      "project_pll": 1
+    }
+  },
+  "per_branch_restoration": {
+    "original_a": true,
+    "original_b": true,
+    "shortcut": true
+  },
+  "native_mutation_source": {
+    "path": "outputs/tools/foundry-1acc43ad/models/rfd3na/src/rfd3na/model/layers/encoders.py",
+    "sha256": "32b33529a7391d2831f08d645d858f952ab6f82c7e52b23f7a407ae8ddb50469",
+    "line": 178,
+    "statement": "f[\"ref_atom_name_chars\"] = f[\"ref_atom_name_chars\"].reshape(L, -1)",
+    "effect": "New dictionary tensor view changes shape/stride; original values are not modified. Actual tensor metadata directly recorded, not a pickle/hash artifact."
+  }
+}

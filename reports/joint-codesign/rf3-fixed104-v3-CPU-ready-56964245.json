@@ -1,0 +1,56 @@
+{
+  "status": "all2_native_preparations_individually_verified",
+  "slurm_job_id": "56964245",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 36,
+  "max_RSS_KiB": 7396732,
+  "manifest_sha256": "d783cceff2061a444ac4b5c7f51e97ec9f9fa6edc9b942a78d760637a5401c9a",
+  "native_preparation_receipt": {
+    "path": "outputs/joint-rf3-fixed104-partial-v3/native_preparation.json",
+    "sha256": "14757e538071662bfb37bbc6227c2222c65cc1104b9d6b3adff1ea180403de90"
+  },
+  "frozen_ledger_sha256": "05a303604448dce62a3969fc0a61f157c75c4f78c0700883c96c2aad0b0e9d60",
+  "source_files_independently_verified": 155,
+  "new_predictions_started": 0,
+  "verified": [
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_a82197121de8bb30150c/prepared.json",
+        "sha256": "8bfbb132d6afc54bf58e4fa30331e604d8bd4c48ee40d9b83ba8dee68d7ecde5"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_a82197121de8bb30150c/input.json",
+        "sha256": "b2ebb0c1af3b2906db4e755388bdde583b9bb40db0cf02e96007112f887afb69"
+      },
+      "protein_residues": 328,
+      "RNA_residues": 183,
+      "native_gate": "passed"
+    },
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f233b2e643f070efd1c2/prepared.json",
+        "sha256": "90d774ef1944e657b8f5408f558c7f59a4b572e4b15fe1727c25f7e3ccd08ff8"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f233b2e643f070efd1c2/input.json",
+        "sha256": "576259e3d758c0d63cce07bb16066ec9a65bd6307a303845219cdb1740ff2ca0"
+      },
+      "protein_residues": 328,
+      "RNA_residues": 183,
+      "native_gate": "passed"
+    }
+  ],
+  "existing_RFD4_prediction_reused": "56959892",
+  "fixed_denominator": 104,
+  "missing_sequence_cases": 91,
+  "limitations": [
+    "CPU parsing passed, but no structural prediction or scientific quality result exists for these2cases.",
+    "Prepared checkpoint timestamp belongs to IBEX; do not relocate execution to another host without a separate reviewed native preparation."
+  ],
+  "recorded_utc": "2026-12-02T21:48:45.593599+00:00",
+  "existing_predictions_registered_for_reuse": 11,
+  "existing_fixed10_GPU_array": "56963245"
+}

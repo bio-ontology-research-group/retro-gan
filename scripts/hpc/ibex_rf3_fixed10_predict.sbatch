@@ -12,10 +12,10 @@
 set -euo pipefail
 ROOT=/ibex/scratch/projects/c2014/retro-gan
 cd "$ROOT"
-PLAN=configs/hpc/rf3_fixed10_array_v1.json
+PLAN=${3:-configs/hpc/rf3_fixed10_array_v1.json}
 PLAN_SHA=${1:?Reviewed array plan SHA required}
 SNAPSHOT_SHA=${2:?Reviewed dispatcher snapshot SHA required}
-SNAPSHOT=outputs/source/rf3-fixed10-array-v1
+SNAPSHOT=${4:-outputs/source/rf3-fixed10-array-v1}
 (cd "$SNAPSHOT" && printf '%s  SHA256SUMS\n' "$SNAPSHOT_SHA" | sha256sum --quiet -c - && sha256sum --quiet -c SHA256SUMS)
 NATIVE=outputs/source-audit/rf3-transfer-controls-54e03bfd
 (cd "$NATIVE" && echo 'ad5710a509aca3b2f4555548398af7775ae172bc5942d610584aaf44aa14c43a  SHA256SUMS' | sha256sum --quiet -c - && sha256sum --quiet -c SHA256SUMS)
@@ -29,8 +29,8 @@ unset LOCAL_MSA_DIRS FOUNDRY_DEVICE
 mkdir -p "$TMPDIR"
 PY=outputs/envs/rfd3na-cached-v2/.pixi/envs/default/bin/python
 RUN=$(/usr/bin/python3 - "$PLAN" "$SLURM_ARRAY_TASK_ID" <<'PYRUN'
-import json,sys
-p=json.load(open(sys.argv[1]));c=p['cases'][int(sys.argv[2])]['ledger_row']['commands']['predict'];print(c[c.index('--output')+1])
+import json,sys,os
+p=json.load(open(sys.argv[1]));assert int(os.environ['SLURM_ARRAY_TASK_COUNT'])==p['array_task_count'];c=p['cases'][int(sys.argv[2])]['ledger_row']['commands']['predict'];print(c[c.index('--output')+1])
 PYRUN
 )
 mkdir -p "$RUN/resource"

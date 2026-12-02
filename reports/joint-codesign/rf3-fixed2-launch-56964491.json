@@ -1,0 +1,53 @@
+{
+  "status": "both_jobs_submitted_dependency_verified",
+  "utc": "2026-12-02T21:51:41.271700+00:00",
+  "plan_sha256": "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd",
+  "snapshot_sha256": "f94e97c12f21f81d537c7d5332f2fc2bf9fecaa74d7551bf89ec21aae5c363e4",
+  "verified_new_cases": 2,
+  "existing11_not_redrawn": true,
+  "original_fixed10_snapshot_unchanged": true,
+  "native_checkpoint_timestamp_matches": true,
+  "source_files_verified": 155,
+  "scientific_settings_unchanged": true,
+  "new_predictions": 2,
+  "fixed_refolding_subset": 104,
+  "retries_or_quality_selection": false,
+  "GPU_command": [
+    "sbatch",
+    "--parsable",
+    "--array=0-1%1",
+    "outputs/source/rf3-fixed2-array-v1/scripts/hpc/ibex_rf3_fixed10_predict.sbatch",
+    "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd",
+    "f94e97c12f21f81d537c7d5332f2fc2bf9fecaa74d7551bf89ec21aae5c363e4",
+    "configs/hpc/rf3_fixed2_array_v1.json",
+    "outputs/source/rf3-fixed2-array-v1"
+  ],
+  "GPU_returncode": 0,
+  "GPU_stdout": "56964491\n",
+  "GPU_stderr": "",
+  "GPU_job_id": "56964491",
+  "CPU_command": [
+    "sbatch",
+    "--parsable",
+    "--dependency=afterany:56964491",
+    "outputs/source/rf3-fixed2-array-v1/scripts/hpc/ibex_rf3_fixed10_assess.sbatch",
+    "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd",
+    "f94e97c12f21f81d537c7d5332f2fc2bf9fecaa74d7551bf89ec21aae5c363e4",
+    "configs/hpc/rf3_fixed2_array_v1.json",
+    "outputs/source/rf3-fixed2-array-v1",
+    "outputs/joint-rf3-fixed2-assessment-v1"
+  ],
+  "CPU_returncode": 0,
+  "CPU_stdout": "56964492\n",
+  "CPU_stderr": "",
+  "CPU_job_id": "56964492",
+  "raw_submission_receipt": {
+    "path": "outputs/joint-rf3-fixed2-launch-v1/submission.json",
+    "sha256": "fdc7ba6162149f93808c9104121474415e88affbd03ae24a9a105c9bcc05058e"
+  },
+  "actual_dependency": "afterany:56964491_*(unfulfilled)",
+  "initial_states": {
+    "GPU56964491": "PENDING Priority",
+    "CPU56964492": "PENDING Dependency"
+  }
+}

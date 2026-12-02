@@ -1,0 +1,78 @@
+{
+  "status": "prepared_for_parent_review_no_GPU_submission",
+  "CPU_job_id": "56964245",
+  "CPU_ready_report": {
+    "path": "reports/joint-codesign/rf3-fixed104-v3-CPU-ready-56964245.json",
+    "sha256": "869911d38603df8ea041223b5000489cdb31902f585301139f8a09984b66db92"
+  },
+  "plan": {
+    "path": "configs/hpc/rf3_fixed2_array_v1.json",
+    "sha256": "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd"
+  },
+  "dispatcher": {
+    "path": "scripts/hpc/run_rf3_fixed_panel_case.py",
+    "sha256": "40817811b6be501f8926a6ec642a56da71d6cfd65094511f014ec011edb9612a"
+  },
+  "GPU_launcher": {
+    "path": "scripts/hpc/ibex_rf3_fixed10_predict.sbatch",
+    "sha256": "47d629cef097fbdb4eadf009f177229fc925b2a60aa62ebf2c15139611e5efc8"
+  },
+  "CPU_launcher": {
+    "path": "scripts/hpc/ibex_rf3_fixed10_assess.sbatch",
+    "sha256": "1bf27dd96666098274b7f65a86fb253e6ff5a73d47c32c2ed11240860761b2bb"
+  },
+  "snapshot": {
+    "path": "outputs/source/rf3-fixed2-array-v1/SHA256SUMS",
+    "sha256": "f94e97c12f21f81d537c7d5332f2fc2bf9fecaa74d7551bf89ec21aae5c363e4"
+  },
+  "existing_fixed10_snapshot_unchanged": true,
+  "existing_predictions_excluded": 11,
+  "new_predictions_planned": 2,
+  "fixed_refold_denominator": 104,
+  "no_quality_selection": true,
+  "commands": {
+    "GPU": [
+      "sbatch",
+      "--parsable",
+      "--array=0-1%1",
+      "outputs/source/rf3-fixed2-array-v1/scripts/hpc/ibex_rf3_fixed10_predict.sbatch",
+      "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd",
+      "f94e97c12f21f81d537c7d5332f2fc2bf9fecaa74d7551bf89ec21aae5c363e4",
+      "configs/hpc/rf3_fixed2_array_v1.json",
+      "outputs/source/rf3-fixed2-array-v1"
+    ],
+    "CPU": [
+      "sbatch",
+      "--parsable",
+      "--dependency=afterany:<whole-new2-array>",
+      "outputs/source/rf3-fixed2-array-v1/scripts/hpc/ibex_rf3_fixed10_assess.sbatch",
+      "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd",
+      "f94e97c12f21f81d537c7d5332f2fc2bf9fecaa74d7551bf89ec21aae5c363e4",
+      "configs/hpc/rf3_fixed2_array_v1.json",
+      "outputs/source/rf3-fixed2-array-v1",
+      "outputs/joint-rf3-fixed2-assessment-v1"
+    ]
+  },
+  "test_results": "13 tests and3 subtests passed; both launchers bash syntax pass; actual2-case gates pass generic dispatcher.",
+  "resources": {
+    "GPU_per_task": "one verified80GB A100",
+    "concurrency": 1,
+    "CPUs": 8,
+    "RAM_GiB": 64,
+    "wall_minutes": 30,
+    "CPU_assessment": "8CPU16GiB30min afteranywholearray"
+  },
+  "limitations": [
+    "No new GPU jobs submitted.",
+    "Partner-swap input receives no invented joint geometry reference.",
+    "Native CPU parsing does not establish refolded complex quality."
+  ],
+  "teacher_status_snapshot": {
+    "noMSA_completed": 43,
+    "noMSA_total": 49,
+    "MSA_completed_new": 2,
+    "MSA_original_calibration_complete": 1,
+    "MSA_total": 49,
+    "partial_quality_inspected": false
+  }
+}

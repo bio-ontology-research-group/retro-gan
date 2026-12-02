@@ -45,12 +45,17 @@ class RF3FixedArrayIntegrity(unittest.TestCase):
     def test_assessment_preserves_all_ten_missing_predictions(self):
         out,p,c=self.case();a=SimpleNamespace(output=self.root/'assessment',plan_sha256='plan')
         cases=[{**c,'design_id':str(i)} for i in range(10)]
-        m.assess(a,{'cases':cases});report=m.load(a.output/'report.json')
+        m.assess(a,{'cases':cases,'array_task_count':10});report=m.load(a.output/'report.json')
         self.assertEqual(report['planned_cases'],10);self.assertEqual(len(report['cases']),10)
         self.assertEqual(report['counts'],{'prediction_missing':10})
+    def test_submitted_array_count_must_match_plan(self):
+        with patch.dict(m.os.environ,{'SLURM_ARRAY_TASK_COUNT':'10'}):
+            with self.assertRaisesRegex(ValueError,'Slurm array count'):
+                m.predict(SimpleNamespace(task=0),{'array_task_count':2,'cases':[{},{}]})
+
     def test_array_excludes_existing_queued_rfd4_and_duplicate_ids(self):
         ledger=self.root/'ledger';gate=self.root/'gate';m.write(ledger,{});m.write(gate,{})
-        config=self.root/'plan';p={'fixed_subset_count':104,'cases':[{'design_id':str(i)} for i in range(10)],'ledger':self.ref(ledger),'CPU_ready_report':self.ref(gate)}
+        config=self.root/'plan';p={'array_task_count':10,'fixed_subset_count':104,'cases':[{'design_id':str(i)} for i in range(10)],'ledger':self.ref(ledger),'CPU_ready_report':self.ref(gate)}
         for bad in (m.EXCLUDED_ID,'1'):
             p['cases'][0]['design_id']=bad;m.write(config,p)
             with self.assertRaisesRegex(ValueError,'Duplicate case or already queued'):m.plan(config,m.sha(config))

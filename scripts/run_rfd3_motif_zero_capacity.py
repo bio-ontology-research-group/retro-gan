@@ -23,8 +23,8 @@ PLAN_SHA='45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812'
 COMMON_SHA='99d0e89362f0b5dc084c983a563b7b85f14db5ca1e7ae88a804dc971a979fcae'
 HELPER_SHA='d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824'
 BASELINE_PROJECT_SHA='bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f'
-EQUIVALENCE_RUNNER_SHA='8835e68f5bce753508a37250a0871e7c0977d378f952db069198f07d3ff8a307'
-BOUNDARY_PROTOCOL_SHA='eec11f1dfa836c8f8c18e3e1f4b45f0211a6f61a93afcb29a3b440333d087441'
+EQUIVALENCE_RUNNER_SHA='ca2a3024655c7819fe9fa36593dfc5a55ae15baadc1aaf126fc570157efb142d'
+BOUNDARY_PROTOCOL_SHA='ff6e65bb3d2515d3039914539b2b496f9c2a2d11ffdb9a6d5c32ed12ec3494b9'
 PROOF_TORCH='2.11.0+cu128'
 PREFLIGHT_SHA='2c6169c1283ea8b8e16519c877d7c3eae73438ea54efe671c8a1a296e81dcba2'
 INPUT_SHA={'case.json':'c0451c0c5975c1e7f987a34779bf9238e407260bf4ee76a906a3adb3525aaf0e',
@@ -48,9 +48,10 @@ def require_equivalence(path,expected_sha,expected_source,expected_checkpoint,ex
         raise ValueError('Missing exact successful initializer-boundary receipt/hash')
     if file_sha(path)!=expected_sha:raise ValueError('Initializer-boundary receipt hash differs')
     proof=json.loads(path.read_text())
-    expected={'status':'passed','protocol':'initializer-boundary-v1','seed':17,'configured_steps':200,
+    expected={'status':'passed','protocol':'initializer-boundary-v2','seed':17,'configured_steps':200,
               'executed_denoiser_calls':0,'samples_generated':0,'low_memory_mode':False,
               'all_initializer_outputs_exact':True,'original_repeat_exact':True,'boundary_stop_observed':True,
+              'independent_feature_copies':True,'original_source_input_unchanged':True,'post_input_states_exact':True,
               'initializer_override_restored':True,'motif_override_restored':True,
               'implementation_sha256':EQUIVALENCE_RUNNER_SHA,'helper_sha256':HELPER_SHA,
               'protocol_sha256':BOUNDARY_PROTOCOL_SHA,'torch_version':PROOF_TORCH,
@@ -66,6 +67,10 @@ def require_equivalence(path,expected_sha,expected_source,expected_checkpoint,ex
     boundary.bind_verified_identity(proof['protocol_content'],expected_source,expected_checkpoint)
     branches=proof.get('branches',[])
     boundary.assert_equivalent(branches)
+    if proof.get('permitted_native_input_change')!=boundary.NATIVE_RESHAPE:
+        raise ValueError('Native input-change allowlist differs')
+    if proof.get('original_native_input')!=branches[0]['source_input_before']:
+        raise ValueError('Original native input record is not bound to branch copies')
     for branch in branches:
         if branch.get('status')!='completed':raise ValueError('Incomplete initializer branch')
         if not re.fullmatch('[0-9a-f]{64}',branch.get('model_before','')):
@@ -86,7 +91,7 @@ def require_equivalence(path,expected_sha,expected_source,expected_checkpoint,ex
     if normalized_config(proof['resolved_inference_config'])!=expected_runtime['config']:
         raise ValueError('Boundary native configuration differs from frozen capacity runtime')
     return {'boundary_receipt_path':str(path.resolve()),'boundary_receipt_sha256':expected_sha,
-            'criterion':'exact_initializer_boundary_v1','torch_version':PROOF_TORCH,
+            'criterion':'exact_initializer_boundary_v2','torch_version':PROOF_TORCH,
             'full_sampler_bitwise_repeatability_claimed':False,
             'historical_whole_sampler_outcomes_reclassified':False}
 
@@ -133,7 +138,7 @@ def run(args):
         'case':case,'prepared_manifest':json.loads((args.prepared/'manifest.json').read_text()),'source':source,'checkpoint':checkpoint,
         'seed':17,'steps':200,'samples':1,'mode':'joint','low_memory_mode':False,
         'implementation_sha256':file_sha(__file__),'baseline_project_reference_sha256':BASELINE_PROJECT_SHA,
-        'runtime_variant':'motif_empty_mask_boundary_v2','optimization_helper_sha256':HELPER_SHA,'optimization_proof':proof,
+        'runtime_variant':'motif_empty_mask_boundary_v3','optimization_helper_sha256':HELPER_SHA,'optimization_proof':proof,
         'optimization_addendum_sha256':None,'production_amendment_status':'pending; this is one separately authorized capacity experiment',
         'planned_attempt_id':ATTEMPT_ID,'planned_attempts_sha256':PLAN_SHA,'PYTHONHASHSEED':os.environ.get('PYTHONHASHSEED'),
         'optimizer_steps':0,'reference_embedder_changed':False,'dense_downstream_changed':False,

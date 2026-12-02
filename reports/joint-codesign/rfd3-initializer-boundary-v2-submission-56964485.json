@@ -1,0 +1,53 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T21:51:09.977782+00:00",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/rfd3-initializer-boundary-v2/scripts/hpc/ibex_rfd3_initializer_boundary.sbatch",
+    "7975a26d415504eb5b4ccd5508963647ee7518c360c547f87c8442dddb367a99"
+  ],
+  "manifest_sha256": "7975a26d415504eb5b4ccd5508963647ee7518c360c547f87c8442dddb367a99",
+  "authorization": "Parent reviewed and approved exactly one initializer-boundary v2 diagnostic with independent input copies; failed v1 preserved; no denoising, capacity or production changes",
+  "resources": {
+    "GPU": "1 A100 >=35 billion bytes",
+    "CPU": 8,
+    "host_memory_GiB": 32,
+    "wall_minutes": 10
+  },
+  "native_branch_order": [
+    "original_a",
+    "original_b",
+    "shortcut"
+  ],
+  "generated_samples": 0,
+  "denoiser_calls": 0,
+  "no_retries": true,
+  "separate_historical_v2_job_unchanged": 56962762,
+  "returncode": 0,
+  "stdout": "56964485\n",
+  "stderr": "",
+  "job_id": 56964485,
+  "source_files_sha256": {
+    "scripts/smoke_rfd3_initializer_boundary.py": "ca2a3024655c7819fe9fa36593dfc5a55ae15baadc1aaf126fc570157efb142d",
+    "scripts/hpc/ibex_rfd3_initializer_boundary.sbatch": "5232a19063886be13913a174f927b6f6194ca74166ae3fb989d7c1b6fe398187",
+    "configs/joint_codesign/rfd3_initializer_boundary_v2.json": "ff6e65bb3d2515d3039914539b2b496f9c2a2d11ffdb9a6d5c32ed12ec3494b9",
+    "tests/test_rfd3_initializer_boundary.py": "67a0ceb66bb579c455f115dc945a96bdd2e68a99efec9d8edb41a364de469f11",
+    "docs/rfd3-initializer-boundary-protocol-v2.md": "d9522073b1fa25eaef09c84a059cbd80086553e07e9e0c2ca1f185ca91336674",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/case.json": "5c7f8ea611b4393597e5ea071e435650c14eeb023b5af0e9e1062dab39082c0d",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/input.json": "c996007a3d3591361ed3c8f1c557836f98202f3031dbd399407cc4ea1366b813",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/manifest.json": "ee5c38b35518e8a22278d56ddb60b9b4edd6dec1831b64ef0a67277b6d4149be",
+    "configs/joint_codesign/synthetic_40rna_80protein_v2/parser_template.pdb": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95",
+    "scripts/smoke_rfd3_zero_mask.py": "8ca6c43d002f6930c143efe0ea9c4732baef9d6fc212614eac0fc9fb34a02fdc",
+    "scripts/smoke_rfd3_zero_mask_gpu.py": "03f2d8ce26b2e7bf173b6e70d15a7e48828051230f4f3dfffe131c932f8f18fe",
+    "src/retro_gan/__init__.py": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+    "src/retro_gan/models/__init__.py": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+    "src/retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+    "src/retro_gan/models/rfd3_zero_mask.py": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824"
+  },
+  "initial_observation": {
+    "utc": "2026-12-02T21:51:20.103726+00:00",
+    "returncode": 0,
+    "stdout": "56964485|PENDING|(Priority)|0:00|\n"
+  }
+}

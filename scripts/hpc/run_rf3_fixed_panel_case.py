@@ -23,12 +23,16 @@ def verify_ref(r):
 def plan(path,digest):
     if sha(path)!=digest:raise ValueError('Array plan changed')
     p=load(path);ledger=load(verify_ref(p['ledger']));gate=load(verify_ref(p['CPU_ready_report']))
-    if p['fixed_subset_count']!=104 or len(p['cases'])!=10:raise ValueError('Fixed panel denominator changed')
+    count=p.get('array_task_count')
+    if (type(count) is not int or not 1<=count<=104 or p['fixed_subset_count']!=104 or len(p['cases'])!=count):
+        raise ValueError('Fixed panel or declared array denominator changed')
     ids=[r['design_id'] for r in p['cases']]
-    if len(set(ids))!=10 or EXCLUDED_ID in ids:raise ValueError('Duplicate case or already queued RFD4 draw')
+    if len(set(ids))!=count or EXCLUDED_ID in ids:raise ValueError('Duplicate case or already queued RFD4 draw')
     by_id={r['design_id']:r for r in ledger['cases']};verified={r['design_id']:r for r in gate['verified']}
+    if len(ledger['cases'])!=104 or len(by_id)!=104 or len(gate['verified'])!=len(verified):
+        raise ValueError('Duplicate or missing ledger/native-gate cases')
     expected={r['design_id'] for r in ledger['cases'] if r['status']=='ready_for_native_CPU_preparation'}
-    if set(ids)!=expected or set(ids)!=set(verified):raise ValueError('Array differs from exact ten CPU-qualified cases')
+    if set(ids)!=expected or set(ids)!=set(verified):raise ValueError('Array differs from exact declared CPU-qualified cases')
     if ledger['worker']['sha256']!=WORKER_SHA or ledger['settings']['sha256']!=SETTINGS_SHA:raise ValueError('Unreviewed evaluator')
     verify_ref(ledger['worker']);verify_ref(ledger['settings'])
     for r in p['cases']:
@@ -58,6 +62,8 @@ def completed_execution(output,prepared,prepared_sha):
     return execution
 
 def predict(a,p):
+    if os.environ.get('SLURM_ARRAY_TASK_COUNT') is not None and int(os.environ['SLURM_ARRAY_TASK_COUNT'])!=p['array_task_count']:
+        raise ValueError('Submitted Slurm array count differs from reviewed plan')
     if not 0<=a.task<len(p['cases']):raise ValueError('Task outside fixed array')
     case=p['cases'][a.task];output,prepared=case_identity(case)
     if (output/'execution.json').exists():raise ValueError('Scientific attempt already exists; no duplicate draw')
@@ -76,7 +82,7 @@ def predict(a,p):
 
 def assess(a,p):
     if a.output.exists():raise ValueError('Assessment output exists; no silent replacement')
-    a.output.mkdir(parents=True);report={'status':'running','plan_sha256':a.plan_sha256,'planned_cases':10,'fixed_subset_denominator':104,'cases':[]}
+    a.output.mkdir(parents=True);report={'status':'running','plan_sha256':a.plan_sha256,'planned_cases':p['array_task_count'],'fixed_subset_denominator':104,'cases':[]}
     write(a.output/'report.json',report)
     for case in p['cases']:
         r={'design_id':case['design_id'],'status':'unassessed'};report['cases'].append(r)
@@ -105,7 +111,7 @@ def assess(a,p):
             r.update(status='assessed',assessment={'path':str(assessment),'sha256':sha(assessment)},execution_sha256=sha(execution))
         except Exception as error:r.update(status='integrity_or_assessment_failure',error=repr(error))
         finally:write(a.output/'report.json',report)
-    report['status']='finished_all10_accounted';report['counts']={s:sum(r['status']==s for r in report['cases']) for s in sorted({r['status'] for r in report['cases']})}
+    report['status']='finished_all_planned_accounted';report['counts']={s:sum(r['status']==s for r in report['cases']) for s in sorted({r['status'] for r in report['cases']})}
     report['interpretation']='Native controls have no experimental target; generated joint RMSD is self-consistency only. All failed/missing cases retained.'
     write(a.output/'report.json',report)
 

@@ -1,0 +1,55 @@
+{
+  "protocol": "initializer-boundary-v2",
+  "status": "prospective_pending_parent_review",
+  "source_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "checkpoint_sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+  "helper_sha256": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824",
+  "development_lengths": {
+    "protein": 80,
+    "rna": 40
+  },
+  "branch_order": [
+    "original_a",
+    "original_b",
+    "shortcut"
+  ],
+  "actual_feature_dtype": "torch.bfloat16",
+  "native_precision": "bf16-mixed",
+  "seed": 17,
+  "configured_steps": 200,
+  "executed_denoiser_calls": 0,
+  "samples_generated": 0,
+  "low_memory_mode": false,
+  "acceptance": "All3 independent copies match the original actual feature tree before calls; all outputs including bytes/dtype/shape/stride exact, all post-input states exact; only pinned ref_atom_name_chars view reshape permitted. Original source inputs, model and RNG unchanged; shortcut once; dense correction retained; overrides restored.",
+  "historical_gpu_proofs": "Retain v1 and v2 outcomes under their original strict whole-sampler criteria.",
+  "capacity_amendment": "A separately reviewed capacity trial may require this exact boundary proof instead of whole-sampler bit equality, while disclosing native downstream nondeterminism and optimization identity. This proposal grants no capacity or production authorization.",
+  "independent_feature_copies": true,
+  "permitted_native_input_change": {
+    "feature": "ref_atom_name_chars",
+    "before_shape": [
+      2040,
+      4,
+      64
+    ],
+    "after_shape": [
+      2040,
+      256
+    ],
+    "before_stride": [
+      256,
+      64,
+      1
+    ],
+    "after_stride": [
+      256,
+      1
+    ]
+  },
+  "historical_boundary_v1": {
+    "job": 56963655,
+    "status": "failed",
+    "receipt_sha256": "7c7c737455c127f606290c8a0a08243af6d3d7b5c22415c87f121208d9f48afd",
+    "preserved": true,
+    "reason": "Native dictionary reshape violated v1 purity and altered inputs for later branches; v2 starts each branch from independent original features."
+  }
+}

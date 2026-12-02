@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=retro-rfd3-init-boundary-v1
+#SBATCH --job-name=retro-rfd3-init-boundary-v2
 #SBATCH --partition=batch
 #SBATCH --account=pi-hohndor
 #SBATCH --gres=gpu:a100:1
@@ -7,11 +7,11 @@
 #SBATCH --mem=32G
 #SBATCH --time=00:10:00
 #SBATCH --no-requeue
-#SBATCH --output=/ibex/scratch/projects/c2014/retro-gan/logs/rfd3-init-boundary-v1-%j.log
+#SBATCH --output=/ibex/scratch/projects/c2014/retro-gan/logs/rfd3-init-boundary-v2-%j.log
 set -euo pipefail
 ROOT=/ibex/scratch/projects/c2014/retro-gan
 cd "$ROOT"
-SNAPSHOT="$ROOT/outputs/source-audit/rfd3-initializer-boundary-v1"
+SNAPSHOT="$ROOT/outputs/source-audit/rfd3-initializer-boundary-v2"
 SNAPSHOT_SHA=${1:?Reviewed immutable source manifest SHA256 required}
 PY="$ROOT/outputs/envs/rfd3na-cached-v2/.pixi/envs/default/bin/python"
 "$PY" - "$SNAPSHOT" "$SNAPSHOT_SHA" <<'PY'
@@ -27,7 +27,7 @@ export PYTHONPATH="$SNAPSHOT/src" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 P
 export RFD3_LOW_MEMORY_MODE=0 OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 export TMPDIR="$ROOT/work/rfd3-zero-mask/$SLURM_JOB_ID" LOCAL_DRIVE_MOUNT="$ROOT/work/rfd3-zero-mask"
 export XDG_CACHE_HOME="$ROOT/outputs/cache/rfd3na" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=offline
-RUN="outputs/software-validation/rfd3-initializer-boundary-v1-$SLURM_JOB_ID"
+RUN="outputs/software-validation/rfd3-initializer-boundary-v2-$SLURM_JOB_ID"
 mkdir -p "$TMPDIR" "$(dirname "$RUN")"
 mkdir "$RUN"
 sha256sum "$SNAPSHOT/SHA256SUMS" "$SNAPSHOT/scripts/hpc/ibex_rfd3_initializer_boundary.sbatch" > "$RUN/launch-sha256.txt"
@@ -50,5 +50,5 @@ trap 'kill "$MONITOR_PID" 2>/dev/null || true; wait "$MONITOR_PID" 2>/dev/null |
   --checkpoint checkpoints/joint-codesign/rfd3na/rfd3na-1190.ckpt \
   --checkpoint-receipt checkpoints/joint-codesign/rfd3na/manifest.json \
   --prepared "$SNAPSHOT/configs/joint_codesign/synthetic_40rna_80protein_v2" \
-  --protocol "$SNAPSHOT/configs/joint_codesign/rfd3_initializer_boundary_v1.json" \
+  --protocol "$SNAPSHOT/configs/joint_codesign/rfd3_initializer_boundary_v2.json" \
   --output "$RUN/validation" --threads 8

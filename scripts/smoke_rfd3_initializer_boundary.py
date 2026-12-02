@@ -4,6 +4,7 @@
 Historical whole-sampler proofs and production settings are never modified.
 """
 import argparse
+import copy
 from contextlib import nullcontext
 import hashlib
 import inspect
@@ -20,6 +21,8 @@ from smoke_rfd3_zero_mask import state_sha
 from smoke_rfd3_zero_mask_gpu import tensor_record, rng_record, validate_inputs
 
 ORDER = ('original_a', 'original_b', 'shortcut')
+NATIVE_RESHAPE = {'feature':'ref_atom_name_chars', 'before_shape':[2040,4,64],
+                  'after_shape':[2040,256], 'before_stride':[256,64,1], 'after_stride':[256,1]}
 
 
 class BoundaryComplete(BaseException):
@@ -55,15 +58,52 @@ def tree_record(value):
             'sha256': hashlib.sha256(pickle.dumps(value)).hexdigest()}
 
 
+def assert_native_poststate(before, after):
+    """Only the pinned native dictionary-view reshape is allowed; bytes stay exact."""
+    if before.get('kind')!='dict' or after.get('kind')!='dict':
+        raise ValueError('Complete native feature dictionary records required')
+    expected=copy.deepcopy(before)
+    matches=[item for item in expected['items'] if item[0]==NATIVE_RESHAPE['feature']]
+    if len(matches)!=1: raise ValueError('Native atom-name feature missing or duplicated')
+    tensor=matches[0][1]
+    if (tensor.get('kind')!='tensor' or tensor.get('dtype')!='torch.bfloat16'
+            or tensor.get('shape')!=NATIVE_RESHAPE['before_shape']
+            or tensor.get('stride')!=NATIVE_RESHAPE['before_stride']):
+        raise ValueError('Unexpected original native atom-name feature layout')
+    tensor['shape']=NATIVE_RESHAPE['after_shape'];tensor['stride']=NATIVE_RESHAPE['after_stride']
+    if expected!=after: raise ValueError('Input change exceeds documented native reshape')
+
+
+def independent_features(features):
+    """Deep-copy the entire actual feature tree, retaining native tensor layouts."""
+    return copy.deepcopy(features)
+
+
+def assert_independent_storage(source, copied):
+    import torch
+    def storages(value):
+        if isinstance(value,torch.Tensor):
+            return {(str(value.device),value.untyped_storage().data_ptr())} if value.numel() else set()
+        if isinstance(value,dict): return set().union(*(storages(v) for v in value.values()))
+        if isinstance(value,(list,tuple)): return set().union(*(storages(v) for v in value))
+        return set()
+    if source is copied or storages(source)&storages(copied):
+        raise ValueError('Branch feature copy shares tensor storage with original')
+
+
 def assert_equivalent(branches):
     if tuple(b['variant'] for b in branches) != ORDER:
         raise ValueError('Three prescribed branches required in fixed order')
     first = branches[0]
     for b in branches:
-        for key in ('input_before', 'output', 'rng_before', 'model_before'):
+        for key in ('input_before', 'input_after', 'source_input_before', 'source_input_after', 'output', 'rng_before', 'model_before'):
             if b[key] != first[key]:
                 raise ValueError(f'Exact branch mismatch: {b["variant"]}/{key}')
-        for before, after in (('input_before','input_after'), ('rng_before','rng_after'), ('model_before','model_after')):
+        if b['input_before']!=b['source_input_before'] or b['source_input_before']!=b['source_input_after']:
+            raise ValueError('Independent branch input or original feature tree changed')
+        if b.get('tensor_storage_disjoint') is not True: raise ValueError('Missing independent tensor-storage check')
+        assert_native_poststate(b['input_before'],b['input_after'])
+        for before, after in (('rng_before','rng_after'), ('model_before','model_after')):
             if b[before] != b[after]:
                 raise ValueError(f'State changed: {b["variant"]}/{before}')
         if b['dense_calls'] != {'process_pll': 1, 'project_pll': 1}:
@@ -78,13 +118,13 @@ def assert_equivalent(branches):
 
 
 def validate_protocol(protocol, helper_sha):
-    expected={'protocol':'initializer-boundary-v1', 'branch_order':list(ORDER),
+    expected={'protocol':'initializer-boundary-v2', 'branch_order':list(ORDER),
               'development_lengths':{'protein':80,'rna':40}, 'actual_feature_dtype':'torch.bfloat16',
               'native_precision':'bf16-mixed', 'seed':17, 'configured_steps':200,
               'executed_denoiser_calls':0, 'samples_generated':0, 'low_memory_mode':False,
               'source_revision':'1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb',
               'checkpoint_sha256':'e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a',
-              'helper_sha256':helper_sha}
+              'helper_sha256':helper_sha,'independent_feature_copies':True,'permitted_native_input_change':NATIVE_RESHAPE}
     for key,value in expected.items():
         if protocol.get(key)!=value: raise ValueError('Prospective protocol mismatch: '+key)
 
@@ -106,7 +146,7 @@ def run(args):
     from rfd3na.model.layers.encoders import TokenInitializer
     out = fresh(args.output); started = time.monotonic(); network = None; initializer = None
     handles = []; entered = 0; counts = {'process_pll': 0, 'project_pll': 0}
-    report = {'status': 'started', 'protocol': 'initializer-boundary-v1', 'branches': [],
+    report = {'status': 'started', 'protocol': 'initializer-boundary-v2', 'branches': [],
               'scope': 'Exact changed-computation proof only; no full sampler or capacity claim',
               'implementation_sha256': file_sha(__file__), 'seed': 17, 'configured_steps': 200,
               'executed_denoiser_calls': 0, 'samples_generated': 0, 'low_memory_mode': False,
@@ -179,21 +219,32 @@ def run(args):
                 if any(bool(features[k].any()) for k in motif_keys):
                     raise ValueError('Any visible/unindexed motif condition is forbidden')
                 report['all_false_motif_feature_keys']=motif_keys
+                source_input=tree_record(features)
+                report['original_native_input']=source_input
                 state=capture_rng()
                 for variant in ORDER:
+                    branch_features=independent_features(features)
+                    assert_independent_storage(features,branch_features)
+                    # Check the actual copied input before invoking either implementation.
+                    copied_input=tree_record(branch_features)
+                    if copied_input!=source_input or tree_record(features)!=source_input:
+                        raise ValueError('Feature copy changed original input identity or layout')
                     restore_rng(state)
                     b={'variant':variant,'status':'started'}; report['branches'].append(b)
-                    b.update(input_before=tree_record(features),rng_before=rng_record(),model_before=state_sha(network))
+                    b.update(input_before=copied_input,source_input_before=tree_record(features),
+                             tensor_storage_disjoint=True,rng_before=rng_record(),model_before=state_sha(network))
                     for key in counts: counts[key]=0
                     context=zero_mask_sinusoidal(initializer.motif_pos_embedder,args.source) if variant=='shortcut' else nullcontext(None)
                     with context as stats:
-                        result=original(features)
+                        result=original(branch_features)
                         torch.cuda.synchronize()
                         b['output']=tree_record(result)
                         b['shortcut']=stats
                         del result
-                    b.update(input_after=tree_record(features),rng_after=rng_record(),model_after=state_sha(network),
+                    b.update(input_after=tree_record(branch_features),source_input_after=tree_record(features),
+                             rng_after=rng_record(),model_after=state_sha(network),
                              dense_calls=dict(counts),motif_override_restored='forward' not in initializer.motif_pos_embedder.__dict__,status='completed')
+                    del branch_features
                     write_json(out/'receipt.json',report)
                 assert_equivalent(report['branches'])
                 raise BoundaryComplete()
@@ -206,6 +257,8 @@ def run(args):
         else: raise ValueError('Expected deliberate stop before native sampler')
         if entered!=1 or report['executed_denoiser_calls']!=0: raise ValueError('Invalid native execution boundary')
         report.update(status='passed',all_initializer_outputs_exact=True,original_repeat_exact=True,
+                      independent_feature_copies=True,original_source_input_unchanged=True,
+                      post_input_states_exact=True,permitted_native_input_change=NATIVE_RESHAPE,
                       source_after=verify_source(args.source))
     except Exception as exc:
         report.update(status='failed',error=f'{type(exc).__name__}: {exc}')
