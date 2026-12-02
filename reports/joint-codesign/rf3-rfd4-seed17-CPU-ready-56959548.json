@@ -1,0 +1,53 @@
+{
+  "status": "actual_native_CPU_gate_verified",
+  "job_id": 56959548,
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 17,
+  "TotalCPU_seconds": 13.271,
+  "MaxRSS_KiB": 7338368,
+  "prepared": {
+    "path": "outputs/joint-rf3-rfd4-seed17-v1/prepared.json",
+    "sha256": "3299ee4bf23ec5f9841439a12b51629b800a82ca324b1e0bd06495a8f3c45f2e"
+  },
+  "input_manifest": {
+    "path": "data/structure_reference/rf3_rfd4_seed17_final_v1/manifest.json",
+    "sha256": "a54d554c9e0d5f49f00eab8a006b9aaac941040b012abdc92c04f391f3f03f14"
+  },
+  "native_input_sha256": "57f16d39ded41eba000c3a79d1272c50fec3633b372fa31b913e54f615e7284b",
+  "native_sequence_lengths": {
+    "A": 585,
+    "B": 129
+  },
+  "source_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "verified_RF3_source_files": 155,
+  "wrapper_sha256": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54",
+  "settings_sha256": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a",
+  "checkpoint_sha256": "364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0",
+  "checkpoint_stat": {
+    "bytes": 3038876446,
+    "mtime_ns": 1796221470513362257
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "atomworks": "3.0.2",
+    "biotite": "1.6.0"
+  },
+  "imported_source": {
+    "module_paths": [
+      "/ibex/project/c2014/retro-gan/outputs/tools/foundry-1acc43ad/models/rf3/src/rf3/__init__.py",
+      "/ibex/project/c2014/retro-gan/outputs/tools/foundry-1acc43ad/models/rf3/src/rf3/inference_engines/rf3.py"
+    ],
+    "module_sha256": [
+      "5c16f9845d91a813c73831919a38916df4d780e19f3b3758f7519b4b855ec74d",
+      "5591ba8131831a024a879871c6e4dcf38e76d2a6cafba66b4fea17ddd99c1eab"
+    ]
+  },
+  "native_templates": false,
+  "native_ground_truth_conformers": false,
+  "sequence_only": true,
+  "source_RNA_bond_outliers_retained": 23,
+  "model_checkpoint_loaded": false,
+  "GPU_prediction_submitted": false,
+  "interpretation": "Preparation only; no structural prediction or self-consistency result yet."
+}

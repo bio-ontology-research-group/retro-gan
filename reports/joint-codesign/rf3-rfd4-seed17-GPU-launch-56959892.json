@@ -1,0 +1,56 @@
+{
+  "status": "both_jobs_submitted",
+  "design_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+  "utc_started": "2026-12-02T20:25:35Z",
+  "input_manifest_sha256": "a54d554c9e0d5f49f00eab8a006b9aaac941040b012abdc92c04f391f3f03f14",
+  "prepared_sha256": "3299ee4bf23ec5f9841439a12b51629b800a82ca324b1e0bd06495a8f3c45f2e",
+  "native_input_sha256": "57f16d39ded41eba000c3a79d1272c50fec3633b372fa31b913e54f615e7284b",
+  "launchers_sha256": {
+    "scripts/hpc/ibex_rf3_rfd4_seed17_predict.sbatch": "c11db0e523fb26ef8ead9e16aaeac9e02f1d38c5374bb2353df89bc8e932349e",
+    "scripts/hpc/ibex_rf3_rfd4_seed17_assess.sbatch": "39075efe8905ab02e3cd488e347d6a6722c599b8e07bd8a47d19f9969c10fcdc"
+  },
+  "settings_sha256": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a",
+  "wrapper_sha256": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54",
+  "no_existing_prediction_or_assessment": true,
+  "new_RF3_samples": 1,
+  "new_RFD4_samples": 0,
+  "reference_coordinates_only_during_CPU_assessment": true,
+  "GPU_job_id": "56959892",
+  "GPU_command": [
+    "sbatch",
+    "--parsable",
+    "scripts/hpc/ibex_rf3_rfd4_seed17_predict.sbatch",
+    "a54d554c9e0d5f49f00eab8a006b9aaac941040b012abdc92c04f391f3f03f14"
+  ],
+  "GPU_sbatch_stderr": "",
+  "CPU_job_id": "56959893",
+  "CPU_command": [
+    "sbatch",
+    "--parsable",
+    "--dependency=afterany:56959892",
+    "scripts/hpc/ibex_rf3_rfd4_seed17_assess.sbatch",
+    "a54d554c9e0d5f49f00eab8a006b9aaac941040b012abdc92c04f391f3f03f14"
+  ],
+  "CPU_dependency": "afterany:56959892",
+  "CPU_sbatch_stderr": "",
+  "initial_queue": "             JOBID        STATE                    NODELIST(REASON)\n          56959893      PENDING                        (Dependency)\n          56959892      PENDING                              (None)\n",
+  "actual_dependency_verified": "afterany:56959892(unfulfilled)",
+  "raw_submission_receipt": {
+    "path": "outputs/rf3-generated-preparation/prediction-submission.json",
+    "sha256": "3aa8e905c7c255a673de31e846ea86a4f2480ac7b8695bb9b60f65ccca60bcfd"
+  },
+  "GPU_resources": {
+    "GPU": "1 A10080GB",
+    "node": "gpu108-09-l",
+    "CPUs": 8,
+    "host_GiB": 64,
+    "minutes": 30
+  },
+  "CPU_assessment_resources": {
+    "CPUs": 8,
+    "host_GiB": 16,
+    "minutes": 20
+  },
+  "no_quality_based_resampling": true,
+  "scope": "Predeclared fixed generated-sample refolding self-consistency; not experimental accuracy or binding."
+}

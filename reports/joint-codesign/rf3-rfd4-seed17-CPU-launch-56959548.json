@@ -1,0 +1,23 @@
+{
+  "status": "CPU_preparation_submitted_GPU_not_submitted",
+  "job_id": 56959548,
+  "submitted_utc_recorded": "2026-12-02T20:20:23Z",
+  "design_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+  "input_manifest": {
+    "path": "data/structure_reference/rf3_rfd4_seed17_final_v1/manifest.json",
+    "sha256": "a54d554c9e0d5f49f00eab8a006b9aaac941040b012abdc92c04f391f3f03f14"
+  },
+  "input_sha256": "7b8ef2656a5794966a1dfc2e0d0a959ff4f1f0616bb2dc0e903c7ff7506e0579",
+  "config_sha256": "0bdb54484894f87f2994a061dc5021cd4067e99e5b4e0ba44a16f445fe184550",
+  "launcher_sha256": "974d3e3d1524ade2ba39c8749efa1a5b02dcf7cb2d6910ac1b71d1052cddd6f0",
+  "native_wrapper_sha256": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54",
+  "staged_inventory_sha256": "fa1996e64766204d2b7fc2fe94b9e56fa0bcb2bd10cd121e220f9a0fa954083f",
+  "reference_coordinates_passed_to_native_model": false,
+  "CPUs": 8,
+  "host_GiB": 32,
+  "minutes": 20,
+  "RNA_source_bond_outliers_retained": 23,
+  "full104_refold_memberships_unchanged": true,
+  "phase": "CPU_native_sequence_parser_and_checkpoint_integrity_only",
+  "GPU_submission_requires_parent_actual_gate_review": true
+}

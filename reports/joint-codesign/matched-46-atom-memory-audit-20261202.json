@@ -1,0 +1,822 @@
+{
+  "status": "read_only_source_and_completed_CPU_receipt_audit",
+  "plan": "configs/hpc/matched-joint-input-preparation-v1.json",
+  "plan_sha256": "dd533f9e6c28feafe6634c80390563cfd054bd43931e0be55b181927022825b7",
+  "unique_tasks": 46,
+  "new_tasks": 40,
+  "reused_tasks": 6,
+  "source_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "native_padding_source": "models/rfd3na/src/rfd3na/transforms/virtual_atoms.py:229-236",
+  "tasks": [
+    {
+      "id": "rfd3na-joint-328-183",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 328,
+        "rna": 183
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-328-183/preflight/receipt.json",
+      "receipt_sha256": "0e48d600f5acf020d9132b494506d390709187dd817980c57ff7fb7f067b995b",
+      "receipt_status": "passed",
+      "preflight_atoms": 3836,
+      "source_derived_model_atoms": 8801,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-328-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 328,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-328-0/preflight/receipt.json",
+      "receipt_sha256": "2713b835f4aa6a99f54773bce142a9aff90fa671216ffaeee56f903915bdc439",
+      "receipt_status": "passed",
+      "preflight_atoms": 1640,
+      "source_derived_model_atoms": 4592,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-rna_only-0-183",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 183
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-183/preflight/receipt.json",
+      "receipt_sha256": "2421843fd129bfc7fdecd93625cff913be38133db2aaf8c4fdb40af307e2b145",
+      "receipt_status": "passed",
+      "preflight_atoms": 2196,
+      "source_derived_model_atoms": 4209,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-328-183",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 328,
+        "rna": 183
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-328-183/prepared/receipt.json",
+      "receipt_sha256": "2da3bf9fdb44646471eb7d4f94add82bfd10bbb5a05dc44838e7dc401b611a57",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 6560,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-328-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 328,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-328-0/prepared/receipt.json",
+      "receipt_sha256": "59e025862764c2400065961841fc2c2e6ed9888fcae05ff0b7d4ba0f0d106de0",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 2637,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-rna_only-0-183",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 183
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-183/prepared/receipt.json",
+      "receipt_sha256": "4ac89b26055a35b269552a26d39d2ee35760012a2860447d9d5e6c78d249001e",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3923,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd3na-joint-442-129",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 442,
+        "rna": 129
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-442-129/preflight/receipt.json",
+      "receipt_sha256": "74c0cbb72e4d44eaa89dba2e41cb0e93d7015b9d66715bd516dbf7d64f4b5171",
+      "receipt_status": "passed",
+      "preflight_atoms": 3758,
+      "source_derived_model_atoms": 9155,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-442-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 442,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-442-0/preflight/receipt.json",
+      "receipt_sha256": "93e0355104727c7c97661c47d251c592061f71ba9a65f5effb92d283ec462bcd",
+      "receipt_status": "passed",
+      "preflight_atoms": 2210,
+      "source_derived_model_atoms": 6188,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-rna_only-0-129",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 129
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-129/preflight/receipt.json",
+      "receipt_sha256": "14b6e313bbd8b9cc3ec658a35e864b5449701a62af011a0373caceee8fa429e4",
+      "receipt_status": "passed",
+      "preflight_atoms": 1548,
+      "source_derived_model_atoms": 2967,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-442-129",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 442,
+        "rna": 129
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-442-129/prepared/receipt.json",
+      "receipt_sha256": "375a819151258ef94012c8188add30d2eba9e2a66abd9614a74662f340b9f846",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 6352,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-442-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 442,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-442-0/prepared/receipt.json",
+      "receipt_sha256": "9c9009b827df84507d7fae2df8e705700a6734ae7f6e5c9c9419b989376f7e6f",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3576,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-rna_only-0-129",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 129
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-129/prepared/receipt.json",
+      "receipt_sha256": "3e7652c49909755de4dd55bc0fee42c230b010b3fc5c7826eee6a7ab5d3aee3b",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 2776,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd3na-joint-323-162",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-323-162/preflight/receipt.json",
+      "receipt_sha256": "4148637c41ff2154766e224453334c63ef35f26d447bd1e3c950a5394e98f350",
+      "receipt_status": "passed",
+      "preflight_atoms": 3559,
+      "source_derived_model_atoms": 8248,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-323-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 323,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-323-0/preflight/receipt.json",
+      "receipt_sha256": "b7a7632ab4288b60a89a308293bffbe6244597367de84d8dd333b49bc9a9e1f9",
+      "receipt_status": "passed",
+      "preflight_atoms": 1615,
+      "source_derived_model_atoms": 4522,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-rna_only-0-162",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 162
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-162/preflight/receipt.json",
+      "receipt_sha256": "5cbf214d69124044e2ecaadad90eddc6ea1c22f25d536b11bf4c39650af3836c",
+      "receipt_status": "passed",
+      "preflight_atoms": 1944,
+      "source_derived_model_atoms": 3726,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-323-162",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-323-162/prepared/receipt.json",
+      "receipt_sha256": "86c20b210de8b26546cb39e3478a1d85ec6d1511ab1c0516a2fa90176fb71a00",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 6068,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-323-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 323,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-323-0/prepared/receipt.json",
+      "receipt_sha256": "22422eb26e50e82e33e4ad1a3aa7c42e02de6be83fcc7bf2e42ad8af922dbf48",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 2597,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-rna_only-0-162",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 162
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-162/prepared/receipt.json",
+      "receipt_sha256": "bd92531c6541a457999efe098c3eda86000379bf7223734fdd7542d45193ae55",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3471,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd3na-joint-467-225",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-467-225/preflight/receipt.json",
+      "receipt_sha256": "2c6169c1283ea8b8e16519c877d7c3eae73438ea54efe671c8a1a296e81dcba2",
+      "receipt_status": "passed",
+      "preflight_atoms": 5035,
+      "source_derived_model_atoms": 11713,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-467-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 467,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-467-0/preflight/receipt.json",
+      "receipt_sha256": "e7691927cbf7e17d5c6d1c0e7b8b2a25ba6761edb6e5c681cf3d8af10588faa5",
+      "receipt_status": "passed",
+      "preflight_atoms": 2335,
+      "source_derived_model_atoms": 6538,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-rna_only-0-225",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 225
+      },
+      "reuse": true,
+      "receipt": "outputs/joint-rfd3na-benchmark-inputs-56941797/rna_only-preflight/receipt.json",
+      "receipt_sha256": "2c071d306ccfa5306a278362232dd222c658f3cf97253698a3a3b9262cae136b",
+      "receipt_status": "passed",
+      "preflight_atoms": 2700,
+      "source_derived_model_atoms": 5175,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-467-225",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-467-225/prepared/receipt.json",
+      "receipt_sha256": "9a32085b3020c9fa0581f501bb70cfdb2a288782f04da805679ce845dcf05fe9",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 8606,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-467-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 467,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-467-0/prepared/receipt.json",
+      "receipt_sha256": "a3e09483acada57d60c22ff379ecb9e6df6862016bcb1f7b1b853106e5dba163",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3776,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-rna_only-0-225",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 225
+      },
+      "reuse": true,
+      "receipt": "outputs/joint-benchmark-inputs-56941647/rna/receipt.json",
+      "receipt_sha256": "4fae0161da3eeb0c7879f148a45944a0ef1aded0a6442f74d4aeabf8bea1a207",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 4830,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd3na-joint-585-129",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 585,
+        "rna": 129
+      },
+      "reuse": true,
+      "receipt": "outputs/joint-rfd3na-benchmark-inputs-56941797/joint-preflight/receipt.json",
+      "receipt_sha256": "973a8ec861d81e10228bd3a2cd736b6e46ba101b71ddb9e5ddbcc9dca7cc1525",
+      "receipt_status": "passed",
+      "preflight_atoms": 4473,
+      "source_derived_model_atoms": 11157,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-585-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 585,
+        "rna": 0
+      },
+      "reuse": true,
+      "receipt": "outputs/joint-rfd3na-benchmark-inputs-56941797/protein_only-preflight/receipt.json",
+      "receipt_sha256": "bd6d593a3774e059d79ab1b379aa466adc3e8c0aae52cabc00f89372a75a9cd1",
+      "receipt_status": "passed",
+      "preflight_atoms": 2925,
+      "source_derived_model_atoms": 8190,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-585-129",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 585,
+        "rna": 129
+      },
+      "reuse": true,
+      "receipt": "outputs/joint-benchmark-inputs-56941647/joint/receipt.json",
+      "receipt_sha256": "6bc53b1147ba0c6829eeb12f07100c99bd387403ba3e3733623eeca4f82f3cd8",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 7492,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-585-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 585,
+        "rna": 0
+      },
+      "reuse": true,
+      "receipt": "outputs/joint-benchmark-inputs-56941647/protein/receipt.json",
+      "receipt_sha256": "921496d45a5a186f6976bbc57756b12740ed8bd939e6ff42dd6f0fc73f6eb3c4",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 4716,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd3na-joint-341-167",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-341-167/preflight/receipt.json",
+      "receipt_sha256": "ced4009cd75063f5e03cf5150fabec8e413d3f8b155235b456540220788f3359",
+      "receipt_status": "passed",
+      "preflight_atoms": 3709,
+      "source_derived_model_atoms": 8615,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-341-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 341,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-341-0/preflight/receipt.json",
+      "receipt_sha256": "2fea983bc216e8afd062014a24a0dd0db09a5acdbe97cb5b09197c06a9ebcd97",
+      "receipt_status": "passed",
+      "preflight_atoms": 1705,
+      "source_derived_model_atoms": 4774,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-rna_only-0-167",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 167
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-167/preflight/receipt.json",
+      "receipt_sha256": "05b37f82a061d71a2eb91ca6f0d8c5a4e0ed9aa3d4b245e9659b11ef1354124f",
+      "receipt_status": "passed",
+      "preflight_atoms": 2004,
+      "source_derived_model_atoms": 3841,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-341-167",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-341-167/prepared/receipt.json",
+      "receipt_sha256": "9898d5362ff0c39a6937b99349edc91a18fc67e34d73c0b045abda904943d4ee",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 6311,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-341-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 341,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-341-0/prepared/receipt.json",
+      "receipt_sha256": "08d4d0ac95859a1f320d9bc2e72588dc77179523f39816c9239bdff98662f167",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 2736,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-rna_only-0-167",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 167
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-167/prepared/receipt.json",
+      "receipt_sha256": "b7a461cfc4dee1e6d84c6fcc9db1c39805607d67866f43a3a24910c56d8d915d",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3575,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd3na-joint-428-148",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-428-148/preflight/receipt.json",
+      "receipt_sha256": "ab4b5c2b91c199ac10365fd09741b41082b1bc48a5b6a9dc5df4dd7626a7f5fb",
+      "receipt_status": "passed",
+      "preflight_atoms": 3916,
+      "source_derived_model_atoms": 9396,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-428-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 428,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-428-0/preflight/receipt.json",
+      "receipt_sha256": "b774fb02272ec1c0a49aa6908a4ca7983ecc1d3e03d35a7a3947b30d693e78d4",
+      "receipt_status": "passed",
+      "preflight_atoms": 2140,
+      "source_derived_model_atoms": 5992,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-rna_only-0-148",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 148
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-148/preflight/receipt.json",
+      "receipt_sha256": "e86a6e9cee8917213c6924b225acd2c01fc0524c4c0a635ca125f3c09e05a42d",
+      "receipt_status": "passed",
+      "preflight_atoms": 1776,
+      "source_derived_model_atoms": 3404,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-428-148",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-428-148/prepared/receipt.json",
+      "receipt_sha256": "35aa59c8f419dea4f52a3bcb0aae7d21e539743c4d8f9d8bba565a00a3ffd352",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 6634,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-428-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 428,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-428-0/prepared/receipt.json",
+      "receipt_sha256": "c7f1ce66faad89385f5d048c4599d9393d5146171fe9e92f83b5d305dbff729c",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3458,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-rna_only-0-148",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 148
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-148/prepared/receipt.json",
+      "receipt_sha256": "ecbaaac6977e2d5ca225273dc0954ebac4c30d215d5edc5b255f80e892266e19",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3176,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd3na-joint-496-197",
+      "model": "rfd3na",
+      "mode": "joint",
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-joint-496-197/preflight/receipt.json",
+      "receipt_sha256": "71075df161108e977096431ea6ae60a36bcc839ddfefa34f1b0e7c35bc91e604",
+      "receipt_status": "passed",
+      "preflight_atoms": 4844,
+      "source_derived_model_atoms": 11475,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-protein_only-496-0",
+      "model": "rfd3na",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 496,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-protein_only-496-0/preflight/receipt.json",
+      "receipt_sha256": "c18fb311f0c3afcfcd02bbc10ddf4f8bd8e1b5ebb1726a278117e3e902801651",
+      "receipt_status": "passed",
+      "preflight_atoms": 2480,
+      "source_derived_model_atoms": 6944,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd3na-rna_only-0-197",
+      "model": "rfd3na",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 197
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd3na-rna_only-0-197/preflight/receipt.json",
+      "receipt_sha256": "8234d814bd2b3d44bdc9ac042d048f28f5d0134c9767156f42e86189e4cf3aff",
+      "receipt_status": "passed",
+      "preflight_atoms": 2364,
+      "source_derived_model_atoms": 4531,
+      "model_atom_count_basis": "Pinned atom23 pipeline pads each protein token to14 and RNA token to23; source-derived, not runtime tensor observation",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0
+    },
+    {
+      "id": "rfd4-joint-496-197",
+      "model": "rfd4",
+      "mode": "joint",
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-joint-496-197/prepared/receipt.json",
+      "receipt_sha256": "84fd6d150e0284b9c66f8bdccdbe5a295904382c43cea15672002e825a4543b4",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 8223,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-protein_only-496-0",
+      "model": "rfd4",
+      "mode": "protein_only",
+      "lengths": {
+        "protein": 496,
+        "rna": 0
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-protein_only-496-0/prepared/receipt.json",
+      "receipt_sha256": "11cf398f87cb7186338911f1b76ceb3120376bf78c175d435fa7243febc8ca3c",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 3992,
+      "encoder_invariance_exact": true
+    },
+    {
+      "id": "rfd4-rna_only-0-197",
+      "model": "rfd4",
+      "mode": "rna_only",
+      "lengths": {
+        "protein": 0,
+        "rna": 197
+      },
+      "reuse": false,
+      "receipt": "outputs/matched-joint-inputs-v1/rfd4-rna_only-0-197/prepared/receipt.json",
+      "receipt_sha256": "f8d736c7e7d3e7c715e478a72423f1dcc01b8a5dd6654b36fc8fc425ac5e2e71",
+      "receipt_status": "passed",
+      "observed_posttransform_atom_slots": 4231,
+      "encoder_invariance_exact": true
+    }
+  ],
+  "rfd3na_joint_descending_model_atom_count": [
+    {
+      "id": "rfd3na-joint-467-225",
+      "preflight_atoms": 5035,
+      "source_derived_model_atoms": 11713,
+      "dense_pair_ratio_vs_pilot": 1.1021518156097596
+    },
+    {
+      "id": "rfd3na-joint-496-197",
+      "preflight_atoms": 4844,
+      "source_derived_model_atoms": 11475,
+      "dense_pair_ratio_vs_pilot": 1.057816951403449
+    },
+    {
+      "id": "rfd3na-joint-585-129",
+      "preflight_atoms": 4473,
+      "source_derived_model_atoms": 11157,
+      "dense_pair_ratio_vs_pilot": 1.0
+    },
+    {
+      "id": "rfd3na-joint-428-148",
+      "preflight_atoms": 3916,
+      "source_derived_model_atoms": 9396,
+      "dense_pair_ratio_vs_pilot": 0.7092366177592431
+    },
+    {
+      "id": "rfd3na-joint-442-129",
+      "preflight_atoms": 3758,
+      "source_derived_model_atoms": 9155,
+      "dense_pair_ratio_vs_pilot": 0.6733204904882925
+    },
+    {
+      "id": "rfd3na-joint-328-183",
+      "preflight_atoms": 3836,
+      "source_derived_model_atoms": 8801,
+      "dense_pair_ratio_vs_pilot": 0.6222561187983331
+    },
+    {
+      "id": "rfd3na-joint-341-167",
+      "preflight_atoms": 3709,
+      "source_derived_model_atoms": 8615,
+      "dense_pair_ratio_vs_pilot": 0.596232571579404
+    },
+    {
+      "id": "rfd3na-joint-323-162",
+      "preflight_atoms": 3559,
+      "source_derived_model_atoms": 8248,
+      "dense_pair_ratio_vs_pilot": 0.5465154429817116
+    }
+  ],
+  "capacity_warning": "Successful585protein129RNA pilot is not the maximum model-atom case. No assertion that all cases fit H200 or an optimized80GB route; requires actual measurement."
+}

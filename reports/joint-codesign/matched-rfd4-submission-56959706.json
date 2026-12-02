@@ -1,0 +1,37 @@
+{
+  "status": "submitted",
+  "utc": "2026-12-02T20:23:00.569074+00:00",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/matched-rfd4-v1/scripts/hpc/ibex_matched_rfd4_array.sbatch",
+    "outputs/matched-joint-dispatch-final-v1/rfd4-array/chunks.json",
+    "7af18acbabbae3ed863cf1b69c406862266a7e48331ccf13f9b175caafe4dc3e"
+  ],
+  "verified_sha256": {
+    "outputs/source-audit/matched-rfd4-v1/SHA256SUMS": "dc30874fb2d7fe0d37a7a9d1498eb3ed620c5debfc18f4c8df7d4b6172a1aa2d",
+    "outputs/source-audit/matched-rfd4-v1/scripts/dispatch_joint_benchmark.py": "88f8aef223d8e4113e8b9295a25b02a3b5366bbef97a1ebfc9565a2178696807",
+    "outputs/source-audit/matched-rfd4-v1/configs/joint_codesign/matched_benchmark_v1.common.json": "99d0e89362f0b5dc084c983a563b7b85f14db5ca1e7ae88a804dc971a979fcae",
+    "outputs/source-audit/matched-rfd4-v1/scripts/hpc/run_matched_rfd4_chunk.py": "b50d36171f37f747267619bc341197777d716341525698933c9d7fa2fc166b90",
+    "outputs/source-audit/matched-rfd4-v1/scripts/hpc/ibex_matched_rfd4_array.sbatch": "2443ce0f9cb8cc41867a8427c1814ccd0aa52eedd869ee8e49d4a530cdedbe71",
+    "outputs/matched-joint-dispatch-final-v1/dispatch.json": "b1e46e860ed711a69c9af652085b931c06067eeec47e32ff2c404853df1fe305",
+    "outputs/matched-joint-dispatch-final-v1/runtime_policy.json": "cb44dcd0830b3792b252ef8618fa15fa1bf02f4b24849c2537d79445f0e9a367",
+    "outputs/matched-joint-dispatch-final-v1/rfd4-array/chunks.json": "7af18acbabbae3ed863cf1b69c406862266a7e48331ccf13f9b175caafe4dc3e"
+  },
+  "new_draws": 47,
+  "array_tasks": 12,
+  "concurrency": 1,
+  "prior_nonpilot_attempts": 0,
+  "prior_chunk_results": 0,
+  "authorization": "Parent explicit reviewed single-array approval",
+  "no_retries_or_replacement": true,
+  "returncode": 0,
+  "stdout": "56959706\n",
+  "stderr": "",
+  "job_id": 56959706,
+  "initial_squeue": {
+    "returncode": 0,
+    "stdout": "56959706_[0-11%1]|PENDING|(None)\n",
+    "stderr": ""
+  }
+}
