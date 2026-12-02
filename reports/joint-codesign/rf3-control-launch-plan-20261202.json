@@ -1,0 +1,37 @@
+{
+  "status": "prepared_for_parent_review_not_submitted",
+  "snapshot": "outputs/source-audit/rf3-transfer-controls-54e03bfd",
+  "snapshot_manifest_sha256": "ad5710a509aca3b2f4555548398af7775ae172bc5942d610584aaf44aa14c43a",
+  "launchers": {
+    "scripts/hpc/ibex_rf3_controls_assess.sbatch": "b0bf678230500845e433c2d6ac5321e95823badbb1e311764b8d2c9cb551d50c",
+    "scripts/hpc/ibex_rf3_controls_predict.sbatch": "ba842d3f875ef74185cff480011824a459a531b95835ad2a96f347857c46661e",
+    "scripts/hpc/ibex_rf3_controls_prepare.sbatch": "2d83884ab2de0958244f326b54bc1f001d686e126903afa9f019cd011a929293"
+  },
+  "prepare_location": "IBEX against unchanged checkpoint; no cross-host prepared receipt transfer",
+  "gpu_request": "one generic A100; actual physical memory guarded >=35000000000bytes; no80GB claim",
+  "new_predictions": 6,
+  "array_concurrency": 1,
+  "reused_Ec83": "outputs/joint-rf3-input-ibex-cached-v1 (original GPU result only)",
+  "denominator": 7,
+  "resources": {
+    "prepare": "8CPU32GiB20min",
+    "predict_each": "1A1008CPU64GiB15min",
+    "assess": "8CPU32GiB20min"
+  },
+  "submit_commands": [
+    "sbatch --parsable scripts/hpc/ibex_rf3_controls_prepare.sbatch",
+    "sbatch --parsable --dependency=afterok:PREP_JOB scripts/hpc/ibex_rf3_controls_predict.sbatch",
+    "sbatch --parsable --dependency=afterany:ARRAY_JOB scripts/hpc/ibex_rf3_controls_assess.sbatch"
+  ],
+  "checks": [
+    "bash -n all3 launchers",
+    "embedded Python syntax",
+    "snapshot content hashes"
+  ],
+  "rfd4_test_only": {
+    "requested_minutes": 10,
+    "forecast": "2026-12-06T04:50:16",
+    "node": "gpu203-23-l",
+    "action": "No submission or routing change"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "approved_CPU_preparation_then_verified_GPU_array_then_CPU_assessment",
+  "launchers": {
+    "scripts/hpc/ibex_rf3_controls_prepare.sbatch": "2d83884ab2de0958244f326b54bc1f001d686e126903afa9f019cd011a929293",
+    "scripts/hpc/ibex_rf3_controls_predict.sbatch": "ba842d3f875ef74185cff480011824a459a531b95835ad2a96f347857c46661e",
+    "scripts/hpc/ibex_rf3_controls_assess.sbatch": "b0bf678230500845e433c2d6ac5321e95823badbb1e311764b8d2c9cb551d50c"
+  },
+  "orchestrator_sha256": "54e03bfd70dbdcaa93938001447a40f2193c775e57475fb4c79160ad35060de5",
+  "fixed_cases": 7,
+  "new_predictions": 6,
+  "reused_primary_case": "Ec83_development GPU56941641",
+  "scientific_settings_changed": false,
+  "reviewed_constraints": [
+    "Prepare on IBEX so checkpoint metadata matches later GPU execution",
+    "Verify six actual prepared receipts before submitting dependent GPU jobs",
+    "Generic A100 with at least35GB actual memory; no unsupported claim of reserving80GB",
+    "One GPU attempt per remaining case; array concurrency1,15minute cap per case",
+    "CPU assessment afterany entire GPU array; retain all7 cases, including failures and incomplete attempt records",
+    "No retry, replacement case, or selection of CPU versus GPU result by score"
+  ],
+  "validation": {
+    "full_suite_passed": 174,
+    "optional_skips": 4,
+    "subtests_passed": 67,
+    "launchers_bash_syntax": "passed",
+    "parent_complete_source_review": true
+  },
+  "limits": "Largest658-residue control has no measured resource result yet; failures remain in the fixed denominator. Scientific evaluation remains incomplete."
+}
