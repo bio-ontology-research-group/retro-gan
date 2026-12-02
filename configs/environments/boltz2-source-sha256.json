@@ -1,0 +1,10 @@
+{
+  "package": "boltz==2.2.1",
+  "source": "read-only original installed ORIX package audit, verified against predicted-output writer provenance",
+  "source_sha256": {
+    "boltz.main": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3",
+    "boltz.data.parse.schema": "c0dae4c89c4c4a22175a433b5a0c68860329d2a292c76224328bdde19b73b743",
+    "boltz.data.write.mmcif": "ebf4c5773903bb4f5dbe8121ece2def65855c7f5947157586cca74d26ec3337c",
+    "boltz.data.write.writer": "65b7fd13f6fdd0d06c0f241a9b717529cf1bbe5e2d5fb70e1aa068400ac2f815"
+  }
+}

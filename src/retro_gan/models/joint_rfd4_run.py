@@ -80,6 +80,12 @@ def run(args):
         raise ValueError('CPU native condition-encoding invariance gate is required')
     for audit in receipt['invariance_audit']['encoder_invariance'].values():
         if not audit.get('exactly_equal') or audit.get('max_absolute_difference')!=0:raise ValueError('Placeholder information leakage')
+    monomer=getattr(args,'mode','joint')!='joint'
+    expected=receipt['expected_polymers']
+    if monomer:
+        polymer={'protein_only':'protein','rna_only':'rna'}[args.mode]
+        if set(expected)!={polymer}:raise ValueError('Monomer mode/input polymer mismatch')
+    elif set(expected)!={'protein','rna'}:raise ValueError('Joint mode requires both polymers')
     adapter_binding=None
     if getattr(args,'selection',None):
         from .joint_rfd4_selection import verify_selected_adapter
@@ -105,7 +111,7 @@ def run(args):
         '--overrides',str(out.resolve()/'native_overrides.json'),'--runtime-output',str(out.resolve()/'resolved_runtime.json')]
     execution={'task':'validation_selected_retron_joint_adapter' if adapter_binding else 'unchanged_joint_foundation_baseline','adapted':bool(adapter_binding),'adapter_binding':adapter_binding,'release':release,
         'prepared_receipt_sha256':file_sha(args.prepared/'receipt.json'),'input_sha256':receipt['input_sha256'],
-        'expected_polymers':receipt['expected_polymers'],'seed':args.seed,'samples':args.samples,
+        'mode':getattr(args,'mode','joint'),'expected_polymers':receipt['expected_polymers'],'seed':args.seed,'samples':args.samples,
         'started_utc':datetime.now(timezone.utc).isoformat(),'command':command,
         'gpu':torch.cuda.get_device_properties(0).name,'gpu_total_bytes':torch.cuda.get_device_properties(0).total_memory,
         'software':{name:importlib.metadata.version(name) for name in ['torch','atomworks','peft']},
@@ -119,11 +125,11 @@ def run(args):
     designs=[]
     for path in paths:
         record={'file':str(path.relative_to(out)),'sha256':file_sha(path)}
-        try:record.update(extract_cif(path,receipt['expected_polymers']))
+        try:record.update(extract_cif(path,receipt['expected_polymers'],monomer=monomer))
         except Exception as error:record.update(valid_two_polymer_design=False,issues=['output_parse_error'],parse_error=f'{type(error).__name__}: {error}')
         designs.append(record)
     verification={'attempted_samples':args.samples,'output_structures':len(designs),'designs':designs,
-        'all_expected_outputs_valid':len(designs)==args.samples and all(x['valid_two_polymer_design'] for x in designs)}
+        'all_expected_outputs_valid':len(designs)==args.samples and all(x.get('valid_single_polymer_design' if monomer else 'valid_two_polymer_design',False) for x in designs)}
     write_json(out/'design_verification.json',verification)
     write_json(out/'artifact_hashes.json',{str(p.relative_to(out)):file_sha(p) for p in out.rglob('*') if p.is_file()})
     if result.returncode:raise RuntimeError('Native RFD4 failed; raw log, attempted denominator and outputs retained')
@@ -140,6 +146,7 @@ def main():
     q=sub.add_parser('run')
     for field in ['source','bundle','prepared','output']:q.add_argument('--'+field,type=Path,required=True)
     q.add_argument('--seed',type=int,default=17);q.add_argument('--samples',type=int,default=1)
+    q.add_argument('--mode',choices=['joint','protein_only','rna_only'],default='joint')
     for field in ['selection','training-prepared','training-receipt','adapter']:q.add_argument('--'+field,type=Path)
     q.set_defaults(func=run)
     q=sub.add_parser('_native',help=argparse.SUPPRESS)

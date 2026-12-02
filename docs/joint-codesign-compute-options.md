@@ -307,21 +307,62 @@ evidence only.
 
 ## Native gates and queued unchanged baselines
 
-RFD3NA native CPU gate432701 passed80protein/40RNA residues and zero fixed
-sequence/coordinate atoms. Its source snapshot is archived and unchanged for
-IBEX pilot56939203. RFD4 CPU gate432730 passed strict paired-model loading,
-all-free conditioning, CIF round-trip and exact equality of three native feature
-encoders after changing both sequences and coordinates. This development input
-uses80observed RT residues and38processed RNA nucleotides from9E8Z; all identity
-and coordinate fields are masked. It is not a full functional RT/precursor design.
+RFD3NA native CPU gate 432701 passed with 80 protein and 40 RNA residues and
+zero fixed sequence or coordinate atoms. Its source snapshot is preserved for
+IBEX pilot 56939203. RFD4 CPU gate 432730 passed strict paired-model loading,
+all-free conditioning, CIF round-trip, and exact equality of three native feature
+encoders after changing both sequences and coordinates. Its development input
+uses 80 observed RT residues and 38 processed RNA nucleotides from 9E8Z; all
+identity and coordinate fields are masked. This is not a full functional RT or
+precursor design.
 
-RFD4 pilot56939612 is a distinct released-model baseline. Both one-sample GPU
-jobs request a generic A100,8CPUs,64GiB and30minutes, depend on successful IBEX
-CPU stage56938675, and preserve their audited source copies. No ORIX GPU duplicate
-was submitted. Both pilots remain feasibility tests, not a matched scientific
-comparison of different120/118-token inputs. The later benchmark must use
-matched cases.
+RFD4 pilot 56939612 is a distinct released-model baseline. Both one-sample GPU
+jobs request one generic A100, 8 CPUs, 64 GiB and 30 minutes, and preserve their
+audited source copies. No duplicate ORIX GPU jobs were submitted. These remain
+feasibility tests with different 120/118-residue inputs; the scientific benchmark
+must use matched cases.
 
-IBEX package downloads are slower than ORIX. CPU snapshot432747 prepares an
-independent archive of the completed8.3GiB ORIX package cache for a bounded
-fallback; it never changes the active IBEX cache or stops the current installer.
+The original IBEX installer 56938675 encountered slow downloads. An independent
+3.88 GB archive of ORIX's completed package cache was restored and used by CPU
+job 56940546, which completed in 107 seconds with both pinned environments and
+the native RFD3NA gate passing. The strict offline attempt 56940313 failed on
+Hatchling build metadata; its partial prefix is retained. The successful fallback
+allowed that small metadata request while reusing the exact locked runtime.
+
+The guarded switch in `scripts/switch_joint_runtime.py` is read-only by default.
+It refuses to alter a running original installer, preserves any partial original
+prefixes and native receipts, verifies fallback/source/weight identities, and
+updates only the two existing generator jobs and the coordinated RF3 CPU gate.
+It never cancels or duplicates jobs. The tracked compute receipt records whether
+this switch has actually run; no model weights or sampling settings change.
+
+The separate CPU backward smoke 432802 completed in 62 seconds: both protein
+and RNA loss gradients were nonzero, the autoencoder remained frozen, and no
+optimizer step or trained adapter was saved. This verifies the native training
+API, not adaptation quality.
+
+IBEX current Slurm configuration permits 60 minutes of overtime, with a 30-second
+kill grace. Thus the original 60-minute installer can remain active for up to
+approximately two hours. Elapsed requested time alone is not evidence that its
+paths can be safely replaced; the switch requires definitive terminal accounting
+and absence from the user queue.
+
+The adopted runtime route avoids modifying the active installer: original pending
+GPU jobs 56939203 and 56939612 are held, and replacements 56941578 and 56941579
+use the successful cached environment prefixes directly. Each has identical
+weights, source snapshots, sampling and resources, with distinct job-based output
+paths. The alias switch remains unapplied. The completed fallback had left Slurm
+controller memory, so a completed-job dependency was rejected; successful
+accounting and native receipts were verified before submitting the replacements.
+
+The first full-length CPU gate 56941250 failed on duplicate PDB atom serials
+across appended fixture chains; its log is retained. This failure precedes native
+model conditioning evaluation and requires a narrow parser-fixture correction.
+
+Corrected RFD4 CPU gate 56941647 completed in 82 seconds: joint 585-aa protein
+and 129-nt RNA, protein-only 585 aa, and RNA-only 225 nt all passed with zero
+native feature differences under identity and coordinate perturbation. The
+physical protein fixture is beta-galactosidase, not an RT; all fixture identities
+and coordinates are hidden. These are input-leakage checks, not generated design
+quality results. Separate RFD3NA gates use a new immutable module snapshot,
+leaving the queued pilot's reviewed source untouched.

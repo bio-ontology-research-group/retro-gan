@@ -1,0 +1,25 @@
+{
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "atomworks": "3.0.4",
+    "rfd4-proteina": "0.0.3",
+    "peft": "0.21.3",
+    "biotite": "1.6.0"
+  },
+  "cuda_initialized": false,
+  "source_file": "/ibex/project/c2014/retro-gan/outputs/tools/rfd4-db115afc/src/rfproteina/__init__.py",
+  "bundle_sha256": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0",
+  "total_tensors": 1257,
+  "autoencoder_tensor_count": 699,
+  "autoencoder_key_examples": [
+    "autoencoder.decoder.atom_presence_linear.0.bias",
+    "autoencoder.decoder.atom_presence_linear.0.weight",
+    "autoencoder.decoder.atom_presence_linear.1.weight",
+    "autoencoder.decoder.init_repr_factory.feat_creators.2.embedding.weight",
+    "autoencoder.decoder.init_repr_factory.feat_creators.3.embedding.weight",
+    "autoencoder.decoder.init_repr_factory.linear_out.weight",
+    "autoencoder.decoder.logit_linear.0.bias",
+    "autoencoder.decoder.logit_linear.0.weight"
+  ],
+  "slurm_job_id": "56940546"
+}

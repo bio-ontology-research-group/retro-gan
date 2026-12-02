@@ -66,12 +66,17 @@ def validate_case(case):
     spec=case['specification']
     if spec.get('select_unfixed_sequence') is not True or spec.get('select_fixed_atoms') is not False:
         raise ValueError('Both entire polymer sequences and coordinates must be explicitly unfixed')
-    if case['expected_polymers'].keys() != {'protein','rna'}:
-        raise ValueError('Exactly protein and RNA are required')
-    if any(not isinstance(n,int) or n<1 for n in case['expected_polymers'].values()):
+    polymers=set(case['expected_polymers'])
+    if case['kind']=='synthetic_joint' and polymers!={'protein','rna'}:
+        raise ValueError('Exactly protein and RNA are required for joint mode')
+    if case['kind']=='synthetic_monomer' and polymers not in [{'protein'},{'rna'}]:
+        raise ValueError('Explicit monomer mode requires exactly one polymer')
+    if any(type(n) is not int or n<1 for n in case['expected_polymers'].values()):
         raise ValueError('Positive exact polymer lengths required')
-    if case['kind'] == 'synthetic_joint':
-        n=case['expected_polymers']; expected=f"{n['rna']}-{n['rna']}R,/0,{n['protein']}-{n['protein']}"
+    if case['kind'] in {'synthetic_joint','synthetic_monomer'}:
+        n=case['expected_polymers']
+        expected=f"{n['rna']}-{n['rna']}R" if 'rna' in n else ''
+        if 'protein' in n:expected+=(',/0,' if expected else '')+f"{n['protein']}-{n['protein']}"
         allowed={'contig','length','input','select_unfixed_sequence','select_fixed_atoms'}
         if set(spec)!=allowed or spec.get('contig')!=expected or spec.get('input')!='parser_template.pdb' or case.get('parser_fixture_sha256')!=PARSER_FIXTURE_SHA:
             raise ValueError('Synthetic case requires the whitelisted unused parser fixture and de novo contigs')
@@ -87,9 +92,17 @@ def prepare(args):
           'specification':{'input':'parser_template.pdb','contig':f'{args.rna_length}-{args.rna_length}R,/0,{args.protein_length}-{args.protein_length}',
                            'length':f'{args.rna_length+args.protein_length}-{args.rna_length+args.protein_length}',
                            'select_unfixed_sequence':True,'select_fixed_atoms':False}}
+    mode=getattr(args,'mode','joint')
+    if mode!='joint':
+        polymer={'protein_only':'protein','rna_only':'rna'}[mode]
+        length=case['expected_polymers'][polymer]
+        case['kind']='synthetic_monomer';case['scope']='Independent native single-polymer unconditional control'
+        case['expected_polymers']={polymer:length}
+        case['specification']['contig']=f'{length}-{length}'+('R' if polymer=='rna' else '')
+        case['specification']['length']=f'{length}-{length}'
     validate_case(case)
     out=fresh(args.output);shutil.copyfile(args.parser_template,out/'parser_template.pdb');write_json(out/'case.json',case)
-    write_json(out/'input.json',{'synthetic_joint':case['specification']})
+    write_json(out/'input.json',{case['kind']:case['specification']})
     write_json(out/'manifest.json',{'case_sha256':file_sha(out/'case.json'),'input_sha256':file_sha(out/'input.json')})
     return case
 
@@ -122,7 +135,7 @@ def preflight(args):
     annotations=set(atoms.get_annotation_categories())
     if 'src_component' not in annotations:raise ValueError('Missing source-component provenance')
     components=sorted(set(str(x) for x in atoms.src_component))
-    expected_components={str(case['expected_polymers']['rna'])+'R',str(case['expected_polymers']['protein'])+'P'}
+    expected_components={str(length)+('R' if polymer=='rna' else 'P') for polymer,length in case['expected_polymers'].items()}
     print(json.dumps({'native_input_audit':{'source_components':components,'expected_components':sorted(expected_components),
         'polymer_residues':counts,'chain_counts':dict(Counter(atoms.chain_id.tolist())),
         'residue_atom_counts':dict(Counter(atoms.res_name.tolist())),
@@ -130,10 +143,11 @@ def preflight(args):
         'annotation_names':sorted(annotations)}}),flush=True)
     if set(components)!=expected_components or not (atoms.is_protein|atoms.is_rna).all():
         raise ValueError(f'Parser fixture audit disagrees: components={components}, expected={sorted(expected_components)}, nonpolymer_atoms={int((~(atoms.is_protein|atoms.is_rna)).sum())}')
-    if len(set(atoms.chain_id.tolist()))!=2:raise ValueError('Exactly two generated chains required')
+    if len(set(atoms.chain_id.tolist()))!=len(case['expected_polymers']):raise ValueError('Generated chain count disagrees with explicit joint/monomer mode')
     for annotation in annotations:
         if annotation.startswith('is_motif') and atoms.get_annotation(annotation).any():
             raise ValueError('Unexpected motif atoms in synthetic input')
+    counts={polymer:n for polymer,n in counts.items() if n}
     if counts!=case['expected_polymers']:
         raise ValueError(f'Native builder changed polymer counts: {counts}')
     chain_masks=[]
@@ -167,6 +181,13 @@ def summarize_atoms(records, expected):
         residue['atoms'].add(atom)
     summaries=[]
     for chain,residues in chains.items():
+        residue_ids=list(residues)
+        try:
+            positions=[int(i) for i in residue_ids]
+            if positions!=list(range(positions[0],positions[0]+len(positions))):issues.append('noncontiguous_residue_numbering')
+            residue_offset=positions[0]-1
+        except (ValueError,TypeError):
+            residue_offset=None;issues.append('unmapped_insertion_or_residue_numbering')
         names=[r['resname'] for r in residues.values()]
         polymer='protein' if names and all(n in AA for n in names) else 'rna' if names and all(n in RNA for n in names) else 'unknown'
         alphabet=AA if polymer=='protein' else RNA
@@ -177,6 +198,7 @@ def summarize_atoms(records, expected):
         if missing:issues.append('missing_backbone_atoms')
         summaries.append({'chain':chain,'polymer':polymer,'residues':len(names),'sequence':sequence,
                           'sequence_sha256':hashlib.sha256(sequence.encode()).hexdigest(),
+                          'residue_offset':residue_offset,'residue_ids':residue_ids,
                           'atoms':sum(len(r['atoms']) for r in residues.values()),'missing_backbone_residues':missing})
     for polymer,length in expected.items():
         matches=[c for c in summaries if c['polymer']==polymer]
@@ -185,7 +207,7 @@ def summarize_atoms(records, expected):
     return {'chains':summaries,'issues':sorted(set(issues)),'valid_two_polymer_design':not issues}
 
 
-def extract_cif(path, expected):
+def extract_cif(path, expected, *, monomer=False):
     import gzip
     import io
     from biotite.structure.io.pdbx import CIFFile, get_structure
@@ -193,7 +215,14 @@ def extract_cif(path, expected):
     atoms=get_structure(CIFFile.read(io.StringIO(text)),model=1,use_author_fields=False)
     records=[(str(c),str(i)+str(ins),str(r),str(a),xyz) for c,i,ins,r,a,xyz in
              zip(atoms.chain_id,atoms.res_id,atoms.ins_code,atoms.res_name,atoms.atom_name,atoms.coord)]
-    return summarize_atoms(records,expected)
+    result=summarize_atoms(records,expected)
+    if monomer:
+        if set(expected) not in [{'protein'},{'rna'}]:raise ValueError('Monomer output mode requires one explicit polymer')
+        if len(result['chains'])==1:
+            result['issues']=[x for x in result['issues'] if x!='unexpected_chain_count']
+        result['valid_single_polymer_design']=not result['issues']
+        result['valid_two_polymer_design']=False
+    return result
 
 
 def native_run(args):
@@ -247,7 +276,7 @@ def run(args):
     manifest=json.loads((args.prepared/'manifest.json').read_text())
     if file_sha(args.prepared/'case.json')!=manifest['case_sha256'] or file_sha(args.prepared/'input.json')!=manifest['input_sha256']:
         raise ValueError('Prepared case changed')
-    if json.loads((args.prepared/'input.json').read_text()) != {'synthetic_joint':case['specification']}:
+    if json.loads((args.prepared/'input.json').read_text()) != {case['kind']:case['specification']}:
         raise ValueError('Native model input does not match audited case')
     if file_sha(args.prepared/'parser_template.pdb')!=PARSER_FIXTURE_SHA:raise ValueError('Parser fixture changed')
     source=verify_source(args.source);checkpoint=verify_checkpoint(args.checkpoint,args.checkpoint_receipt)
@@ -271,7 +300,7 @@ def run(args):
     command=[sys.executable,'-m','retro_gan.models.joint_diffusion','_native',
              '--source',str(args.source.resolve()),'--overrides',str(out.resolve()/'native_overrides.json'),
              '--runtime-output',str(out.resolve()/'resolved_runtime.json')]
-    receipt={'task':'unchanged_joint_foundation_baseline','started_utc':datetime.now(timezone.utc).isoformat(),
+    receipt={'task':'unchanged_independent_monomer_control' if case['kind']=='synthetic_monomer' else 'unchanged_joint_foundation_baseline','started_utc':datetime.now(timezone.utc).isoformat(),
              'source':source,'checkpoint':checkpoint,'prepared_manifest':manifest,'case':case,'seed':args.seed,
              'steps':args.steps,'samples':args.samples,'command':command,'adapted':False,
              'software':{x:importlib.metadata.version(x) for x in ['torch','rc-foundry','atomworks','biotite']},
@@ -286,12 +315,12 @@ def run(args):
     designs=[]
     for path in paths:
         record={'file':str(path.relative_to(out)),'sha256':file_sha(path)}
-        try:record.update(extract_cif(path,case['expected_polymers']))
+        try:record.update(extract_cif(path,case['expected_polymers'],monomer=case['kind']=='synthetic_monomer'))
         except Exception as error:
             record.update(valid_two_polymer_design=False,issues=['output_parse_error'],parse_error=f'{type(error).__name__}: {error}')
         designs.append(record)
     evaluation={'attempted_samples':args.samples,'output_structures':len(designs),'designs':designs,
-                'all_expected_outputs_valid':len(designs)==args.samples and all(x['valid_two_polymer_design'] for x in designs)}
+                'all_expected_outputs_valid':len(designs)==args.samples and all(x.get('valid_single_polymer_design' if case['kind']=='synthetic_monomer' else 'valid_two_polymer_design',False) for x in designs)}
     write_json(out/'design_verification.json',evaluation)
     write_json(out/'artifact_hashes.json',{str(p.relative_to(out)):file_sha(p) for p in out.rglob('*') if p.is_file()})
     if not evaluation['all_expected_outputs_valid']:raise ValueError('Joint-design output validation failed; all native outputs preserved')
@@ -303,6 +332,7 @@ def main():
     p=sub.add_parser('prepare');p.add_argument('--output',type=Path,required=True)
     p.add_argument('--parser-template',type=Path,default=Path(__file__).resolve().parents[3]/'configs/joint_codesign/upstream/AMP.pdb')
     p.add_argument('--protein-length',type=int,default=80);p.add_argument('--rna-length',type=int,default=40)
+    p.add_argument('--mode',choices=['joint','protein_only','rna_only'],default='joint')
     for stage in ['preflight','run']:
         p=sub.add_parser(stage)
         for field in ['prepared','source','checkpoint','checkpoint-receipt','output']:

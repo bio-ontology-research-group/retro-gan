@@ -1,0 +1,1597 @@
+{
+  "alternate_scope": "Identity and rigid-coordinate challenge, not a physical alternate molecule claim",
+  "atom_serial_policy": "Globally contiguous 1-based ATOM serials after chain concatenation and after alternate atom filtering; all other molecular fields unchanged by renumbering",
+  "cpu_only": true,
+  "expected_polymers": {
+    "protein": 585
+  },
+  "fixture_purpose": "Public physical parsing/shape fixtures only, not training labels or visible template conditions",
+  "fixture_sources": [
+    {
+      "all_canonical_heavy_atoms_observed": true,
+      "coordinate_change": "none",
+      "file": "protein.pdb",
+      "internal_polymer_bonds_angstrom": ">0.8 and <=2.0",
+      "length": 1011,
+      "mapping_sha256": "f514ff751706ea73b8894ab831673ce1f5a08c885312ca5bc7e37f6aa7ca168b",
+      "other_candidate_runs": [
+        [
+          1011,
+          "A",
+          13,
+          1023
+        ],
+        [
+          1011,
+          "B",
+          13,
+          1023
+        ],
+        [
+          1011,
+          "C",
+          13,
+          1023
+        ],
+        [
+          1011,
+          "D",
+          13,
+          1023
+        ]
+      ],
+      "polymer": "protein",
+      "sequence": "RRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVNSAFHLWCNGRWVGYGQDSRLPSEFDLSAFLRAGENRLAVMVLRWSDGSYLEDQDMWRMSGIFRDVSLLHKPTTQISDFHVATRFNDDFSRAVLEAEVQMCGELRDYLRVTVSLWQGETQVASGTAPFGGEIIDERGGYADRVTLRLNVENPKLWSAEIPNLYRAVVELHTADGTLIEAEACDVGFREVRIENGLLLLNGKPLLIRGVNRHEHHPLHGQVMDEQTMVQDILLMKQNNFNAVRCSHYPNHPLWYTLCDRYGLYVVDEANIETHGMVPMNRLTDDPRWLPAMSERVTRMVQRDRNHPSVIIWSLGNESGHGANHDALYRWIKSVDPSRPVQYEGGGADTTATDIICPMYARVDEDQPFPAVPKWSIKKWLSLPGETRPLILCEYAHAMGNSLGGFAKYWQAFRQYPRLQGGFVWDWVDQSLIKYDENGNPWSAYGGDFGDTPNDRQFCMNGLVFADRTPHPALTEAKHQQQFFQFRLSGQTIEVTSEYLFRHSDNELLHWMVALDGKPLASGEVPLDVAPQGKQLIELPELPQPESAGQLWLTVRVVQPNATAWSEAGHISAWQQWRLAENLSVTLPAASHAIPHLTTSEMDFCIELGNKRWQFNRQSGFLSQMWIGDKKQLLTPLRDQFTRAPLDNDIGVSEATRIDPNAWVERWKAAGHYQAEAALLQCTADTLADAVLITTAHAWQHQGKTLFISRKTYRIDGSGQMAITVDVEVASDTPHPARIGLNCQLAQVAERVNWLGLGPQENYPDRLTAACFDRWDLPLSDMYTPYVFPSENGLRCGTRELNYGPHQWRGDFQFNISRYSQQQLMETSHRHLLHAEEGTWLNIDGFHMGIGGDDSWSPSVSAEFQLSAGRYHYQLVWCQK",
+      "sha256": "c2f7cbea974f93bb6304a16b11213acd7c8d94cd42135b06a296c208f09d3a33",
+      "source_chain": "A",
+      "source_discarded_hydrogen_altloc_or_zero_occupancy_atoms": 0,
+      "source_end": 1023,
+      "source_pdb": "1DP0",
+      "source_sha256": "7b7d42ac815821da8d4f52591be38d46f2ed568f1b652b58c4fe9216529d871a",
+      "source_start": 13,
+      "source_url": "https://files.rcsb.org/download/1DP0.cif.gz",
+      "used_prefix_length": 585
+    }
+  ],
+  "full_noise_required_at_inference": true,
+  "implementation_sha256": "81bd1b26958b97f2de9dd3dc942e66726e68c10fb855cc3c9578ab65d688d873",
+  "input_sha256": "56088b3840f324013ac8d30239a7a38e21d925d6970aa149b4f8b1ece04f8feb",
+  "invariance_audit": {
+    "encoder_invariance": {
+      "conditioning": {
+        "exactly_equal": true,
+        "max_absolute_difference": 0.0,
+        "shape": [
+          1,
+          585,
+          256
+        ]
+      },
+      "pair_representation": {
+        "exactly_equal": true,
+        "max_absolute_difference": 0.0,
+        "shape": [
+          1,
+          585,
+          585,
+          384
+        ]
+      },
+      "sequence_representation": {
+        "exactly_equal": true,
+        "max_absolute_difference": 0.0,
+        "shape": [
+          1,
+          585,
+          768
+        ]
+      }
+    },
+    "native_posttransform_condition_audits": [
+      {
+        "ChainCentroid": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716,
+            3
+          ]
+        },
+        "CoordinateGroup": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "InternalCoordinate": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716,
+            3
+          ]
+        },
+        "cath-label": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "coordinate": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716,
+            3
+          ]
+        },
+        "hbond": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "hotspot": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "na-ss-state": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "rasa-binned": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "secondary-structure": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-A": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-ALA": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-ARG": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-ASN": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-ASP": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-C": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-CYS": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-DA": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-DC": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-DG": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-DT": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-G": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-GLN": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-GLU": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-GLY": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-HIS": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-ILE": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-LEU": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-LYS": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-MET": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-PHE": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-PRO": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-SER": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-THR": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-TRP": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-TYR": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-U": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        },
+        "sequence-probability-VAL": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            4716
+          ]
+        }
+      },
+      {
+        "ChainCentroid": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340,
+            3
+          ]
+        },
+        "CoordinateGroup": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "InternalCoordinate": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340,
+            3
+          ]
+        },
+        "cath-label": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "coordinate": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340,
+            3
+          ]
+        },
+        "hbond": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "hotspot": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "na-ss-state": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "rasa-binned": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "secondary-structure": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-A": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-ALA": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-ARG": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-ASN": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-ASP": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-C": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-CYS": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-DA": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-DC": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-DG": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-DT": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-G": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-GLN": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-GLU": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-GLY": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-HIS": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-ILE": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-LEU": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-LYS": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-MET": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-PHE": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-PRO": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-SER": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-THR": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-TRP": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-TYR": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-U": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        },
+        "sequence-probability-VAL": {
+          "equals_unconditioned_default": true,
+          "shape": [
+            2340
+          ]
+        }
+      }
+    ],
+    "scope": "CPU native feature-encoder audit at identical noisy state; no diffusion trajectory or test evaluation"
+  },
+  "invariance_identity_changed_atom_counts": {
+    "protein": 2168
+  },
+  "mask_audits": [
+    {
+      "before": {
+        "chains": [
+          {
+            "atoms": 4716,
+            "chain": "A",
+            "polymer": "protein",
+            "residue_offset": 0,
+            "residues": 585
+          }
+        ],
+        "conditions": {
+          "ChainCentroid": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716,
+              3
+            ]
+          },
+          "CoordinateGroup": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "InternalCoordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716,
+              3
+            ]
+          },
+          "cath-label": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "coordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716,
+              3
+            ]
+          },
+          "hbond": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "hotspot": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "na-ss-state": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "rasa-binned": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "secondary-structure": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-A": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ALA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ARG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ASN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ASP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-C": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-CYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DC": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DT": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-G": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-GLN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-GLU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-GLY": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-HIS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ILE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-LEU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-LYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-MET": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-PHE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-PRO": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-SER": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-THR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-TRP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-TYR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-U": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-VAL": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          }
+        }
+      },
+      "roundtrip": {
+        "chains": [
+          {
+            "atoms": 4716,
+            "chain": "A",
+            "polymer": "protein",
+            "residue_offset": 0,
+            "residues": 585
+          }
+        ],
+        "conditions": {
+          "ChainCentroid": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716,
+              3
+            ]
+          },
+          "CoordinateGroup": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "InternalCoordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716,
+              3
+            ]
+          },
+          "cath-label": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "coordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716,
+              3
+            ]
+          },
+          "hbond": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "hotspot": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "na-ss-state": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "rasa-binned": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "secondary-structure": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-A": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ALA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ARG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ASN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ASP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-C": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-CYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DC": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-DT": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-G": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-GLN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-GLU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-GLY": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-HIS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-ILE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-LEU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-LYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-MET": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-PHE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-PRO": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-SER": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-THR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-TRP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-TYR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-U": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          },
+          "sequence-probability-VAL": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              4716
+            ]
+          }
+        }
+      }
+    },
+    {
+      "before": {
+        "chains": [
+          {
+            "atoms": 2340,
+            "chain": "A",
+            "polymer": "protein",
+            "residue_offset": 0,
+            "residues": 585
+          }
+        ],
+        "conditions": {
+          "ChainCentroid": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340,
+              3
+            ]
+          },
+          "CoordinateGroup": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "InternalCoordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340,
+              3
+            ]
+          },
+          "cath-label": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "coordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340,
+              3
+            ]
+          },
+          "hbond": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "hotspot": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "na-ss-state": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "rasa-binned": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "secondary-structure": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-A": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ALA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ARG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ASN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ASP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-C": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-CYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DC": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DT": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-G": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-GLN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-GLU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-GLY": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-HIS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ILE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-LEU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-LYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-MET": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-PHE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-PRO": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-SER": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-THR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-TRP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-TYR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-U": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-VAL": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          }
+        }
+      },
+      "roundtrip": {
+        "chains": [
+          {
+            "atoms": 2340,
+            "chain": "A",
+            "polymer": "protein",
+            "residue_offset": 0,
+            "residues": 585
+          }
+        ],
+        "conditions": {
+          "ChainCentroid": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340,
+              3
+            ]
+          },
+          "CoordinateGroup": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "InternalCoordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340,
+              3
+            ]
+          },
+          "cath-label": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "coordinate": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340,
+              3
+            ]
+          },
+          "hbond": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "hotspot": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "na-ss-state": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "rasa-binned": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "secondary-structure": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-A": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ALA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ARG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ASN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ASP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-C": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-CYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DA": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DC": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DG": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-DT": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-G": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-GLN": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-GLU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-GLY": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-HIS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-ILE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-LEU": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-LYS": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-MET": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-PHE": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-PRO": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-SER": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-THR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-TRP": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-TYR": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-U": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          },
+          "sequence-probability-VAL": {
+            "equals_unconditioned_default": true,
+            "shape": [
+              2340
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "physical_fixture_manifest_sha256": "493c16898adbaeb03ec70c4382ec54382468af5eb6e4a90b8c60bc5548a63118",
+  "release": {
+    "bundle_sha256": {
+      "config.json": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+      "model.safetensors": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0"
+    },
+    "code_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "commit": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+    "model_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+    "model_repository": "https://huggingface.co/nvidia/RFD4-Proteina",
+    "model_revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+    "repository": "https://github.com/RosettaCommons/RFD4-Proteina"
+  },
+  "scope": "Independent native single-polymer generation",
+  "status": "passed",
+  "torch_version": "2.11.0+cu128"
+}

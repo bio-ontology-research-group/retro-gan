@@ -1,0 +1,21 @@
+{
+  "status": "all_prepared_input_and_processed_file_hashes_verified_locally",
+  "panels": {
+    "joint-boltz-panel-offline-v1": {
+      "verified_cases": 49,
+      "verified_processed_files": 245,
+      "summary_sha256": "1ad0526dac86cb3c39ec45d7a4b0409d316a15cb75a694f46289cd5dfbb37787"
+    },
+    "joint-boltz-native-controls-v1": {
+      "verified_cases": 7,
+      "verified_processed_files": 35,
+      "summary_sha256": "f61bda9276312400cbb1b84cc77738ddec6aab37e1e19ae797ac991192416b06"
+    }
+  },
+  "jobs": {
+    "natural_panel": 56941638,
+    "native_controls": 56941807,
+    "RF3_native_gate": 56941640
+  },
+  "GPU_quality_evidence": false
+}

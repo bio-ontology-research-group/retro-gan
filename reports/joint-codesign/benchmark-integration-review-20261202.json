@@ -1,0 +1,88 @@
+{
+  "status": "implementation_review_passed_actual_training_and_generation_pending",
+  "source_sha256": {
+    "configs/environments/boltz2-pixi.lock": "6ea160635fe4c18b1a4a684051828d8170dc309b6844b0a0d425ee8f110df24b",
+    "configs/environments/boltz2-pixi.toml": "9a01439b6fe32a29ff06d49f5f941e086b2e3536f73be85d75a7ee7d24ece3b4",
+    "configs/environments/boltz2-source-sha256.json": "df476ae8432c32c35ca21a254b1001d684d957d101d300ec3b9532c68097f494",
+    "configs/joint_codesign/boltz_prediction_v1.json": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+    "configs/joint_codesign/rf3_evaluation_v1.json": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a",
+    "docs/boltz-prediction-workflow.md": "f121aefbfa4d379f5a13e7df3ded13059b9a91b31a73c8516dfa2890d49e5e4f",
+    "docs/joint-sequence-diagnostics.md": "db47c521e88e076c1caa1b0c5fd5361e25a556102de3cddef63267fa2e05ea01",
+    "docs/rf3-independent-evaluation.md": "ba6ea121f2c4778c93bcb65555f15d19d1c66ba5dcb953082561c0348cf77870",
+    "pyproject.toml": "3960019fc7a6811fed6fd624dc95e0ea66138f10acbeb8f5284926f68cace924",
+    "scripts/boltz_environment_audit.py": "c7eda09ac3616632585597fe566f4efba6c79dfddb349f84adc4c130481de1e4",
+    "scripts/fetch_locked_artifacts.py": "2a23f679597ff5453726a13a769bf97819b517145d1e09dfcae766e7cf389aa7",
+    "scripts/hpc/ibex_boltz_inputs.sbatch": "79754a7948b0d5dc5de68f6f356a143046a0ac63692080dd79a9116f1464a704",
+    "scripts/hpc/ibex_boltz_inputs_fallback.sbatch": "0637424613e12b5a5554d7749722d4ff1cfb6f50cb23e3326a202aef5f06d9a0",
+    "scripts/hpc/ibex_boltz_native_inputs.sbatch": "37ae6a97191136d0ef53beeef76053ac9181e291cbf419e23cc4dba0f4f35516",
+    "scripts/hpc/ibex_boltz_offline_prepare.sbatch": "2a34e4d9525972b74c89d590520f65514d9248102f6beb08e0c7f524e0dbb8fa",
+    "scripts/hpc/ibex_boltz_pilot.sbatch": "5ed46eb3d58783aa92a4d49bad04aa5b669041cbc83ada43beff8f339c564a21",
+    "scripts/hpc/ibex_boltz_pilot_fallback.sbatch": "41482fdebf38b542bd59903c45ebb8c39b7663d165b3dbb06b3c4c46fd95b032",
+    "scripts/hpc/ibex_boltz_prepare.sbatch": "669291dc28edee0e2284802a0768966c4cf39aa794dfc7d9d0462a191f7b2ad3",
+    "scripts/hpc/ibex_rf3_evaluator_pilot.sbatch": "26c9a139fba49ae09fc3a178000e09ceffac9abf3cb3a3ad7e228a58397fb339",
+    "scripts/hpc/ibex_rf3_evaluator_pilot_fallback.sbatch": "a1e7000dfaec9b7ee963c7b5aff58f5387b906ffb32395d223b94a2810ecac34",
+    "scripts/hpc/ibex_rf3_input_gate.sbatch": "e7b6d63b4a4ad938909a08968eca364a32e5fa8f6909280d0c504c4e86cbf0de",
+    "scripts/hpc/ibex_rf3_input_gate_fallback.sbatch": "3015633862444ff19e576d5a995d7d6c38918cffd8164a79a46bacb72f32c103",
+    "scripts/hpc/orix_boltz_cache_recovery.sbatch": "f653dab34e029ced52356bb08a328d35ff9930b2b07bf0f00ba1a9f99b06435d",
+    "scripts/hpc/orix_rf3_input_gate.sbatch": "164ce04f46809e07b32949d97cb697c92f40a3d8a5c03ae54e722f2f8aa20e3d",
+    "scripts/install_locked_wheel_set.py": "252623fde15a4235f884d2974418c20b814e4077e649c39a92ae7701bf05797a",
+    "scripts/recover_locked_wheel_cache.py": "74b17e1320394c4b4a46c58e19617eb781c1b72cd5981dd980852dfbb872d4cf",
+    "scripts/run_boltz_case.py": "d83fd1fadd1f8c44668457e32d8dd4aeb4fbf2b1b3cf18b9aa1b87b26d4e9847",
+    "scripts/run_boltz_panel.py": "d5c939328bb92a636695e173fb7968f70e97f51573f77e3aa74b4ad8814c5777",
+    "scripts/run_rf3_evaluator.py": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54",
+    "scripts/stage_boltz_cache_manifest.py": "4e29ef3fa992e9da126f9e3303da2bebe6d0cc6d5e5fded6dd82f1413087203e",
+    "src/retro_gan/evaluation/joint_sequences.py": "2e5b27a43ba4e98f39c3054a75658b2717a345457f08e9473fd1cbe0fb0a5d55",
+    "tests/test_boltz_workflow.py": "e21025432860a0b363def19164d68db2d8a09322c445d334718aad3c6597d712",
+    "tests/test_joint_sequence_diagnostics.py": "620460a98cd819cad2b850bdf1b9cfd55cb91c6e64b31973c8be9a6e012e914b",
+    "tests/test_rf3_evaluator.py": "80de717280104dc8bfbf05b4aa02664a8d7efa7071663dcf525a5357a9cd4260",
+    "src/retro_gan/models/joint_benchmark.py": "a84c6e2539bbe6da1fa9cd25c23d7bc8f3e8899b3dcc2b1079f2bc598a4fe717",
+    "src/retro_gan/models/joint_benchmark_inputs.py": "81bd1b26958b97f2de9dd3dc942e66726e68c10fb855cc3c9578ab65d688d873",
+    "src/retro_gan/models/joint_diffusion.py": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+    "src/retro_gan/models/joint_rfd4_run.py": "4f1dffba96c84337fc32985f770f8065bf163595f654421a2c1799c493fc0ce5",
+    "scripts/run_joint_benchmark_attempt.py": "d1205559c5338d49345c7ae52a562cb8a2bca9fb34e0ae2fd5aec5a4beba5e5f",
+    "scripts/prepare_joint_parsing_fixtures.py": "679e6d32cdb6a64fb492e39245a1a71c9ab8688007cfddd5d6b82ff8c715ccd7",
+    "tests/test_models_joint_benchmark.py": "280fe3a235f9681a8e1740a743170bfb1421bb424116f168630561126a903841",
+    "tests/test_models_joint_benchmark_inputs.py": "57964a03bf69d022fa086b877957f5db407c57548487afd5eb4d8546332134f5",
+    "tests/test_models_joint_diffusion.py": "f5b8b00974d92673f0ac4007af4a80cccd49afeeb8570d4f23ef3046755e4512",
+    "configs/joint_codesign/matched_benchmark_v1.proposal.json": "fbe6ed25d1719c896402d559b17a3446a3994a98b2a3443deadf2a86ba4b6630",
+    "src/retro_gan/evaluation/joint_sequence_recovery.py": "dde61a57fb06c90dda1f8e83f3d00d25dc9159e6d535ba8f4bc12c6216b78386",
+    "tests/test_joint_sequence_recovery.py": "3ad0f02b1079399212ad515ce7534291c1cc1b05ef6230b67434812287525629"
+  },
+  "local_validation": {
+    "tests_passed": 159,
+    "tests_skipped": 4,
+    "subtests_passed": 46,
+    "Python_modules_parsed": 25,
+    "Slurm_scripts_syntax_checked": 31
+  },
+  "actual_native_CPU_evidence": {
+    "RFD4_layouts": [
+      {
+        "protein": 585,
+        "rna": 129
+      },
+      {
+        "protein": 585
+      },
+      {
+        "rna": 225
+      }
+    ],
+    "all_three_condition_encoders_exactly_invariant": true,
+    "receipt_job_id": 56941647
+  },
+  "prepared_prediction_inputs": {
+    "natural_train_validation_pairs": 49,
+    "separate_experimental_controls": 7,
+    "prediction_outputs_available": false
+  },
+  "remaining": [
+    "RFD3 full-size and monomer CPU gates",
+    "Actual GPU feasibility and resource measurements",
+    "Qualified pseudo-structures and real retron adaptation",
+    "Frozen matched benchmark execution",
+    "Independent structure and sequence evaluation",
+    "Parent audit of final results"
+  ],
+  "benchmark_status": "proposal; sampler/runtime settings must be frozen after development resource measurements"
+}

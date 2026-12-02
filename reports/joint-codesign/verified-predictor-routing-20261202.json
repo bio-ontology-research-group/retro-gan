@@ -1,0 +1,72 @@
+{
+  "routing": "reversible hold of pending originals; verified fallback prefix replacements; no cancellation/prefix mutation",
+  "before": {
+    "56939673": {
+      "JobName": "retro-boltz-input",
+      "JobState": "PENDING",
+      "Reason": "Dependency",
+      "Dependency": "afterok:56939058(unfulfilled)"
+    },
+    "56939676": {
+      "JobName": "retro-boltz-pilot",
+      "JobState": "PENDING",
+      "Reason": "Dependency",
+      "Dependency": "afterok:56939673(unfulfilled)"
+    },
+    "56940434": {
+      "JobName": "retro-rf3-input",
+      "JobState": "PENDING",
+      "Reason": "Dependency",
+      "Dependency": "afterok:56938675(unfulfilled)"
+    },
+    "56940437": {
+      "JobName": "retro-rf3-pilot",
+      "JobState": "PENDING",
+      "Reason": "Dependency",
+      "Dependency": "afterok:56940434(unfulfilled)"
+    }
+  },
+  "after": {
+    "56939673": {
+      "JobName": "retro-boltz-input",
+      "JobState": "PENDING",
+      "Reason": "JobHeldUser",
+      "Dependency": "afterok:56939058(unfulfilled)"
+    },
+    "56939676": {
+      "JobName": "retro-boltz-pilot",
+      "JobState": "PENDING",
+      "Reason": "JobHeldUser",
+      "Dependency": "afterok:56939673(unfulfilled)"
+    },
+    "56940434": {
+      "JobName": "retro-rf3-input",
+      "JobState": "PENDING",
+      "Reason": "JobHeldUser",
+      "Dependency": "afterok:56938675(unfulfilled)"
+    },
+    "56940437": {
+      "JobName": "retro-rf3-pilot",
+      "JobState": "PENDING",
+      "Reason": "JobHeldUser",
+      "Dependency": "afterok:56940434(unfulfilled)"
+    }
+  },
+  "replacements": {
+    "boltz_CPU": 56941638,
+    "boltz_GPU": 56941639,
+    "RF3_CPU": 56941640,
+    "RF3_GPU": 56941641
+  },
+  "verified_environment_jobs": {
+    "Boltz": 56941318,
+    "RF3": 56940546
+  },
+  "old_to_new": {
+    "56939673": 56941638,
+    "56939676": 56941639,
+    "56940434": 56941640,
+    "56940437": 56941641
+  },
+  "completed_environment_dependency": "Successful sacct and exact source/lock receipts verified before submission; completed job IDs need not remain in controller dependency memory."
+}

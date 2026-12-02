@@ -15,7 +15,14 @@
     "configs/environments/rfd4-pixi.toml": "26ec7149a411b70e1a7dbad0ed0b30b038d4ede7205829fa7269adbbfebc96e6",
     "configs/environments/rfd3na-pixi.lock": "ee2f7108ffd42779d514ca9b58f31c27a650932da6d4c8517dd5a98289f2b0ec",
     "configs/environments/rfd4-pixi.lock": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89",
-    "scripts/hpc/ibex_rfd4_pilot.sbatch": "fc62277a15246268de786c94048fd58e43312e7df2ba1a7b990cced25780bfd5"
+    "scripts/hpc/ibex_rfd4_pilot.sbatch": "fc62277a15246268de786c94048fd58e43312e7df2ba1a7b990cced25780bfd5",
+    "scripts/switch_joint_runtime.py": "ec31451d3aeabc1f5990cdde0d4b6ac3e987c0f3ee7a01f46b6ce30ed52ea3ad",
+    "scripts/hpc/ibex_joint_cached_prepare.sbatch": "63e461e468e9edbdf64c5f831e7a11d20570ebdf637c41f0c419eaf548fcc5c2",
+    "scripts/hpc/ibex_joint_offline_prepare.sbatch": "41239ea64769916c153f50f87754a966b3452ffc96a4cc57831430037ea1cf8b",
+    "scripts/hpc/ibex_joint_benchmark_inputs.sbatch": "6347bf8124a07fe2b10bbb5d6fa1c436066044f6b61358dd9979340d67af6a16",
+    "scripts/hpc/ibex_rfd3na_cached_pilot.sbatch": "ece0db41cf58b4cc13e23e4dd7f11732bbd45fdf24605a5898dc8ff2e9de6e55",
+    "scripts/hpc/ibex_rfd4_cached_pilot.sbatch": "4e949656a7a9a5bcf81b73939e984a76c257f58e93484671329f8318cb903661",
+    "scripts/hpc/ibex_rfd3na_benchmark_inputs.sbatch": "d8ebde5b549b8059bbaa2d7e16097788c9b67b51a75f91791c7595e50c1b5d39"
   },
   "jobs": [
     {
@@ -104,7 +111,9 @@
       "dependency": "afterok:56938675",
       "resources": "1genericA100,8CPU,64GiB,30minutes",
       "wrapper_sha256": "8fc176077de95bbc82a3925330a7caea498cff8c65df71805472bc6e048f111b",
-      "snapshot": "outputs/joint-rfd3na-source-56939203"
+      "snapshot": "outputs/joint-rfd3na-source-56939203",
+      "reason": "JobHeldUser",
+      "superseded_by": 56941578
     },
     {
       "host": "ibex",
@@ -113,8 +122,18 @@
       "state": "PENDING",
       "dependency": "afterok:56938675",
       "resources": "1genericA100,8CPU,64GiB,30minutes",
-      "snapshot": "outputs/joint-rfd4-source-v1",
-      "preflight": "outputs/joint-rfd4-preflight-432730/receipt.json"
+      "snapshot": "outputs/joint-rfd4-source-v2",
+      "preflight": "outputs/joint-rfd4-preflight-432730/receipt.json",
+      "runner_revision": {
+        "old_sha256": "d413d4f777a87ff84c20c204209debe2b94959277787386d03bcc115f324c328",
+        "new_sha256": "9fb2d5e01e9ff7c61d84965ff9d03407ed5b1fd5e6efeea79ed51bdce550969d",
+        "reason": "Native run_generation rejects retained cfg.nn with already loaded model; explicit torch override retained at load time, redundant config then cleared",
+        "pending_verified_at_change": true,
+        "brief_hold_released": true,
+        "checkpoint_sampling_schedule_unchanged": true
+      },
+      "reason": "JobHeldUser",
+      "superseded_by": 56941579
     },
     {
       "host": "orix",
@@ -123,6 +142,124 @@
       "state": "COMPLETED",
       "active_ibex_cache_untouched": true,
       "archive_bytes": 3883482397
+    },
+    {
+      "host": "ibex",
+      "id": 56939962,
+      "task": "Separate offline package-cache restoration",
+      "state": "COMPLETED",
+      "archive_sha256_verified": true,
+      "active_cache_untouched": true,
+      "destination": "outputs/cache/pixi-joint-offline-432747",
+      "elapsed_seconds": 146,
+      "exit_code": "0:0",
+      "relocated_cache_links": 198
+    },
+    {
+      "host": "ibex",
+      "id": 56940313,
+      "task": "Cache-only distinct-prefix environment test",
+      "state": "FAILED",
+      "active_installs_untouched": true,
+      "exit_code": "1:0",
+      "elapsed_seconds": 10,
+      "cause": "Strict offline editable build requested Hatchling metadata; proxy rejected. Partial distinct prefix preserved."
+    },
+    {
+      "host": "orix",
+      "id": 432802,
+      "task": "Native CPU loss/backward API smoke",
+      "state": "COMPLETED",
+      "elapsed_seconds": 62,
+      "max_rss_kib": 3740616,
+      "exit_code": "0:0",
+      "optimizer_steps": 0,
+      "adapter_saved": false
+    },
+    {
+      "host": "ibex",
+      "id": 56940546,
+      "task": "Cached distinct-prefix install and native CPU gates",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 107,
+      "prefixes": [
+        "outputs/envs/rfd3na-cached-v2",
+        "outputs/envs/rfd4-cached-v2"
+      ],
+      "native_receipt": "outputs/joint-rfd3na-cached-preflight-56940546/receipt.json"
+    },
+    {
+      "host": "ibex",
+      "id": 56941250,
+      "task": "Full-length joint and monomer native input invariance gates",
+      "state": "FAILED",
+      "resources": "8 CPUs, 24 GiB, 20 minutes; no GPU",
+      "cases": [
+        {
+          "protein": 585,
+          "rna": 129
+        },
+        {
+          "protein": 585,
+          "rna": 0
+        },
+        {
+          "protein": 0,
+          "rna": 225
+        }
+      ],
+      "environment": "outputs/envs/rfd4-cached-v2",
+      "exit_code": "1:0",
+      "elapsed_seconds": 25,
+      "cause": "Physical fixture PDB atom serials restarted across appended chains; native validator rejected duplicates",
+      "log": "reports/joint-codesign/joint-inputs-56941250.log"
+    },
+    {
+      "host": "ibex",
+      "id": 56941578,
+      "task": "Pristine rfd3na cached-runtime replacement pilot",
+      "state": "PENDING",
+      "reason": "Priority",
+      "replaces_held_job": 56939203,
+      "resources": "1 generic A100, 8 CPUs, 64 GiB, 30 minutes",
+      "environment": "outputs/envs/rfd3na-cached-v2",
+      "preflight": "outputs/joint-rfd3na-cached-preflight-56940546/receipt.json",
+      "source_sampling_unchanged": true
+    },
+    {
+      "host": "ibex",
+      "id": 56941579,
+      "task": "Pristine rfd4 cached-runtime replacement pilot",
+      "state": "PENDING",
+      "reason": "Priority",
+      "replaces_held_job": 56939612,
+      "resources": "1 generic A100, 8 CPUs, 64 GiB, 30 minutes",
+      "environment": "outputs/envs/rfd4-cached-v2",
+      "preflight": "outputs/joint-rfd4-preflight-432730/receipt.json",
+      "source_sampling_unchanged": true
+    },
+    {
+      "host": "ibex",
+      "id": 56941647,
+      "task": "Full-length and monomer native gates with corrected global atom serials",
+      "state": "COMPLETED",
+      "resources": "8 CPUs, 24 GiB, 20 minutes; no GPU",
+      "module_sha256": "81bd1b26958b97f2de9dd3dc942e66726e68c10fb855cc3c9578ab65d688d873",
+      "previous_failed_job": 56941250,
+      "exit_code": "0:0",
+      "elapsed_seconds": 82,
+      "all_native_encoder_differences_zero": true
+    },
+    {
+      "host": "ibex",
+      "id": 56941797,
+      "task": "RFD3NA joint and monomer native gates in independent source snapshot",
+      "state": "SUBMITTED",
+      "resources": "2 CPUs, 8 GiB, 10 minutes; no GPU",
+      "snapshot": "outputs/source-audit/rfd3na-benchmark-bb607af9",
+      "module_sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+      "queued_pilot_snapshot_unchanged": true
     }
   ],
   "gpu_jobs_submitted": true,
@@ -132,5 +269,69 @@
     "reports/joint-codesign/rf3-checkpoint.json"
   ],
   "baseline_policy": "Pristine unchanged checkpoints and matched settings before any adaptation; synthetic pilot is feasibility only",
-  "queue_policy": "One distinct unchanged pilot per model, both afterok gated on CPU staging; no ORIX duplicates"
+  "queue_policy": "One distinct unchanged pilot per model, both afterok gated on CPU staging; no ORIX duplicates",
+  "latest_status": {
+    "original_install": {
+      "job": 56938675,
+      "state": "RUNNING",
+      "elapsed_seconds": 4440,
+      "configured_overtime_minutes": 60
+    },
+    "alias_switch_applied": false,
+    "reroute": "Original GPU jobs held; replacement launchers use verified fallback prefixes directly",
+    "rfd3na_pilot": {
+      "job": 56941578,
+      "state": "PENDING",
+      "reason": "Priority"
+    },
+    "rfd4_pilot": {
+      "job": 56941579,
+      "state": "PENDING",
+      "reason": "Priority"
+    },
+    "no_gpu_allocated": true,
+    "original_install_and_prefixes_untouched": true,
+    "completed_dependency_rejection": "Controller rejected afterok:56940546 because completed fallback left controller memory; no job created by rejected call. Successful accounting and native receipts were verified before submission without redundant dependency."
+  },
+  "status_history": [
+    {
+      "ibex_cpu_install": {
+        "job": 56938675,
+        "state": "RUNNING",
+        "elapsed_minutes": 32.6,
+        "limit_minutes": 60,
+        "cache_gib_observed": 3.2
+      },
+      "rfd3na_pilot": {
+        "job": 56939203,
+        "state": "PENDING",
+        "reason": "Dependency"
+      },
+      "rfd4_pilot": {
+        "job": 56939612,
+        "state": "PENDING",
+        "reason": "Dependency"
+      },
+      "no_gpu_allocated": true,
+      "deployed_sources_frozen": true
+    },
+    {
+      "original_install": {
+        "job": 56938675,
+        "state": "RUNNING",
+        "elapsed_seconds": 3731,
+        "limit_seconds": 3600,
+        "configured_overtime_minutes": 60
+      },
+      "fallback_install": {
+        "job": 56940546,
+        "state": "COMPLETED",
+        "exit_code": "0:0"
+      },
+      "switch": "Reviewed and all gates pass, not applied because original remains RUNNING; IBEX OverTimeLimit=60 minutes explains execution beyond requested limit.",
+      "gpu_pilots": "56939203 and 56939612 remain PENDING on original installer",
+      "no_gpu_allocated": true,
+      "deployed_sources_frozen": true
+    }
+  ]
 }

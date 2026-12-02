@@ -32,5 +32,21 @@
   "templates": false,
   "MSA": false,
   "checkpoint_loaded": false,
-  "interpretation": "Sequence/chemistry input gate only; GPU predictor feasibility and quality remain untested."
+  "interpretation": "Sequence/chemistry input gate only; GPU predictor feasibility and quality remain untested.",
+  "submitted_IBEX_jobs": {
+    "environment_dependency": 56938675,
+    "CPU_path_revalidation": 56940434,
+    "single_native_A100_pilot": 56940437
+  },
+  "pilot_budget": {
+    "GPU": "A100",
+    "GPU_count": 1,
+    "CPU_count": 8,
+    "host_memory_GiB": 64,
+    "walltime_minutes": 30
+  },
+  "submission_scripts_sha256": {
+    "scripts/hpc/ibex_rf3_input_gate.sbatch": "e7b6d63b4a4ad938909a08968eca364a32e5fa8f6909280d0c504c4e86cbf0de",
+    "scripts/hpc/ibex_rf3_evaluator_pilot.sbatch": "26c9a139fba49ae09fc3a178000e09ceffac9abf3cb3a3ad7e228a58397fb339"
+  }
 }

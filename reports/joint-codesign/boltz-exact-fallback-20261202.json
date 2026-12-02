@@ -1,0 +1,40 @@
+{
+  "job_id": 56941318,
+  "status": "imports_and_original_lock_source_checks_passed",
+  "original_full_lock_sha256": "6ea160635fe4c18b1a4a684051828d8170dc309b6844b0a0d425ee8f110df24b",
+  "conda_subset_lock_sha256": "ed6b7ca0470a375e7138c7650f79ef0e97f53333725bf2f8d6fbd6045df347d5",
+  "all_conda_artifacts_match_original_lock": true,
+  "all_PyPI_artifacts_recomputed_from_original_lock": true,
+  "n_exact_PyPI_packages": 82,
+  "environment": {
+    "status": "imports_passed",
+    "python": "3.12.16",
+    "packages": {
+      "boltz": "2.2.1",
+      "torch": "2.5.1",
+      "numpy": "1.26.4",
+      "rdkit": "2026.3.3",
+      "biopython": "1.84",
+      "scipy": "1.13.1",
+      "pytorch-lightning": "2.5.0",
+      "modelcif": "1.2",
+      "gemmi": "0.6.5",
+      "numba": "0.61.0",
+      "torchmetrics": "1.9.0"
+    },
+    "cuda_runtime": "12.4",
+    "source_sha256": {
+      "boltz.main": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3",
+      "boltz.data.parse.schema": "c0dae4c89c4c4a22175a433b5a0c68860329d2a292c76224328bdde19b73b743",
+      "boltz.data.write.mmcif": "ebf4c5773903bb4f5dbe8121ece2def65855c7f5947157586cca74d26ec3337c",
+      "boltz.data.write.writer": "65b7fd13f6fdd0d06c0f241a9b717529cf1bbe5e2d5fb70e1aa068400ac2f815"
+    },
+    "scope": "CPU-only preparation; actual GPU memory/runtime tested separately"
+  },
+  "artifact_receipts": {
+    "outputs/boltz-preparation/environment-56941318.json": "006a96c70328931dff402d570001afdbbdcd0ea3af9f5dbbd204feeccf085ef2",
+    "outputs/boltz-preparation/locked-wheel-install-56941318.json": "0a9d61eff076506b301973b71285d31298297e4c1edb482287940bae21c9fdf3"
+  },
+  "active_installer_modified": false,
+  "GPU_predictions_yet": false
+}

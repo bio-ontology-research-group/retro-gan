@@ -41,6 +41,16 @@ class JointOutputChecks(unittest.TestCase):
             changed=copy.deepcopy(case);changed['specification'][key]=value
             with self.subTest(key=key),self.assertRaises(ValueError):validate_case(changed)
 
+    def test_explicit_monomer_case_does_not_change_joint_requirements(self):
+        case={'parser_fixture_sha256':PARSER_FIXTURE_SHA,'kind':'synthetic_monomer','expected_polymers':{'rna':40},
+              'specification':{'input':'parser_template.pdb','length':'40-40','contig':'40-40R','select_unfixed_sequence':True,'select_fixed_atoms':False}}
+        validate_case(case)
+        case['kind']='synthetic_joint'
+        with self.assertRaises(ValueError):validate_case(case)
+        records=[(c,'3' if c=='A' else i,r,a,x) for c,i,r,a,x in atom_records()]
+        result=summarize_atoms(records,{'protein':1,'rna':1})
+        self.assertEqual(result['chains'][0]['residue_offset'],2)
+
     def test_weight_tampering_rejected(self):
         scratch=Path(__file__).resolve().parents[1]/'outputs';scratch.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=scratch) as directory:
