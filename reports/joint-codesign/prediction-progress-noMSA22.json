@@ -1,0 +1,104 @@
+{
+  "recorded_utc": "2026-12-02T20:34:04Z",
+  "scope": "Single scheduler/execution snapshot followed by retrieval; not a live status guarantee.",
+  "no_MSA": {
+    "completed_including_original_pilot": 22,
+    "running": 1,
+    "not_started": 26,
+    "total": 49,
+    "newly_retrieved_and_verified": [
+      {
+        "case_id": "train_1f080e85ee850b5a",
+        "status": "completed",
+        "actual_job_id": "56959485",
+        "execution_sha256": "8b40f9b6917153db4cd145800dd053529e031380f0755d95ee4cd6c118a129f5",
+        "native_seconds": 47.263630513101816,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_324d1ecd2df66f7a",
+        "status": "completed",
+        "actual_job_id": "56959485",
+        "execution_sha256": "d559df75d3f0df2ea8e9deaa5d48e87d2fdcc07e1a3405ce7b3bf3e66136c480",
+        "native_seconds": 47.82346744462848,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_81a71528138c394f",
+        "status": "completed",
+        "actual_job_id": "56959485",
+        "execution_sha256": "62087dbc13da8893843474628992c08777c9ba6362570b56b23c941fd9b9ae1d",
+        "native_seconds": 53.819045931100845,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_cafc4234fef324e6",
+        "status": "completed",
+        "actual_job_id": "56959485",
+        "execution_sha256": "f24d9295f3cefa23fc4d7742c6bdc39ccc8c8747df49ac054d73a0be16de001d",
+        "native_seconds": 51.163055285811424,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_e1f090ecbee44ac5",
+        "status": "completed",
+        "actual_job_id": "56959485",
+        "execution_sha256": "a42bb3898bf6fb0ba1f64a3c5f3cfc53e0bace8a373f77c873b9b51a10777dd5",
+        "native_seconds": 57.48391576483846,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_aba026478acf040a",
+        "status": "completed",
+        "actual_job_id": "56959485",
+        "execution_sha256": "08fcaa4886cf0b13fe659ea06ffee2a3f2b8af29151419dbebd005344d830c52",
+        "native_seconds": 65.4497817531228,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_06ccc323d89d8db1",
+        "status": "completed",
+        "actual_job_id": "56960165",
+        "execution_sha256": "53bba58391d6bda103ef86863b9e30575f67859175e98d4973a1768513cd7cf5",
+        "native_seconds": 54.50424973666668,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_859d88b010f059d2",
+        "status": "completed",
+        "actual_job_id": "56960165",
+        "execution_sha256": "03f039351df31a2ecbd4849f6108cc30e94360fd8b2175a57ec85f7b04e1781a",
+        "native_seconds": 47.97672336548567,
+        "verified_prediction_artifacts": 3
+      },
+      {
+        "case_id": "train_dfe5b896297b206b",
+        "status": "completed",
+        "actual_job_id": "56960165",
+        "execution_sha256": "ee141684e6690093b6587ab27660082f2c8b50a3608c2eb3cc04754c15e7ca97",
+        "native_seconds": 45.451669327914715,
+        "verified_prediction_artifacts": 3
+      }
+    ],
+    "chunk2_scheduler_state": "COMPLETED0:0",
+    "chunk2_seconds": 368,
+    "chunk2_MaxRSS_KiB": 11873360,
+    "chunk3_snapshot_state": "RUNNING"
+  },
+  "MSA": {
+    "original_calibration_completed": 1,
+    "remaining48_array_state": "PENDING Priority",
+    "new_completed_predictions": 0,
+    "total": 49
+  },
+  "RF3_fixed_generated_sample": {
+    "GPU56959892": "PENDING Priority",
+    "CPU56959893": "PENDING Dependency"
+  },
+  "CPU_assessments": {
+    "56952885": "PENDING Dependency",
+    "56958712": "PENDING Dependency"
+  },
+  "no_new_assessments_or_quality_claims": true,
+  "no_job_mutations": true
+}
