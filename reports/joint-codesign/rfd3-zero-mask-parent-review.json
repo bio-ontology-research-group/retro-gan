@@ -1,0 +1,58 @@
+{
+  "status": "approved_for_CPU_checkpoint_equivalence_only",
+  "reviewers": [
+    "parent",
+    "cluster_launch"
+  ],
+  "files": {
+    "helper": {
+      "path": "src/retro_gan/models/rfd3_zero_mask.py",
+      "sha256": "4a4125fa2d4cd8f8331ed2698d1bae34bcddd6817da438c79ceafb5fc120b44d"
+    },
+    "tests": {
+      "path": "tests/test_rfd3_zero_mask.py",
+      "sha256": "14d249e78c6d6e7d6192500607b50bd2cfec5c7d9e69ba0e995d03d0715881c1"
+    },
+    "checkpoint_harness": {
+      "path": "scripts/smoke_rfd3_zero_mask.py",
+      "sha256": "8ca6c43d002f6930c143efe0ea9c4732baef9d6fc212614eac0fc9fb34a02fdc"
+    }
+  },
+  "native_unit_checks": {
+    "passed_tests": 4,
+    "torch": "2.11.0+cpu",
+    "comparison": "exact pinned native class AST, original versus guarded implementation",
+    "precisions": [
+      "FP32",
+      "CPU BF16 autocast"
+    ],
+    "fallback_checks": [
+      "nonzero mask",
+      "nonzero or nonfinite positions",
+      "nonfinite or unbounded weights",
+      "unsupported mask dtype",
+      "training",
+      "gradient-enabled execution",
+      "input requires gradients"
+    ]
+  },
+  "source_review": [
+    "native engine initialization and override APIs",
+    "official EMA shadow inference weights",
+    "native feature dictionary and dense TokenInitializer return values",
+    "full learned process_pll/pooling/project_pll preserved",
+    "original inference restored on normal and exceptional exits"
+  ],
+  "next_required_evidence": [
+    "actual checkpoint CPU full-initializer equality",
+    "GPU autocast full-initializer equality",
+    "same-seed complete small-case native sampling equality",
+    "largest atom-count capacity and utilization measurement"
+  ],
+  "limitations": [
+    "Actual-checkpoint harness has not run at this review point.",
+    "Only motif_pos_embedder is targeted; subsequent reference embedding can still allocate the original large temporary.",
+    "No production runner imports the helper; low_memory_mode stays false.",
+    "No full-model capacity or scientific quality claim."
+  ]
+}
