@@ -1,0 +1,193 @@
+{
+  "scope": "Unchanged synthetic feasibility only; not matched scientific benchmark or RT functionality evidence",
+  "runs": [
+    {
+      "model": "rfd3na",
+      "job": 432998,
+      "host": "orix",
+      "state": "COMPLETED",
+      "slurm_elapsed_seconds": 58,
+      "native_execution": {
+        "adapted": false,
+        "case": {
+          "expected_polymers": {
+            "protein": 80,
+            "rna": 40
+          },
+          "kind": "synthetic_joint",
+          "parser_fixture_sha256": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95",
+          "scope": "Synthetic RNA/protein feasibility; not a retron or function claim",
+          "specification": {
+            "contig": "40-40R,/0,80-80",
+            "input": "parser_template.pdb",
+            "length": "120-120",
+            "select_fixed_atoms": false,
+            "select_unfixed_sequence": true
+          }
+        },
+        "checkpoint": {
+          "bytes": 2690139762,
+          "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+          "license": "BSD-3-Clause",
+          "pristine_baseline": true,
+          "sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+          "slurm_job_id": "432628",
+          "source_url": "https://files.ipd.uw.edu/pub/rfdiffusion3na/rfd3na-1190.ckpt",
+          "upstream_checksum_available": false
+        },
+        "command": [
+          "/mnt/data/u/hohndor/retro-gan/outputs/envs/rfd3na/.pixi/envs/default/bin/python",
+          "-m",
+          "retro_gan.models.joint_diffusion",
+          "_native",
+          "--source",
+          "/mnt/data/u/hohndor/retro-gan/outputs/tools/foundry-1acc43ad",
+          "--overrides",
+          "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd3na-pilot-432998/design/native_overrides.json",
+          "--runtime-output",
+          "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd3na-pilot-432998/design/resolved_runtime.json"
+        ],
+        "elapsed_seconds": 38.95091772451997,
+        "exit_code": 0,
+        "gpu_name": "NVIDIA H200",
+        "gpu_total_bytes": 150120759296,
+        "prepared_manifest": {
+          "case_sha256": "5c7f8ea611b4393597e5ea071e435650c14eeb023b5af0e9e1062dab39082c0d",
+          "input_sha256": "c996007a3d3591361ed3c8f1c557836f98202f3031dbd399407cc4ea1366b813"
+        },
+        "samples": 1,
+        "seed": 17,
+        "software": {
+          "atomworks": "3.0.2",
+          "biotite": "1.6.0",
+          "rc-foundry": "1.0.0",
+          "torch": "2.11.0+cu128"
+        },
+        "source": {
+          "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+          "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+          "repository": "https://github.com/RosettaCommons/foundry"
+        },
+        "started_utc": "2026-12-02T16:02:34.362315+00:00",
+        "steps": 100,
+        "task": "unchanged_joint_foundation_baseline"
+      },
+      "design_verification": {
+        "all_expected_outputs_valid": true,
+        "attempted_samples": 1,
+        "designs": [
+          {
+            "chains": [
+              {
+                "atoms": 856,
+                "chain": "A",
+                "missing_backbone_residues": 0,
+                "polymer": "rna",
+                "residues": 40,
+                "sequence": "CCGGUGGGUCCGCCUCCCAUCGGGGAGGCGGACCCACCGG",
+                "sequence_sha256": "7709bdfafb53704d43bc6dfecd5860881ded0ff3f029cb5b069a33cd4136aa9f"
+              },
+              {
+                "atoms": 529,
+                "chain": "B",
+                "missing_backbone_residues": 0,
+                "polymer": "protein",
+                "residues": 80,
+                "sequence": "GNSAASAACATATNSATFQAQTAAACAANTAQAQQAGANSEANQAQNQENGDENNDNATAQNNQAAAATNTAATAGNNAA",
+                "sequence_sha256": "e3fd881840dbbe94017debdc3b544b88ee17078957dbcdccc9173924ed250a18"
+              }
+            ],
+            "file": "native/input_synthetic_joint_0_model_0.cif.gz",
+            "issues": [],
+            "sha256": "3ac8e3972e6b6c1da9b9d6f347473fa2d276a8d6647aec7d6aba106065a1c464",
+            "valid_two_polymer_design": true
+          }
+        ],
+        "output_structures": 1
+      },
+      "telemetry": {
+        "observations": 24,
+        "interval_seconds": 2,
+        "mean_gpu_utilization_percent": 6.75,
+        "max_gpu_utilization_percent": 44,
+        "observations_at_least75_percent": 0,
+        "observed_max_gpu_memory_mib": 5381
+      },
+      "long_orix_run_supported": false,
+      "peak_memory": {
+        "peak_gpu_allocated_bytes": 4823475200,
+        "peak_gpu_reserved_bytes": 4922015744
+      }
+    },
+    {
+      "model": "rfd4",
+      "job": 432999,
+      "host": "orix",
+      "state": "FAILED",
+      "slurm_elapsed_seconds": 73,
+      "native_execution": {
+        "adapted": false,
+        "command": [
+          "/mnt/data/u/hohndor/retro-gan/outputs/envs/rfd4/.pixi/envs/default/bin/python",
+          "-m",
+          "retro_gan.models.joint_rfd4_run",
+          "_native",
+          "--source",
+          "/mnt/data/u/hohndor/retro-gan/outputs/tools/rfd4-db115afc",
+          "--overrides",
+          "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd4-pilot-432999/design/native_overrides.json",
+          "--runtime-output",
+          "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd4-pilot-432999/design/resolved_runtime.json"
+        ],
+        "elapsed_seconds": 43.22168261371553,
+        "exit_code": 1,
+        "expected_polymers": {
+          "protein": 80,
+          "rna": 38
+        },
+        "gpu": "NVIDIA H200",
+        "gpu_total_bytes": 150120759296,
+        "implementation_sha256": "9fb2d5e01e9ff7c61d84965ff9d03407ed5b1fd5e6efeea79ed51bdce550969d",
+        "input_sha256": "19b8316168e092539797e1e46d6ad19a99fa0efe99e3de22281a4f273b95bb49",
+        "prepared_receipt_sha256": "4e0be34260b6c1976c87867c9bc72b67920765517fcb48eee3bd3dace255cf1e",
+        "release": {
+          "bundle_sha256": {
+            "config.json": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+            "model.safetensors": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0"
+          },
+          "code_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+          "commit": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+          "model_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+          "model_repository": "https://huggingface.co/nvidia/RFD4-Proteina",
+          "model_revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+          "repository": "https://github.com/RosettaCommons/RFD4-Proteina"
+        },
+        "samples": 1,
+        "seed": 17,
+        "software": {
+          "atomworks": "3.0.4",
+          "peft": "0.21.3",
+          "torch": "2.11.0+cu128"
+        },
+        "started_utc": "2026-12-02T16:03:02.998166+00:00",
+        "task": "unchanged_joint_foundation_baseline"
+      },
+      "design_verification": {
+        "all_expected_outputs_valid": false,
+        "attempted_samples": 1,
+        "designs": [],
+        "output_structures": 0
+      },
+      "telemetry": {
+        "observations": 32,
+        "interval_seconds": 2,
+        "mean_gpu_utilization_percent": 0,
+        "max_gpu_utilization_percent": 0,
+        "observations_at_least75_percent": 0,
+        "observed_max_gpu_memory_mib": 4
+      },
+      "long_orix_run_supported": false,
+      "failure": "Missing DATA_PATH interpolation while serializing inference cfg.ckpt_path before sampling; native HF-bundle path excludes unused legacy checkpoint keys from diagnostics."
+    }
+  ]
+}

@@ -22,7 +22,13 @@
     "scripts/hpc/ibex_joint_benchmark_inputs.sbatch": "6347bf8124a07fe2b10bbb5d6fa1c436066044f6b61358dd9979340d67af6a16",
     "scripts/hpc/ibex_rfd3na_cached_pilot.sbatch": "ece0db41cf58b4cc13e23e4dd7f11732bbd45fdf24605a5898dc8ff2e9de6e55",
     "scripts/hpc/ibex_rfd4_cached_pilot.sbatch": "4e949656a7a9a5bcf81b73939e984a76c257f58e93484671329f8318cb903661",
-    "scripts/hpc/ibex_rfd3na_benchmark_inputs.sbatch": "d8ebde5b549b8059bbaa2d7e16097788c9b67b51a75f91791c7595e50c1b5d39"
+    "scripts/hpc/ibex_rfd3na_benchmark_inputs.sbatch": "d8ebde5b549b8059bbaa2d7e16097788c9b67b51a75f91791c7595e50c1b5d39",
+    "scripts/hpc/orix_rfd3na_frozen_pilot.sbatch": "2681b500805070f152d3e958d72fe3a595ef07b3af3411305f689fb05ab75894",
+    "scripts/hpc/orix_rfd4_frozen_pilot.sbatch": "f0624a69cc16d8e1763fb3db10a9f30415bd5772800f10f02930e1c6120f20a7",
+    "scripts/hpc/orix_rfd3na_full_pilot.sbatch": "8688f51171d00ba3eef7afaa1327dceaeba2c879de22b10cc62cb2b94ccf4cbb",
+    "scripts/hpc/orix_rfd4_runtime_check.sbatch": "07303928ac538c305076baefdff5b66459448f9718bd10ce98be6fe48e157fea",
+    "scripts/hpc/orix_rfd4_corrected_pilot.sbatch": "97a98e9c3b37c75441bfdfac280d90ea71d0fbbbe7dfc60e0b559bbe38fa2287",
+    "scripts/hpc/orix_joint_pilot_check.sbatch": "d2348b200b2054fea7f305f2d9f6fa0b10858a95e13f9313810b3cb489d72812"
   },
   "jobs": [
     {
@@ -220,24 +226,28 @@
       "id": 56941578,
       "task": "Pristine rfd3na cached-runtime replacement pilot",
       "state": "PENDING",
-      "reason": "Priority",
+      "reason": "JobHeldUser",
       "replaces_held_job": 56939203,
       "resources": "1 generic A100, 8 CPUs, 64 GiB, 30 minutes",
       "environment": "outputs/envs/rfd3na-cached-v2",
       "preflight": "outputs/joint-rfd3na-cached-preflight-56940546/receipt.json",
-      "source_sampling_unchanged": true
+      "source_sampling_unchanged": true,
+      "superseded_by": 432998,
+      "superseding_host": "orix"
     },
     {
       "host": "ibex",
       "id": 56941579,
       "task": "Pristine rfd4 cached-runtime replacement pilot",
       "state": "PENDING",
-      "reason": "Priority",
+      "reason": "JobHeldUser",
       "replaces_held_job": 56939612,
       "resources": "1 generic A100, 8 CPUs, 64 GiB, 30 minutes",
       "environment": "outputs/envs/rfd4-cached-v2",
       "preflight": "outputs/joint-rfd4-preflight-432730/receipt.json",
-      "source_sampling_unchanged": true
+      "source_sampling_unchanged": true,
+      "superseded_by": 432999,
+      "superseding_host": "orix"
     },
     {
       "host": "ibex",
@@ -255,11 +265,113 @@
       "host": "ibex",
       "id": 56941797,
       "task": "RFD3NA joint and monomer native gates in independent source snapshot",
-      "state": "SUBMITTED",
+      "state": "COMPLETED",
       "resources": "2 CPUs, 8 GiB, 10 minutes; no GPU",
       "snapshot": "outputs/source-audit/rfd3na-benchmark-bb607af9",
       "module_sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
-      "queued_pilot_snapshot_unchanged": true
+      "queued_pilot_snapshot_unchanged": true,
+      "exit_code": "0:0",
+      "elapsed_seconds": 46,
+      "fixture_atoms_retained": 0,
+      "fixed_sequence_atoms": 0,
+      "fixed_coordinate_atoms": 0,
+      "cases": [
+        {
+          "protein": 585,
+          "rna": 129,
+          "atoms": 4473
+        },
+        {
+          "protein": 585,
+          "atoms": 2925
+        },
+        {
+          "rna": 225,
+          "atoms": 2700
+        }
+      ]
+    },
+    {
+      "host": "orix",
+      "id": 432984,
+      "task": "Frozen pilot snapshot and actual checkpoint hash CPU verification",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 20
+    },
+    {
+      "host": "orix",
+      "id": 432998,
+      "task": "Pristine rfd3na frozen baseline H200 pilot",
+      "state": "COMPLETED",
+      "resources": "1 H200, 8 CPUs, 64 GiB, 30 minutes",
+      "snapshot": "outputs/source-audit/joint-pilots-orix-v1",
+      "sampling_weights_unchanged": true,
+      "elapsed_seconds": 58,
+      "exit_code": "0:0",
+      "telemetry": {
+        "observations": 24,
+        "interval_seconds": 2,
+        "mean_gpu_utilization_percent": 6.75,
+        "max_gpu_utilization_percent": 44,
+        "observations_at_least75_percent": 0,
+        "observed_max_gpu_memory_mib": 5381
+      }
+    },
+    {
+      "host": "orix",
+      "id": 432999,
+      "task": "Pristine rfd4 frozen baseline H200 pilot",
+      "state": "FAILED",
+      "resources": "1 H200, 8 CPUs, 64 GiB, 30 minutes",
+      "snapshot": "outputs/source-audit/joint-pilots-orix-v1",
+      "sampling_weights_unchanged": true,
+      "elapsed_seconds": 73,
+      "exit_code": "1:0",
+      "telemetry": {
+        "observations": 32,
+        "interval_seconds": 2,
+        "mean_gpu_utilization_percent": 0,
+        "max_gpu_utilization_percent": 0,
+        "observations_at_least75_percent": 0,
+        "observed_max_gpu_memory_mib": 4
+      }
+    },
+    {
+      "host": "orix",
+      "id": 433033,
+      "task": "RFD3NA full-size resource pilot",
+      "state": "PENDING",
+      "reason": "MaxCpuPerAccount",
+      "protein_residues": 585,
+      "rna_residues": 129,
+      "steps": 200,
+      "seed": 17,
+      "samples": 1,
+      "resources": "1 H200, 8 CPUs, 64 GiB, 30 minutes",
+      "snapshot": "outputs/source-audit/rfd3na-benchmark-bb607af9"
+    },
+    {
+      "host": "orix",
+      "id": 433038,
+      "task": "CPU reproduction and native-equivalent diagnostic config check",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 49,
+      "snapshot": "outputs/source-audit/rfd4-diagnostics-40e097c8"
+    },
+    {
+      "host": "orix",
+      "id": 433056,
+      "task": "RFD4 unchanged small baseline after diagnostic fix",
+      "state": "PENDING",
+      "reason": "MaxCpuPerAccount",
+      "resources": "1 H200, 8 CPUs, 64 GiB, 30 minutes",
+      "snapshot": "outputs/source-audit/rfd4-corrected-baseline-v2",
+      "protein_residues": 80,
+      "rna_residues": 38,
+      "seed": 17,
+      "samples": 1
     }
   ],
   "gpu_jobs_submitted": true,
@@ -269,29 +381,21 @@
     "reports/joint-codesign/rf3-checkpoint.json"
   ],
   "baseline_policy": "Pristine unchanged checkpoints and matched settings before any adaptation; synthetic pilot is feasibility only",
-  "queue_policy": "One distinct unchanged pilot per model, both afterok gated on CPU staging; no ORIX duplicates",
+  "queue_policy": "At most one runnable attempt per model; superseded queued jobs are held. CPU gates are checked before GPU launch. Long ORIX runs require measured utilization qualification.",
   "latest_status": {
-    "original_install": {
-      "job": 56938675,
-      "state": "RUNNING",
-      "elapsed_seconds": 4440,
-      "configured_overtime_minutes": 60
-    },
-    "alias_switch_applied": false,
-    "reroute": "Original GPU jobs held; replacement launchers use verified fallback prefixes directly",
-    "rfd3na_pilot": {
-      "job": 56941578,
+    "rfd3na_full_pilot": {
+      "job": 433033,
       "state": "PENDING",
-      "reason": "Priority"
+      "reason": "MaxCpuPerAccount"
     },
-    "rfd4_pilot": {
-      "job": 56941579,
+    "rfd4_corrected_pilot": {
+      "job": 433056,
       "state": "PENDING",
-      "reason": "Priority"
+      "reason": "MaxCpuPerAccount"
     },
-    "no_gpu_allocated": true,
-    "original_install_and_prefixes_untouched": true,
-    "completed_dependency_rejection": "Controller rejected afterok:56940546 because completed fallback left controller memory; no job created by rejected call. Successful accounting and native receipts were verified before submission without redundant dependency."
+    "capacity_evidence": "Four unrelated v93_expi jobs each use16CPUs and1H200, filling PI limits64CPUs/4GPUs; CPU staging is not the cause. No unrelated jobs changed.",
+    "initial_gpu_artifacts_retrieved": true,
+    "long_orix_run_supported": false
   },
   "status_history": [
     {
@@ -332,6 +436,63 @@
       "gpu_pilots": "56939203 and 56939612 remain PENDING on original installer",
       "no_gpu_allocated": true,
       "deployed_sources_frozen": true
+    },
+    {
+      "original_install": {
+        "job": 56938675,
+        "state": "RUNNING",
+        "elapsed_seconds": 4440,
+        "configured_overtime_minutes": 60
+      },
+      "alias_switch_applied": false,
+      "reroute": "Original GPU jobs held; replacement launchers use verified fallback prefixes directly",
+      "rfd3na_pilot": {
+        "job": 56941578,
+        "state": "PENDING",
+        "reason": "Priority"
+      },
+      "rfd4_pilot": {
+        "job": 56941579,
+        "state": "PENDING",
+        "reason": "Priority"
+      },
+      "no_gpu_allocated": true,
+      "original_install_and_prefixes_untouched": true,
+      "completed_dependency_rejection": "Controller rejected afterok:56940546 because completed fallback left controller memory; no job created by rejected call. Successful accounting and native receipts were verified before submission without redundant dependency."
+    },
+    {
+      "route": "ORIX PI allocation after exact CPU hash validation; prior IBEX pilots held before submission",
+      "rfd3na_pilot": {
+        "job": 432998,
+        "host": "orix",
+        "state": "SUBMITTED"
+      },
+      "rfd4_pilot": {
+        "job": 432999,
+        "host": "orix",
+        "state": "SUBMITTED"
+      },
+      "no_cancellation": true,
+      "no_manual_preemption": true,
+      "long_gpu_runs_submitted": false
+    },
+    {
+      "rfd3na_pilot": {
+        "job": 432998,
+        "state": "COMPLETED",
+        "validated_generated_polymers": {
+          "protein": 80,
+          "rna": 40
+        }
+      },
+      "rfd4_pilot": {
+        "job": 432999,
+        "state": "FAILED",
+        "cause": "Missing DATA_PATH interpolation in inference-config receipt serialization before sampling; unused legacy checkpoint keys need native-equivalent exclusion."
+      },
+      "all_gpu_artifacts_retrieved": true,
+      "long_orix_run_supported": false,
+      "no_new_gpu_jobs_submitted": true
     }
   ]
 }

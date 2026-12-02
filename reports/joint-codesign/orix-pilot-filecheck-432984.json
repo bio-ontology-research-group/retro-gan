@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "source_manifest_sha256": "b4c41377374d799e6695aa2ca8d2dbd6651e560b962ac9e3eb73044b0879f196",
+  "checkpoints_verified": true,
+  "rfd3na_preflight_sha256": "1f89547c8561208fd9c0c6b338e5bd7f852c06627ba92580d2c206881f6e0c23",
+  "rfd4_preflight_sha256": "4e0be34260b6c1976c87867c9bc72b67920765517fcb48eee3bd3dace255cf1e",
+  "cuda_initialized": false
+}
