@@ -1,0 +1,41 @@
+{
+  "primary_seed": 17,
+  "additional_seed_LR_fixed_from_primary_validation": true,
+  "seed_selection_performed": false,
+  "runs": [
+    {
+      "seed": 17,
+      "fixed_learning_rate": 0.001,
+      "mrr": 0.2442594586991862,
+      "hit_at_1": 0.11320754716981132,
+      "RNA_family_macro_mrr": 0.27881951768930874,
+      "within_family_mrr": 0.29864233763519793,
+      "weights_sha256": "e51ae8646734836f2659bd3fda719d4dc7239898d8fe62d96f8f5aa07aeae07b"
+    },
+    {
+      "seed": 23,
+      "fixed_learning_rate": 0.001,
+      "mrr": 0.2702036541266904,
+      "hit_at_1": 0.1320754716981132,
+      "RNA_family_macro_mrr": 0.2589073552393717,
+      "within_family_mrr": 0.3214484894597104,
+      "weights_sha256": "27771b5a57dfa47c5603e3e4aa24668d35d4bedbaf043561cf5d57512bf8baf2"
+    },
+    {
+      "seed": 41,
+      "fixed_learning_rate": 0.001,
+      "mrr": 0.2464879674357184,
+      "hit_at_1": 0.09433962264150944,
+      "RNA_family_macro_mrr": 0.2661426137566776,
+      "within_family_mrr": 0.2901544383319864,
+      "weights_sha256": "55a69ed82c16b93410a6db205afd81f530c4fd7efa3608c1e61b0734e034989e"
+    }
+  ],
+  "pooled_mrr_mean": 0.2536503600871983,
+  "pooled_mrr_sample_sd": 0.014378811510886868,
+  "family_control": {
+    "pooled_mrr": 0.15511059083421025,
+    "RNA_family_macro_mrr": 0.42022896365951956
+  },
+  "caveat": "Head improves pooled retrieval; RNA-family macro remains below family lookup. Unobserved pairings are not measured nonbinders."
+}

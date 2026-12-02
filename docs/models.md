@@ -63,3 +63,101 @@ The useful synchronized inference and pooling took approximately 0.35 seconds ac
 ## Later stages
 
 The next scientific test is a measured RT–RNA exchange matrix, with direct binding distinguished from reverse-transcription activity. Train/validation/test separation must include unseen RTs, unseen RNAs and both unseen, not just random matrix cells. Activity-only retDNN variants belong in a separate fixed-RT activity experiment. Conditional generation and RNA-conditioned protein-binder generation require separate architectures and independent functional validation; neither is implemented by this baseline.
+
+## Phase 2 pretrained conditional RNA-region model
+
+The reviewed rationale, source/checkpoint applicability and claim limits are in
+[phase2-model-proposal.md](phase2-model-proposal.md). RNAtranslator is an actual
+41.4M-parameter pretrained T5 protein-to-RNA model; it is distinct from the ESM2 /
+RNA-FM association head. Model/adapter terms are CC-BY-NC-SA-2.0, separate from the
+project code BSD-3-Clause license. `scripts/fetch_rnatranslator.py` stages the
+revision-pinned 166-MB artifact and verifies upstream Git/LFS hashes.
+
+Install the `generator` optional dependency group in a dedicated environment.
+The tested local overlay uses torch 2.15.0+cpu, transformers 4.49.0, PEFT 0.14.0;
+ORIX's read-only Pixi torch 2.10 environment requires its own CPU smoke receipt.
+Never interpret a successful local smoke as remote compatibility evidence.
+
+The final model-view input uses a frozen JSON split manifest containing
+`pairs_sha256` and an `assignments` mapping from `pair_id` to split, partner
+hashes, homology cluster IDs and `evaluation_group`. Preparation verifies this
+metadata and split separation before deduplicating exact sequence pairs; source
+provenance survives, while conflicting family labels become unknown. Explicit
+`--allow-exact-only-development` exists only for old development fixtures.
+
+```bash
+python scripts/fetch_rnatranslator.py --output checkpoints/rnatranslator
+python scripts/rna_generator.py prepare \
+  --pairs data/benchmark/frozen/model_pairs.jsonl \
+  --splits data/benchmark/frozen/split_manifest.json \
+  --checkpoint checkpoints/rnatranslator --allow-inferred-regions \
+  --output data/benchmark/frozen/tokenized
+python scripts/rna_generator.py train \
+  --prepared data/benchmark/frozen/tokenized --checkpoint checkpoints/rnatranslator \
+  --output outputs/generator-protein --condition protein --seed 17 \
+  --learning-rates 3e-5 1e-4 --epochs 30 --patience 3 --device cpu
+```
+
+Train corresponding `--condition null`, `family`, and the diagnostic `shuffled`
+adapters with the same starting checkpoint, hyperparameter grid and budget.
+`family` uses a training-only representative protein for the annotated RNA
+family; it is an oracle family control, with unknown/unseen families mapped to a
+null condition. `shuffled` uses an unobserved within-family alternative protein;
+unassessable records use the null condition and coverage is recorded. No swap is
+labeled a measured nonbinder. Freeze the selected hyperparameters before
+additional seeds 23 and 41; do not select a seed using the test results.
+
+The selected adapter path is recorded in each run's `training.json`. Use that
+path below; omission of `--adapter` evaluates the untouched pretrained model.
+Ordinary evaluation refuses an adapter trained with a different prepared data,
+split or checkpoint hash. An external source evaluation requires a separately
+reviewed implementation; there is no implicit override.
+
+```bash
+python scripts/rna_generator.py evaluate \
+  --prepared data/benchmark/frozen/tokenized --checkpoint checkpoints/rnatranslator \
+  --adapter PATH_FROM_TRAINING_JSON --condition protein --split test --ranking \
+  --output outputs/generator-protein-test
+python scripts/rna_generator.py generate \
+  --prepared data/benchmark/frozen/tokenized --checkpoint checkpoints/rnatranslator \
+  --adapter PATH_FROM_TRAINING_JSON --condition protein --split test \
+  --candidates 16 --seed 17 --output outputs/generator-protein-samples
+```
+
+Recognition reports raw and per-nucleotide conditional log likelihood; the
+predeclared primary score is log likelihood per RNA nucleotide. It includes EOS
+loss, multiple known positives, reverse retrieval, native-RNA-family macro and
+within-family comparisons. Full matrices and per-query records support paired
+comparisons; bootstrap units are frozen independent groups. Within-family
+protein shuffling compares the same held-out RNAs, and reports uncovered cases.
+None of these likelihoods is an affinity measurement.
+
+Generation preserves every sampled output and raw token IDs. Unknown tokens,
+unexpected padding before EOS, incomplete termination, invalid alphabets,
+duplicates and exact training matches are visible. FASTA and training-reference
+FASTA support external nearest-training alignment and CM compatibility scoring;
+these external audits must finish before claiming the generation evaluation is
+complete. CMs also selected the training RNA regions, so CM compatibility is not
+independent proof of binding, function or a full retron precursor.
+
+## Phase 2 nonlinear association head
+
+```bash
+python scripts/train_association_head.py \
+  --pairs data/benchmark/frozen/model_pairs.jsonl \
+  --splits data/benchmark/frozen/split_manifest.json \
+  --embeddings data/benchmark/frozen/embeddings.npz --allow-inferred-regions \
+  --output outputs/association-head --seed 17
+python scripts/score_association_pairs.py --model-run outputs/association-head \
+  --pairs data/benchmark/frozen/heldout_pairs.jsonl \
+  --embeddings data/benchmark/frozen/embeddings.npz --output outputs/association-rescored
+```
+
+The roughly 0.4M-parameter head trains on CPU using frozen encoder features.
+Composition ridge, frozen-feature ridge, nearest-partner transfer, family lookup,
+RNA-only and tied controls share exactly the same frozen test matrix. Both ridge
+penalties are selected separately on validation data. Saved scores, positive
+masks, sequence hashes, group IDs and per-query metrics permit independent
+re-evaluation; paired MRR confidence intervals resample groups. Repeated sequence
+pairs do not increase training weight. Catalog RT families and Mestre clades
+have separate labels and coverage counts.

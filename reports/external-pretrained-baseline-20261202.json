@@ -1,0 +1,70 @@
+{
+  "task": "pretrained_reserved_external_native_association_baseline",
+  "run_date": "2026-12-02",
+  "model": "RNAtranslator pretrained, protein conditioned, no adaptation",
+  "checkpoint_revision": "0d8670c0b182dde128ba734dd19abc7957479b57",
+  "cohort": {
+    "native_pairs": 43,
+    "RT_queries": 42,
+    "RNA_candidates": 43,
+    "evaluation_groups": 36
+  },
+  "runtime_seconds": 110.52000000000001,
+  "peak_RSS_KiB": 1387984,
+  "exit_status": 0,
+  "positive_NLL_per_nt": 2.459332771262733,
+  "positive_NLL_group_95pct_CI": [
+    2.31020708913147,
+    2.601811318487227
+  ],
+  "RT_to_RNA_MRR": 0.10273939677323443,
+  "MRR_group_95pct_CI": [
+    0.056652172598786084,
+    0.16653337939765692
+  ],
+  "uniform_tie_expected_chance_MRR": 0.10255230588577896,
+  "top1_queries_correct": 1,
+  "top1_queries_total": 42,
+  "interpretation": "Retrieval is essentially at chance on this reserved-source diagnostic; no evidence of useful pretrained partner recognition here.",
+  "scope_shift": {
+    "external": "published putative native msr-msd and supplied RT sequences; transcript/protein completeness unconfirmed",
+    "training": "CM-matched RNA regions and predicted complete CDSs"
+  },
+  "limitations": [
+    "No measured binding labels or affinity claim.",
+    "Independence audited against recorded development/main cohorts; foundation pretraining overlap unknown.",
+    "External putative native RNA boundaries differ from training CM regions."
+  ],
+  "external_model_selection_performed": false,
+  "input_sha256": {
+    "external_pairs_sha256": "50f085711e0f4e2b271d0bf69340127b2e0936ec7aa14d691a14bf7eafecf2b6",
+    "source_clustered_pairs_sha256": "4899b1f61a0665ffecb7fadbb9ba1a3837b3f1f0690160c05251c55704acc241",
+    "source_overlap_audit_sha256": "943fd93ebc9916632312d94e0ece01d13703d487afd0688913ab1b8622bae01e",
+    "main_model_pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+    "main_split_manifest_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+    "original_training_manifest_sha256": "0c64b4a23e7a989f6eb535deb95c24d2d6cac0e6731ce85903e705a244d99a65",
+    "original_training_tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+    "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+    "tokens_sha256": "5f62d8cc206bacdc5d3a7c83aa527fb5c1496df02236d467688372721319c65f"
+  },
+  "verification": {
+    "metrics_recomputed_from_matrix": true,
+    "matrix_shape": [
+      42,
+      43
+    ],
+    "observed_native_edges": 43,
+    "max_native_vs_matrix_NLL_difference": 7.32421875149214e-07
+  },
+  "artifacts": {
+    "directory": "outputs/buffington-pretrained-protein-cpu-v1",
+    "runtime_log": "outputs/buffington-pretrained-protein-cpu-v1.log",
+    "sha256": {
+      "metrics.json": "cb275765f52d7d686bbca44196e31b5eecf61c93814e6966539b54bb56b6b894",
+      "verification.json": "23c9158a99ba250d8b65d628a867eb91c655940e14afd3bbaf4ea5becf7ff503",
+      "recognition_scores.npz": "9846c2b3842b592b5e4e69d528f82fb12c73fab74988206017d4039e4c71b50a",
+      "recognition_queries.jsonl": "ec90ced03099f3ae3a10e1c9764af19f58fd5757982dbb5ec52010eac90ce89d",
+      "likelihoods.jsonl": "d8f79e034491119cdcf9ed0a67097166f5681b4835091c6706444ef34b28bfc8"
+    }
+  }
+}

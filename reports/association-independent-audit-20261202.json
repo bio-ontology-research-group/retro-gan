@@ -1,0 +1,14 @@
+{
+  "observed_pairs_verified": 212,
+  "test_query_groups": 119,
+  "mrr": {
+    "composition_ridge": 0.13567039108156648,
+    "family_lookup": 0.15511059083421025,
+    "frozen_ridge": 0.18980748358849148,
+    "nearest_training_rt": 0.15008648766888277,
+    "protein_only_tied": 0.028222391706473778,
+    "rna_only_training_mean": 0.028461926252762258,
+    "trained_projection_head": 0.2442594586991862
+  },
+  "method": "Independent single-positive exact-tie rank reconstruction from stored scores; positives independently joined to frozen pairs by sequence SHA256."
+}

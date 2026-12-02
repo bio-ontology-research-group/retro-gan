@@ -1,0 +1,35 @@
+{
+  "biological_training": false,
+  "checkpoint_provenance_sha256": "815e83036651a45f1dcaa2dbe402a2a4bf9b138dfef2e81534ac794381608695",
+  "hostname": "orix-worker-cpu-0",
+  "python": "3.10.20",
+  "reloaded_nll": 14.982818603515625,
+  "slurm_job_id": "431990",
+  "software": {
+    "accelerate": "1.12.0",
+    "peft": "0.14.0",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.21.4",
+    "torch": "2.10.0",
+    "transformers": "4.49.0"
+  },
+  "source_sha256": {
+    "scripts/generator_loader_smoke.py": "c23a19a2ed95b6baddaf2e26ff1a55db705399f831aec82a85c9b57b2dcf7c4d",
+    "src/retro_gan/models/generator.py": "8719c3707653fe0f2a971bccbfea15c90b5a20f957bf33470376b6cec14afab3",
+    "src/retro_gan/models/generator_data.py": "5958a6b6ea6fcf2294b037837cbe5d1219ee2a0534d83b8157952fb78345a9dd"
+  },
+  "status": "passed",
+  "synthetic_loss_before_update": 5.581824779510498,
+  "synthetic_nll_after_update": 14.982818603515625,
+  "slurm_accounting": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 22,
+    "peak_rss_kib": 805020,
+    "cpus": 2,
+    "memory_requested_gib": 6,
+    "time_limit_minutes": 10,
+    "gpu_allocated": false
+  },
+  "purpose": "Runtime compatibility only, one synthetic update. No biological training or held-out data scored."
+}

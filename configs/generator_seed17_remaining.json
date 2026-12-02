@@ -1,0 +1,16 @@
+{
+  "plan": "Remaining prespecified seed-17 conditional RNA-region adaptation candidates",
+  "expected_prepared_tokens_sha256": "485069eab96bd957abe0a44db29dd7f7f625a6d814e986b658e2a9be7fdb7177",
+  "seed": 17,
+  "epochs": 30,
+  "patience": 3,
+  "batch_size": 64,
+  "accumulation_steps": 1,
+  "reuse_completed_protein_1e4": "ORIX job 432059, no rerun",
+  "test_scoring": false,
+  "runs": [
+    {"name": "protein_3e5", "condition": "protein", "learning_rates": [0.00003]},
+    {"name": "null", "condition": "null", "learning_rates": [0.00003, 0.0001]},
+    {"name": "family", "condition": "family", "learning_rates": [0.00003, 0.0001]}
+  ]
+}

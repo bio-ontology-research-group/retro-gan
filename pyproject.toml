@@ -13,10 +13,14 @@ dependencies = []
 model = ["numpy>=1.24,<3"]
 gpu = ["numpy>=1.24,<3", "torch>=2.2,<3", "fair-esm==2.0.0", "rna-fm==0.2.2", "ptflops==0.7.5"]
 test = ["numpy>=1.24,<3", "pytest>=8,<10"]
+generator = ["numpy>=1.24,<3", "torch>=2.2,<3", "transformers==4.49.0", "peft==0.14.0", "safetensors==0.7.0", "tokenizers==0.21.4", "huggingface-hub==0.36.0", "accelerate==1.12.0"]
+scan = ["pyhmmer==0.12.3"]
 
 [project.scripts]
 retro-train-baseline = "retro_gan.models.baseline:main"
 retro-embed-pairs = "retro_gan.models.embeddings:main"
+retro-rna-generator = "retro_gan.models.generator:main"
+retro-train-association-head = "retro_gan.models.association_head:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

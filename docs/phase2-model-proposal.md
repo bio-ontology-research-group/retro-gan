@@ -1,0 +1,59 @@
+# Phase 2 proposal: native association and conditional RNA-region generation
+
+Design approved for implementation on 2 December 2026. Training/evaluation waits for the reviewed frozen split; this proposal is not a positive scientific result.
+
+## Recommended executable scope
+
+Train two deliberately separate models: (1) a small nonlinear association-ranking head on the existing, hash-verified ESM2/RNA-FM embeddings; (2) low-rank adaptation of the publicly released **RNAtranslator** protein-to-RNA model. The generative target in newly recovered SPIRE loci is a **CM-matched structured RNA region**, not an experimentally established complete retron precursor. Train and evaluate even if results are negative; evidence gates constrain interpretation, not whether exploratory training can proceed.
+
+Do not wait for ProRB weights or recreate an expensive foundation model. Do not call this a reproduction of the state of the art. The contribution being tested is whether adaptation to naturally paired retron regions provides information beyond RNA family and protein family.
+
+## Verified primary-source starting points
+
+**RNAtranslator is the recommended pretrained generator.** Its [published paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12510665/) describes a protein-conditional autoregressive transformer trained on RNAInter-derived associations, with computational generation assessments. The [official repository](https://github.com/ciceklab/RNAtranslator) links the [released model](https://huggingface.co/SobhanShukueian/rnatranslator). The latter is a standard T5 checkpoint, 41,423,616 float32 parameters, six encoder and six decoder layers, hidden width 512, vocabulary 1,000. Pin revision `0d8670c0b182dde128ba734dd19abc7957479b57`; `model.safetensors` is 165,709,872 bytes with SHA256 `b88ee67eb582db1b87c9dd41c7df69af5c4868a6f9b36f2048c9444cd361ac9c`. Protein and RNA use separate tokenizers; RNA maps A/C/G/U to b/j/z/u. Verify exact encode/decode round trips and special-token behavior before training. Model-card and repository license statements specify **CC-BY-NC-SA-2.0**; keep checkpoint/adapter notices distinct from this project's code license. Public pretraining membership cannot presently be audited completely, so external-pretraining leakage remains a limitation even after strict local splitting.
+
+**ProRB informs the architecture, but is not a ready checkpoint.** The [paper](https://academic.oup.com/nar/article/54/17/gkag870/8787012), [official releases](https://github.com/ymaa19/ProRB/releases), and [Zenodo archive](https://doi.org/10.5281/zenodo.21447682) were checked. GitHub release API reports no attached model assets for v1.0, v2.1 or v2.2; the 55,943-byte Zenodo archive is source code. The public issue tracker contains a request for pretrained parameters. Inspected v2.2 commit `6b18f2d144251fc5b8a5ac465528afe07c25da08` uses frozen ESMC and RNA-FM, cross-modal attention and a causal RNA decoder. It requires local unpublished checkpoint paths; `generate.py` assumes undefined globally initialized objects. The pretraining code consumes ESMC sequence logits rather than returned hidden embeddings. The checkpoint-loading helper catches failures and continues, which our implementation must never do. These are source inspection findings, not an attempted numerical reproduction. Zenodo metadata lists CC-BY-4.0; no root GitHub license file was returned by its license API. No ProRB code will be copied into our package.
+
+**CoPRA** has [official code](https://github.com/hanrthu/CoPRA), [released weights](https://huggingface.co/Jesse7/CoPRA/tree/main), and an MIT license. It predicts affinity using complex structures, which these neighborhood associations do not provide; its 29.3-GB weight collection is unnecessary for the proposed first adaptation.
+
+**BindRNAgen** now has [actual source and a checkpoint link](https://github.com/zy-cmd/BindRNAgen), unlike the earlier literature snapshot. Its [paper](https://pubmed.ncbi.nlm.nih.gov/42409279/) uses eCLIP-derived RBP targets and latent diffusion. The source README lists CC-BY-NC-4.0 and a Google Drive checkpoint folder; checkpoint contents and reproducibility were not validated here. RNAtranslator is the smaller, standard-format artifact with independently inspectable size and hash.
+
+## Data and evaluation contract
+
+Freeze one input manifest and cluster assignment before model selection. The data team's proposed graph unions exact partners/loci/genome groups and homology groups at RT 70% identity with 80% coverage of both sequences, RNA 80% identity with 80% coverage. Preserve multiple observed partners and overlapping CM ambiguity sets. Exclude unsupported sequences rather than silently truncating or changing bases. Record retained and excluded counts, lengths, source, RNA boundary scope and protein completeness.
+
+Use an ordinary homology/group-held-out split and, where support permits, a separate leave-family-out split. Within-family analyses use held-out groups within families represented in training; report numbers of independent groups, queries, candidate partners and families. If the graph is dominated by one component, report that result and use explicit source-held-out or family-held-out exploratory assessments; do not silently weaken the strict split. Tiny strata receive descriptive metrics rather than significance claims. Bootstrap paired metric differences over held-out connected groups, not rows.
+
+Keep the new published native/engineered pairs as a source-held-out diagnostic only after removing all overlapping partner/homology groups from training. If their RNA boundaries differ from CM regions, report a boundary-compatible subset or a separate full-sequence assessment. Keep retDNN's fixed-Eco1 activity measurements as a distinct supervised endpoint with its published split; no conversion into RT-binding labels or concatenation into the association task.
+
+## Association model
+
+Start from cached mean-pooled ESM2-150M protein and RNA-FM RNA vectors. Train separate two-layer projections (256 hidden, 128 output, GELU, dropout 0.1), unit-normalize outputs and score by dot product. This is roughly 0.5 million trainable parameters and runs on CPU. A multi-positive contrastive retrieval objective treats all known partners in a batch as positives. Other candidates are **unobserved associations**, not experimentally negative binders; do not emit binding probabilities or affinity claims. Avoid batches with zero meaningful candidate alternatives.
+
+Controls: the existing composition ridge, frozen-feature ridge, nearest-training-partner transfer, family lookup, RNA-only popularity and protein-only tied scores. Report MRR/hit@1/hit@5, both retrieval directions, macro family performance and within-family candidate-restricted retrieval. Select learning rate from a predeclared small grid on validation only, stop on validation retrieval, then evaluate the test set once. Three training seeds provide variability; no test-driven architecture search.
+
+A residue cross-attention head can follow only if this simpler head and available support justify the extra computation. Its omission from this first stage is explicit; a pooled-vector model is not ProRB.
+
+## Conditional RNA-region generator
+
+Load the pinned RNAtranslator safetensors and both tokenizers without remote custom code. First evaluate its unchanged checkpoint. Adapt with rank-8 LoRA on attention query/value projections, alpha 16, dropout 0.1, frozen original parameters, teacher-forced RNA cross-entropy. Use validation loss for early stopping and a fixed maximum of 30 epochs; predeclared learning rates {3e-5, 1e-4}, patience 3, AdamW weight decay 0.01. The CPU default effective batch is 32; the reviewed finite GPU pilot uses actual batch 64 and must be matched in subsequent comparisons. Length-bucket real sequences; cap only after reporting actual token lengths and reject over-cap records instead of truncating them. Persist optimizer, RNG, data hash, split hash, tokenizer/checkpoint hashes and configuration.
+
+Train three otherwise matched adapters using seeds 17, 23 and 41:
+
+1. Actual protein sequence condition.
+2. A constant null encoder input: RNA-only generation control.
+3. A training-only representative RT for each RNA family: family-conditioned control. A deterministic representative is selected only from training; unknown/unseen families use the null input. This is a family-conditioned oracle diagnostic where test RNA family is supplied, and must be labeled accordingly.
+
+At evaluation, additionally substitute other held-out RTs **within the same family** for the genuine RT. Exclude known alternative partners from this shuffle; when no suitable alternatives exist, report unassessable. Compare matched true/shuffled token NLL on exactly the same held-out RNAs, and report summed NLL normalized by RNA nucleotide length as a length-control diagnostic. A tokenizer's subword NLL is not a measured binding energy. Hold-out NLL improvements over RNA-only/family controls and degradation under within-family RT shuffling test whether conditioning contributes beyond family recognition. A large family shift alone does not establish within-family specificity.
+
+Generate 16 candidates per eligible held-out RT with fixed predeclared sampling (temperature 1, top-p 0.95), plus matched null/family controls. Save all outputs including invalid sequences, EOS failures and duplicates. Do not discard failures or rank solely by our pair scorer. Report alphabet/EOS validity, length/GC, exact novelty, closest training RNA identity and coverage, within/between-target diversity, and shared-seed changes under protein shuffling. The full recorded sampling distribution is the artifact, not a hand-picked sequence.
+
+Use Infernal CM scoring as an **external structural-family compatibility diagnostic**, alongside natural held-out RNAs and length/GC-matched shuffled controls. The same CMs selected the training regions, so this is not independent evidence of binding or independent family discovery. Compute CM support before any optional scorer ranking and retain unfiltered results. Sequence/fold measures and reference CM compatibility cannot establish RT binding, reverse transcription or functional retron defense; those require experimental assessment.
+
+## Resources and execution
+
+Additional checkpoint transfer is approximately 166 MB, no new foundation training. Stage on CPU and verify SHA256. Use a dedicated environment/overlay, not a shared environment mutation; expected additional dependencies are transformers, tokenizers, safetensors and PEFT, versions pinned after a CPU compatibility smoke. Existing encoder checkpoints remain unchanged.
+
+Association heads train on CPU locally or on an allocated Shaheen/ORIX CPU node. RNAtranslator is only 41.4M parameters; run one real training pilot to measure throughput, convergence and memory before choosing CPU or GPU. One H200 with a short finite allocation is sufficient for the pilot if parent approves; no multi-GPU request. Benchmark actual train steps with real batches, masks and loss, preserve the resulting checkpoint, and measure only the allocated GPU. Do not pad work, train redundant epochs or mix CPU evaluation/download phases into the GPU allocation. If actual sustained utilization is below 75%, do not launch a long ORIX job: use CPU or an appropriately provisioned alternative. Training walltime is unknown until the data count, lengths and pilot are known.
+
+Deliverables after parent approval: versioned checkpoint adapter(s), frozen split/manifest, executable training and generation commands, complete generated FASTA/JSONL with conditioning and seed provenance, external-CM and held-out likelihood reports, paired conditioning controls and failed-condition conclusions where applicable. No expectation of a positive conditioning result is built into completion.

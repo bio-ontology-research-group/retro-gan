@@ -1,0 +1,995 @@
+{
+  "composition_validation_trials": [
+    {
+      "alpha": 0.1,
+      "mrr": 0.12615875287259318
+    },
+    {
+      "alpha": 1.0,
+      "mrr": 0.14102099607726884
+    },
+    {
+      "alpha": 10.0,
+      "mrr": 0.14884223647049113
+    },
+    {
+      "alpha": 100.0,
+      "mrr": 0.16662549561064616
+    }
+  ],
+  "counts": {
+    "test": {
+      "positive_pairs": 212,
+      "rna": 210,
+      "rt": 212
+    },
+    "train": {
+      "positive_pairs": 990,
+      "rna": 961,
+      "rt": 988
+    },
+    "validation": {
+      "positive_pairs": 213,
+      "rna": 211,
+      "rt": 213
+    }
+  },
+  "embedding_sha256": "6b4029c7e1afb898b9049fd5b0a6fee49aa1bf3a1eccfc23a412943e504c72e8",
+  "family_annotation_coverage": {
+    "rna": 210,
+    "rt": 212
+  },
+  "limitations": [
+    "Unobserved contrasts are not confirmed nonbinders.",
+    "Catalog RT family labels are kept distinct from Mestre clades.",
+    "External foundation pretraining overlap is not audited."
+  ],
+  "normalization_sha256": "f53487fbafbef04a5c6a4c9a9752061db921edd0b4ec37c0a9104b628ddae6a2",
+  "pair_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+  "paired_comparisons": {
+    "composition_ridge": {
+      "bootstrap_replicates": 1000,
+      "delta_mrr": 0.13453326304512395,
+      "group_bootstrap_95pct": [
+        0.07408481399796515,
+        0.1902497969506032
+      ],
+      "n_independent_groups": 119,
+      "n_queries": 212,
+      "positive_delta_favors": "trained_model"
+    },
+    "family_lookup": {
+      "bootstrap_replicates": 1000,
+      "delta_mrr": 0.11509306329248017,
+      "group_bootstrap_95pct": [
+        0.05674120618632105,
+        0.17066477962091214
+      ],
+      "n_independent_groups": 119,
+      "n_queries": 212,
+      "positive_delta_favors": "trained_model"
+    },
+    "frozen_ridge": {
+      "bootstrap_replicates": 1000,
+      "delta_mrr": 0.08039617053819893,
+      "group_bootstrap_95pct": [
+        0.012358019250143184,
+        0.14282177236849472
+      ],
+      "n_independent_groups": 119,
+      "n_queries": 212,
+      "positive_delta_favors": "trained_model"
+    },
+    "nearest_training_rt": {
+      "bootstrap_replicates": 1000,
+      "delta_mrr": 0.12011716645780762,
+      "group_bootstrap_95pct": [
+        0.060146498759689034,
+        0.1825049101435681
+      ],
+      "n_independent_groups": 119,
+      "n_queries": 212,
+      "positive_delta_favors": "trained_model"
+    },
+    "protein_only_tied": {
+      "bootstrap_replicates": 1000,
+      "delta_mrr": 0.2419812624202166,
+      "group_bootstrap_95pct": [
+        0.19002759655648194,
+        0.2958177371124453
+      ],
+      "n_independent_groups": 119,
+      "n_queries": 212,
+      "positive_delta_favors": "trained_model"
+    },
+    "rna_only_training_mean": {
+      "bootstrap_replicates": 1000,
+      "delta_mrr": 0.24174172787392814,
+      "group_bootstrap_95pct": [
+        0.18411655773748156,
+        0.2996223736964684
+      ],
+      "n_independent_groups": 119,
+      "n_queries": 212,
+      "positive_delta_favors": "trained_model"
+    }
+  },
+  "protein_dim": 640,
+  "ridge_validation_trials": [
+    {
+      "alpha": 0.1,
+      "mrr": 0.118704300346981
+    },
+    {
+      "alpha": 1.0,
+      "mrr": 0.16513152006794252
+    },
+    {
+      "alpha": 10.0,
+      "mrr": 0.17845811473056017
+    },
+    {
+      "alpha": 100.0,
+      "mrr": 0.1975070731065313
+    }
+  ],
+  "rna_dim": 640,
+  "seed": 23,
+  "selected_composition_ridge_alpha": 100.0,
+  "selected_learning_rate": 0.001,
+  "selected_ridge_alpha": 100.0,
+  "software": {
+    "numpy": "2.4.6",
+    "python": "3.13.5",
+    "torch": "2.15.0+cpu"
+  },
+  "source_sha256": "c80efb6365bc3495062121da48c6a175776c1bd82453ba3e00bdfcb0b31096f0",
+  "split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+  "task": "native_association_retrieval_not_affinity",
+  "test": {
+    "composition_ridge": {
+      "rna_to_rt": {
+        "family_macro": {
+          "hit@1": 0.046241062214359425,
+          "hit@10": 0.29572760025062655,
+          "hit@5": 0.19454910253575114,
+          "mrr": 0.14769176312127463,
+          "recall@1": 0.04400891935721657,
+          "recall@10": 0.29572760025062655,
+          "recall@5": 0.19454910253575114
+        },
+        "hit@1": 0.06666666666666667,
+        "hit@10": 0.3904761904761905,
+        "hit@5": 0.2571428571428571,
+        "mrr": 0.17645160725144132,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 212,
+        "n_queries": 210,
+        "recall@1": 0.06428571428571428,
+        "recall@10": 0.3904761904761905,
+        "recall@5": 0.2571428571428571,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna": {
+        "family_macro": {
+          "hit@1": 0.021164021164021163,
+          "hit@10": 0.27574370074370075,
+          "hit@5": 0.23126734376734379,
+          "mrr": 0.11037074114314324,
+          "recall@1": 0.021164021164021163,
+          "recall@10": 0.27574370074370075,
+          "recall@5": 0.23126734376734379
+        },
+        "hit@1": 0.04245283018867924,
+        "hit@10": 0.32075471698113206,
+        "hit@5": 0.22169811320754718,
+        "mrr": 0.13567039108156648,
+        "n_annotated_query_groups": 26,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.04245283018867924,
+        "recall@10": 0.32075471698113206,
+        "recall@5": 0.22169811320754718,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna_macro_by_native_rna_family": {
+        "family_macro": {
+          "hit@1": 0.03316425254312251,
+          "hit@10": 0.2188612616099071,
+          "hit@5": 0.1603378851540616,
+          "mrr": 0.10466684814545445,
+          "recall@1": 0.03316425254312251,
+          "recall@10": 0.2188612616099071,
+          "recall@5": 0.1603378851540616
+        },
+        "hit@1": 0.04245283018867924,
+        "hit@10": 0.32075471698113206,
+        "hit@5": 0.22169811320754718,
+        "mrr": 0.13567039108156648,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.04245283018867924,
+        "recall@10": 0.32075471698113206,
+        "recall@5": 0.22169811320754718,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "within_family": {
+        "candidate_count_distribution": {
+          "2": 4,
+          "4": 8,
+          "6": 13,
+          "8": 8,
+          "14": 15,
+          "19": 19,
+          "35": 35,
+          "38": 38,
+          "68": 68
+        },
+        "hit@1": 0.10576923076923077,
+        "hit@10": 0.6634615384615384,
+        "hit@5": 0.4567307692307692,
+        "mrr": 0.275006184795875,
+        "n_queries": 208,
+        "recall@1": 0.10576923076923077,
+        "recall@10": 0.6634615384615384,
+        "recall@5": 0.4567307692307692
+      }
+    },
+    "family_lookup": {
+      "rna_to_rt": {
+        "family_macro": {
+          "hit@1": 0.2921377240589218,
+          "hit@10": 0.6604149390019166,
+          "hit@5": 0.5184267155327043,
+          "mrr": 0.4099961179761736,
+          "recall@1": 0.28953355739225517,
+          "recall@10": 0.6604149390019165,
+          "recall@5": 0.5184267155327043
+        },
+        "hit@1": 0.05657596371882086,
+        "hit@10": 0.35324263038548753,
+        "hit@5": 0.2004081632653061,
+        "mrr": 0.15131834523203122,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 212,
+        "n_queries": 210,
+        "recall@1": 0.055385487528344685,
+        "recall@10": 0.35324263038548753,
+        "recall@5": 0.2004081632653061,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna": {
+        "family_macro": {
+          "hit@1": 0.19137445801532488,
+          "hit@10": 0.5491480243438218,
+          "hit@5": 0.3991799823843168,
+          "mrr": 0.3016930081382295,
+          "recall@1": 0.19137445801532488,
+          "recall@10": 0.5491480243438217,
+          "recall@5": 0.3991799823843168
+        },
+        "hit@1": 0.059618681136804255,
+        "hit@10": 0.3513902798280963,
+        "hit@5": 0.21318774530666287,
+        "mrr": 0.15511059083421025,
+        "n_annotated_query_groups": 26,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.05961868113680427,
+        "recall@10": 0.3513902798280963,
+        "recall@5": 0.21318774530666293,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna_macro_by_native_rna_family": {
+        "family_macro": {
+          "hit@1": 0.3176330601925673,
+          "hit@10": 0.6265097995329341,
+          "hit@5": 0.5256653009628367,
+          "mrr": 0.42022896365951956,
+          "recall@1": 0.3176330601925673,
+          "recall@10": 0.6265097995329341,
+          "recall@5": 0.5256653009628367
+        },
+        "hit@1": 0.059618681136804255,
+        "hit@10": 0.3513902798280963,
+        "hit@5": 0.21318774530666287,
+        "mrr": 0.15511059083421025,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.05961868113680427,
+        "recall@10": 0.3513902798280963,
+        "recall@5": 0.21318774530666293,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "within_family": {
+        "candidate_count_distribution": {
+          "2": 4,
+          "4": 8,
+          "6": 13,
+          "8": 8,
+          "14": 15,
+          "19": 19,
+          "35": 35,
+          "38": 38,
+          "68": 68
+        },
+        "hit@1": 0.058836996336996315,
+        "hit@10": 0.4024725274725275,
+        "hit@5": 0.2557234432234432,
+        "mrr": 0.17020747740625886,
+        "n_queries": 208,
+        "recall@1": 0.058836996336996336,
+        "recall@10": 0.40247252747252743,
+        "recall@5": 0.25572344322344326
+      }
+    },
+    "frozen_ridge": {
+      "rna_to_rt": {
+        "family_macro": {
+          "hit@1": 0.06630224458204334,
+          "hit@10": 0.38166786451422674,
+          "hit@5": 0.27060528158631875,
+          "mrr": 0.16627825962952833,
+          "recall@1": 0.06630224458204334,
+          "recall@10": 0.38166786451422674,
+          "recall@5": 0.2683731387291759
+        },
+        "hit@1": 0.09047619047619047,
+        "hit@10": 0.5571428571428572,
+        "hit@5": 0.3761904761904762,
+        "mrr": 0.22784467319944593,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 212,
+        "n_queries": 210,
+        "recall@1": 0.09047619047619047,
+        "recall@10": 0.5571428571428572,
+        "recall@5": 0.3738095238095238,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna": {
+        "family_macro": {
+          "hit@1": 0.061024623524623525,
+          "hit@10": 0.3915357790357791,
+          "hit@5": 0.2582930957930958,
+          "mrr": 0.1625808252277558,
+          "recall@1": 0.061024623524623525,
+          "recall@10": 0.3915357790357791,
+          "recall@5": 0.2582930957930958
+        },
+        "hit@1": 0.07547169811320754,
+        "hit@10": 0.44339622641509435,
+        "hit@5": 0.2971698113207547,
+        "mrr": 0.18980748358849148,
+        "n_annotated_query_groups": 26,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.07547169811320754,
+        "recall@10": 0.44339622641509435,
+        "recall@5": 0.2971698113207547,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna_macro_by_native_rna_family": {
+        "family_macro": {
+          "hit@1": 0.052135623986436674,
+          "hit@10": 0.31621816489753796,
+          "hit@5": 0.18639890166592954,
+          "mrr": 0.13800678069333538,
+          "recall@1": 0.052135623986436674,
+          "recall@10": 0.31621816489753796,
+          "recall@5": 0.18639890166592954
+        },
+        "hit@1": 0.07547169811320754,
+        "hit@10": 0.44339622641509435,
+        "hit@5": 0.2971698113207547,
+        "mrr": 0.18980748358849148,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.07547169811320754,
+        "recall@10": 0.44339622641509435,
+        "recall@5": 0.2971698113207547,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "within_family": {
+        "candidate_count_distribution": {
+          "2": 4,
+          "4": 8,
+          "6": 13,
+          "8": 8,
+          "14": 15,
+          "19": 19,
+          "35": 35,
+          "38": 38,
+          "68": 68
+        },
+        "hit@1": 0.11057692307692307,
+        "hit@10": 0.6442307692307693,
+        "hit@5": 0.46153846153846156,
+        "mrr": 0.27045038477075145,
+        "n_queries": 208,
+        "recall@1": 0.11057692307692307,
+        "recall@10": 0.6442307692307693,
+        "recall@5": 0.46153846153846156
+      }
+    },
+    "nearest_training_rt": {
+      "rna_to_rt": {
+        "family_macro": {
+          "hit@1": 0.04783972799646174,
+          "hit@10": 0.23578730834439038,
+          "hit@5": 0.17435373820580863,
+          "mrr": 0.11501985018168638,
+          "recall@1": 0.04560758513931888,
+          "recall@10": 0.23578730834439038,
+          "recall@5": 0.17435373820580863
+        },
+        "hit@1": 0.06507936507936508,
+        "hit@10": 0.3392857142857143,
+        "hit@5": 0.2150793650793651,
+        "mrr": 0.147860674010675,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 212,
+        "n_queries": 210,
+        "recall@1": 0.0626984126984127,
+        "recall@10": 0.3392857142857143,
+        "recall@5": 0.2150793650793651,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna": {
+        "family_macro": {
+          "hit@1": 0.0622964997964998,
+          "hit@10": 0.33604173604173604,
+          "hit@5": 0.2377030377030377,
+          "mrr": 0.1541534994022859,
+          "recall@1": 0.0622964997964998,
+          "recall@10": 0.33604173604173604,
+          "recall@5": 0.2377030377030377
+        },
+        "hit@1": 0.06132075471698113,
+        "hit@10": 0.33962264150943394,
+        "hit@5": 0.2169811320754717,
+        "mrr": 0.15008648766888277,
+        "n_annotated_query_groups": 26,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.06132075471698113,
+        "recall@10": 0.33962264150943394,
+        "recall@5": 0.2169811320754717,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna_macro_by_native_rna_family": {
+        "family_macro": {
+          "hit@1": 0.03700082006486805,
+          "hit@10": 0.25574828615656786,
+          "hit@5": 0.16403025025799794,
+          "mrr": 0.10691085450472171,
+          "recall@1": 0.03700082006486805,
+          "recall@10": 0.25574828615656786,
+          "recall@5": 0.16403025025799794
+        },
+        "hit@1": 0.06132075471698113,
+        "hit@10": 0.33962264150943394,
+        "hit@5": 0.2169811320754717,
+        "mrr": 0.15008648766888277,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.06132075471698113,
+        "recall@10": 0.33962264150943394,
+        "recall@5": 0.2169811320754717,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "within_family": {
+        "candidate_count_distribution": {
+          "2": 4,
+          "4": 8,
+          "6": 13,
+          "8": 8,
+          "14": 15,
+          "19": 19,
+          "35": 35,
+          "38": 38,
+          "68": 68
+        },
+        "hit@1": 0.08653846153846154,
+        "hit@10": 0.5769230769230769,
+        "hit@5": 0.36538461538461536,
+        "mrr": 0.2333017964762489,
+        "n_queries": 208,
+        "recall@1": 0.08653846153846154,
+        "recall@10": 0.5769230769230769,
+        "recall@5": 0.36538461538461536
+      }
+    },
+    "protein_only_tied": {
+      "rna_to_rt": {
+        "family_macro": {
+          "hit@1": 0.004787174303683791,
+          "hit@10": 0.04784180282145944,
+          "hit@5": 0.02392921813722364,
+          "mrr": 0.028280323668792663,
+          "recall@1": 0.0047169811320754715,
+          "recall@10": 0.04716981132075472,
+          "recall@5": 0.02358490566037736
+        },
+        "hit@1": 0.004761904761904816,
+        "hit@10": 0.047599885881205735,
+        "hit@5": 0.023805265645558994,
+        "mrr": 0.028179676428000913,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 212,
+        "n_queries": 210,
+        "recall@1": 0.0047169811320754715,
+        "recall@10": 0.04716981132075471,
+        "recall@5": 0.023584905660377357,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna": {
+        "family_macro": {
+          "hit@1": 0.004761904761904745,
+          "hit@10": 0.04761904761904767,
+          "hit@5": 0.023809523809523836,
+          "mrr": 0.028222391706473775,
+          "recall@1": 0.004761904761904762,
+          "recall@10": 0.04761904761904762,
+          "recall@5": 0.02380952380952381
+        },
+        "hit@1": 0.004761904761904745,
+        "hit@10": 0.047619047619047665,
+        "hit@5": 0.023809523809523832,
+        "mrr": 0.028222391706473778,
+        "n_annotated_query_groups": 26,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.004761904761904761,
+        "recall@10": 0.047619047619047616,
+        "recall@5": 0.023809523809523808,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna_macro_by_native_rna_family": {
+        "family_macro": {
+          "hit@1": 0.004761904761904745,
+          "hit@10": 0.04761904761904767,
+          "hit@5": 0.023809523809523836,
+          "mrr": 0.028222391706473775,
+          "recall@1": 0.004761904761904762,
+          "recall@10": 0.047619047619047616,
+          "recall@5": 0.023809523809523808
+        },
+        "hit@1": 0.004761904761904745,
+        "hit@10": 0.047619047619047665,
+        "hit@5": 0.023809523809523832,
+        "mrr": 0.028222391706473778,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.004761904761904761,
+        "recall@10": 0.047619047619047616,
+        "recall@5": 0.023809523809523808,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "within_family": {
+        "candidate_count_distribution": {
+          "2": 4,
+          "4": 8,
+          "6": 13,
+          "8": 8,
+          "14": 15,
+          "19": 19,
+          "35": 35,
+          "38": 38,
+          "68": 68
+        },
+        "hit@1": 0.058836996336996315,
+        "hit@10": 0.4024725274725275,
+        "hit@5": 0.2557234432234432,
+        "mrr": 0.17020747740625886,
+        "n_queries": 208,
+        "recall@1": 0.058836996336996336,
+        "recall@10": 0.40247252747252743,
+        "recall@5": 0.25572344322344326
+      }
+    },
+    "rna_only_training_mean": {
+      "rna_to_rt": {
+        "family_macro": {
+          "hit@1": 0.004787174303683791,
+          "hit@10": 0.04784180282145944,
+          "hit@5": 0.02392921813722364,
+          "mrr": 0.028280323668792663,
+          "recall@1": 0.0047169811320754715,
+          "recall@10": 0.04716981132075472,
+          "recall@5": 0.02358490566037736
+        },
+        "hit@1": 0.004761904761904816,
+        "hit@10": 0.047599885881205735,
+        "hit@5": 0.023805265645558994,
+        "mrr": 0.028179676428000913,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 212,
+        "n_queries": 210,
+        "recall@1": 0.0047169811320754715,
+        "recall@10": 0.04716981132075471,
+        "recall@5": 0.023584905660377357,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna": {
+        "family_macro": {
+          "hit@1": 0.0007122507122507122,
+          "hit@10": 0.016862766862766863,
+          "hit@5": 0.005633255633255633,
+          "mrr": 0.016800934464084222,
+          "recall@1": 0.0007122507122507122,
+          "recall@10": 0.016862766862766863,
+          "recall@5": 0.005633255633255633
+        },
+        "hit@1": 0.0047169811320754715,
+        "hit@10": 0.04716981132075472,
+        "hit@5": 0.02358490566037736,
+        "mrr": 0.028461926252762258,
+        "n_annotated_query_groups": 26,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.0047169811320754715,
+        "recall@10": 0.04716981132075472,
+        "recall@5": 0.02358490566037736,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna_macro_by_native_rna_family": {
+        "family_macro": {
+          "hit@1": 0.0009191176470588235,
+          "hit@10": 0.013524159663865547,
+          "hit@5": 0.006328781512605042,
+          "mrr": 0.015600515181277837,
+          "recall@1": 0.0009191176470588235,
+          "recall@10": 0.013524159663865547,
+          "recall@5": 0.006328781512605042
+        },
+        "hit@1": 0.0047169811320754715,
+        "hit@10": 0.04716981132075472,
+        "hit@5": 0.02358490566037736,
+        "mrr": 0.028461926252762258,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.0047169811320754715,
+        "recall@10": 0.04716981132075472,
+        "recall@5": 0.02358490566037736,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "within_family": {
+        "candidate_count_distribution": {
+          "2": 4,
+          "4": 8,
+          "6": 13,
+          "8": 8,
+          "14": 15,
+          "19": 19,
+          "35": 35,
+          "38": 38,
+          "68": 68
+        },
+        "hit@1": 0.0625,
+        "hit@10": 0.40384615384615385,
+        "hit@5": 0.25961538461538464,
+        "mrr": 0.17433926690034232,
+        "n_queries": 208,
+        "recall@1": 0.0625,
+        "recall@10": 0.40384615384615385,
+        "recall@5": 0.25961538461538464
+      }
+    },
+    "trained_projection_head": {
+      "rna_to_rt": {
+        "family_macro": {
+          "hit@1": 0.1505503188117352,
+          "hit@10": 0.5269149436090226,
+          "hit@5": 0.3832218413681262,
+          "mrr": 0.26963916528084847,
+          "recall@1": 0.14831817595459235,
+          "recall@10": 0.5269149436090226,
+          "recall@5": 0.3832218413681262
+        },
+        "hit@1": 0.12857142857142856,
+        "hit@10": 0.5904761904761905,
+        "hit@5": 0.38571428571428573,
+        "mrr": 0.2643113803826623,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 212,
+        "n_queries": 210,
+        "recall@1": 0.1261904761904762,
+        "recall@10": 0.5904761904761905,
+        "recall@5": 0.38571428571428573,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna": {
+        "family_macro": {
+          "hit@1": 0.12253348503348503,
+          "hit@10": 0.6072020572020572,
+          "hit@5": 0.4338272838272838,
+          "mrr": 0.27355400521327605,
+          "recall@1": 0.12253348503348503,
+          "recall@10": 0.6072020572020572,
+          "recall@5": 0.4338272838272838
+        },
+        "hit@1": 0.1320754716981132,
+        "hit@10": 0.6132075471698113,
+        "hit@5": 0.41509433962264153,
+        "mrr": 0.2702036541266904,
+        "n_annotated_query_groups": 26,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.1320754716981132,
+        "recall@10": 0.6132075471698113,
+        "recall@5": 0.41509433962264153,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "rt_to_rna_macro_by_native_rna_family": {
+        "family_macro": {
+          "hit@1": 0.12721348407784167,
+          "hit@10": 0.5726923006044523,
+          "hit@5": 0.419562693498452,
+          "mrr": 0.2589073552393717,
+          "recall@1": 0.12721348407784167,
+          "recall@10": 0.5726923006044523,
+          "recall@5": 0.419562693498452
+        },
+        "hit@1": 0.1320754716981132,
+        "hit@10": 0.6132075471698113,
+        "hit@5": 0.41509433962264153,
+        "mrr": 0.2702036541266904,
+        "n_annotated_query_groups": 16,
+        "n_candidates": 210,
+        "n_queries": 212,
+        "recall@1": 0.1320754716981132,
+        "recall@10": 0.6132075471698113,
+        "recall@5": 0.41509433962264153,
+        "task": "observed_native_association_retrieval_not_binding",
+        "tie_policy": "exact_expectation_under_uniform_tie_order"
+      },
+      "within_family": {
+        "candidate_count_distribution": {
+          "2": 4,
+          "4": 8,
+          "6": 13,
+          "8": 8,
+          "14": 15,
+          "19": 19,
+          "35": 35,
+          "38": 38,
+          "68": 68
+        },
+        "hit@1": 0.16826923076923078,
+        "hit@10": 0.6826923076923077,
+        "hit@5": 0.4951923076923077,
+        "mrr": 0.3214484894597104,
+        "n_queries": 208,
+        "recall@1": 0.16826923076923078,
+        "recall@10": 0.6826923076923077,
+        "recall@5": 0.4951923076923077
+      }
+    }
+  },
+  "trainable_parameters": 393984,
+  "trials": [
+    {
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 7.050926685333252,
+          "validation_mrr": 0.11013831452723381
+        },
+        {
+          "epoch": 2,
+          "loss": 6.011073112487793,
+          "validation_mrr": 0.1103738640749845
+        },
+        {
+          "epoch": 3,
+          "loss": 5.691631317138672,
+          "validation_mrr": 0.15389165427260776
+        },
+        {
+          "epoch": 4,
+          "loss": 5.278791427612305,
+          "validation_mrr": 0.17294569466175827
+        },
+        {
+          "epoch": 5,
+          "loss": 5.105724334716797,
+          "validation_mrr": 0.17839766863535578
+        },
+        {
+          "epoch": 6,
+          "loss": 4.8799052238464355,
+          "validation_mrr": 0.19201468892480622
+        },
+        {
+          "epoch": 7,
+          "loss": 4.698437690734863,
+          "validation_mrr": 0.20790834483140228
+        },
+        {
+          "epoch": 8,
+          "loss": 4.540304183959961,
+          "validation_mrr": 0.21768355438501144
+        },
+        {
+          "epoch": 9,
+          "loss": 4.385122299194336,
+          "validation_mrr": 0.22035841522663574
+        },
+        {
+          "epoch": 10,
+          "loss": 4.229036808013916,
+          "validation_mrr": 0.2070265302003761
+        },
+        {
+          "epoch": 11,
+          "loss": 4.085296154022217,
+          "validation_mrr": 0.21408536354388008
+        },
+        {
+          "epoch": 12,
+          "loss": 3.956268787384033,
+          "validation_mrr": 0.22437017751677754
+        },
+        {
+          "epoch": 13,
+          "loss": 3.850365161895752,
+          "validation_mrr": 0.22526878648433282
+        },
+        {
+          "epoch": 14,
+          "loss": 3.704075813293457,
+          "validation_mrr": 0.2239903327539197
+        },
+        {
+          "epoch": 15,
+          "loss": 3.5942277908325195,
+          "validation_mrr": 0.22732412061081234
+        },
+        {
+          "epoch": 16,
+          "loss": 3.490182876586914,
+          "validation_mrr": 0.2412635570842936
+        },
+        {
+          "epoch": 17,
+          "loss": 3.3842833042144775,
+          "validation_mrr": 0.24282801005078727
+        },
+        {
+          "epoch": 18,
+          "loss": 3.3042633533477783,
+          "validation_mrr": 0.2437331496340692
+        },
+        {
+          "epoch": 19,
+          "loss": 3.1990575790405273,
+          "validation_mrr": 0.24017529767483356
+        },
+        {
+          "epoch": 20,
+          "loss": 3.107135534286499,
+          "validation_mrr": 0.23727739372603937
+        },
+        {
+          "epoch": 21,
+          "loss": 3.0210838317871094,
+          "validation_mrr": 0.23327601370195175
+        },
+        {
+          "epoch": 22,
+          "loss": 2.935584306716919,
+          "validation_mrr": 0.2346197039064668
+        },
+        {
+          "epoch": 23,
+          "loss": 2.830587863922119,
+          "validation_mrr": 0.23561035562541383
+        },
+        {
+          "epoch": 24,
+          "loss": 2.759310245513916,
+          "validation_mrr": 0.23458657273366038
+        },
+        {
+          "epoch": 25,
+          "loss": 2.6721630096435547,
+          "validation_mrr": 0.23397915892605056
+        },
+        {
+          "epoch": 26,
+          "loss": 2.6131887435913086,
+          "validation_mrr": 0.2325255851834513
+        },
+        {
+          "epoch": 27,
+          "loss": 2.5321924686431885,
+          "validation_mrr": 0.2425575399770438
+        },
+        {
+          "epoch": 28,
+          "loss": 2.4656572341918945,
+          "validation_mrr": 0.24601079036699744
+        },
+        {
+          "epoch": 29,
+          "loss": 2.3941562175750732,
+          "validation_mrr": 0.23500629197309675
+        },
+        {
+          "epoch": 30,
+          "loss": 2.3270010948181152,
+          "validation_mrr": 0.23415835093130172
+        },
+        {
+          "epoch": 31,
+          "loss": 2.2569589614868164,
+          "validation_mrr": 0.23644142124524709
+        },
+        {
+          "epoch": 32,
+          "loss": 2.215447187423706,
+          "validation_mrr": 0.23830745394483613
+        },
+        {
+          "epoch": 33,
+          "loss": 2.127054214477539,
+          "validation_mrr": 0.23254788794208667
+        },
+        {
+          "epoch": 34,
+          "loss": 2.0809485912323,
+          "validation_mrr": 0.2352730155836881
+        },
+        {
+          "epoch": 35,
+          "loss": 2.017746925354004,
+          "validation_mrr": 0.23408156355987889
+        },
+        {
+          "epoch": 36,
+          "loss": 1.9412004947662354,
+          "validation_mrr": 0.2393625572736514
+        },
+        {
+          "epoch": 37,
+          "loss": 1.9028947353363037,
+          "validation_mrr": 0.24049252914945093
+        },
+        {
+          "epoch": 38,
+          "loss": 1.8616478443145752,
+          "validation_mrr": 0.23169503422257237
+        }
+      ],
+      "learning_rate": 0.001,
+      "validation_mrr": 0.24601079036699744
+    }
+  ],
+  "weights_sha256": "27771b5a57dfa47c5603e3e4aa24668d35d4bedbaf043561cf5d57512bf8baf2"
+}

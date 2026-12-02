@@ -1,0 +1,145 @@
+{
+  "scope": "same RNA-family candidate-restricted association retrieval; no strain or binding label",
+  "queries": 208,
+  "independent_groups": 115,
+  "rna_families": 12,
+  "mrr": {
+    "trained_projection_head": 0.29864233763519793,
+    "frozen_ridge": 0.27045038477075145,
+    "composition_ridge": 0.275006184795875,
+    "family_lookup": 0.17020747740625886
+  },
+  "paired_comparisons": {
+    "frozen_ridge": {
+      "delta_mrr": 0.028191952864446486,
+      "group_bootstrap_95pct": [
+        -0.02782278396632055,
+        0.08057831417338157
+      ]
+    },
+    "composition_ridge": {
+      "delta_mrr": 0.023636152839322896,
+      "group_bootstrap_95pct": [
+        -0.033376247606894754,
+        0.07370924479812299
+      ]
+    },
+    "family_lookup": {
+      "delta_mrr": 0.12843486022893907,
+      "group_bootstrap_95pct": [
+        0.08465736931986619,
+        0.17665902352398605
+      ]
+    }
+  },
+  "per_family": {
+    "Ec107_like": {
+      "queries": 68,
+      "mrr": {
+        "trained_projection_head": 0.21214128441968202,
+        "frozen_ridge": 0.2329791116623777,
+        "composition_ridge": 0.18203422639495287,
+        "family_lookup": 0.07064791602542896
+      }
+    },
+    "OutgroupA": {
+      "queries": 35,
+      "mrr": {
+        "trained_projection_head": 0.2722679708293814,
+        "frozen_ridge": 0.1802487608981379,
+        "composition_ridge": 0.2928033770644608,
+        "family_lookup": 0.11847946911476746
+      }
+    },
+    "TypeIA_IIAI": {
+      "queries": 19,
+      "mrr": {
+        "trained_projection_head": 0.23038484133685372,
+        "frozen_ridge": 0.2820631123262702,
+        "composition_ridge": 0.277109440267335,
+        "family_lookup": 0.18672313984966749
+      }
+    },
+    "TypeIC1_IC2": {
+      "queries": 15,
+      "mrr": {
+        "trained_projection_head": 0.24955266955266955,
+        "frozen_ridge": 0.25711473711473715,
+        "composition_ridge": 0.27526455026455027,
+        "family_lookup": 0.23225445189730906
+      }
+    },
+    "TypeIIA3_proteo": {
+      "queries": 2,
+      "mrr": {
+        "trained_projection_head": 1.0,
+        "frozen_ridge": 0.75,
+        "composition_ridge": 0.75,
+        "family_lookup": 0.75
+      }
+    },
+    "TypeIIIA1": {
+      "queries": 6,
+      "mrr": {
+        "trained_projection_head": 0.4833333333333334,
+        "frozen_ridge": 0.5,
+        "composition_ridge": 0.4166666666666667,
+        "family_lookup": 0.40833333333333327
+      }
+    },
+    "TypeIIIA2": {
+      "queries": 4,
+      "mrr": {
+        "trained_projection_head": 0.8333333333333333,
+        "frozen_ridge": 0.5208333333333333,
+        "composition_ridge": 0.5833333333333333,
+        "family_lookup": 0.5208333333333334
+      }
+    },
+    "TypeIX": {
+      "queries": 2,
+      "mrr": {
+        "trained_projection_head": 0.75,
+        "frozen_ridge": 0.75,
+        "composition_ridge": 1.0,
+        "family_lookup": 0.75
+      }
+    },
+    "TypeXIIIA_firmi": {
+      "queries": 4,
+      "mrr": {
+        "trained_projection_head": 0.8333333333333333,
+        "frozen_ridge": 0.5208333333333334,
+        "composition_ridge": 0.7083333333333334,
+        "family_lookup": 0.5208333333333334
+      }
+    },
+    "TypeXIIIB_Ne144": {
+      "queries": 38,
+      "mrr": {
+        "trained_projection_head": 0.2958425757858994,
+        "frozen_ridge": 0.24478815282620495,
+        "composition_ridge": 0.2584857866591612,
+        "family_lookup": 0.11126057929724605
+      }
+    },
+    "TypeXIIIC_Mx162": {
+      "queries": 8,
+      "mrr": {
+        "trained_projection_head": 0.4041666666666667,
+        "frozen_ridge": 0.3397321428571428,
+        "composition_ridge": 0.190625,
+        "family_lookup": 0.33973214285714287
+      }
+    },
+    "TypeXIII_Mx65": {
+      "queries": 7,
+      "mrr": {
+        "trained_projection_head": 0.3571428571428571,
+        "frozen_ridge": 0.38571428571428573,
+        "composition_ridge": 0.38095238095238093,
+        "family_lookup": 0.40833333333333327
+      }
+    }
+  }
+}

@@ -51,8 +51,10 @@ def table(rows):
     rtgroups, rnagroups = defaultdict(set), defaultdict(set)
     for r in rows:
         observed[ri[r["rt_sequence"]], ni[r["rna_sequence"]]] = True
-        if r.get("rt_clade"):
-            rtgroups[r["rt_sequence"]].add(str(r["rt_clade"]))
+        if r.get("rt_family_id"):
+            rtgroups[r["rt_sequence"]].add("catalog_family:" + str(r["rt_family_id"]))
+        elif r.get("rt_clade"):
+            rtgroups[r["rt_sequence"]].add("mestre_clade:" + str(r["rt_clade"]))
         if r.get("rna_family"):
             rnagroups[r["rna_sequence"]].add(str(r["rna_family"]))
     # Conflicting annotations are unknown, never arbitrarily selected.
@@ -175,6 +177,14 @@ def run(args):
         "selected_ridge_alpha": best[1],
         "validation_trials": [{"alpha": a, "metrics": m} for _, a, _, m in trials],
         "test": test_metrics, "within_annotated_rna_family_diagnostic": family_diagnostic,
+        "family_control_annotation": {
+            "rt_catalog_family_rows": sum(bool(r.get("rt_family_id")) for r in rows),
+            "rt_mestre_clade_fallback_rows": sum(not r.get("rt_family_id") and bool(r.get("rt_clade")) for r in rows),
+            "test_rt_annotation_coverage": sum(g is not None for g in query[3]),
+            "test_rna_annotation_coverage": sum(g is not None for g in query[4]),
+            "unknown_or_unseen_lookup_behavior": "zero_score_ties",
+            "catalog_family_is_not_mestre_clade": True,
+        },
         "limitations": ["Unobserved combinations are unmeasured, not confirmed nonbinders.",
                         "Retrieval is among held-out split RNAs; candidate count is reported.",
                         "Frozen-model pretraining overlap with test sequences is not audited.",
