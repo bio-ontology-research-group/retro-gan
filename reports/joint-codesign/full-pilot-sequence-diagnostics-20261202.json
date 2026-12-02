@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "scope": "Two unchanged original full-size baseline outputs; provisional family/domain diagnostics only, not full frozen benchmark or novelty",
+  "samples": [
+    {
+      "model": "rfd3na",
+      "protein_length_aa": 585,
+      "RNA_length_nt": 129,
+      "structure_sha256": "dff0a3dca91aa73115fd7fb9a6fe766481dfe86e2f2b4732a5ec5f80ba1a7154",
+      "protein_sequence_sha256": "af030748d0c4be0010f1869a77eab2aac6d99ca7f3d955a2dc330d7281ec6f84",
+      "RNA_sequence_sha256": "e541b783bc680a3c4df596c168d2314008733c7f6b49598811ba9269fdae9da1",
+      "RT_reported_hits": 0,
+      "RT_strict_compatible": false,
+      "best_RT_score_bits": null,
+      "CM_reported_hits": 0,
+      "CM_strict_compatible": false,
+      "search_status": "completed_no_reported_hits"
+    },
+    {
+      "model": "rfd4",
+      "protein_length_aa": 585,
+      "RNA_length_nt": 129,
+      "structure_sha256": "21507939a5e160ae0b4609863c14af3e7c4e0fe24f35129d944ef98425f0b149",
+      "protein_sequence_sha256": "52723d2f0837be0978a12027aa3a809e835dc206007355ba0a40dddedab5febc",
+      "RNA_sequence_sha256": "04391c298882f8f978bb7daadb206f061db37306f982de69498c48b23324713a",
+      "RT_reported_hits": 0,
+      "RT_strict_compatible": false,
+      "best_RT_score_bits": null,
+      "CM_reported_hits": 0,
+      "CM_strict_compatible": false,
+      "search_status": "completed_no_reported_hits"
+    }
+  ],
+  "sample_denominator": 2,
+  "no_sample_replaced_or_removed": true,
+  "models_searched": 21,
+  "RT_settings": {
+    "profile_sha256": "790369febe47f4ad5981622251e354f58ef01ee8ac0f29740360fb2a2b0e6b0a",
+    "database_Z": 2,
+    "report_E": 10,
+    "strict_E": 1e-10,
+    "strict_score_bits": 160,
+    "pyhmmer": "0.12.3"
+  },
+  "CM_settings": {
+    "Infernal": "1.1.5",
+    "Z_Mb": 10,
+    "FZ_Mb": 500,
+    "report_E": 10,
+    "include_E": 0.01,
+    "strict": "included,E<=1e-5,modelcoverage>=0.8,nottruncated,forwardstrand"
+  },
+  "raw_output_root": "outputs/joint-full-pilot-sequence-diagnostics-v2",
+  "source_prepared": "outputs/joint-full-pilot-sequence-diagnostics-v2/prepared.json",
+  "training_novelty": "Not assessed: finalized confidence-qualified adaptation-training references unavailable. No alternate training or validation pool substituted.",
+  "interpretation": "Neither original full-size sample is recognized by the general retron RT profile or any of21retron RNA CMs, even at reporting E<=10. This is failure of these sequence-domain/family diagnostics, not proof of absent binding/function. These length-only unadapted baselines were not conditioned on RT family; geometric plausibility does not establish RT/retron identity. Larger final pooled RT search spaces require final benchmark recomputation.",
+  "artifact_sha256": {
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/prepared.json": "5694932d5b09330eb7dffc464959b4ea59d1831a161bcf04c6e91d7eaef06f5b",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/cmsearch.tbl": "e9e4fad42c4943d9b30b15db1a96b0e5679cc2de0ab2dc1252b6fbcc2959678e",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/rna.fasta": "f20b7b9a627378c025f66617710e2e1d272aee52ea98a916518719be72204c85",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/protein.fasta": "0f5055a9737d19993bd4d55f78df3fa4cb0975977577293aa428c2389a937031",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/models.cm": "82c83707f31a2b740f13d35c0f474af3a26fdd61931e761ab4fea1f4ae699c67",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/cmsearch.log": "2a77f08c4ce00e2403cd8bdd14b832c8442f80a517a7d2834463e188ee723567",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/RT_scan/summary.json": "43b200ee51a0d179f7c1298c02010f818bc00661200884eb5e9f6db671625209",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/RT_scan/rt_domains.tsv": "f4dd479082e06c61d443cef17596e62bdb2dd6c7861f9bf6881da0eb68cf451f",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/RT_scan/hmmsearch.tbl": "ea16f30f8588a0dee37d1faca37bdcf8969b9e27f321de610828f166b1758817",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/RT_scan/rt_candidates.faa": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/joint-full-pilot-sequence-diagnostics-v2/RT_scan/rt_hits.tsv": "92409ecb6e9adeadadf1b79f482c25ed1d20635c340c191e5d32d7242c4d7805"
+  }
+}
