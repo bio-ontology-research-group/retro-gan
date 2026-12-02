@@ -9,5 +9,15 @@
   "all_A3M_rows_preserve_donor_sequence_and_query_column_count": true,
   "A3M_sha256": "63d4d94fd7a2bd835ff66718bb6a6a6ae2af9343f01c8bbb0ab089da3da09893",
   "alignment_manifest_sha256": "49841bd79c85a71720087dc5c098b58badfe684efb9a713c400b564219e61c47",
-  "limitations": "Local alignment and donor-split audit only; native Boltz MSA loading and prediction quality not yet assessed."
+  "limitations": "Native CPU loading is verified; prediction quality and binding have not yet been assessed.",
+  "native_CPU_preparation": {
+    "gate_sha256": "219acdd35217f5afa390ba45df3794f441a01004ae71ba362f15f972121c8346",
+    "all_processed_artifact_hashes_independently_verified": true,
+    "MSA_NPZ_sha256": "e8e36c6a1d818bc8caeffa04186b7644cdf7aaaa130515121378544c6a9bae8a",
+    "saved_sequence_rows": 442,
+    "saved_residue_rows": 259012,
+    "query_columns": 586,
+    "saved_deletion_records": 1450,
+    "all_token_and_deletion_content_matches_A3M": "Verified by reviewed CPU gate; parent checked stored counts, bindings and artifact hashes."
+  }
 }

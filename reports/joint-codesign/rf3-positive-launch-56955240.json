@@ -1,0 +1,19 @@
+{
+  "status": "submitted_not_yet_evaluated",
+  "job_id": 56955240,
+  "cpu_gate_job_id": 56954849,
+  "recorded_utc": "2026-12-02T19:04:55.732661+00:00",
+  "snapshot_path": "outputs/source-audit/rf3-positive-20fc3c71",
+  "snapshot_manifest_sha256": "89fc8a978ddd8c6181fd7d7bc6fdbaf841e6dfe0739bd928e21e7da4be73319d",
+  "prepared_sha256": "fbffbe3046f3deb35197709a5e985efefec0d2951d09444b9e93f7901eec5576",
+  "runner_sha256": "20fc3c719183efa1012807e52524212c772503824374b379d248e9b29a15537d",
+  "resources": {
+    "gpu": "one generic A100;40or80GB",
+    "cpus": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 15
+  },
+  "output_root": "outputs/rf3-positive-5vht-v1",
+  "scope": "Official installation positive control only; five native samples,seed17,top-ranked pTM>0.8; no retron model selection or labels.",
+  "submission_checks": "Remote manifest,all13snapshot files,CPUprepared receipt and no prior execution marker passed before one sbatch submission."
+}
