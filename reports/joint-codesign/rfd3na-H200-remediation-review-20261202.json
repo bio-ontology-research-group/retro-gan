@@ -1,5 +1,5 @@
 {
-  "status": "original_H200_capacity_remediation_released",
+  "status": "completed_default_mode_capacity_remediation",
   "checked_utc": "2026-12-02T20:05:23.390114+00:00",
   "held_job": 433033,
   "slurm_saved_script_sha256": "8688f51171d00ba3eef7afaa1327dceaeba2c879de22b10cc62cb2b94ccf4cbb",
@@ -69,5 +69,10 @@
   ],
   "parent_authorized_release": true,
   "actual_post_release_state": "JobId=433033 JobName=retro-rfd3na-full UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A Priority=4286 Nice=0 Account=pi-hohndor QOS=pi-hohndor JobState=PENDING Reason=Resources Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A SubmitTime=2026-12-02T16:07:34 EligibleTime=2026-12-02T20:06:31 AccrueTime=2026-12-02T20:06:31 StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T20:06:32 Scheduler=Main Partition=pi-hohndor AllocNode:Sid=login-1:2357803 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=64G,node=1,billing=1,gres/gpu=1,gres/gpu:nvidia_h200=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryTRES=128G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/mnt/data/u/hohndor/retro-gan/scripts/hpc/orix_rfd3na_full_pilot.sbatch SubmitLine=sbatch --parsable scripts/hpc/orix_rfd3na_full_pilot.sbatch outputs/joint-rfd3na-benchmark-inputs-56941797/joint-preflight/receipt.json WorkDir=/mnt/data/u/hohndor/retro-gan StdErr= StdIn=/dev/null StdOut=/mnt/data/u/hohndor/retro-gan/logs/rfd3na-full-433033.log MemPerTres=gpu:131072 TresPerNode=gres/gpu:nvidia_h200:1 TresPerTask=cpu=8\n",
-  "scope": "Same original default-mode scientific draw, H200 capacity remediation after preserved A100 OOM before structure; no new job, cancellation, low-memory algorithm change or quality resampling."
+  "scope": "Same original default-mode scientific draw, H200 capacity remediation after preserved A100 OOM before structure; no new job, cancellation, low-memory algorithm change or quality resampling.",
+  "terminal_state": "COMPLETED",
+  "terminal_exit_code": "0:0",
+  "terminal_seconds": 111,
+  "result_report": "reports/joint-codesign/rfd3na-full-result-433033.json",
+  "original_A100_failure_preserved": true
 }

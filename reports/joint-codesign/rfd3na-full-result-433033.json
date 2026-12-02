@@ -1,0 +1,101 @@
+{
+  "status": "completed_default_mode_H200_capacity_remediation",
+  "job_id": 433033,
+  "slurm_state": "COMPLETED",
+  "slurm_exit_code": "0:0",
+  "slurm_seconds": 111,
+  "native_seconds": 91.62747829593718,
+  "original_failed_A100_job": 56954614,
+  "same_scientific_input_seed_budget": true,
+  "quality_resampling": false,
+  "sampling": {
+    "protein": 585,
+    "rna": 129,
+    "steps": 200,
+    "seed": 17,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "input_source_checkpoint_binding_passed": true,
+  "preflight_all_free_and_fixture_excluded": true,
+  "native_output_valid": true,
+  "native_valid_scope": "Exact polymer counts, finite coordinates, canonical identities and backbone presence; geometry/function require independent review.",
+  "runtime_validation_passed": true,
+  "resource": {
+    "gpu": "NVIDIA H200",
+    "total_bytes": 150120759296,
+    "peak_allocated_bytes": 102570565632,
+    "peak_reserved_bytes": 105241378816,
+    "max_RSS_KiB": 8823548,
+    "telemetry_interval_seconds": 2,
+    "telemetry_samples": 51,
+    "utilization_mean_percent": 40.09803921568628,
+    "utilization_min_percent": 0,
+    "utilization_max_percent": 93,
+    "samples_ge75": 24,
+    "observed_device_memory_max_MiB": 101053
+  },
+  "output_root": "outputs/joint-rfd3na-full-433033",
+  "artifact_sha256": {
+    "design/execution.json": "c6f02409355e3ea49fc20be7402e342efb2b2fc7154282bd90e97fa7fce955df",
+    "design/resolved_runtime.json": "e4f3c4698274ef24b26d28f075f950c554b8350bb304ba18afcd67964c314ab9",
+    "design/design_verification.json": "552227e43d8f9f8ebed74441e17cf52c9a5288d78db75e73596fe3c6c0fdce7e",
+    "retrieval-433033.json": "221e3437572ea9f95a3bebab7ada10ca354ec77a04a8fc8195e84d7095cefe22"
+  },
+  "structure_sha256": "dff0a3dca91aa73115fd7fb9a6fe766481dfe86e2f2b4732a5ec5f80ba1a7154",
+  "normalized_runtime": {
+    "config": {
+      "_target_": "rfd3na.engine.RFD3InferenceEngine",
+      "align_trajectory_structures": false,
+      "ckpt_path": "<verified-pristine-checkpoint>",
+      "cleanup_guideposts": true,
+      "cleanup_virtual_atoms": true,
+      "devices_per_node": 1,
+      "diffusion_batch_size": 1,
+      "dump_prediction_metadata_json": true,
+      "dump_trajectories": false,
+      "global_prefix": null,
+      "inference_sampler": {
+        "allow_realignment": false,
+        "center_option": "all",
+        "cfg_features": [
+          "active_donor",
+          "active_acceptor",
+          "ref_atomwise_rasa",
+          "bp_partners"
+        ],
+        "cfg_scale": 1.5,
+        "cfg_t_max": null,
+        "gamma_0": 0.6,
+        "gamma_min": 1.0,
+        "inference_noise_scaling_factor": 1.0,
+        "kind": "default",
+        "noise_scale": 1.003,
+        "num_timesteps": 200,
+        "p": 7,
+        "s_jitter_origin": 0.0,
+        "s_trans": 1.0,
+        "step_scale": 1.5,
+        "use_classifier_free_guidance": false
+      },
+      "inputs": "<bound-per-attempt>",
+      "json_keys_subset": null,
+      "low_memory_mode": false,
+      "n_batches": 1,
+      "num_nodes": 1,
+      "out_dir": "<bound-per-attempt>",
+      "output_full_json": true,
+      "prevalidate_inputs": true,
+      "read_sequence_from_sequence_head": false,
+      "seed": "<bound-per-attempt>",
+      "skip_existing": false,
+      "specification": {},
+      "verbose": false
+    },
+    "fabric_precision_class": "MixedPrecision",
+    "fabric_precision_value": "bf16-mixed",
+    "parameter_dtypes": {
+      "torch.float32": 336081060
+    }
+  }
+}
