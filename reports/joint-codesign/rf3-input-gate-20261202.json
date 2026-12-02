@@ -1,0 +1,36 @@
+{
+  "status": "CPU_gate_passed_no_GPU_inference_yet",
+  "job_id": 432801,
+  "elapsed_seconds": 26,
+  "prepared_receipt": "outputs/joint-rf3-input-432801/prepared.json",
+  "prepared_receipt_sha256": "07492874609128e06bc517bb5b03dabe4c2829a23304051b0f34b194e1e9906a",
+  "wrapper_sha256": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54",
+  "settings_sha256": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a",
+  "checkpoint_sha256": "364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0",
+  "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "native_input_sha256": "4f38024b68d50c97a61346a1093c171989f607ffef93715e6e4924838f0f303b",
+  "parsed_chains": {
+    "A": {
+      "sha256": "ff8929368663842dfa581506c08915451a28899251fe3ba38a2eff8e08bc9d32",
+      "residues": 312
+    },
+    "B": {
+      "sha256": "6779a63745bf6aeef92255322079dbb01e2cbd73f49651dedbb6b1e86b35aa87",
+      "residues": 38
+    }
+  },
+  "parsed_atom_count": 6423,
+  "software": {
+    "torch": "2.11.0+cu128",
+    "atomworks": "3.0.2",
+    "biotite": "1.6.0"
+  },
+  "imported_RF3_source_sha256": [
+    "5c16f9845d91a813c73831919a38916df4d780e19f3b3758f7519b4b855ec74d",
+    "5591ba8131831a024a879871c6e4dcf38e76d2a6cafba66b4fea17ddd99c1eab"
+  ],
+  "templates": false,
+  "MSA": false,
+  "checkpoint_loaded": false,
+  "interpretation": "Sequence/chemistry input gate only; GPU predictor feasibility and quality remain untested."
+}
