@@ -1,0 +1,133 @@
+{
+  "snapshot_utc": "2026-12-02T16:48:35.112220+00:00",
+  "source_revision": "26ec57ac976ade5379920dbd43c7f97a91cf82de",
+  "source_manifest_sha256": "6f2f1cff996a9ec2096dbe8843a6313b4d99c009ea733b1db1a6a94dcb5f5905",
+  "checkpoint": {
+    "model": "LigandMPNN",
+    "checkpoint": "ligandmpnn_v_32_010_25.pt",
+    "url": "https://files.ipd.uw.edu/pub/ligandmpnn/ligandmpnn_v_32_010_25.pt",
+    "bytes": 10541943,
+    "sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970",
+    "upstream_published_sha256": null,
+    "checksum_scope": "Pins retrieved bytes; no independently published upstream digest identified",
+    "source_repository": "https://github.com/dauparas/LigandMPNN",
+    "source_revision": "26ec57ac976ade5379920dbd43c7f97a91cf82de",
+    "license": "MIT; upstream README explicitly covers code and model parameters",
+    "license_sha256": "8af7ba31868e08e8949e20ce2ef3c0b1d0ef78c9358c91563a60a9fe3b36c9ea",
+    "retrieved_utc": "2026-12-02T16:42:17.070680+00:00",
+    "architecture": {
+      "protein_neighbors": 32,
+      "context_atoms": 25,
+      "training_backbone_noise_A": 0.1
+    },
+    "planned_settings": {
+      "model_type": "ligand_mpnn",
+      "temperature": 0.1,
+      "seed": 17,
+      "batch_size": 1,
+      "number_of_batches": 1,
+      "ligand_mpnn_use_atom_context": 1,
+      "ligand_mpnn_use_side_chain_context": 0,
+      "pack_side_chains": 0
+    },
+    "benchmark_executed": false
+  },
+  "attempts": [
+    {
+      "cluster": "ORIX",
+      "job_id": "433156",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed_seconds": 28,
+      "failure": "Original bundled OpenFold uses np.int, absent in NumPy1.26.4; failed during imports before weight loading",
+      "upstream_patched": false,
+      "artifact_hashes": {
+        "outputs/ligandmpnn-staging/orix-433156/audit_ligandmpnn_install.py.executed": "1784d60bcefb8229df94f8ec93b7c9d40d75abac04417cd93f48d21c98eaa15f",
+        "outputs/ligandmpnn-staging/orix-433156/ligandmpnn-prepare-433156.log": "62baafbfcd597d43c2f7d6997eb4e3e5680805b5b05f6fd039ace8158a4b387e",
+        "outputs/ligandmpnn-staging/orix-433156/install.json": "db884fbdd98bd5c286ede43598fb88bffac6878f5b903c95477823e7910223bc"
+      }
+    },
+    {
+      "cluster": "IBEX",
+      "job_id": "56945977",
+      "state": "FAILED",
+      "runtime": "Read-only esmfold_hf Python3.10/Torch2.5.1 with separate original NumPy1.23.5/ProDy2.4.1 parser overlay",
+      "exit_code": "1:0",
+      "elapsed_seconds": 46,
+      "failure": "ProDy2.4.1 requires pkg_resources; modern base setuptools omits that module",
+      "artifact_hashes": {
+        "outputs/ligandmpnn-staging/ibex-56945977/ligandmpnn-prepare-56945977.log": "f9228c981bd106f5328e9d5b45d1ae1082e37e2c1f1bdae8e7923f00cde96fde",
+        "outputs/ligandmpnn-staging/ibex-56945977/prepare.sbatch.executed": "0c51d94c511914fdba7043482bcd5cb41c70c4d99279b5b97bcae14830a20faf"
+      }
+    },
+    {
+      "cluster": "IBEX",
+      "job_id": "56946173",
+      "state": "FAILED",
+      "scope": "Add isolated setuptools75.8.0 then unchanged native imports and CPU checkpoint load only",
+      "exit_code": "1:0",
+      "elapsed_seconds": 11,
+      "failure": "ml-collections0.1.1 imports missing six; pip check confirmed sole unsatisfied dependency",
+      "artifact_hashes": {
+        "outputs/ligandmpnn-staging/ibex-56946173/gate.sbatch.executed": "a9b257ce80d530e659985423205af9b38a44b7e2fc46d524957a5179d5f27a92",
+        "outputs/ligandmpnn-staging/ibex-56946173/ligandmpnn-gate-56946173.log": "ad795f28d9a2d97d54802d90ba2318bda01cbc08019cae4c1f39a5e24581ae24"
+      }
+    },
+    {
+      "cluster": "IBEX",
+      "job_id": "56946642",
+      "state": "PENDING",
+      "scope": "Add isolated six1.16.0, verify pip dependency consistency, then unchanged native imports and CPU checkpoint load only"
+    },
+    {
+      "cluster": "ORIX",
+      "job_id": "433225",
+      "state": "COMPLETED",
+      "scope": "Separate original Torch2.2.1 CPU runtime; no sequence sampling",
+      "launcher_sha256": "d2b9a8bee9a2f660bff08abddb1827b33bae0ae44e088f367728f5492d38dae1",
+      "snapshot_manifest_sha256": "5b2c3bff8f245ec7850c4e40b6c13fe6a51c9d583b6426f7221a7039d2cb755a",
+      "torch_cpu_wheel_published_sha256": "5d82422cf04797f1b2a8574b64a916070ec83eef58ad4900615ee0218d7b8b8e",
+      "exit_code": "0:0",
+      "elapsed_seconds": 257,
+      "parameter_count": 2618693,
+      "native_imports_and_strict_finite_weight_load_passed": true,
+      "pip_check_passed": true,
+      "packages": {
+        "torch": "2.2.1+cpu",
+        "numpy": "1.23.5",
+        "ProDy": "2.4.1",
+        "pyparsing": "3.1.1",
+        "biopython": "1.79",
+        "scipy": "1.12.0",
+        "ml-collections": "0.1.1",
+        "dm-tree": "0.1.8"
+      },
+      "artifact_hashes": {
+        "outputs/ligandmpnn-staging/orix-433225/ligandmpnn-cpu-433225.log": "3cb5ab8f73cb8a9e963da26cf6c7aaaadb79c8f1a6bd794fd6075d0039ef4e8d",
+        "outputs/ligandmpnn-staging/orix-433225/pixi.lock": "f034f69cc703b9fd942632a593678fde3159af5ff8ae278d4ce1d4bc7a557f41",
+        "outputs/ligandmpnn-staging/orix-433225/pixi.toml": "94eefa753487004a2061c319b7d388743547463a572d952002715890bbd6bdb9",
+        "outputs/ligandmpnn-staging/orix-433225/install-numpy.json": "d4e22b69edcf9d59f117a86faf42b598f517bccc4b02c34fba36d359a2867e85",
+        "outputs/ligandmpnn-staging/orix-433225/install-model.json": "b500960c04863f72ec3acd8a043ad780f86cf9ce30955d93f7c92e84c25f363a",
+        "outputs/ligandmpnn-staging/orix-433225/cpu-verification-433225.json": "72b3573b61cdd9789e025b91fde36202f924af22cff6cb324081482c1f27e7da",
+        "outputs/ligandmpnn-staging/orix-433225/resolved-packages-433225.txt": "225fb9802ec91eea36f54199c11be8c6d916253f7dd3aecd411964eeeb8d7936",
+        "outputs/ligandmpnn-staging/orix-433225/ready-433225.json": "ee9f3013b7c6385fae16eb6e816ef9a46799cea1e5c92ebae55e875193d55ba9"
+      }
+    }
+  ],
+  "benchmark_executed": false,
+  "gpu_requested": false,
+  "audit_document": "docs/ligandmpnn-cascade-audit.md",
+  "ready_runtime": {
+    "cluster": "ORIX",
+    "python": "/mnt/data/u/hohndor/retro-gan/outputs/envs/ligandmpnn-cpu-v1/.pixi/envs/default/bin/python",
+    "overlay": null,
+    "python_version": "3.10.20",
+    "preferred_before_any_cascade_output": true,
+    "gate_receipt_sha256": "72b3573b61cdd9789e025b91fde36202f924af22cff6cb324081482c1f27e7da",
+    "ready_receipt_sha256": "ee9f3013b7c6385fae16eb6e816ef9a46799cea1e5c92ebae55e875193d55ba9",
+    "conda_lock": "configs/environments/ligandmpnn-cpu-pixi.lock",
+    "conda_lock_sha256": "f034f69cc703b9fd942632a593678fde3159af5ff8ae278d4ce1d4bc7a557f41",
+    "original_code_unchanged": true,
+    "upstream_environment_difference": "CPU Torch build; CUDA-only package requirements omitted; explicit parser support dependencies pinned"
+  }
+}

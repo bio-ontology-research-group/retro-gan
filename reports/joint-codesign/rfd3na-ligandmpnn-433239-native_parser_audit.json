@@ -1,0 +1,20 @@
+{
+  "RNA_context_atoms_received": 856,
+  "active_context_slots_used": 2000,
+  "all_input_chains_parsed": true,
+  "all_protein_positions_redesigned": true,
+  "atomic_context": 1,
+  "device": "cpu",
+  "featurizer_calls": 1,
+  "input_sha256": "c2d271c27cea24ef496a5448042c2e0913aa8977f7a196074a831db483838e8c",
+  "model_type": "ligand_mpnn",
+  "parsed_protein_residues": 80,
+  "parser_calls": 1,
+  "software": {
+    "biopython": "1.79",
+    "numpy": "1.23.5",
+    "prody": "2.4.1",
+    "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+    "torch": "2.2.1+cpu"
+  }
+}

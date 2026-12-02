@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "review": "Parent independent comparison of native source CIF and redesigned output PDB using evaluation reader, not cascade mapping receipt",
+  "source_structure_sha256": "3ac8e3972e6b6c1da9b9d6f347473fa2d276a8d6647aec7d6aba106065a1c464",
+  "output_structure_sha256": "6a4a5751f46f406e651d93c031a68e84bb541738c524c38008f0c33b96ef2fe8",
+  "RNA_atoms_exactly_preserved": 856,
+  "protein_backbone_atoms_exactly_preserved": 320,
+  "removed_original_protein_sidechain_atoms": 209,
+  "protein_positions": 80,
+  "actual_protein_sequence_substitutions": 61,
+  "RNA_sequence_unchanged": true,
+  "output_protein_sequence_matches_attempt": true,
+  "receipt_hashes_verified": true,
+  "scope": "Synthetic development baseline only; no RT identity, binding, activity, designed protein sidechains, or matched-benchmark claim"
+}

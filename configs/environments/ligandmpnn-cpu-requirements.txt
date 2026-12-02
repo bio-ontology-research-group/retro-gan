@@ -1,0 +1,21 @@
+# Original model dependency versions, CPU Torch wheel, and explicit parser support.
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.2.1%2Bcpu-cp310-cp310-linux_x86_64.whl#sha256=5d82422cf04797f1b2a8574b64a916070ec83eef58ad4900615ee0218d7b8b8e
+biopython==1.79
+filelock==3.13.1
+fsspec==2024.3.1
+Jinja2==3.1.3
+MarkupSafe==2.1.5
+mpmath==1.3.0
+networkx==3.2.1
+numpy==1.23.5
+ProDy==2.4.1
+pyparsing==3.1.1
+scipy==1.12.0
+sympy==1.12
+typing_extensions==4.10.0
+ml-collections==0.1.1
+dm-tree==0.1.8
+absl-py==2.1.0
+contextlib2==21.6.0
+six==1.16.0
+PyYAML==6.0.2
