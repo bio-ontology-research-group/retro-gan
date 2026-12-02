@@ -1,0 +1,21 @@
+{
+  "status": "approved_full_frozen_panel_then_CPU_assessment",
+  "plan_sha256": "892b07e53978361ae85710b89dbe42cb425bc2cc7cc4aa9683ae26745ceee668",
+  "parent_source_review": "Complete launchers, reporting code and regression tests reviewed",
+  "validation": {
+    "full_suite_passed": 177,
+    "optional_skips": 4,
+    "subtests_passed": 67,
+    "bash_syntax": "passed",
+    "all_plan_file_hashes": "verified",
+    "real_saved_pilot_dry_report": {
+      "completed": 1,
+      "not_started": 48,
+      "qualified_train": 0,
+      "qualified_validation": 0
+    }
+  },
+  "preserved_pilot_execution_sha256": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+  "resource_basis": "Largest-case allocation93seconds and peakGPUreserved8.37GB;2hours allows headroom above48times93seconds. One A100,8CPU32GiB; no ORIX long-job utilization claim.",
+  "limits": "Pilot resource feasibility does not establish pseudo-label quality; it fails the frozen confidence gate. Train and validation qualification must be checked after all49 outcomes, without tuning thresholds."
+}

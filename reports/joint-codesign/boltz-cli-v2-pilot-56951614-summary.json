@@ -1,0 +1,94 @@
+{
+  "job_id": 56951614,
+  "status": "prediction_and_fixed_CPU_assessment_completed",
+  "slurm_status": "COMPLETED",
+  "slurm_exit_code": "0:0",
+  "slurm_elapsed_seconds": 93,
+  "slurm_total_CPU_seconds": 110.853,
+  "slurm_max_RSS_KiB": 11914764,
+  "native_worker_elapsed_seconds": 78.59490134310909,
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "total_bytes": 85095874560,
+    "uuid": "615f9fd1-e274-99c4-9491-0b3ad737259c"
+  },
+  "peak_gpu_allocated_bytes": 6693892096,
+  "peak_gpu_reserved_bytes": 8365539328,
+  "telemetry": {
+    "n_samples": 9,
+    "mean_GPU_utilization_percent_including_startup": 55.111111111111114,
+    "max_GPU_utilization_percent": 100.0,
+    "all_samples": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      100.0,
+      100.0,
+      100.0,
+      98.0,
+      98.0
+    ],
+    "scope": "single allocated GPU UUID; 10-second samples include startup, not a steady-state throughput estimate"
+  },
+  "all_required_prediction_artifact_hashes_verified": true,
+  "source_sha256": {
+    "boltz.main": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3",
+    "offline_runner": "308ffaf435d738899b4e46be86986b42567b4b6f7fd76875b165323950c159ff"
+  },
+  "settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+  "input_sha256": "66891ebdb760a988ed77d9cabe3b14883e793d46c4808ab5734d6e656f252fcd",
+  "sample_seed": 17,
+  "sample_rank": 0,
+  "output_root": "outputs/joint-boltz-panel-cli-v2",
+  "case_id": "train_a9d3ec82f5a81610",
+  "CPU_assessment_software": {
+    "python": "3.13.5 (main, Jul 23 2025, 00:37:22) [Clang 20.1.4 ]",
+    "biopython": "1.86",
+    "numpy": "2.5.5",
+    "overlay": "outputs/structure-deps"
+  },
+  "CPU_assessment_initial_attempt": "Default project venv lacked optional BioPython; reran unchanged helper with existing structure-deps overlay. No inference rerun or source changes.",
+  "quality_policy_sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+  "quality_gate": {
+    "joint_quality_pass": false,
+    "failure_reasons": [
+      "A:low_mean_plddt",
+      "B:low_mean_plddt",
+      "low_bidirectional_pair_iptm"
+    ],
+    "residue_mean_plddt": {
+      "A": 0.3005948122866894,
+      "B": 0.4189784210526316
+    },
+    "directed_pair_iptm": [
+      0.1363791823387146,
+      0.1412009447813034
+    ],
+    "meaning": "heuristic_pseudolabel_quality_not_experimental_interface_accuracy"
+  },
+  "geometry": {
+    "chain_lengths": {
+      "A": 586,
+      "B": 133
+    },
+    "exact_sequences": true,
+    "missing_backbones": 0,
+    "backbone_bond_outliers": 0,
+    "contacts_4p5A": 134,
+    "severe_interchain_clashes_below_1p5A": 0
+  },
+  "qualified_pilot_training_cases": 0,
+  "measured_resource_feasibility": true,
+  "quality_pass": false,
+  "full_panel_submitted": false,
+  "thresholds_changed": false,
+  "interpretation": "Resource feasibility demonstrated, but the pilot fails frozen pseudo-label confidence criteria. Retain failure and evaluate the frozen panel without tuning thresholds; no binding claim.",
+  "artifacts": {
+    "outputs/joint-boltz-panel-cli-v2/cases/train_a9d3ec82f5a81610/execution.json": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+    "outputs/joint-boltz-panel-cli-v2/cases/train_a9d3ec82f5a81610/quality_assessment.json": "4e555145eb3eb28e3e4868e08179a2544d98758b40d2ebac9357cd5d18858467",
+    "outputs/joint-boltz-panel-cli-v2/resource/gpu-56951614.csv": "265552b110ab4c8326bbd596217cf0536ec9b239fbecd762c5bc8fa6d8b5b4e7",
+    "outputs/joint-boltz-panel-cli-v2/resource/time-56951614.txt": "1187e3b7938aa63f9c22478afb21d2aacfe1e2b2ab9c9f4448720572e3133ce0",
+    "outputs/boltz-preparation/boltz-cli-pilot-56951614.log": "de328f4b972315c012833468912d369099428895c5d56ba1e037455923f8f9f7"
+  }
+}

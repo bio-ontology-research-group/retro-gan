@@ -1,0 +1,56 @@
+{
+  "status": "prepared_for_parent_review_not_submitted",
+  "frozen_cases": 49,
+  "completed_pilot_cases_preserved": 1,
+  "remaining_prediction_attempts": 48,
+  "input_manifest": "data/structure_reference/boltz_panel_v1/manifest.json",
+  "input_manifest_sha256": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae",
+  "prediction_snapshot": "outputs/source/boltz-cli-v2",
+  "prediction_snapshot_manifest_sha256": "ccb59e4a62d829a37adad7c1b2e85ff3272e4b1aeef687a868db96945e9c9e58",
+  "output_root": "outputs/joint-boltz-panel-cli-v2",
+  "settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+  "policy_sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+  "GPU_resources": {
+    "A100_GPUs": 1,
+    "minimum_actual_GPU_GB": 35,
+    "CPUs": 8,
+    "memory_GiB": 32,
+    "wall_minutes": 120
+  },
+  "resource_basis": {
+    "largest_case_slurm_seconds": 93,
+    "remaining48_times_largest_seconds": 4464,
+    "largest_case_peak_reserved_bytes": 8365539328,
+    "largest_case_host_RSS_KiB": 11914764
+  },
+  "CPU_assessment_resources": {
+    "GPUs": 0,
+    "CPUs": 4,
+    "memory_GiB": 8,
+    "wall_minutes": 30
+  },
+  "dependency_policy": "CPU assessment submitted with afterany:GPU_JOB_ID; it runs after success, failure, or timeout and preserves all49 denominators. No CPU assessment holds GPU.",
+  "skip_policy": "Unchanged panel --selection all preserves completed pilot, all existing execution receipts and prior failed attempts; no silent retry.",
+  "completed_pilot_execution_sha256": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+  "completed_pilot_assessment_sha256": "4e555145eb3eb28e3e4868e08179a2544d98758b40d2ebac9357cd5d18858467",
+  "pilot_quality_pass": false,
+  "pilot_local_assessment_will_be_staged_byte_identically": true,
+  "final_outputs": [
+    "assess_all_summary.json",
+    "qualified_all_manifest.json",
+    "all49_actual_outcomes.json"
+  ],
+  "outcome_accounting": "Independent report checks actual execution status and all3 required artifact hashes percase. Missing, interrupted, worker-failed, artifact-invalid and completed cases all counted. Joint-quality pass requires exact policy/input/structure receipt binding. Aggregate exit0 is not prediction success. Reporter explicitly binds frozen manifest/settings/policy/source/checkpoint hashes, requires49 unique cases, rejects foreign manifests, and retains percase identity failures in denominator.",
+  "reporter_snapshot": "outputs/source/boltz-full49-report-v1/report_boltz_panel_outcomes.py",
+  "files": {
+    "scripts/hpc/ibex_boltz_full49.sbatch": "1233f2a6fbc32ff71fed70715bb1e22e7671df02e219bfbb561618a9bbc31476",
+    "scripts/hpc/ibex_boltz_full49_assess.sbatch": "c24f611f7805ee8c59de2635d7aea5fbed1b5fb05c63303ec3046f5455c4738e",
+    "scripts/report_boltz_panel_outcomes.py": "02939ac76f0f3467113521943859e8f33af69fac1238c9e97c6a3de1b1fef0c0",
+    "tests/test_boltz_panel_outcomes.py": "2e62a455db8b13dcdaa93871101f6ba1bdda47b1114d83766c515eb5eede8c03"
+  },
+  "validation": "10 targeted tests pass; both launchers bash-n pass.",
+  "scientific_settings_changed": false,
+  "thresholds_changed": false,
+  "old_failed_tree_unchanged": true,
+  "supersession": "Historical predictors-a924388 Boltz worker remains unusable for future prediction; corrected boltz-cli-v2 only. RF3 is unaffected."
+}

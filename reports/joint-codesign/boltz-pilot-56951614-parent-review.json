@@ -1,0 +1,32 @@
+{
+  "status": "successful_resource_pilot_but_rejected_pseudo_label",
+  "all_prediction_artifact_hashes_verified": true,
+  "input_sequences_exact": true,
+  "protein_residues": 586,
+  "RNA_residues": 133,
+  "independently_recomputed_residue_mean_plddt": {
+    "A": 0.3005948122866894,
+    "B": 0.4189784210526316
+  },
+  "native_directed_pair_iptm": [
+    0.1363791823387146,
+    0.1412009447813034
+  ],
+  "policy_sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+  "failure_reasons": [
+    "A:low_mean_plddt",
+    "B:low_mean_plddt",
+    "low_bidirectional_pair_iptm"
+  ],
+  "qualified_training_examples_from_pilot": 0,
+  "observed_total_GPU_bytes": 85095874560,
+  "peak_GPU_reserved_bytes": 8365539328,
+  "primary_case_execution_sha256": "8dd0eb893442fe03cdad3319273b69222794070dc19a417e4fc2dd96ae386d3b",
+  "structure_sha256": "456ede9ce85866009189708a03a792760380add6e7efa6b8281c9fd915adf0b3",
+  "scope": "Resource success permits the unchanged frozen panel to be evaluated; confidence failure remains recorded and contributes no qualified training label. No threshold or sampling changes.",
+  "fixed_confidence_thresholds": {
+    "protein_plddt": 0.7,
+    "RNA_plddt": 0.6,
+    "minimum_directed_pair_iptm": 0.6
+  }
+}

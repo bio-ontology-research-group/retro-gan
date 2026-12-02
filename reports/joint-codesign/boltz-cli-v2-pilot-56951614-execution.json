@@ -1,0 +1,85 @@
+{
+  "status": "completed",
+  "input_sha256": "66891ebdb760a988ed77d9cabe3b14883e793d46c4808ab5734d6e656f252fcd",
+  "settings_sha256": "8c592f2023e6e57bf0e21520e86500f50270a90ab91efa5d73439bd2b128e8f9",
+  "prepared_receipt_sha256": "595e410ed465ad41db64a7558cd13643ddb66901529c863473105642c1e4e6d9",
+  "cache": {
+    "manifest_sha256": "e5a116a77451b67e9cf7d419cc203e5400598cfa0c271587089374634b3c58ad",
+    "cpu_verification_sha256": "e46eabb87f91b21073f2171189de7b672290bb05faaa57464213582020343127",
+    "checkpoint_sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1",
+    "runtime_policy": "CPU verifies all SHA256; inference checks manifest SHA and exact file size/mtime against private verified cache"
+  },
+  "source_sha256": {
+    "boltz.main": "b5ded4dac1552af2e079c335d56e64ea580b4d5ca0202a9542385ce3e318c3b3",
+    "offline_runner": "308ffaf435d738899b4e46be86986b42567b4b6f7fd76875b165323950c159ff"
+  },
+  "command": [
+    "predict",
+    "outputs/joint-boltz-panel-cli-v2/inputs/train_a9d3ec82f5a81610.yaml",
+    "--cache",
+    "checkpoints/boltz2",
+    "--out_dir",
+    "outputs/joint-boltz-panel-cli-v2/cases/train_a9d3ec82f5a81610",
+    "--model",
+    "boltz2",
+    "--accelerator",
+    "gpu",
+    "--devices",
+    "1",
+    "--seed",
+    "17",
+    "--recycling_steps",
+    "3",
+    "--sampling_steps",
+    "200",
+    "--diffusion_samples",
+    "1",
+    "--max_parallel_samples",
+    "1",
+    "--step_scale",
+    "1.5",
+    "--num_workers",
+    "2",
+    "--preprocessing-threads",
+    "1",
+    "--output_format",
+    "mmcif",
+    "--no_kernels"
+  ],
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "total_bytes": 85095874560,
+    "uuid": "615f9fd1-e274-99c4-9491-0b3ad737259c"
+  },
+  "software": {
+    "boltz": "2.2.1",
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "biopython": "1.84",
+    "rdkit": "2026.3.3",
+    "pytorch-lightning": "2.5.0"
+  },
+  "slurm_job_id": "56951614",
+  "seed": 17,
+  "sample_rank": 0,
+  "precision_configured_by_audited_upstream": "bf16-mixed",
+  "precision_runtime_observed": false,
+  "core_model_modified": false,
+  "artifacts": {
+    "boltz_results_train_a9d3ec82f5a81610/predictions/train_a9d3ec82f5a81610/train_a9d3ec82f5a81610_model_0.cif": {
+      "sha256": "456ede9ce85866009189708a03a792760380add6e7efa6b8281c9fd915adf0b3",
+      "bytes": 634235
+    },
+    "boltz_results_train_a9d3ec82f5a81610/predictions/train_a9d3ec82f5a81610/confidence_train_a9d3ec82f5a81610_model_0.json": {
+      "sha256": "e776995bbe0a3a18e05020c6e097cdecae0c2949925e760a2be34dd5df70dcd3",
+      "bytes": 644
+    },
+    "boltz_results_train_a9d3ec82f5a81610/predictions/train_a9d3ec82f5a81610/plddt_train_a9d3ec82f5a81610_model_0.npz": {
+      "sha256": "b06702c420f6d46901e3acf2ae6d4f2943776dc4348fa51ff52c44c05a7d1ef9",
+      "bytes": 2752
+    }
+  },
+  "elapsed_seconds": 78.59490134310909,
+  "peak_gpu_allocated_bytes": 6693892096,
+  "peak_gpu_reserved_bytes": 8365539328
+}
