@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from retro_gan.models.joint_benchmark import build_plan, empty_record, digest, audit_sequence_lengths
+from retro_gan.models.joint_benchmark import build_plan, empty_record, digest, audit_sequence_lengths, require_backend_resource, COMMON_FROZEN_STATUS
 from retro_gan.models.joint_diffusion import file_sha, fresh, write_json
 
 ALLOWED={'rfd3na_unchanged':'rfd3na','rfd4_unchanged':'rfd4'}
@@ -229,7 +229,7 @@ def dispatch(args):
     manifest=read(args.dispatch);planned=checked(manifest['planned']);plan=read(planned);protocol=plan['protocol']
     for name in ('implementation','attempt_runner','input_validator','input_plan','protocol'):checked(manifest[name])
     for ref in manifest['native_implementations'].values():checked(ref)
-    if protocol['status']!='frozen_after_full_size_resource_gate':raise ValueError('Runtime/resource protocol has not been frozen after full-size pilots')
+    if protocol['status']!=COMMON_FROZEN_STATUS:raise ValueError('Common benchmark design has not been frozen')
     rebuilt,expected_rows=map_inputs(protocol,read(checked(manifest['input_plan'])))
     if any(plan[k]!=rebuilt[k] for k in ('attempts','monomer_attempts')):raise ValueError('Full planned denominator changed')
     actual={r['attempt']['attempt_id']:r for r in manifest['attempts']}
@@ -239,20 +239,25 @@ def dispatch(args):
         if any(row[k]!=expected[k] for k in ('attempt','backend','input_task','output_key')):raise ValueError('Dispatch changed deterministic metadata/input mapping')
     row=actual.get(args.attempt_id)
     if row is None:raise ValueError('Only unchanged joint/monomer draws may be dispatched')
+    resource_gate=require_backend_resource(protocol,row['backend'])
     policy=read(args.runtime_policy)
-    if (policy.get('status')!='frozen_after_full_size_resource_gate' or policy.get('dispatch_sha256')!=file_sha(args.dispatch)
+    if (policy.get('status')!='frozen_for_ready_backends' or policy.get('dispatch_sha256')!=file_sha(args.dispatch)
             or policy.get('protocol_sha256')!=file_sha(checked(manifest['protocol']))):raise ValueError('Runtime policy is not bound to this frozen dispatch/protocol')
     backend=policy['backends'][row['backend']]
     for path,digest_sha in backend['pinned_files'].items():
         if file_sha(path)!=digest_sha:raise ValueError('Reviewed runtime source changed: '+path)
     # Every backend needs its actual full-size pilot registered before any other draw.
     pilot=backend['reused_pilot'];pilot_row=pilot_mapping(row['backend'],actual,pilot)
+    if (pilot['files']['execution.json']!=resource_gate['execution']['sha256']
+            or pilot['files']['resolved_runtime.json']!=resource_gate['runtime']['sha256']):
+        raise ValueError('Runtime policy substitutes another resource pilot')
     pilot_run=Path(pilot['run_directory'])
     for name in ('execution.json','resolved_runtime.json','design_verification.json'):
         if file_sha(pilot_run/name)!=pilot['files'][name]:raise ValueError('Registered full-size pilot changed')
     implementation_sha=manifest['native_implementations'][row['backend']]['sha256']
     pilot_execution,pilot_runtime=verify_run(pilot_row,pilot_run,protocol,implementation_sha256=implementation_sha)
-    if backend['normalized_runtime']!=pilot_runtime:raise ValueError('Declared runtime differs from actual frozen pilot')
+    if backend['normalized_runtime']!=pilot_runtime or resource_gate['normalized_runtime']!=pilot_runtime:
+        raise ValueError('Declared runtime differs from actual frozen pilot/common protocol')
     checked(row['native_input_receipt']);input_validator()(row['input_task'])
     backend_environment,source_verification=verified_backend_environment(backend,manifest)
     root=Path(policy['output_root']);root.mkdir(parents=True,exist_ok=True)

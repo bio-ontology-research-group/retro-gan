@@ -1,0 +1,631 @@
+{
+  "status": "frozen_common_design_with_explicit_backend_resource_gates",
+  "version": 1,
+  "purpose": "Matched full-noise joint RT/RNA generation, not native structure reconstruction or demonstrated binding",
+  "source_pairs_sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca",
+  "source_split_sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062",
+  "case_selection": "Eight RNA families with largest distinct exposed-test group counts among total length<=768; lexical family tie-break; lowest SHA256(joint-benchmark-v1:17:pair_id), unique evaluation groups",
+  "case_selection_uses_model_outputs": false,
+  "cases": [
+    {
+      "case_id": "length_01fe6ce53f62cc0d",
+      "source_pair_id": "model_pair:1c7d8767c2f4acd5f2999848",
+      "evaluation_group": "partner_component:bf8fe3463f75ecd3bc134dc0",
+      "rna_family_for_stratification_only": "Ec107_like",
+      "rt_family_id_for_reporting": "F00068404",
+      "protein_length": 328,
+      "rna_length": 183,
+      "rt_sha256": "1c51b96b60ad869c9d6405a4d7cbd2efa1a3d5f20583c61e8d2c29a4ad13668f",
+      "rna_sha256": "55d3746267ed08b65f628631b6cf6f8d97aac4ff2996f260157fbfdf60869e2b",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    },
+    {
+      "case_id": "length_44f12d3e47dd2dcc",
+      "source_pair_id": "model_pair:5a811981abfaacb2637c900a",
+      "evaluation_group": "partner_component:5bb86926951b9372bd3e92cc",
+      "rna_family_for_stratification_only": "OutgroupA",
+      "rt_family_id_for_reporting": "F00054508",
+      "protein_length": 442,
+      "rna_length": 129,
+      "rt_sha256": "4da4225abf2700572c0f547131df703c117639a6f03e7bbd47c3c16626302509",
+      "rna_sha256": "082b6998125e20333950ae138b74b6be50d6df460d26344ac09e74024cf2d186",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    },
+    {
+      "case_id": "length_ac7a15b88be1175c",
+      "source_pair_id": "model_pair:4153608cf7a69951645f26bb",
+      "evaluation_group": "partner_component:9530fa94bd175829f71620d9",
+      "rna_family_for_stratification_only": "TypeIA_IIAI",
+      "rt_family_id_for_reporting": "G20045411",
+      "protein_length": 323,
+      "rna_length": 162,
+      "rt_sha256": "d3bd20d48ae5daceee93c9345e5331ba5640fa76dc9e99b6ad57a55c84e2a021",
+      "rna_sha256": "611bd3e197aab31d0d377033fcf9af29b7b10f8606c6616c692091c1bdc194ef",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    },
+    {
+      "case_id": "length_70f90a018237c35e",
+      "source_pair_id": "model_pair:7065977d913cdf0577ec2348",
+      "evaluation_group": "partner_component:a6b28bf501a102c0dda05150",
+      "rna_family_for_stratification_only": "TypeXIIIB_Ne144",
+      "rt_family_id_for_reporting": "F00049821",
+      "protein_length": 467,
+      "rna_length": 225,
+      "rt_sha256": "1d88b4d0b9e04ca7f723b4e5ddd91178e97af626ad962b64ac51affc5eddd405",
+      "rna_sha256": "0da962718115c9fa18b412fc47ff118b7fffc896b6c3e12cc6c3b40569e373d6",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    },
+    {
+      "case_id": "length_a3466609b01fd31f",
+      "source_pair_id": "model_pair:77b1d2fe362842343c5571da",
+      "evaluation_group": "partner_component:b8e3be2a9ea9b3ec8bfc1df7",
+      "rna_family_for_stratification_only": "TypeIC1_IC2",
+      "rt_family_id_for_reporting": "F00045186",
+      "protein_length": 585,
+      "rna_length": 129,
+      "rt_sha256": "9d2bfbf78c9a76d4f8194a7f93d05ad2c564e3d6fa742ce0880cd26860b3f43f",
+      "rna_sha256": "f61d7e61a2112b1a8dce7f10be1cb4cbcc340ce8f4fce915e81e6613c20660bc",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    },
+    {
+      "case_id": "length_170fdbf6934de4da",
+      "source_pair_id": "model_pair:05d58011ccbcea5a9926d00d",
+      "evaluation_group": "partner_component:c9b2fc6a2736f5a41555e0ea",
+      "rna_family_for_stratification_only": "TypeIIIA1",
+      "rt_family_id_for_reporting": "F01888902",
+      "protein_length": 341,
+      "rna_length": 167,
+      "rt_sha256": "30e01f836fa37d7f2b26ad0e1734ebd8b2b91217b9d1a0e6cc7e271ac97f4115",
+      "rna_sha256": "802d31a4f6214d110d9bd2e0327a112cffa914f45b48093de05f786b5b276bfb",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    },
+    {
+      "case_id": "length_b74c75b46db0913b",
+      "source_pair_id": "model_pair:833ae4a42220fe95da52aafd",
+      "evaluation_group": "partner_component:434467513c3eef4e4aaf284b",
+      "rna_family_for_stratification_only": "TypeXIII_Mx65",
+      "rt_family_id_for_reporting": "F00404307",
+      "protein_length": 428,
+      "rna_length": 148,
+      "rt_sha256": "fa7c79160ab4310646267f7ea3f54e9ac07362e19b237778cc623c851f51ddfa",
+      "rna_sha256": "38008846bb37c2b08acaf9b14d83beb862ae70e812a4a9fa89c900196d432b50",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    },
+    {
+      "case_id": "length_6c8372ee7e98b3a6",
+      "source_pair_id": "model_pair:c06259ac5de2697c031abed4",
+      "evaluation_group": "partner_component:3e0c798469b4f098877c15fb",
+      "rna_family_for_stratification_only": "TypeXIIIA_firmi",
+      "rt_family_id_for_reporting": "G20150959",
+      "protein_length": 496,
+      "rna_length": 197,
+      "rt_sha256": "1c13dd321f10bc63f03182e91be004a5ba4a47cd1f685743f76f461972deab5d",
+      "rna_sha256": "f86835890b39adf4b21a1b96c644ba0e21acc24466271dc483b6e88c6695494b",
+      "protein_scope": "predicted_complete_cds",
+      "rna_scope": "cm_matched_region",
+      "source_partition": "previously_exposed_catalog_test_transfer",
+      "native_association_evidence": "genomic_association",
+      "generation_conditions": [
+        "protein_length",
+        "RNA_length",
+        "polymer_classes",
+        "chain_count"
+      ],
+      "native_sequences_or_coordinates_as_visible_conditions": false
+    }
+  ],
+  "excluded_family_names": [
+    "TypeIIA3_firmi",
+    "TypeIIA3_proteo",
+    "TypeIIIA2",
+    "TypeIIIA3",
+    "TypeIV",
+    "TypeIX",
+    "TypeV",
+    "TypeXIIIC_Mx162"
+  ],
+  "models": [
+    "rfd3na_unchanged",
+    "rfd4_unchanged",
+    "rfd4_retron_validation_selected"
+  ],
+  "joint_samples_per_case_per_model": 4,
+  "joint_sample_seeds": [
+    17,
+    23,
+    41,
+    59
+  ],
+  "joint_attempts_total_if_all_three_models_available": 96,
+  "same_model_unchanged_and_adapted_settings_required": true,
+  "rfd4_sampling": {
+    "steps": 60,
+    "recycle_strategy": "thinking_medium",
+    "nominal_trunk_passes": 180,
+    "guidance_weight": 1.0,
+    "precision": "bf16-mixed",
+    "attention_type": "torch",
+    "batch_size": 1,
+    "search": false,
+    "compile": false,
+    "partial_diffusion": false
+  },
+  "rfd3na_sampling": {
+    "steps": 200,
+    "sequence_readout": "geometry",
+    "batch_size": 1,
+    "native_guidance_and_precision": {
+      "inference_sampler": {
+        "allow_realignment": false,
+        "center_option": "all",
+        "cfg_features": [
+          "active_donor",
+          "active_acceptor",
+          "ref_atomwise_rasa",
+          "bp_partners"
+        ],
+        "cfg_scale": 1.5,
+        "cfg_t_max": null,
+        "gamma_0": 0.6,
+        "gamma_min": 1.0,
+        "inference_noise_scaling_factor": 1.0,
+        "kind": "default",
+        "noise_scale": 1.003,
+        "num_timesteps": 200,
+        "p": 7,
+        "s_jitter_origin": 0.0,
+        "s_trans": 1.0,
+        "step_scale": 1.5,
+        "use_classifier_free_guidance": false
+      },
+      "fabric_precision_class": "MixedPrecision",
+      "fabric_precision_value": "bf16-mixed",
+      "parameter_dtypes": {
+        "torch.float32": 336081060
+      },
+      "observed_scope": "Initialized native configuration from failed A100 full-size attempt; not successful sampling/resource qualification"
+    },
+    "partial_diffusion": false
+  },
+  "cross_architecture_budget_note": "Equal cases and output counts, documented native sampler budgets; not an equal-FLOP claim",
+  "independent_generation_control": {
+    "per_case_per_model": 1,
+    "tasks": [
+      "protein-only unconditional generation",
+      "RNA-only unconditional generation"
+    ],
+    "seed_derivation": "SHA256(case_id:polymer:17) first32bits; matched across all models",
+    "total_monomer_attempts": 48,
+    "paired_output_count": 32,
+    "no_posthoc_pair_selection": true,
+    "assembly_metric": "Refold independently generated sequence pairs with identical frozen predictor; independent monomers do not define a joint orientation",
+    "downstream_protein_redesign_components": 8,
+    "reused_RNA_components": 8
+  },
+  "partner_swap_control": {
+    "per_case_per_model": 1,
+    "pairing": "protein from joint seed17 with RNA from joint seed23; same exact length case",
+    "pair_count": 32,
+    "biological_label": "unmeasured alternative, not a verified nonbinder",
+    "no_model_rescoring_selection": true
+  },
+  "independent_refolding_subset": {
+    "joint_samples": "seed17 for each case/model, regardless output quality",
+    "joint_pairs": 32,
+    "independent_pairs": 32,
+    "swapped_pairs": 32,
+    "native_genomic_pairs": 8,
+    "maximum_refolds": 104,
+    "predictor": {
+      "model": "RF3",
+      "settings_file": "configs/joint_codesign/rf3_evaluation_v1.json",
+      "settings_sha256": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a",
+      "status": "fixed_before_RF3_prediction_outcomes",
+      "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+      "checkpoint_sha256": "364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0",
+      "seed": 17,
+      "diffusion_batch_size": 1,
+      "n_recycles": 10,
+      "num_steps": 50,
+      "early_stopping_plddt_threshold": null,
+      "triangle_attention_backend": "vanilla",
+      "dense_attention_backend": "vanilla",
+      "template_noise_scale": 1e-05,
+      "fallback_conformer_to_input_coords": false,
+      "template_selection": null,
+      "ground_truth_conformer_selection": null,
+      "msa_policy": "single_sequence; explicit MSA directories and paths forbidden",
+      "reference_conditioning": false,
+      "core_model_modified": false,
+      "sample_selection": "one sample; no ranking selection",
+      "budget_rule": "identical settings for every generator, adaptation and native control",
+      "step_provenance": "Pinned models/rf3/configs/inference_engine/rf3.yaml line15 and RF3InferenceEngine.__init__ num_steps default50; README.md line610 instead states200. Explicit50 follows actual pinned code/config, not the inconsistent prose.",
+      "interpretation": "Independent of Boltz pseudo-label teacher; not necessarily independent of foundation-model pretraining targets. Refolding agreement is not experimental binding."
+    },
+    "invalid_generated_sequences": "retain failure in denominator; do not replace with another seed",
+    "teacher_Boltz2_refolding_if_used": "separate teacher self-consistency label, not independent endpoint"
+  },
+  "all_attempt_metrics": [
+    "sequence alphabet and length",
+    "finite coordinates",
+    "internal breaks and bond outliers",
+    "severe interchain clashes",
+    "interface contacts",
+    "RT-domain HMM compatibility",
+    "any retron RNA CM compatibility",
+    "nearest training identity and coverage",
+    "within-case diversity"
+  ],
+  "RNA_family_metric": "Family is not a generation condition; any-retron-CM compatibility primary, source-family match secondary descriptive only",
+  "uncertainty": "Report all eight independent length-source groups; do not count four seeds as four biological systems",
+  "experimental_structures": "Separate development/temporal-overlap-audited transfer panel, not mixed with length-only generation or used for selection",
+  "input_preparation": "RFD3NA native de novo input. RFD4 fully masked physical chain fragments of matching lengths; require native encoded-condition invariance and full-noise initialization. Reusable train-derived placeholders may be used after physical validation; no visible template conditions.",
+  "resource_gate": "Selected backend must have its own successful hash-bound full-size native pilot. Unavailable backends remain planned and unexecuted; no global all-passed claim.",
+  "downstream_methods": [
+    "rfd3na_ligandmpnn"
+  ],
+  "downstream_stage": {
+    "method": "rfd3na_ligandmpnn",
+    "role": "Published protein-redesign stage after unchanged RFD3NA; not a new diffusion generator or exact retron-paper reproduction",
+    "source_repository": "https://github.com/dauparas/LigandMPNN",
+    "source_revision": "26ec57ac976ade5379920dbd43c7f97a91cf82de",
+    "checkpoint": "ligandmpnn_v_32_010_25.pt",
+    "checkpoint_sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970",
+    "model_type": "ligand_mpnn",
+    "temperature": 0.1,
+    "seed": 17,
+    "batch_size": 1,
+    "number_of_batches": 1,
+    "joint_atom_context": 1,
+    "independent_protein_atom_context": 0,
+    "side_chain_context": 0,
+    "pack_side_chains": 0,
+    "joint_protein_redesigns": 32,
+    "independent_protein_redesigns": 8,
+    "reused_independent_RNA_components": 8,
+    "new_RNA_generation": false,
+    "selection_or_retries": false,
+    "output_geometry": "Redesigned protein backbone-only scaffold plus exactly unchanged full RNA coordinates; original all-atom parent retained separately",
+    "missing_parent_policy": "Retain planned failed row; no replacement"
+  },
+  "paired_index_rows": 200,
+  "monomer_component_rows": 56,
+  "raw_monomer_diffusion_attempts": 48,
+  "backend_resource_gates": {
+    "rfd4": {
+      "status": "passed",
+      "execution": {
+        "path": "outputs/joint-rfd4-full-56953435/design/execution.json",
+        "sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838"
+      },
+      "runtime": {
+        "path": "outputs/joint-rfd4-full-56953435/design/resolved_runtime.json",
+        "sha256": "ae305d6711387c0f7b422b4da58f0ed00d54519f3841afbbf35fe8097785d9ea"
+      },
+      "project_implementation_sha256": "40e097c8df143aa5a5e5b62518dcd95baaef06563a1e162ecdb0d543cca67e51",
+      "source_identity": {
+        "bundle_sha256": {
+          "config.json": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+          "model.safetensors": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0"
+        },
+        "code_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+        "commit": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+        "model_license_sha256": "0927a01536709c20efa64834482fd4d50c9bb954353dbcf35c95a98675545470",
+        "model_repository": "https://huggingface.co/nvidia/RFD4-Proteina",
+        "model_revision": "5ec66c399bf0b48727ab24e6b298dcf33864fa07",
+        "repository": "https://github.com/RosettaCommons/RFD4-Proteina"
+      },
+      "normalized_runtime": {
+        "config": {
+          "adapter_path": null,
+          "batch_size": 1,
+          "bioir": {
+            "attention_backend": null,
+            "cuda_graph": true,
+            "cuda_graph_max_tokens": 511,
+            "dtype": "bfloat16",
+            "match_reference_rng": false,
+            "max_graphs": null
+          },
+          "compile_lengths": null,
+          "compress_outputs": false,
+          "delete_failing_pre_oracle": false,
+          "eval_njobs": 1,
+          "gen_njobs": 1,
+          "generation": {
+            "args": {
+              "bb_ca_only_trajectories": true,
+              "condition_decoder_on_sequence_prediction": true,
+              "couple_partial_t": false,
+              "dump_noisy_trajectories": false,
+              "guidance_w": 1.0,
+              "inverse_folding": false,
+              "inverse_folding_method": "resampled_forward_marginal",
+              "nsteps": 60,
+              "partial_t_backbone": null,
+              "partial_t_latent": null,
+              "partial_trajectory_fraction_steps": null,
+              "save_trajectory_every": 0
+            },
+            "condition_on_recycle_remaining": true,
+            "dataset": {
+              "num_replicates": 1,
+              "transform": {
+                "metrics_tags": []
+              }
+            },
+            "model": {
+              "bb_ca": {
+                "gt": {
+                  "clamp_val": null,
+                  "mode": "1/t",
+                  "p": 1.0
+                },
+                "schedule": {
+                  "mode": "log",
+                  "p": 2.0,
+                  "tail_step_multiplier": 2,
+                  "tail_steps": 10
+                },
+                "simulation_step_params": {
+                  "center_every_step": false,
+                  "sampling_mode": "vf_tsr",
+                  "sc_scale_noise": 1.0,
+                  "t_lim_ode": 0.95,
+                  "t_lim_ode_below": 0.02,
+                  "tsr_k": 16.0,
+                  "tsr_sigma": 3.0
+                }
+              },
+              "local_latents": {
+                "gt": {
+                  "clamp_val": null,
+                  "mode": "tan",
+                  "p": 1.0
+                },
+                "schedule": {
+                  "mode": "power",
+                  "p": 2.0,
+                  "tail_step_multiplier": 2,
+                  "tail_steps": 10
+                },
+                "simulation_step_params": {
+                  "center_every_step": false,
+                  "sampling_mode": "vf_tsr",
+                  "sc_scale_noise": 1.0,
+                  "t_lim_ode": 0.95,
+                  "t_lim_ode_below": 0.02,
+                  "tsr_k": 4.0,
+                  "tsr_sigma": 12.0
+                }
+              }
+            },
+            "n_recycle": 0,
+            "n_recycle_schedule": [
+              [
+                5,
+                6
+              ],
+              [
+                10,
+                5
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                20,
+                2
+              ],
+              [
+                10,
+                1
+              ]
+            ],
+            "val_set_name_override": "<bound-per-attempt>"
+          },
+          "global_prefix": null,
+          "hardware": {
+            "accelerator": "gpu",
+            "ngpus_per_node_": 1,
+            "nnodes_": 1
+          },
+          "hf_ckpt_path": "<verified-pristine-bundle>",
+          "hf_ckpt_revision": null,
+          "inference_backend": "native",
+          "inputs": "<bound-per-attempt>",
+          "job_id": null,
+          "metrics_tags": [],
+          "ncpus_": 24,
+          "nn": {
+            "attention_type": null,
+            "torch_compile_fullgraph": null,
+            "torch_compile_mode": null,
+            "tri_mult_backend": null
+          },
+          "num_replicates": 1,
+          "num_workers": 2,
+          "out_dir": "<bound-per-attempt>",
+          "precision": "bf16-mixed",
+          "prevalidate_inputs": true,
+          "run_name_": "inference",
+          "save_chain_of_interest": false,
+          "search": {
+            "checkpoints": null,
+            "resume_from": null,
+            "resume_seed": null,
+            "save_states": false
+          },
+          "seed": "<bound-per-attempt>",
+          "skip_existing": false,
+          "subset_to_examples": null,
+          "torch_deterministic": false,
+          "verbose": false
+        },
+        "load_time_nn_overrides": {
+          "attention_type": "torch"
+        },
+        "parameter_dtypes": [
+          "torch.float32"
+        ]
+      },
+      "scope": "Actual successful native full-size sampling; reuse original largest-case seed17 draw.",
+      "verification": {
+        "path": "outputs/joint-rfd4-full-56953435/design/design_verification.json",
+        "sha256": "6a21ed44b482ad14473f03bcf6c7fba220ed5f2a77eeb6d730632a3938b8264a"
+      }
+    },
+    "rfd3na": {
+      "status": "pending_larger_memory_resource_pilot",
+      "execution": {
+        "path": "outputs/joint-rfd3na-full-56954614/design/execution.json",
+        "sha256": "685d73ddbe0cc2fb4da70c1e446bfee892567fdd4f6de4d1ea62665bf8f6b196"
+      },
+      "runtime": {
+        "path": "outputs/joint-rfd3na-full-56954614/design/resolved_runtime.json",
+        "sha256": "92ef449c863fe62e53a3bbd14f419575dd0b8bc15bf1c7758b96ae689cc033bc"
+      },
+      "project_implementation_sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+      "source_identity": {
+        "source": {
+          "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+          "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+          "repository": "https://github.com/RosettaCommons/foundry"
+        },
+        "checkpoint_sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a"
+      },
+      "normalized_runtime": {
+        "config": {
+          "_target_": "rfd3na.engine.RFD3InferenceEngine",
+          "align_trajectory_structures": false,
+          "ckpt_path": "<verified-pristine-checkpoint>",
+          "cleanup_guideposts": true,
+          "cleanup_virtual_atoms": true,
+          "devices_per_node": 1,
+          "diffusion_batch_size": 1,
+          "dump_prediction_metadata_json": true,
+          "dump_trajectories": false,
+          "global_prefix": null,
+          "inference_sampler": {
+            "allow_realignment": false,
+            "center_option": "all",
+            "cfg_features": [
+              "active_donor",
+              "active_acceptor",
+              "ref_atomwise_rasa",
+              "bp_partners"
+            ],
+            "cfg_scale": 1.5,
+            "cfg_t_max": null,
+            "gamma_0": 0.6,
+            "gamma_min": 1.0,
+            "inference_noise_scaling_factor": 1.0,
+            "kind": "default",
+            "noise_scale": 1.003,
+            "num_timesteps": 200,
+            "p": 7,
+            "s_jitter_origin": 0.0,
+            "s_trans": 1.0,
+            "step_scale": 1.5,
+            "use_classifier_free_guidance": false
+          },
+          "inputs": "<bound-per-attempt>",
+          "json_keys_subset": null,
+          "low_memory_mode": false,
+          "n_batches": 1,
+          "num_nodes": 1,
+          "out_dir": "<bound-per-attempt>",
+          "output_full_json": true,
+          "prevalidate_inputs": true,
+          "read_sequence_from_sequence_head": false,
+          "seed": "<bound-per-attempt>",
+          "skip_existing": false,
+          "specification": {},
+          "verbose": false
+        },
+        "fabric_precision_class": "MixedPrecision",
+        "fabric_precision_value": "bf16-mixed",
+        "parameter_dtypes": {
+          "torch.float32": 336081060
+        }
+      },
+      "scope": "A10080GB OOM during first model forward pass; no generated structure. Initialized200-step config observed only. H200 resource gate pending."
+    }
+  },
+  "adaptation_readiness": "Not trained or selected; adapted-model attempts stay planned/missing until actual qualified-data training and validation-only selection."
+}

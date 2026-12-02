@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from retro_gan.models.joint_diffusion import file_sha,fresh,write_json
-from retro_gan.models.joint_benchmark import build_plan,empty_record,generator_backend,audit_sequence_lengths
+from retro_gan.models.joint_benchmark import build_plan,empty_record,generator_backend,audit_sequence_lengths,require_backend_resource
 
 
 def main():
@@ -23,8 +23,7 @@ def main():
     if row.get('stage')=='protein_redesign':raise ValueError('Downstream protein redesign must use the separately audited cascade wrapper')
     if row['mode'] not in ['joint','protein_only','rna_only']:raise ValueError('Derived controls are assembled, never sampled')
     backend=generator_backend(row['generator'])
-    if plan['protocol']['status']!='frozen_after_full_size_resource_gate':
-        raise ValueError('Benchmark execution requires parent-frozen full-size resource/runtime protocol')
+    require_backend_resource(plan['protocol'],backend)
     out=fresh(args.output);record=empty_record(row,'native_attempt_not_completed')
     record['planned_attempts_sha256']=file_sha(args.planned)
     write_json(out/'attempt.json',record)

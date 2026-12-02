@@ -10,6 +10,45 @@ from .joint_cascade_policy import LIGANDMPNN_STAGE_POLICY
 
 GENERATORS = {'rfd3na_unchanged', 'rfd4_unchanged', 'rfd4_retron_validation_selected'}
 CASCADE_METHOD = 'rfd3na_ligandmpnn'
+COMMON_FROZEN_STATUS = 'frozen_common_design_with_explicit_backend_resource_gates'
+
+
+def require_backend_resource(protocol,backend):
+    """A ready backend may proceed without relabeling another backend's failed pilot."""
+    if protocol.get('status')!=COMMON_FROZEN_STATUS:
+        raise ValueError('Common benchmark design has not been frozen')
+    gate=protocol.get('backend_resource_gates',{}).get(backend,{})
+    if gate.get('status')!='passed':raise ValueError('Selected backend resource gate is unavailable: '+backend)
+    receipts={}
+    for name in ('execution','runtime'):
+        ref=gate[name];path=Path(ref['path'])
+        if not path.is_file() or file_sha(path)!=ref['sha256']:raise ValueError('Backend pilot receipt changed: '+name)
+        receipts[name]=json.loads(path.read_text())
+    execution=receipts['execution']
+    lengths=execution.get('expected_polymers') if backend=='rfd4' else execution.get('case',{}).get('expected_polymers')
+    if (execution.get('exit_code')!=0 or execution.get('adapted') is not False
+            or execution.get('seed')!=17 or execution.get('samples')!=1
+            or lengths!={'protein':585,'rna':129}):
+        raise ValueError('Selected backend lacks successful unchanged full-size native pilot')
+    module={'rfd4':'joint_rfd4_run.py','rfd3na':'joint_diffusion.py'}.get(backend)
+    if module is None or file_sha(Path(__file__).with_name(module))!=gate['project_implementation_sha256']:
+        raise ValueError('Backend project implementation changed after resource gate')
+    identity=execution.get('release') if backend=='rfd4' else {'source':execution.get('source'),'checkpoint_sha256':execution.get('checkpoint',{}).get('sha256')}
+    if identity!=gate['source_identity']:raise ValueError('Backend source/checkpoint differs from frozen pilot')
+    if backend=='rfd4' and execution.get('implementation_sha256')!=gate['project_implementation_sha256']:
+        raise ValueError('RFD4 pilot used another project implementation')
+    runtime=receipts['runtime'];cfg=runtime.get('resolved_inference_config',{})
+    if cfg.get('seed')!=17:raise ValueError('Resource pilot runtime seed differs')
+    if backend=='rfd4':
+        if (runtime.get('full_simulation_calls')!=1 or runtime.get('partial_simulation_calls')!=0
+                or cfg.get('num_replicates')!=1 or cfg.get('batch_size')!=1
+                or cfg.get('generation',{}).get('args',{}).get('nsteps')!=protocol['rfd4_sampling']['steps']):
+            raise ValueError('Resource pilot is not the declared native full-noise RFD4 run')
+    elif (cfg.get('diffusion_batch_size')!=1 or cfg.get('n_batches')!=1
+            or cfg.get('read_sequence_from_sequence_head') is not False
+            or cfg.get('inference_sampler',{}).get('num_timesteps')!=protocol['rfd3na_sampling']['steps']):
+        raise ValueError('Resource pilot is not the declared native RFD3 run')
+    return gate
 
 
 def generator_backend(label):

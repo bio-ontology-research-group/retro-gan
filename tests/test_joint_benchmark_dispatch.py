@@ -122,5 +122,29 @@ class JointDispatchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'implementation differs'):
                 dispatch.verify_run(row,run,self.protocol,implementation_sha256=expected_hash)
 
+    def test_backend_readiness_is_independent_and_common_attempts_unchanged(self):
+        from retro_gan.models.joint_benchmark import build_plan,require_backend_resource,COMMON_FROZEN_STATUS
+        common=json.loads((ROOT/'configs/joint_codesign/matched_benchmark_v1.common.json').read_text())
+        new=build_plan(common)
+        self.assertEqual(new['attempts'],self.plan['attempts']);self.assertEqual(new['monomer_attempts'],self.plan['monomer_attempts'])
+        with self.assertRaisesRegex(ValueError,'backend resource gate is unavailable'):
+            require_backend_resource(common,'rfd3na')
+        base=ROOT/'outputs/test-joint-dispatch';base.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=base) as d:
+            root=Path(d);execution=root/'execution.json';runtime=root/'runtime.json'
+            implementation=dispatch.file_sha(dispatch.NATIVE_IMPLEMENTATIONS['rfd4'])
+            e={'exit_code':0,'adapted':False,'seed':17,'samples':1,'expected_polymers':{'protein':585,'rna':129},
+               'release':{'software_fixture':'not_a_native_resource_claim'},'implementation_sha256':implementation}
+            execution.write_text(json.dumps(e));runtime.write_text(json.dumps({'full_simulation_calls':1,'partial_simulation_calls':0,
+                'resolved_inference_config':{'seed':17,'num_replicates':1,'batch_size':1,'generation':{'args':{'nsteps':60}}}}))
+            gate={'status':'passed','execution':dispatch.reference(execution),'runtime':dispatch.reference(runtime),
+                  'project_implementation_sha256':implementation,'source_identity':e['release']}
+            protocol={**self.protocol,'status':COMMON_FROZEN_STATUS,'backend_resource_gates':{
+                'rfd4':gate,'rfd3na':{'status':'pending_larger_memory_resource_pilot'}}}
+            self.assertEqual(require_backend_resource(protocol,'rfd4'),gate)
+            with self.assertRaisesRegex(ValueError,'unavailable'):require_backend_resource(protocol,'rfd3na')
+            e['exit_code']=1;execution.write_text(json.dumps(e));gate['execution']=dispatch.reference(execution)
+            with self.assertRaisesRegex(ValueError,'lacks successful'):require_backend_resource(protocol,'rfd4')
+
 
 if __name__=='__main__':unittest.main()
