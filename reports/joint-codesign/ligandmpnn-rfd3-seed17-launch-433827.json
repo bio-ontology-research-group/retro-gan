@@ -1,0 +1,78 @@
+{
+  "status": "submitted_and_running",
+  "slurm_job_id": "433827",
+  "host": "orix",
+  "recorded_utc": "2026-12-02T20:46:37.056693+00:00",
+  "attempt_id": "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+  "resources": {
+    "CPUs": 4,
+    "RAM_GiB": 12,
+    "wall_minutes": 15,
+    "GPUs": 0
+  },
+  "observed_state": {
+    "state": "RUNNING",
+    "elapsed_seconds": 14,
+    "node": "orix-worker-cpu-1"
+  },
+  "refs": [
+    {
+      "path": "scripts/prepare_rfd3_seed17_ligandmpnn.py",
+      "sha256": "c395522b0ba7ffc97601d42e0465f079beeb1a8fa0f26fb55860c7202b012b53"
+    },
+    {
+      "path": "scripts/hpc/orix_ligandmpnn_rfd3_seed17.sbatch",
+      "sha256": "5af26d63895655b2ea55706763b60dae1fe8470c33b171a979692ff8cac80ed6"
+    },
+    {
+      "path": "tests/test_ligandmpnn_parent_preparation.py",
+      "sha256": "02e1ba51ba6e62d7418b1c2d1453c8983bfe7d2bf5a48d41e98631db1405fd42"
+    },
+    {
+      "path": "src/retro_gan/models/joint_ligandmpnn.py",
+      "sha256": "b37fb472cb06f4890cab98a1cc253b83dde6c2765fabae085abf5fcdffd50862"
+    },
+    {
+      "path": "outputs/source/ligandmpnn-rfd3-seed17-v1/SHA256SUMS",
+      "sha256": "0585c235345d7d700d6408e58e872e9bfc92d0a4607265fc05726e5c7326f312"
+    },
+    {
+      "path": "data/structure_reference/ligandmpnn_rfd3_seed17_v1/manifest.json",
+      "sha256": "9b8064fdab4b0f578bdee4a567d9a09ab09505c0d657dead1dc1d6cf66cfdb54"
+    },
+    {
+      "path": "data/structure_reference/ligandmpnn_rfd3_seed17_v1/main_plan_validation.json",
+      "sha256": "740c74950e5e7cfe82123a58a4bd1950ea405693d3038067a76901022c385f8a"
+    },
+    {
+      "path": "outputs/ligandmpnn-rfd3-preparation/staging_verified.json",
+      "sha256": "7e15bbf049150d140edf24302dd40b91c0927d1aeb5bfa43d4a95ebcccd650e4"
+    },
+    {
+      "path": "outputs/ligandmpnn-rfd3-preparation/submission.json",
+      "sha256": "c75c9496240510dac2721142b06eb363cbaeba95a8ae874313de6097751aef09"
+    }
+  ],
+  "source_snapshot": "outputs/source/ligandmpnn-rfd3-seed17-v1",
+  "output": "outputs/joint-rfd3-ligandmpnn-seed17-v1",
+  "preparation": {
+    "actual_final_plan_gate_passed": true,
+    "actual_original_parent_gate_passed": true,
+    "RNA_atoms_preserved": 2763,
+    "protein_backbone_atoms_preserved": 2340,
+    "old_protein_sidechain_atoms_removed": 1623,
+    "RNA_bond_outliers": 0,
+    "PDB_coordinate_rounding": false
+  },
+  "scientific_budget": {
+    "protein_sequences": 1,
+    "seed": 17,
+    "temperature": 0.1,
+    "RNA_atomic_context": true,
+    "sidechain_context": false,
+    "sidechain_packing": false
+  },
+  "protein_only_control": "not_run_pending_actual_independent_parent",
+  "tests": "2 focused preparation tests passed; launcher bash syntax passed; model-stage tests independently parent reviewed",
+  "limitation": "Execution outcome not yet observed; no binding or functionality claim. Failed attempts will be retained without automatic rerun."
+}
