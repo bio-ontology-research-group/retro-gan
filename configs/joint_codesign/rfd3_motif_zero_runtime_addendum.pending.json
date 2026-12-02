@@ -1,0 +1,55 @@
+{
+  "schema_version": "retro_gan.runtime_optimization_addendum.v1",
+  "status": "pending_equivalence_capacity_and_parent_production_review",
+  "production_authorized": false,
+  "runtime_variant": "motif_empty_mask_exact_v1",
+  "immutable_scientific_plan": {
+    "path": "outputs/matched-joint-dispatch-final-v1/planned_attempts.json",
+    "sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812"
+  },
+  "immutable_common_protocol": {
+    "path": "configs/joint_codesign/matched_benchmark_v1.common.json",
+    "sha256": "99d0e89362f0b5dc084c983a563b7b85f14db5ca1e7ae88a804dc971a979fcae"
+  },
+  "capacity_design": {
+    "path": "configs/joint_codesign/rfd3_motif_zero_capacity_v1.proposal.json",
+    "sha256": "69c31a95346718a381f45cde50abad7547191dbddf2243142825e0342dc8555c"
+  },
+  "actual_capacity_wrapper": {
+    "path": "scripts/run_rfd3_motif_zero_capacity.py",
+    "sha256": "c11b2685c76d39fdc4bffaf1beb0aae7fee70489ddb19f488b9e33a36d6c0fb7"
+  },
+  "proposed_capacity_launcher": {
+    "path": "scripts/hpc/ibex_rfd3_motif_zero_capacity.sbatch",
+    "sha256": "eec36ca7217381c576adfc1aca9cfe0b1c6f0ad352286388bd86ce3f9f1aad4c"
+  },
+  "optimization_helper": {
+    "path": "src/retro_gan/models/rfd3_zero_mask.py",
+    "sha256": "4a4125fa2d4cd8f8331ed2698d1bae34bcddd6817da438c79ceafb5fc120b44d"
+  },
+  "historical_unoptimized_project_reference": {
+    "path": "src/retro_gan/models/joint_diffusion.py",
+    "sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f"
+  },
+  "GPU_equivalence_receipt": null,
+  "capacity_execution_receipt": null,
+  "approved_production_wrapper": null,
+  "new_production_runtime_policy": null,
+  "unchanged_foundation": {
+    "source_commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "checkpoint_sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+    "low_memory_mode": false
+  },
+  "implementation_identity_rule": "Capacity/production executions must state their actual new wrapper hash plus helper/proof/addendum hashes. Never claim historical joint_diffusion hash as the optimized implementation.",
+  "current_execution_permissions": "Existing RFD3 policy remains registration_only; no capacity job or production launch follows automatically from this template.",
+  "unchanged_plan_denominators": {
+    "paired_rows": 200,
+    "monomer_components": 56
+  },
+  "original_draws_preserved": [
+    "length_a3466609b01fd31f:rfd3na_unchanged:joint:17",
+    "length_a3466609b01fd31f:rfd4_unchanged:joint:17"
+  ],
+  "prospective_capacity_draw": "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+  "comparison_scope": "Exact software equivalence is a prerequisite; memory feasibility and scientific output evaluation are separate. No sequence/geometry quality-based retry."
+}
