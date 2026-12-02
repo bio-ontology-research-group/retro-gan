@@ -1,0 +1,27 @@
+{
+  "status": "completed_prediction_independently_verified_poor_interface_recovery",
+  "structure_sha256": "cc6f64bdde05c29b038ec0f2d341093d6f45825f4d8ac27eedfb1ef81ce40695",
+  "execution_sha256": "ace910bb3704241339b912a5fef97ffc75b1a928ac5dab4c3376ffe28b0fdb4b",
+  "observed_reference_sha256": "5dcaa670bf6860fa6ed3863cfd2a6d69116628108518dec0cfef5d1dcf8136fd",
+  "all_execution_artifact_hashes_verified": true,
+  "both_input_sequences_exact": true,
+  "observed_anchor_counts": {
+    "protein": 306,
+    "RNA": 38
+  },
+  "protein_CA_RMSD_after_protein_only_fit_angstrom": 23.139536671124045,
+  "RNA_C4prime_RMSD_after_RNA_only_fit_angstrom": 17.72369165338728,
+  "RNA_C4prime_RMSD_after_protein_only_fit_angstrom": 28.315633734908147,
+  "observed_atom_mask_native_contacts": 117,
+  "observed_atom_mask_predicted_contacts": 118,
+  "recovered_contacts": 1,
+  "native_contact_recall": 0.008547008547008548,
+  "native_iptm": 0.33806613087654114,
+  "native_has_clash": true,
+  "scope": "Single exposed development control with fixed one-sample budget; no model selection or retraining on this output",
+  "limitations": [
+    "Binary sequence-only prediction omits DNA and other experimental assembly context",
+    "RF3 pretraining exposure to this case is unknown",
+    "Poor control recovery limits interpretation of RF3 refolding metrics as evidence of RT-RNA interface accuracy; no binding/activity measurement"
+  ]
+}

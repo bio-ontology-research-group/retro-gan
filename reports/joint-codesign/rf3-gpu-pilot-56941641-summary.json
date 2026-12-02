@@ -1,0 +1,151 @@
+{
+  "job": 56941641,
+  "host": "ibex",
+  "status": "prediction_and_assessment_completed",
+  "slurm_exit_code": "0:0",
+  "slurm_elapsed_seconds": 62,
+  "native_elapsed_seconds": 37.320248667150736,
+  "slurm_max_rss_kib": 11650148,
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "uuid": "GPU-8e85c9ee-67e4-9526-5620-6294685d1abe",
+    "bytes": 85095874560
+  },
+  "peak_gpu_allocated_bytes": 6099266560,
+  "peak_gpu_reserved_bytes": 6752829440,
+  "telemetry": {
+    "samples": 6,
+    "interval_seconds": 10,
+    "mean_utilization_percent": 28.333333333333332,
+    "max_utilization_percent": 98,
+    "observed_max_memory_mib": 6959
+  },
+  "artifact_hashes_verified": true,
+  "native_source_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+  "native_source_files": 155,
+  "checkpoint_sha256": "364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0",
+  "settings": {
+    "status": "fixed_before_RF3_prediction_outcomes",
+    "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "checkpoint_sha256": "364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0",
+    "seed": 17,
+    "diffusion_batch_size": 1,
+    "n_recycles": 10,
+    "num_steps": 50,
+    "early_stopping_plddt_threshold": null,
+    "triangle_attention_backend": "vanilla",
+    "dense_attention_backend": "vanilla",
+    "template_noise_scale": 1e-05,
+    "fallback_conformer_to_input_coords": false,
+    "template_selection": null,
+    "ground_truth_conformer_selection": null,
+    "msa_policy": "single_sequence; explicit MSA directories and paths forbidden",
+    "reference_conditioning": false,
+    "core_model_modified": false,
+    "sample_selection": "one sample; no ranking selection",
+    "budget_rule": "identical settings for every generator, adaptation and native control",
+    "step_provenance": "Pinned models/rf3/configs/inference_engine/rf3.yaml line15 and RF3InferenceEngine.__init__ num_steps default50; README.md line610 instead states200. Explicit50 follows actual pinned code/config, not the inconsistent prose.",
+    "interpretation": "Independent of Boltz pseudo-label teacher; not necessarily independent of foundation-model pretraining targets. Refolding agreement is not experimental binding."
+  },
+  "source_files_retrieved_after_execution": {
+    "outputs/source-audit/rf3-completed-56941641/joint_structure.py": "27327b632db33de1d3ad3b0ac08860b856dc894829828e098beec5e7737e21cc",
+    "outputs/source-audit/rf3-completed-56941641/ibex_rf3_evaluator_pilot_fallback.sbatch": "a1e7000dfaec9b7ee963c7b5aff58f5387b906ffb32395d223b94a2810ecac34",
+    "outputs/source-audit/rf3-completed-56941641/run_rf3_evaluator.py": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54"
+  },
+  "source_provenance_caveat": "Project wrapper copies captured read-only after completion; native upstream file hashes are bound in execution identity. No assertion of an additional runtime project-wrapper hash not present in original receipt.",
+  "output_root": "outputs/joint-rf3-input-ibex-cached-v1",
+  "confidence_summary": {
+    "chain_ptm": [
+      0.68,
+      0.67
+    ],
+    "chain_pair_pae_min": [
+      [
+        null,
+        13.75
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "chain_pair_pde_min": [
+      [
+        null,
+        6.09
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "chain_pair_pae": [
+      [
+        null,
+        20.97
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "chain_pair_pde": [
+      [
+        null,
+        8.99
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "overall_plddt": 0.6772,
+    "overall_pde": 7.9165,
+    "overall_pae": 19.3831,
+    "ptm": 0.4217826724052429,
+    "iptm": 0.33806613087654114,
+    "has_clash": true,
+    "ranking_score": -99.6452
+  },
+  "reference_comparison": {
+    "reference_coverage": {
+      "A": {
+        "reference_available_anchors": 306,
+        "mapped_anchors": 306,
+        "mapped_fraction": 1.0,
+        "missing_prediction_anchor_positions": []
+      },
+      "B": {
+        "reference_available_anchors": 38,
+        "mapped_anchors": 38,
+        "mapped_fraction": 1.0,
+        "missing_prediction_anchor_positions": []
+      }
+    },
+    "primary_accuracy_eligible": true,
+    "metric_scope": "complete_observed_anchor_coverage",
+    "fit": "one proper rigid transform, equal total weight per polymer; proteinCA andRNA C4prime anchors",
+    "mapped_anchors": {
+      "A": 306,
+      "B": 38
+    },
+    "chain_rmsd_angstrom": {
+      "A": 25.16139372973591,
+      "B": 21.331625229551683
+    },
+    "RNA_C4prime_RMSD_after_protein_only_fit_angstrom": 28.315633734908197,
+    "observed_atom_mask_contact_comparison": {
+      "native_contacts": 117,
+      "prediction_contacts": 118,
+      "shared_contacts": 1,
+      "recall": 0.008547008547008548,
+      "precision": 0.00847457627118644,
+      "scope": "same mapped observed heavy atoms only; unknown residues/atoms excluded"
+    },
+    "exact_input_sequence_verified": true
+  },
+  "development_case_only": true,
+  "biological_accuracy_claim": false,
+  "independent_parent_review_pending": true,
+  "cpu_433306_untouched": true
+}
