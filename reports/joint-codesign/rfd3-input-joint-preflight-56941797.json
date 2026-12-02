@@ -1,0 +1,54 @@
+{
+  "atoms": 4473,
+  "chain_conditioning_masks": [
+    {
+      "atoms": 1548,
+      "chain": "A",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0,
+      "protein_atoms": 0,
+      "rna_atoms": 1548
+    },
+    {
+      "atoms": 2925,
+      "chain": "B",
+      "fixed_coordinate_atoms": 0,
+      "fixed_sequence_atoms": 0,
+      "protein_atoms": 2925,
+      "rna_atoms": 0
+    }
+  ],
+  "checkpoint": {
+    "bytes": 2690139762,
+    "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license": "BSD-3-Clause",
+    "pristine_baseline": true,
+    "sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+    "slurm_job_id": "432628",
+    "source_url": "https://files.ipd.uw.edu/pub/rfdiffusion3na/rfd3na-1190.ckpt",
+    "upstream_checksum_available": false
+  },
+  "cpu_only_input_build": true,
+  "de_novo_source_components": [
+    "129R",
+    "585P"
+  ],
+  "fixed_coordinate_atoms": 0,
+  "fixed_sequence_atoms": 0,
+  "fixture_atoms_retained": 0,
+  "native_polymer_residues": {
+    "protein": 585,
+    "rna": 129
+  },
+  "prepared_manifest": {
+    "case_sha256": "d9c49fb43fb793132c49330cd63803a16cf2901c5c586c18ea515753954ebd9a",
+    "input_sha256": "dbf7a0787e935bc5f1f625e411a1b909728331e6fd6cb2454831c4863a835f8b"
+  },
+  "source": {
+    "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+    "repository": "https://github.com/RosettaCommons/foundry"
+  },
+  "status": "passed",
+  "total_residues": 714
+}
