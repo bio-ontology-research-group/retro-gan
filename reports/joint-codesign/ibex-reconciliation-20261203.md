@@ -43,3 +43,13 @@ The same five older jobs are recorded as cancelled before allocation. The active
 - The separate `yld-callers2` array 57007462 is genuinely blocked on `afterok:57007461` after its prerequisite exited 78. Those jobs are outside the retron workflow and were left untouched.
 
 No submission, cancellation, release or dependency change was made. The exact UTC accounting, job configuration, output-summary checks and node snapshot are under `work/ibex-reconcile-latest`.
+
+## 14:33 UTC read-only confirmation
+
+The five historical job IDs still show cancellation at 09:41:45 UTC, with zero run time. Their replacement paths remain separate from the live benchmark. The older RFD3 validation failures and their successful replacement are unchanged.
+
+The 33 primary and ten supplementary RF3 predictions are still queued for priority. Their five assessment jobs have live `afterany` dependencies. There are no prediction or assessment logs for those job IDs and no supplementary execution or attempt marker. The only impossible dependency observed belongs to the unrelated `yld-callers2` workflow.
+
+Primary RFD3 remains at 18 valid outputs out of 48. The four completed chunk summaries match the earlier audited hashes and account for 16 draws, with two reused originals completing the count. The final eight chunks remain pending. All ten supplementary dense RFD3 outputs survive.
+
+Keep the live arrays and assessment dependencies in place. The prepared eight-input supplementary increment still excludes all ten already queued predictions. If a relevant cancellation is later confirmed, check the exact affected task IDs for execution markers and output hashes before proposing any replacement. Retain completed and attempted results. An assessment of genuinely unstarted cases should record their absence and preserve the frozen denominator. The current evidence is under `work/ibex-reconcile-current`. No job or dependency was changed.
