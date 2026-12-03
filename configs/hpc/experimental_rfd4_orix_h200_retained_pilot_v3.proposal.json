@@ -1,0 +1,126 @@
+{
+  "status": "pending_parent_GPU_launch_review",
+  "study_id": "experimental_fragments_v1",
+  "gpu_pilot_authorized": false,
+  "implementation_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "baseline_execution_sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838",
+  "max_updates_this_run": 25,
+  "learning_rate": 1e-05,
+  "resume": null,
+  "output": "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train",
+  "resources": {
+    "GPU_family": "H200",
+    "minimum_GPU_bytes": 140000000000,
+    "GPU_count": 1,
+    "CPUs": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 30
+  },
+  "scheduler": {
+    "partition": "pi-hohndor",
+    "qos": "pi-hohndor",
+    "account": "pi-hohndor",
+    "gres": "gpu:nvidia_h200:1",
+    "nodes": 1,
+    "ntasks": 1,
+    "requeue": false
+  },
+  "refs": {
+    "source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de"
+    },
+    "prepared_manifest": {
+      "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+      "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+    },
+    "CPU_runtime": {
+      "path": "outputs/experimental-rfd4-native-resources/434825/runtime.json",
+      "sha256": "5d6fd47f706ffbe44dbf572c6c086d5be4e5a8733f13653c382a3a80523911ba"
+    },
+    "CPU_postcheck": {
+      "path": "outputs/experimental-rfd4-native-resources/434825/postcheck.json",
+      "sha256": "dcabe5932c67d41adba297ee24b6870c990d2df49bdee814198f7cf83b6b9c19"
+    },
+    "CPU_parent_review": {
+      "path": "reports/joint-codesign/experimental-fragments-native-434825-parent-review.json",
+      "sha256": "4d741fd8148f7c77c5fea212a3b0a7f5a3a5fc5fe8962c754e05d4c453199357"
+    },
+    "baseline_execution": {
+      "path": "outputs/joint-rfd4-full-56953435/design/execution.json",
+      "sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838"
+    },
+    "environment_lock": {
+      "path": "outputs/envs/rfd4/pixi.lock",
+      "sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89"
+    },
+    "dispatcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-h200-v1/scripts/hpc/run_experimental_rfd4_pilot.py",
+      "sha256": "363ac14e78c37b2aaad681b39587642297184edd1ada87fb134b9e95fd422fb1"
+    },
+    "launcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-retained-v3/scripts/hpc/orix_experimental_rfd4_train_h200_retained_pilot.sbatch",
+      "sha256": "c978a394806525e14b457fe3193407d61c3310987d2ab62484568fecc2255117"
+    },
+    "retry_dispatcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-retained-v3/scripts/hpc/run_experimental_rfd4_retained_retry.py",
+      "sha256": "e5818fbe315e66142085a50c67ff3bb3a03253ba9861e3d15d8a410a560f2815"
+    },
+    "driver_preflight": {
+      "path": "outputs/source-audit/experimental-rfd4-training-driver-v2/scripts/hpc/prepare_triton_cuda_driver.py",
+      "sha256": "d6f3a05f41acc3339f90133ffeaea0de83e79e08403ff3b43674ad6c508a3ec5"
+    },
+    "prior_failure_parent_review": {
+      "path": "reports/joint-codesign/experimental-training-434897-parent-failure-review.json",
+      "sha256": "26e6972b5e04aeb339fd5cb6fbfeb1889c0ce8b7dcac1490071f819516cc3675"
+    },
+    "runtime_entrypoint": {
+      "path": "outputs/source-audit/experimental-rfd4-training-retained-v3/scripts/hpc/run_rfd4_retained_graph.py",
+      "sha256": "373b7251ca22190255ceaf57767e872d896a9b80ff1d7f63c973c25a27fc0f68"
+    }
+  },
+  "scientific_settings": "Unchanged reviewed32dbc experimental adapter and218e shared engine; rank8alpha16dropout0,seed17,effectivebatch4,validation9noiselevels,validationonlyselection,bothpolymergradient/frozenbase/reload proofs.",
+  "resource_change_scope": "Same ordinary PI H200 allocation, 1 GPU, 8 CPUs, 64 GiB, 30 minutes. No scientific settings or hardware changes.",
+  "baseline_scope": "Existing585aa/129nt pristineRFD4 successful generation proves checkpoint execution only. It is not a matched supplementary fragment draw. Actual unchanged step0 validation is recomputed on newvalidation group in this training invocation; prospective matchedgeneration comparison remainsrequired.",
+  "utilization_policy": "Capture allocatedGPUUUID telemetry every2seconds. Parent check shortly afterstart; no filler. Any subsequentORIXjob longer thanabout1hour requires measured>=75%oneveryGPU; lowerutilization must be fixed or run elsewhere.",
+  "failure_policy": "One fixedpilot output/reservation; no automatic restart orrequeue. Preserve failedjob/logs/checkpoints. Exactcurrentstate continuation only after parent resource/scientific audit.",
+  "no_GPU_preprocessing": "Observed-coordinate extraction,nativefeature+AEpreparation alreadycompleted onCPU434825; no downloads/unpacking/preprocessing in GPUjob.",
+  "orchestration_staged": false,
+  "new_jobs": 0,
+  "orchestration_snapshot_manifest": {
+    "path": "outputs/source-audit/experimental-rfd4-training-retained-v3/SHA256SUMS",
+    "sha256": "d05098a0db0c5be9cd9ddb2c2018af9b05378a2571104acc4ec09099ed27bde6"
+  },
+  "parent_training_approval": null,
+  "preserved_H100_proposal": {
+    "path": "configs/hpc/experimental_rfd4_orix_pilot_v1.proposal.json",
+    "sha256": "3683535dcea0b41eb8b92802429812d8fc3fdd1c1be462ef9751cc3ef5cd64da"
+  },
+  "capacity_and_staging_evidence": {
+    "path": "reports/joint-codesign/experimental-rfd4-training-staging-and-capacity-20261203.json",
+    "sha256": "088d46b7ddb5bf9f72e2e4dd3ab70b8aec4e5fce15ae1f006dfabe61d9ee54ce"
+  },
+  "environment_retry_scope": "Previously proven real-driver preflight unchanged. In the training process only, pin exact installed Torch source and set torch._functorch.config.donated_buffer=False before importing the unchanged experimental training module. This retains buffers required by the mandated per-polymer retain_graph=True gradient audit; does not disable compilation or change arithmetic, precision, objectives, seeds, batching, or data. Preserve prior failed run and its update0 checkpoint. Same25update schedule begins fresh because no optimizer step occurred.",
+  "prior_failed_plan": {
+    "path": "configs/hpc/experimental_rfd4_orix_h200_driver_pilot_v2.active.json",
+    "sha256": "70493e1af68dbbbbf66e9939e479e78f04a118e4a6630cb942a7e7080809f228"
+  },
+  "prior_failed_artifacts": {
+    "path": "reports/joint-codesign/experimental-training-434897-failure-retrieval.json",
+    "sha256": "a42ed6c2b4dfb0f3caf624fe0f0e822e22844b9c69239b31be560bfcc6b1b520"
+  },
+  "limitation": "Real driver preflight and zero-adapter baseline equivalence passed previously. Retained-graph runtime has not yet run on native GPU; actual both-polymer gradients, memory, utilization and successful updates remain required.",
+  "runtime_variant": {
+    "torch_functorch_donated_buffer": false,
+    "compiler_disabled": false,
+    "config_source": {
+      "path": "outputs/software-validation/orix-torch-retained-graph-434897/config.py",
+      "sha256": "65ce3bcfd861db38d5ea4ba2496287ceec50b9f41f4a2da352098dc802120649"
+    },
+    "runtime_wrappers_source": {
+      "path": "outputs/software-validation/orix-torch-retained-graph-434897/_aot_autograd/runtime_wrappers.py",
+      "sha256": "6101332cb8d6549c3e662f518a7bb4dc932c3648c622a7c9b774c5ee59bdb82e"
+    }
+  }
+}

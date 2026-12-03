@@ -1,0 +1,18 @@
+{
+  "status": "parent_verified_startup_failure",
+  "job_id": "434897",
+  "optimizer_updates": 0,
+  "verified_artifacts": 15,
+  "failure_receipt_sha256": "a42ed6c2b4dfb0f3caf624fe0f0e822e22844b9c69239b31be560bfcc6b1b520",
+  "actual_checkpoint0_inspection": {
+    "update": 0,
+    "optimizer_state_empty": true,
+    "draws_empty": true,
+    "gradient_audit_absent": true
+  },
+  "zero_adapter_validation_difference": 0,
+  "driver_fix_passed": true,
+  "failure": "Compiled autograd donated buffers prohibit retain_graph=True at first required per-polymer gradient audit, before first optimizer update.",
+  "remediation_scope": "Set only torch._functorch.config.donated_buffer=False before model import; retain original compiled arithmetic, objective, seed, data and gradient audit in fresh bounded attempt.",
+  "limitations": "No completed model adaptation or usable steady-training utilization; unchanged base validation is not an adaptation result."
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/experimental-generation-inputs-v1/scripts/hpc/orix_experimental_generation_inputs.sbatch",
+    "configs/hpc/experimental_generation_inputs_v1.active.json",
+    "0b799072c6dc7ebc185048693e292a77ce790c969331dbfa5e25cbe74ab9a790"
+  ],
+  "returncode": 0,
+  "stdout": "434922\n",
+  "stderr": "",
+  "output_absent_before_submit": true,
+  "no_matching_live_job": true
+}

@@ -1,0 +1,29 @@
+{
+  "job_id": "434897",
+  "status": "FAILED",
+  "exit_code": "1:0",
+  "elapsed_seconds": 98,
+  "max_RSS_KiB": 4667952,
+  "node": "orix-worker-h200-3",
+  "artifacts": {
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/gpu.csv": "66ebd01d36d61c66bc38e8f5075311f81ea0a7de7efac296ac15df92d7f7c7ab",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/device.json": "baad37731d41207ad00bdf29726d5417bebc639bb772254d53ce1d1371cfad9a",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/driver-preflight-time.txt": "516d55ce1fa464b042439b349156158d790efdc1125377af4278d1ed7239c0d4",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/launch-sha256.txt": "d8f428adb06051153a3ae3b02c0d02d9763870b73d2fdff047ee085a244686aa",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/resource-time.txt": "9b2644735195ccc5ff60236cbff4e26c687c1676cbf28f3ae6c5c1a35de64c6b",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/native_exit_code.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/gpu-utilization.csv": "b9dbf8de285040e135718776cc54d86eb48afb8e4f35588ac0462b4f3eea5ad0",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/attempt.json": "e9eafc7499aab1c6f957da2ec2d7f8a92b665b5ab802977bc8af73c76f6c4cc5",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/train/unchanged_step0_validation.json": "9c8991d743d7a5c164133695b866551ba494c81e7dd08c55338c2aa39295ef77",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/train/training_started.json": "35a60b44a0bdce2e30f62ebe732d0192add9c155dc57bb23fbd50ef208d38baa",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/train/checkpoint-0000/receipt.json": "97741b4c857258c557c1321de092cc8fd7cea3c8786d5cf1d195a370159adf3a",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/train/checkpoint-0000/state.pt": "2c4d8b0f531cb8a4c8d08519bb59e442620af689b5d12488fe31b88509125cc2",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/train/step0_adapter/adapter_config.json": "d844243861bb78b4bf7bbcbd4323ca52c96987d13ed4f3ad35780ec182f9d07e",
+    "outputs/experimental-rfd4-fragments-v1-train-driver-v2/train/step0_adapter/adapter_model.safetensors": "ccba1592bbb6ebc76aab338d409287ae7567fd43159a95737cae0ab804c8d11d",
+    "logs/experimental-train25-driver-434897.log": "896d5ab1c022d04f8305449f8148b0fbf019b59165738694a8f710c1744ea492"
+  },
+  "bytes": 6300706,
+  "failure": "First per-polymer gradient audit: AOT donated buffers incompatible with retain_graph=True",
+  "optimizer_completed_updates": 0,
+  "resubmitted": false
+}
