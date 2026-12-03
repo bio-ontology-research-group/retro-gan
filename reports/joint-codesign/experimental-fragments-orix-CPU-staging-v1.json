@@ -1,0 +1,91 @@
+{
+  "status": "staged_exact_source_and_inputs_parent_launcher_review_pending",
+  "created_at_utc": "2026-12-03T04:41:09.848283+00:00",
+  "host": "orix",
+  "project_root": "/mnt/data/u/hohndor/retro-gan",
+  "launcher": {
+    "path": "scripts/hpc/orix_experimental_rfd4_prepare.sbatch",
+    "sha256": "e827b2490f0b0804103be0c3af2340cd46a4a20a178a2d67b842b48d53fa7376"
+  },
+  "source_snapshot": {
+    "path": "outputs/source-audit/experimental-rfd4-native-v1",
+    "manifest_sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de",
+    "members": 7,
+    "adapter_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48"
+  },
+  "input_inventory": {
+    "path": "configs/hpc/experimental_fragments_orix_cpu_v1.inputs.json",
+    "sha256": "c489e00aa0b9cc2c38f00e740d52e8e4c653e8d62364afa7f328309f64cc23da",
+    "files": 36,
+    "total_bytes": 14150043
+  },
+  "remote_byte_verification": {
+    "status": "all_remote_bytes_verified",
+    "files": 36,
+    "created": [
+      "configs/joint_codesign/experimental_fragments_v1.json",
+      "data/structure_reference/coordinates/36HT.cif.gz",
+      "data/structure_reference/coordinates/9E8Z.cif.gz",
+      "data/structure_reference/coordinates/9KJX.cif.gz",
+      "data/structure_reference/coordinates/9N69.cif.gz",
+      "data/structure_reference/coordinates/9P4J.cif.gz",
+      "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/input.pdb",
+      "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/observed_atoms.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/residue_mapping.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/input.pdb",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/observed_atoms.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/residue_mapping.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/input.pdb",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/observed_atoms.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/residue_mapping.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/input.pdb",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/observed_atoms.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/residue_mapping.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/input.pdb",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/observed_atoms.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/residue_mapping.jsonl",
+      "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+      "data/structure_reference/transfer_panel_v1/ATPase_associated_IA/observed_target_atoms.jsonl",
+      "data/structure_reference/transfer_panel_v1/Eco7_Ec78/observed_target_atoms.jsonl",
+      "data/structure_reference/transfer_panel_v1/Eco8/observed_target_atoms.jsonl",
+      "data/structure_reference/transfer_panel_v1/Kva2_IX/observed_target_atoms.jsonl",
+      "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/__init__.py",
+      "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/__init__.py",
+      "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/experimental_rfd4_training.py",
+      "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_diffusion.py",
+      "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_rfd4.py",
+      "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_rfd4_invariance.py",
+      "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_rfd4_training.py",
+      "configs/hpc/experimental_fragments_orix_cpu_v1.inputs.json",
+      "scripts/hpc/orix_experimental_rfd4_prepare.sbatch"
+    ],
+    "reused": [
+      "data/structure_reference/transfer_panel_v1/Ec83_development/observed_target_atoms.jsonl",
+      "data/structure_reference/transfer_panel_v1/manifest.json"
+    ],
+    "inventory_sha256": "c489e00aa0b9cc2c38f00e740d52e8e4c653e8d62364afa7f328309f64cc23da",
+    "output_absent": true
+  },
+  "resources": {
+    "partition": "cpu-only",
+    "account": "pi-hohndor",
+    "qos": "cpu-only",
+    "cpus": 8,
+    "memory_gib": 32,
+    "minutes": 20,
+    "gpu": 0,
+    "no_requeue": true
+  },
+  "command_after_parent_approval": "sbatch --parsable scripts/hpc/orix_experimental_rfd4_prepare.sbatch",
+  "output": "outputs/experimental-rfd4-fragments-v1-prepared",
+  "resources_output": "outputs/experimental-rfd4-native-resources/JOB_ID",
+  "relative_input_paths_preserved": true,
+  "absolute_old_implementation_path": "Ignored provenance field, not imported or executed; actual source fixed by snapshot",
+  "required_postcheck": "All five actual gate receipts plus cache/CIF hashes and fixed3/1/1 assignment; aggregate exit0 insufficient",
+  "native_model_execution": false,
+  "optimizer_updates": 0,
+  "generated_samples": 0,
+  "job_submitted": false,
+  "jobs_modified": false
+}

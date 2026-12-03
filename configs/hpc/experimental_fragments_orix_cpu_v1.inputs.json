@@ -1,0 +1,192 @@
+{
+  "status": "immutable_preparation_source_and_input_inventory",
+  "source_snapshot": "outputs/source-audit/experimental-rfd4-native-v1",
+  "snapshot_manifest_sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de",
+  "adapter_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "evidence_manifest_sha256": "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa",
+  "protocol_sha256": "83ffd284541e4ae462e0cdeb3da661c597d400f91bfb1f3aff8413a8c81a5304",
+  "files": [
+    {
+      "path": "configs/joint_codesign/experimental_fragments_v1.json",
+      "sha256": "83ffd284541e4ae462e0cdeb3da661c597d400f91bfb1f3aff8413a8c81a5304",
+      "bytes": 9024
+    },
+    {
+      "path": "data/structure_reference/coordinates/36HT.cif.gz",
+      "sha256": "b97a5a11f02c957efe5c75f58f6fc06abb60b2a9afb873696b2b899c8752eef0",
+      "bytes": 524031
+    },
+    {
+      "path": "data/structure_reference/coordinates/9E8Z.cif.gz",
+      "sha256": "a1d6254717691ce7bb94af8f3040d005b36fccf11378ac9badc6b0bd1cdbee06",
+      "bytes": 566052
+    },
+    {
+      "path": "data/structure_reference/coordinates/9KJX.cif.gz",
+      "sha256": "bca0a3a4c85a8d15ba4d6da93b07a12b07790cc11e452012a96379742464e9af",
+      "bytes": 639314
+    },
+    {
+      "path": "data/structure_reference/coordinates/9N69.cif.gz",
+      "sha256": "b9db57804dc8d461aab9de2cefa578ca1dcf931562ddcc99c859fe7fc62b8054",
+      "bytes": 541410
+    },
+    {
+      "path": "data/structure_reference/coordinates/9P4J.cif.gz",
+      "sha256": "9a830e2b9e944efca77bbe52b2259eeac0324efbdfa9a88046d08924b4a416ac",
+      "bytes": 1159406
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/input.pdb",
+      "sha256": "b60856510a7a5a2d6316a66616952f683192f539908292265f1a60cee59c5551",
+      "bytes": 264874
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/observed_atoms.jsonl",
+      "sha256": "39130b2c2aee540b3b52f041fd3e3c47d7d597ee434ec32ddad62825691afce7",
+      "bytes": 890007
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/residue_mapping.jsonl",
+      "sha256": "c4890a09a03f5e3b16da5ca69055efd3e1f1e40264268af0ecd49b039efea64c",
+      "bytes": 125301
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/input.pdb",
+      "sha256": "7bf300cf821687fc1525b20dac901fd838915c1c2c469aed570c11d9dc911349",
+      "bytes": 260986
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/observed_atoms.jsonl",
+      "sha256": "ea79af7a851945f543b3d15a9f10e290f84a91ec414c28f80237a40d8f89f2a9",
+      "bytes": 874920
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/residue_mapping.jsonl",
+      "sha256": "e2e9cd5de829b7b7e6b05aad7a4346ea21972e1927f1f046c5592a8b2566d96f",
+      "bytes": 122954
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/input.pdb",
+      "sha256": "72e505024e326ba80b64af3be29effd5de334ef3fdda426d841ddf878fc6beb4",
+      "bytes": 270706
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/observed_atoms.jsonl",
+      "sha256": "d20ecac3a2fd64eecba4dd37759f6bfd128900872fab28411dbbae7e42e302df",
+      "bytes": 907232
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/residue_mapping.jsonl",
+      "sha256": "4d371682b5459f66812cdd52dec7e97681ef948d2392092e50c7db92bbf19eac",
+      "bytes": 124876
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/input.pdb",
+      "sha256": "67ecf4614c197db13506bae988057898661db6ee2d3ac5d2141f8b3b08c98c67",
+      "bytes": 354136
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/observed_atoms.jsonl",
+      "sha256": "28967240ab61bd545ec9b7834baa3df3fb8b565a469ce0d3f2bdd94c93eea1da",
+      "bytes": 1186472
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/residue_mapping.jsonl",
+      "sha256": "d38e45f197e7646cb5f2a47640f631610f6cf11505e2bc681292f8b4212cc9df",
+      "bytes": 158107
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/input.pdb",
+      "sha256": "661231de759704cb8cb0c3f20a244722c0a791c566ef9e57028fb721367d49cb",
+      "bytes": 277996
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/observed_atoms.jsonl",
+      "sha256": "dfc5cf0f46fe204a3bb189d92025780682cdbeaedaf40d4350db9abf74010e69",
+      "bytes": 934622
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/residue_mapping.jsonl",
+      "sha256": "e0923d2c4544df3c824c820910d20622de436bd98e2581351e95ff4336637f6e",
+      "bytes": 129562
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+      "sha256": "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa",
+      "bytes": 67271
+    },
+    {
+      "path": "data/structure_reference/transfer_panel_v1/ATPase_associated_IA/observed_target_atoms.jsonl",
+      "sha256": "0782b65321117048b730dc775b613004e5b286ce9726e333224d36cc870f3469",
+      "bytes": 665760
+    },
+    {
+      "path": "data/structure_reference/transfer_panel_v1/Ec83_development/observed_target_atoms.jsonl",
+      "sha256": "5dcaa670bf6860fa6ed3863cfd2a6d69116628108518dec0cfef5d1dcf8136fd",
+      "bytes": 655974
+    },
+    {
+      "path": "data/structure_reference/transfer_panel_v1/Eco7_Ec78/observed_target_atoms.jsonl",
+      "sha256": "b311e5bda4cb6e9d350b52cd2db6be8970b5dc42893db2ceab8d2da956884bf3",
+      "bytes": 680705
+    },
+    {
+      "path": "data/structure_reference/transfer_panel_v1/Eco8/observed_target_atoms.jsonl",
+      "sha256": "9677b92b8b442518644ad3a1622e289b8ec70f0807c44f3a9299daed219792cc",
+      "bytes": 889414
+    },
+    {
+      "path": "data/structure_reference/transfer_panel_v1/Kva2_IX/observed_target_atoms.jsonl",
+      "sha256": "4dcf4300af676056382dab4d3f7c9536cb16c158ab401e73d1d63f1c01cc220f",
+      "bytes": 699138
+    },
+    {
+      "path": "data/structure_reference/transfer_panel_v1/manifest.json",
+      "sha256": "b1636a9b8a39410edd0e3b049c2096952321753f5985b29e62c52466d63a5fdd",
+      "bytes": 79141
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de",
+      "bytes": 737
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/__init__.py",
+      "sha256": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1",
+      "bytes": 71
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/__init__.py",
+      "sha256": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524",
+      "bytes": 61
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/experimental_rfd4_training.py",
+      "sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+      "bytes": 22999
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_diffusion.py",
+      "sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f",
+      "bytes": 21937
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_rfd4.py",
+      "sha256": "35dccaa30f5f0bbdb5eda86650d8e8b821ad0102faa28f731dd7556bba82899d",
+      "bytes": 10499
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_rfd4_invariance.py",
+      "sha256": "54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65",
+      "bytes": 3308
+    },
+    {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/src/retro_gan/models/joint_rfd4_training.py",
+      "sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60",
+      "bytes": 31040
+    }
+  ],
+  "absolute_evidence_field": "manifest.implementation.path records local extraction provenance only; no runtime access or path rewriting",
+  "no_native_model_execution": true
+}

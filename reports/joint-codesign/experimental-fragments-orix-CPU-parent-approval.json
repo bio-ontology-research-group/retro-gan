@@ -1,0 +1,20 @@
+{
+  "status": "parent_approved_one_CPU_native_gate",
+  "host": "orix",
+  "launcher": {
+    "path": "scripts/hpc/orix_experimental_rfd4_prepare.sbatch",
+    "sha256": "e827b2490f0b0804103be0c3af2340cd46a4a20a178a2d67b842b48d53fa7376"
+  },
+  "source_snapshot_manifest_sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de",
+  "input_inventory": {
+    "path": "configs/hpc/experimental_fragments_orix_cpu_v1.inputs.json",
+    "sha256": "c489e00aa0b9cc2c38f00e740d52e8e4c653e8d62364afa7f328309f64cc23da"
+  },
+  "adapter_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "parent_review": "Read complete launcher and staging proposal;independently verified all36source/inputfiles and7snapshotmembers;bashsyntaxpasses. FrozenCPUadapter code and original17638atoms already independently audited. Exactfivecase native features,missingatom masks,AEinvariance and native losscontrols required.",
+  "authorized_action": "One sbatch CPU-only8cores32GiB20minutes,no-requeue; output must remainabsent before submission.",
+  "GPU_training_authorized": false,
+  "denoiser_forward_authorized": false,
+  "optimizer_authorized": false,
+  "scientific_generation_authorized": false
+}

@@ -1,0 +1,50 @@
+{
+  "status": "RUNNING_initial_check",
+  "recorded_at_utc": "2026-12-03T04:42:23.554180+00:00",
+  "job_id": "434825",
+  "host": "orix",
+  "parent_approval": {
+    "path": "reports/joint-codesign/experimental-fragments-orix-CPU-parent-approval.json",
+    "sha256": "db62b393fcb5c69aa1adb43799067137a01a2aa60a0a2320a4bb1979a536a743"
+  },
+  "staging_receipt": {
+    "path": "reports/joint-codesign/experimental-fragments-orix-CPU-staging-v1.json",
+    "sha256": "a472918e3b32aa097963d9730d24f8d1bbacb5c1be0498c193631d664be2815b"
+  },
+  "launcher": {
+    "path": "scripts/hpc/orix_experimental_rfd4_prepare.sbatch",
+    "sha256": "e827b2490f0b0804103be0c3af2340cd46a4a20a178a2d67b842b48d53fa7376"
+  },
+  "command": "sbatch --parsable scripts/hpc/orix_experimental_rfd4_prepare.sbatch",
+  "submission_exit_code": 0,
+  "submission_stdout": "434825",
+  "output_absent_verified_before_submission": true,
+  "resources": {
+    "partition": "cpu-only",
+    "account": "pi-hohndor",
+    "qos": "cpu-only",
+    "cpus": 8,
+    "host_memory_gib": 32,
+    "minutes": 20,
+    "gpus": 0,
+    "requeue": false
+  },
+  "output": "outputs/experimental-rfd4-fragments-v1-prepared",
+  "resources_output": "outputs/experimental-rfd4-native-resources/434825",
+  "log": "logs/experimental-native-434825.log",
+  "scope": "Five actual native feature/frozenAE checks only, no denoiser or optimizer, no generated samples",
+  "other_jobs_modified": false,
+  "initial_state": {
+    "state": "RUNNING",
+    "reason": "None",
+    "node": "orix-worker-cpu-2",
+    "elapsed": "00:00:19",
+    "submit_time_UTC": "2026-12-03T04:42:04",
+    "start_time_UTC": "2026-12-03T04:42:04",
+    "cpus": 8,
+    "memory": "32G",
+    "gpus": 0,
+    "requeue": 0,
+    "log": "Initial AtomWorks optional-mirror warnings only; no terminal/native gate claim"
+  }
+}
