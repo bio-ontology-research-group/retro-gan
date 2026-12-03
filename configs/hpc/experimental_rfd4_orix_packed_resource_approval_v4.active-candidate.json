@@ -1,0 +1,13 @@
+{
+  "status": "parent_approved_short_monitored_packed_resource_test",
+  "pilot_parent_review_sha256": "05986e6ae297359d8b65ca4f13b3660f3dc572bfbf73acfee1086cf635c0c613",
+  "resume_receipt_sha256": "b148707ad01b9de115f3dad2d1974e8915be1c04cc81676d30690b2c512d7911",
+  "generation_activation_sha256": "0c8bd1e3e9e116d7d0b1ff9c7a06dade902814b1e78ee18c3d1f1bc27cc4e0f1",
+  "attempt_ids": [
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:joint:23"
+  ],
+  "packed_recovery_of_job_id": 436229,
+  "resume_update": 150,
+  "prior_packed_result_sha256": "b87e0a6f3eae89503dda609501b6a9a5dc3cea01efe58bf42fc0e5c8951dc117",
+  "parent_resume_review_sha256": "438521f41c23df137c3cc2bcf52284ff8a3eade4c2a79d9e5ff26da1e64b152b"
+}

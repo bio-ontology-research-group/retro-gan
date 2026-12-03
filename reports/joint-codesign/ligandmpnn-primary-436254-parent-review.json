@@ -1,0 +1,10 @@
+{
+  "status": "parent_verified_outputs",
+  "job_id": 436254,
+  "calls": 16,
+  "artifact_hashes_checked": 208,
+  "protein_backbone_atoms_exactly_preserved": 25904,
+  "rna_atoms_exactly_preserved": 52910,
+  "sequence_identity_checked_from_actual_coordinates": true,
+  "scope": "Protein-only redesign baseline. Parent independently compared all output atom coordinates to original RFD3 structures and checked structure-derived sequences; no binding or retron-function claim."
+}

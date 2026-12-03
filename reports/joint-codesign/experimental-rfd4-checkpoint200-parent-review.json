@@ -1,0 +1,9 @@
+{
+  "status": "parent_verified_checkpoint_at_full_training_budget",
+  "source_job_id": 436253,
+  "update": 200,
+  "checkpoint_state_sha256": "8c6b026ac8a5694440a52a80eb96aff1bf0c37ca4a93e0a631bdda460286bf0c",
+  "final_selection_available": false,
+  "verification": "Parent independently verified all 31 result artifact hashes and loaded actual checkpoints 150 and 200: 56 optimizer states at update 200; 800 training draws; exact prior draw/history prefix; nine validation entries; complete RNG streams; current adapter equals best adapter; zero patience failures.",
+  "limitation": "Original process stopped before final frozen-base and selected-adapter reload checks. Checkpoint verification does not substitute for those checks."
+}

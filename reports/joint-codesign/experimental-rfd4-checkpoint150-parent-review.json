@@ -1,0 +1,10 @@
+{
+  "status": "parent_verified_exact_packed_resume",
+  "source_job_id": 436229,
+  "update": 150,
+  "resume_receipt_sha256": "b148707ad01b9de115f3dad2d1974e8915be1c04cc81676d30690b2c512d7911",
+  "resume_state_sha256": "aead8a26f6a6ad387a38f6d431efb547896a0add7d12f9b5f9d4119e3e050ce1",
+  "final_selection_available": false,
+  "verification": "Parent independently verified all36artifacthashes and loadedactual150/75states:56optimizerstates at150,600train-onlydraws exactly200pergroup,prefixdraws/history unchanged,allRNGstreams,best150,patience0.",
+  "ORIX_standalone_utilization_qualified": false
+}

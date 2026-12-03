@@ -1,0 +1,16 @@
+{
+  "status": "CPU_only_exact_candidate_passed_GPU_launch_pending",
+  "candidate": {
+    "path": "configs/hpc/experimental_rfd4_orix_packed_v4.active-candidate.json",
+    "sha256": "79227c438084da0968bc7d54fa0b6b05aaf04e2dd9436a5316915b1f1f04efbd"
+  },
+  "verified_staged_files": 11,
+  "original_training_checkpoint": 150,
+  "only_remaining_attempt_ids": [
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:joint:23"
+  ],
+  "reused_worker_probe_job": 436224,
+  "native_imports_verified": true,
+  "preflight_log_sha256": "739bd29fa268f80489b3e9390744d1878a91de3b73c5bf767ed03221d9b82a0c",
+  "new_GPU_submission": false
+}

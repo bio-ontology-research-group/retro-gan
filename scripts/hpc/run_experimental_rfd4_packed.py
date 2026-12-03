@@ -13,12 +13,12 @@ import sys
 import tempfile
 import time
 
-from run_experimental_rfd4_continuation import PACKED_ATTEMPTS, PACKED_RECOVERY_RUN as RUN, checked, command, sha, validate
+from run_experimental_rfd4_continuation import PACKED_RECOVERY_RUN as RUN, checked, command, packed_attempts, sha, validate
 
 PLAN_SHA = '766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259'
 INPUT_ID = 'rfd4-306protein-38rna'
 INPUT_RECEIPT_SHA = 'c378aa2d118464e7c706e74189aad55488c82c06f22766d19786658e95c08c47'
-GEN_OUTPUT = Path('outputs/experimental-generation-draws-packed-v3')
+GEN_OUTPUT = Path('outputs/experimental-generation-draws-packed-v4')
 SHORT_TMP_ROOT = Path('/mnt/data/u/hohndor/rg-t')
 GENERATION_INVARIANCE = Path('src/retro_gan/models/joint_rfd4_invariance.py')
 GENERATION_INVARIANCE_SHA = '54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65'
@@ -44,7 +44,7 @@ def verify_generation(plan, *, pending=False):
             or activation['study_id'] != 'experimental_fragments_v1'
             or activation['status'] != ('pending_parent_approval' if pending else 'parent_approved_supplementary_generation')
             or activation['approved_models'] != ['pristine_RFD4']
-            or activation['approved_attempt_ids'] != PACKED_ATTEMPTS
+            or activation['approved_attempt_ids'] != packed_attempts(plan)
             or activation.get('selection_binding') is not None
             or Path(activation['output_root']) != GEN_OUTPUT):
         raise ValueError('Packed generation must activate only the two planned pristine draws')
@@ -89,10 +89,18 @@ def verify_native_imports(plan, generation, *, pending=False):
     common_env = dict(os.environ, CUDA_VISIBLE_DEVICES='', PYTHONNOUSERSITE='1',
                       PYTHONDONTWRITEBYTECODE='1', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
                       OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
-    SHORT_TMP_ROOT.mkdir(mode=0o700, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='q', dir=SHORT_TMP_ROOT) as test_root:
-        directory = short_tmp(Path(test_root) / 'p')
-        subprocess.run([sys.executable, '-B', '-c', '''
+    if 'worker_probe' in plan['refs']:
+        probe = read(checked(plan['refs']['worker_probe']))
+        if (probe.get('status') != 'cpu_preflight_passed_pending_separate_gpu_authorization'
+                or probe.get('allocated_GPU_count') != 0
+                or probe.get('real_two_worker_tensor_transfer_passed') is not True):
+            raise ValueError('Verified two-worker short-TMPDIR probe required')
+        print('Reusing verified two-worker tensor DataLoader probe for identical worker paths')
+    else:
+        SHORT_TMP_ROOT.mkdir(mode=0o700, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='q', dir=SHORT_TMP_ROOT) as test_root:
+            directory = short_tmp(Path(test_root) / 'p')
+            subprocess.run([sys.executable, '-B', '-c', '''
 import os
 import tempfile
 import torch
@@ -256,11 +264,12 @@ def gpu_rows(path, uuid):
 
 def supervise(plan, plan_path, plan_digest, resume, generation):
     snapshot, runner, generation_plan, activation = generation
+    attempts = packed_attempts(plan)
     refs = plan['refs']
     cpus = sorted(os.sched_getaffinity(0))
     if len(cpus) != 16 or os.environ.get('SLURM_CPUS_PER_TASK') != '16':
         raise ValueError('Expected sixteen bound Slurm CPUs')
-    if any(attempt_path(attempt).exists() for attempt in PACKED_ATTEMPTS):
+    if any(attempt_path(attempt).exists() for attempt in packed_attempts(plan)):
         raise FileExistsError('A fixed pristine draw already has an attempt directory')
     GEN_OUTPUT.mkdir(exist_ok=True)
     RUN.mkdir()
@@ -287,7 +296,7 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
 
     def draw(index):
         return launch(f'pristine-{index + 1}', [sys.executable, str(runner), '--plan', str(generation_plan),
-                      '--activation', str(activation), '--attempt-id', PACKED_ATTEMPTS[index]], gen_env, cpus[8:14])
+                      '--activation', str(activation), '--attempt-id', attempts[index]], gen_env, cpus[8:14])
 
     processes = []
     reason = 'supervisor_error'
@@ -330,16 +339,16 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
                 train_noted = True
                 exit_codes['training'] = train_status
                 event('process_exited', role='training', code=train_status)
-            state = simulation_state(PACKED_ATTEMPTS[index])
+            state = simulation_state(attempts[index])
             if simulation == 'starting' and state != 'starting':
-                event('full_simulation_observed', attempt_id=PACKED_ATTEMPTS[index])
+                event('full_simulation_observed', attempt_id=attempts[index])
             if simulation != 'finished' and state == 'finished':
-                event('native_generation_finished', attempt_id=PACKED_ATTEMPTS[index])
+                event('native_generation_finished', attempt_id=attempts[index])
             if state != 'starting':
                 simulation = state
             if not draw_noted and draw_status is not None:
                 draw_noted = True
-                attempt = PACKED_ATTEMPTS[index]
+                attempt = attempts[index]
                 path = attempt_path(attempt) / 'attempt.json'
                 valid = path.is_file() and read(path).get('valid') is True
                 exit_codes[attempt] = draw_status
@@ -347,7 +356,7 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
                 if not valid or draw_status:
                     reason = 'pristine_attempt_failed'
                     break
-                if index + 1 < len(PACKED_ATTEMPTS) and stop_at is None:
+                if index + 1 < len(attempts) and stop_at is None:
                     index += 1
                     simulation = 'starting'
                     draw_noted = False
@@ -401,7 +410,7 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
         terminate(processes)
         checkpoint, update = latest_checkpoint(RUN / 'train', resume, initial_update)
         result = {'status': reason, 'plan_sha256': plan_digest, 'gpu_uuid': uuid,
-                  'planned_attempt_ids': PACKED_ATTEMPTS, 'process_exit_codes': exit_codes,
+                  'planned_attempt_ids': attempts, 'process_exit_codes': exit_codes,
                   'observed_overlap_gpu_samples_pct': overlap_samples,
                   'latest_verified_checkpoint': str(checkpoint), 'latest_verified_update': update,
                   'checkpoint_receipt_sha256': sha(checkpoint)}
@@ -433,10 +442,10 @@ def main():
     resume = validate(plan, packed=True)
     generation = verify_generation(plan)
     if args.validate_only:
-        if RUN.exists() or any(attempt_path(attempt).exists() for attempt in PACKED_ATTEMPTS):
+        if RUN.exists() or any(attempt_path(attempt).exists() for attempt in packed_attempts(plan)):
             raise FileExistsError('Fresh packed retry outputs required')
         verify_native_imports(plan, generation)
-        print(json.dumps({'status': 'packed_bindings_verified', 'attempt_ids': PACKED_ATTEMPTS,
+        print(json.dumps({'status': 'packed_bindings_verified', 'attempt_ids': packed_attempts(plan),
                           'training_command': command(plan, args.plan, args.plan_sha256, resume)}))
         return 0
 

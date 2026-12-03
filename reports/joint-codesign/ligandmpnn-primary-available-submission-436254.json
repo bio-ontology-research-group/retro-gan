@@ -1,0 +1,57 @@
+{
+  "status": "submitted_initially_running",
+  "cluster": "ORIX",
+  "job_id": "436254",
+  "submitted_utc": "2026-12-03T13:31:02Z",
+  "first_check_utc": "2026-12-03T13:31:07Z",
+  "initial_job_state": "RUNNING",
+  "actual_alloc_tres": {
+    "cpus": 4,
+    "host_memory_gib": 12,
+    "nodes": 1,
+    "gpus": 0
+  },
+  "approved_resources": {
+    "cpus": 4,
+    "host_memory_gib": 12,
+    "minutes": 15,
+    "gpus": 0,
+    "partition": "cpu-only",
+    "qos": "cpu-only",
+    "account": "pi-hohndor"
+  },
+  "candidate": {
+    "path": "configs/hpc/ligandmpnn_primary_available_v1.candidate.json",
+    "sha256": "7aa90b1290d0b635ea4cf8bb614e138f1ed3c3a9ac60fe734350533a5eda3e8c"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/ligandmpnn-primary-available-v1/scripts/hpc/orix_ligandmpnn_primary_available.sbatch",
+    "sha256": "24b8fac5def702b0132a8e686e3033f2d91ee0ad37857449001295c99d16b866"
+  },
+  "source_manifest": {
+    "path": "outputs/source-audit/ligandmpnn-primary-available-v1/SHA256SUMS",
+    "sha256": "b54c786cbeb3bdaec44aeb206c7948452264a4c315a9966bc85a6c488ee43a55"
+  },
+  "normalized_parent_records": {
+    "path": "outputs/ligandmpnn-primary-available-v1/parent_records.jsonl",
+    "sha256": "f8d2096d4a2f1f574d03ac4ef9bafb534a01e4b69bfe965c3ae9c970b17ca28c"
+  },
+  "fixed_call_ledger": {
+    "path": "outputs/ligandmpnn-primary-available-v1/fixed40_eligibility.json",
+    "sha256": "01ecafcae331fab4be338a9a7b11e42e55c5038c32f3fe08bb7b6871450dd7f7"
+  },
+  "parent_review": "Read the full launcher. Independently checked frozen draw membership, the 17 normalized parent records, prior exact redesign binding, source and fixed ledger hashes, and shell syntax. Approved one CPU-only submission of the exact reviewed files.",
+  "deduplication": {
+    "prior_job_reused": "433827",
+    "prior_attempt_id": "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+    "planned_native_calls": 40,
+    "new_cpu_calls": 16,
+    "deferred_parents": 23,
+    "same_name_job_and_output_absent_before_submission": true
+  },
+  "output_root": "outputs/matched-joint-rfd3-ligandmpnn-available-v1",
+  "scheduler_log": "logs/ligandmpnn-primary-436254.log",
+  "automatic_requeue": false,
+  "submission_count": 1,
+  "rna_sequence_provenance": "Unchanged RNA is reused from the exact primary RFD3 parent for each joint redesign."
+}

@@ -32,3 +32,14 @@ The current RF3 assessments can run after their prediction jobs finish. The 42-d
 - Verified 13-draw audit SHA256 `919bce5fe033c756946f2f60c0ff62ceed53f25237b6161e640eb2d27a989b93`.
 - Optimized pilot summary SHA256 `c864d6cd32259b1585f3dfbaba5d3e2ff7322cc39aa095935e0d1626e644c869`.
 - Unchanged optimized chunk mapping SHA256 `c4f5d618ffcc07c58ef5b587ea84822e0c706b135bb80ec304d1c3b1ef9dc966`.
+
+## 13:40 UTC scheduler refresh
+
+The same five older jobs are recorded as cancelled before allocation. The active primary RFD3 array and all main RF3 jobs remain in Slurm; no newer failure or cancellation appears for their exact job IDs.
+
+- Primary RFD3 array 57008273 has three successful production chunks and eight pending chunks. All 12 completed production draws still have valid receipts, giving 18 of 48 outputs after counting the four-draw pilot and two registered originals. Slurm displays `JobArrayTaskLimit` for chunks 4–11 and shows no dependency or estimated start. The requested node had all four GPUs allocated and about 41 GiB of scheduling memory unallocated, below the job's 64 GiB request. These are separate observations, and the displayed array reason alone does not establish the scheduler's internal cause.
+- The 33 main RF3 predictions remain queued for priority, with no starts or job logs. Their four assessments still show normal `afterany` waits. Slurm estimated 19:21 UTC for the single prediction job 56959892 and gave no estimate for the three arrays. The ten supplementary RF3 predictions in array 57027950 also remain queued for priority.
+- At 13:41 UTC accounting confirmed the two historical CPU-validation failures and their successful replacement again. Job 56982969 failed the decorated helper source check, and 56983060 failed on the missing legacy `implementation_sha256` field. The corrected job 56983899 completed at 05:19 UTC, and neither old job is a live dependency.
+- The separate `yld-callers2` array 57007462 is genuinely blocked on `afterok:57007461` after its prerequisite exited 78. Those jobs are outside the retron workflow and were left untouched.
+
+No submission, cancellation, release or dependency change was made. The exact UTC accounting, job configuration, output-summary checks and node snapshot are under `work/ibex-reconcile-latest`.

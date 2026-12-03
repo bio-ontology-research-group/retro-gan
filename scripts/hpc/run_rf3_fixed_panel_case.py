@@ -12,6 +12,11 @@ import time
 WORKER_SHA='cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54'
 SETTINGS_SHA='90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a'
 EXCLUDED_ID='length_a3466609b01fd31f:rfd4_unchanged:joint:17'
+SUPPLEMENTARY_LEDGER_SHA='5bc43aeecde57942d3234f8ede51a9bd5af4ed525c38cb0c04ab5949f2dcff24'
+SUPPLEMENTARY_MANIFEST_SHA='0abf71165d6a29a717dc523ca32229e3740fa7ccf60f414d43823147978fc116'
+SUPPLEMENTARY_PLAN_SHA='766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259'
+RF3_CHECKPOINT_SHA='364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0'
+RF3_REVISION='1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb'
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def load(p):return json.loads(Path(p).read_text())
@@ -20,9 +25,82 @@ def verify_ref(r):
     if sha(r['path'])!=r['sha256']:raise ValueError('Artifact identity changed: '+r['path'])
     return Path(r['path'])
 
+def supplementary_cases(ledger, receipt):
+    if (ledger['fixed_subset_count'] != 45 or len(ledger['cases']) != 45
+            or len({r['design_id'] for r in ledger['cases']}) != 45
+            or ledger['generation_plan']['sha256'] != SUPPLEMENTARY_PLAN_SHA
+            or ledger['CPU_preparation_count'] != 10):
+        raise ValueError('Supplementary ledger differs from the frozen 45-case scope')
+    ready = [r for r in ledger['cases'] if r['status'] == 'ready_for_native_CPU_preparation']
+    if (receipt['status'] != 'completed' or receipt['manifest']['sha256'] != SUPPLEMENTARY_MANIFEST_SHA
+            or len(ready) != 10 or len(receipt['attempts']) != 10
+            or [a['design_id'] for a in receipt['attempts']] != [r['design_id'] for r in ready]
+            or sum(r['source_kind'] == 'observed_fragments' for r in ready) != 5):
+        raise ValueError('Supplementary CPU preparation is incomplete or differs from the approved scope')
+    if ledger['worker']['sha256'] != WORKER_SHA or ledger['settings']['sha256'] != SETTINGS_SHA:
+        raise ValueError('Unreviewed supplementary evaluator')
+    cases = []
+    for row, attempt in zip(ready, receipt['attempts'], strict=True):
+        prepare = row['commands']['prepare']
+        if (attempt['status'] != 'completed' or attempt['returncode'] != 0
+                or prepare[-2:] != ['--phase', 'prepare']
+                or attempt['command'][1:] != prepare
+                or any(arg.startswith('--reference') for arg in prepare)):
+            raise ValueError('Supplementary CPU attempt does not match the approved sequence-only command')
+        gate = {key: attempt[key] for key in ('prepared', 'native_input')}
+        command = prepare[:-1] + ['predict']
+        predict_row = dict(row, commands={'predict': command})
+        cases.append({'design_id': row['design_id'], 'ledger_row': predict_row, 'native_gate': gate})
+    return cases
+
+
+def supplementary_plan(plan):
+    if (plan['array_task_count'] != 10 or plan['fixed_subset_count'] != 45
+            or plan['ledger']['sha256'] != SUPPLEMENTARY_LEDGER_SHA):
+        raise ValueError('Changed supplementary array scope')
+    ledger = load(verify_ref(plan['ledger']))
+    receipt = load(verify_ref(plan['CPU_preparation_receipt']))
+    if plan['cases'] != supplementary_cases(ledger, receipt):
+        raise ValueError('Supplementary array differs from the completed CPU input gate')
+    verify_ref(ledger['worker'])
+    verify_ref(ledger['settings'])
+    return plan
+
+
+def audit_supplementary_input(case, prepared):
+    row = case['ledger_row']
+    spec = load(case['native_gate']['native_input']['path'])
+    payload = load(row['input']['path'])
+    name = row['commands']['predict'][row['commands']['predict'].index('--name') + 1]
+    protein, rna = (entry[polymer]['sequence']
+                    for entry, polymer in zip(payload['sequences'], ('protein', 'rna'), strict=True))
+    if (payload != {'version': 1, 'sequences': [
+                {'protein': {'id': 'A', 'sequence': protein, 'msa': 'empty'}},
+                {'rna': {'id': 'B', 'sequence': rna}}]}
+            or spec != {'name': name, 'components': [
+                {'seq': protein, 'chain_id': 'A'},
+                {'seq': rna, 'chain_id': 'B', 'chain_type': 'POLYRIBONUCLEOTIDE'}]}):
+        raise ValueError('Supplementary RF3 input differs from the frozen sequences')
+    audit = prepared['native_parser_audit']
+    identity = prepared['identity']
+    expected = {chain: {'sequence': sequence, 'residues': len(sequence),
+                        'sha256': hashlib.sha256(sequence.encode()).hexdigest()}
+                for chain, sequence in [('A', protein), ('B', rna)]}
+    if (audit['chains'] != expected or audit['sequence_only'] is not True
+            or audit['templates'] is not False or audit['ground_truth_conformers'] is not False
+            or prepared['checkpoint_loaded'] is not False
+            or identity['checkpoint_sha256'] != RF3_CHECKPOINT_SHA
+            or identity['source']['revision'] != RF3_REVISION
+            or identity['source']['wrapper_sha256'] != WORKER_SHA):
+        raise ValueError('Supplementary native parser evidence or evaluator identity changed')
+
+
 def plan(path,digest):
     if sha(path)!=digest:raise ValueError('Array plan changed')
-    p=load(path);ledger=load(verify_ref(p['ledger']));gate=load(verify_ref(p['CPU_ready_report']))
+    p=load(path)
+    if p.get('fixed_subset_count') == 45:
+        return supplementary_plan(p)
+    ledger=load(verify_ref(p['ledger']));gate=load(verify_ref(p['CPU_ready_report']))
     count=p.get('array_task_count')
     if (type(count) is not int or not 1<=count<=104 or p['fixed_subset_count']!=104 or len(p['cases'])!=count):
         raise ValueError('Fixed panel or declared array denominator changed')
@@ -66,6 +144,8 @@ def predict(a,p):
         raise ValueError('Submitted Slurm array count differs from reviewed plan')
     if not 0<=a.task<len(p['cases']):raise ValueError('Task outside fixed array')
     case=p['cases'][a.task];output,prepared=case_identity(case)
+    if p.get('fixed_subset_count') == 45:
+        audit_supplementary_input(case, prepared)
     if (output/'execution.json').exists():raise ValueError('Scientific attempt already exists; no duplicate draw')
     marker=output/'array_attempt.json';receipt={'status':'running','design_id':case['design_id'],'task':a.task,
         'plan_sha256':a.plan_sha256,'slurm_job_id':os.environ.get('SLURM_JOB_ID'),'slurm_array_job_id':os.environ.get('SLURM_ARRAY_JOB_ID'),
@@ -122,6 +202,7 @@ def main():
         if a.task is None:q.error('--task required')
         predict(a,p)
     else:
+        if p.get('fixed_subset_count') == 45:q.error('Supplementary assessment requires its own reference protocol')
         if a.output is None:q.error('--output required')
         assess(a,p)
 

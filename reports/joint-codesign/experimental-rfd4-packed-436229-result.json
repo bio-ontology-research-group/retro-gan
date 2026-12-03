@@ -1,0 +1,156 @@
+{
+  "job_id": 436229,
+  "scheduler_state": "FAILED",
+  "application_status": "persistent_low_utilization",
+  "wall_seconds": 147,
+  "verified_artifacts": 36,
+  "artifacts": {
+    "outputs/experimental-generation-draws-packed-v3/51b4183133903e2fda16/attempt.json": "d18b61969477ba51d366100823a32bf41fc4ed393aa5991b8754623de612b998",
+    "outputs/experimental-generation-draws-packed-v3/51b4183133903e2fda16/run/execution.json": "e85801dd96a9717ee01bb3056924b2fa66b60ea15b47ed7414e14e30f7366076",
+    "outputs/experimental-generation-draws-packed-v3/51b4183133903e2fda16/run/native.log": "22971c8ff3fbb7d3ec007e2407bd21a7893942b133ea4c9f56eedd1f19c23ea5",
+    "outputs/experimental-generation-draws-packed-v3/51b4183133903e2fda16/run/native_overrides.json": "0b745d62193d511f5fb0bf114afc837b75aaa692c1b7ebb70f01143141647e08",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/artifact_hashes.json": "3cdec06dc708aec38a1d225c0920b7c458ee75d379b062eb472dfa4ef0e454ff",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/attempt.json": "75f520f3d6dfe5964c3be6f152a20c077b31538d959b7ac48b2fb97d7add68ba",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/run/design_verification.json": "90a6c41b5e6d13dc343b1f6c04e25595238d9a3f8d16b6c1d42de8d2652c13fe",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/run/execution.json": "f601c3913b54a17eb51b24b5d6acfd53d02c36a028e1b01298a390d9cd9f3266",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/run/native.log": "454fa772ec903b2062ce5a4f98f4a7b1b207282a569b7a35705f8c62d9a96b14",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/run/native/inference_metrics/per_example_metrics.csv": "665159b43037b69866ffa0887474c78127d195fdd9fbc9ed4827c27e75a97898",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/run/native/inference_samples/input/input_generated.cif": "c6cbb38a4b24815ba1a9e0f6cdd7fe9dfc76833a915879f3c6080663e295ccf6",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/run/native_overrides.json": "a454225a97efbc9d494ad0d7956ea7f07c0cc67f7346739c398b150e5983edff",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318/run/resolved_runtime.json": "ab570dc39c8cd09132846cd6bc92065db798287bd33269787839c4990d5fbe57",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/autograd-runtime.json": "8adc9705ae4e780fe874628efb4749fa136e322e9de6dd8d9adc5acd9be719e5",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/device.json": "9471b51892958c164d6637d70002cd3a5a659363383c7653a7612a0d69468f95",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/driver-preflight.log": "782162ad9d37d6deec3b022dfa915f5122a216f531c0e8da6152bff3d6e46006",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/events.jsonl": "77655fcc3df7d6faebea62e8087f042ea6ec454e19c97f9c425d4bcebc65a754",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/gpu-utilization.csv": "a32fe5aa0266c283b2d2008bad683f2df7fd95d30440870ffe1f0f20a8be07a5",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/packed-result.json": "f9838e9d40c52d539521a6c9ebcbe4edd404aa642a469720d6ba9a3ce43cf3d9",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/pristine-1.log": "b8574cb5ddcb133e67903494d31c1a7ca2ce39fb666fffd10463d2684a721264",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/pristine-2.log": "22971c8ff3fbb7d3ec007e2407bd21a7893942b133ea4c9f56eedd1f19c23ea5",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0075/receipt.json": "3ec6d7b9111afbb48ba46a40b891f0bc9f460615bcb0034d962a349ec6aee59c",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0075/state.pt": "15f9cf0ed199264d33eff79d2a26ede0a8c71ab20271e6a6a91188d8c44eeb54",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0100/receipt.json": "46d15adf62879b6145a71117c5ac1ff3e65340587d0554b3ed5a1d584c17850b",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0100/state.pt": "678ab11d36d1257c82ea0e44c9c5682df84ad3f0bfb9c9b647c01859c649afa1",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0125/receipt.json": "903a8f38247c82149720454a29e45dd19d8ead2cc8dbcfe1050b989e6a3d4105",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0125/state.pt": "e5acc5bf4140ec9d9ae419e1330520ca0709ffd91c853098903d51c6e9caaf19",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0150/receipt.json": "b148707ad01b9de115f3dad2d1974e8915be1c04cc81676d30690b2c512d7911",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/checkpoint-0150/state.pt": "aead8a26f6a6ad387a38f6d431efb547896a0add7d12f9b5f9d4119e3e050ce1",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/step0_adapter/adapter_config.json": "4ea8a18d8ff6372aae9a19261e8d2eacc80fc0dcbf59318a9c34eca6a9068bce",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/step0_adapter/adapter_model.safetensors": "ccba1592bbb6ebc76aab338d409287ae7567fd43159a95737cae0ab804c8d11d",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/training_started.json": "ab6028b1852aeb2bb03b8bf3a370cdbdc4b3031ad11edbce9653e047df8006f3",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/unchanged_step0_validation.json": "9c8991d743d7a5c164133695b866551ba494c81e7dd08c55338c2aa39295ef77",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train/validation_history.json": "434c8fa41aa3df834eb12e18818bf2e31bd60e7789c9b4b1e5eda8735bdd8bd1",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/training.log": "692c53d7eab543aef02d29a196543456b2fe81a4a6af6afbf2e08866197805c6",
+    "logs/experimental-packed-436229.log": "64f760b069b82744f9afdc585b869dbe41fe29fad97a8502f4aea97e2f779fb6"
+  },
+  "training_updates_this_job": 75,
+  "checkpoint_update": 150,
+  "checkpoint_receipt_sha256": "b148707ad01b9de115f3dad2d1974e8915be1c04cc81676d30690b2c512d7911",
+  "checkpoint_state_sha256": "aead8a26f6a6ad387a38f6d431efb547896a0add7d12f9b5f9d4119e3e050ce1",
+  "checkpoint_audit": {
+    "update": 150,
+    "optimizer_steps": {
+      "150": 56
+    },
+    "draws": {
+      "ATPase_associated_IA": 200,
+      "Eco7_Ec78": 200,
+      "Ec83_development": 200
+    },
+    "rng_keys": [
+      "python",
+      "numpy",
+      "torch",
+      "cuda"
+    ],
+    "sampler_order": [],
+    "history": [
+      [
+        0,
+        51.81627739800347
+      ],
+      [
+        25,
+        51.813842349582245
+      ],
+      [
+        50,
+        51.80511983235677
+      ],
+      [
+        75,
+        51.78903367784288
+      ],
+      [
+        100,
+        51.769034915500214
+      ],
+      [
+        125,
+        51.75512398613824
+      ],
+      [
+        150,
+        51.73543463812934
+      ]
+    ],
+    "best_update": 150,
+    "bad_checks": 0,
+    "changed_adapter_tensors_since_update_75": 56
+  },
+  "final_adapter_selected": false,
+  "validation_relative_reduction_pct": 0.15601807758819364,
+  "gpu_overlap_samples_pct": [
+    79,
+    65,
+    95,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    98,
+    74
+  ],
+  "gpu_overlap_mean_pct": 93.15384615384616,
+  "gpu_overlap_samples_below75": 2,
+  "active_gpu_mean_pct": 75.89473684210526,
+  "gpu_stop_trigger_utc": "2026-12-03T13:23:09.256676+00:00",
+  "gpu_trigger_window_samples_pct": [
+    98,
+    74,
+    78,
+    0,
+    74,
+    96,
+    68,
+    81,
+    95,
+    93,
+    81,
+    76,
+    61,
+    72,
+    0
+  ],
+  "gpu_trigger_window_mean_pct": 69.8,
+  "pristine_seed17": {
+    "valid": true,
+    "full_simulation_calls": 1,
+    "attempt_receipt_sha256": "75f520f3d6dfe5964c3be6f152a20c077b31538d959b7ac48b2fb97d7add68ba",
+    "structure_sha256": "c6cbb38a4b24815ba1a9e0f6cdd7fe9dfc76833a915879f3c6080663e295ccf6",
+    "rt_sha256": "81b310b0aca1898fb129479a4a624a2cc05bc804950dad577fe9ac78e065707d",
+    "rna_sha256": "bbc56a3532876b7a69f2126c3e7f8476d63e40e96fb55173af27e2f1505f4060"
+  },
+  "pristine_seed23": {
+    "valid": false,
+    "worker_started": true,
+    "full_simulation_observed": false,
+    "generated_structures": 0,
+    "attempt_receipt_sha256": "d18b61969477ba51d366100823a32bf41fc4ed393aa5991b8754623de612b998"
+  },
+  "new_job_submitted": false,
+  "recovery_scope": "Subject to parent review, resume exact update150 and run only the still-unfinished seed23, preserving complete seed17 and all startup occurrences. Use the same short job and utilization guard, with fresh output roots and no repeated successful draw."
+}

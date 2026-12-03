@@ -53,6 +53,34 @@ class RF3FixedArrayIntegrity(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Slurm array count'):
                 m.predict(SimpleNamespace(task=0),{'array_task_count':2,'cases':[{},{}]})
 
+    def test_supplementary_requires_all_exact_cpu_attempts(self):
+        ids = [f"planned-{number}" for number in range(45)]
+        ledger = {
+            "fixed_subset_count": 45, "CPU_preparation_count": 10,
+            "generation_plan": {"sha256": m.SUPPLEMENTARY_PLAN_SHA},
+            "worker": {"sha256": m.WORKER_SHA}, "settings": {"sha256": m.SETTINGS_SHA},
+            "cases": [{"design_id": identifier,
+                       "status": "ready_for_native_CPU_preparation" if number < 10 else "pending",
+                       "source_kind": "observed_fragments" if number < 5 else "generated_or_derived",
+                       "commands": {"prepare": ["worker", "--phase", "prepare"]}}
+                      for number, identifier in enumerate(ids)],
+        }
+        attempts = [{"design_id": identifier, "status": "completed", "returncode": 0,
+                     "command": ["python", "worker", "--phase", "prepare"],
+                     "prepared": {}, "native_input": {}} for identifier in ids[:10]]
+        receipt = {"status": "completed", "manifest": {"sha256": m.SUPPLEMENTARY_MANIFEST_SHA},
+                   "attempts": attempts}
+        cases = m.supplementary_cases(ledger, receipt)
+        self.assertEqual([case["design_id"] for case in cases], ids[:10])
+        self.assertTrue(all(case["ledger_row"]["commands"] ==
+                            {"predict": ["worker", "--phase", "predict"]} for case in cases))
+        attempts[0]["command"] += ["--reference-structure", "fragment.pdb"]
+        with self.assertRaisesRegex(ValueError, "approved sequence-only command"):
+            m.supplementary_cases(ledger, receipt)
+        attempts.pop()
+        with self.assertRaisesRegex(ValueError, "CPU preparation is incomplete"):
+            m.supplementary_cases(ledger, receipt)
+
     def test_array_excludes_existing_queued_rfd4_and_duplicate_ids(self):
         ledger=self.root/'ledger';gate=self.root/'gate';m.write(ledger,{});m.write(gate,{})
         config=self.root/'plan';p={'array_task_count':10,'fixed_subset_count':104,'cases':[{'design_id':str(i)} for i in range(10)],'ledger':self.ref(ledger),'CPU_ready_report':self.ref(gate)}

@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation')
-PACKED_RECOVERY_RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3')
+PACKED_RECOVERY_RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4')
 ADAPTER_SHA = '32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48'
 ENGINE_SHA = '218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60'
 PACKED_MODE = 'short_monitored_packed_resource_test'
@@ -30,6 +30,45 @@ def checked(ref):
     if p.is_symlink() or sha(p) != ref['sha256']:
         raise ValueError('Changed continuation evidence: ' + str(p))
     return p
+
+
+def packed_attempts(plan):
+    remaining = plan.get('remaining_attempt_ids', PACKED_ATTEMPTS)
+    if (not isinstance(remaining, list) or not remaining
+            or [attempt for attempt in PACKED_ATTEMPTS if attempt in remaining] != remaining):
+        raise ValueError('Packed attempts must be an ordered subset of the original fixed draws')
+    return remaining
+
+
+def verify_prior_draws(plan, stopped):
+    refs = plan['refs']
+    remaining = packed_attempts(plan)
+    for attempt in PACKED_ATTEMPTS:
+        seed = attempt.rsplit(':', 1)[-1]
+        evidence = stopped.get(f'pristine_seed{seed}', {})
+        if attempt in remaining:
+            no_simulation = (evidence.get('full_simulation_calls') == 0
+                             or evidence.get('full_simulation_observed') is False)
+            if (evidence.get('worker_started') is not False
+                    and not (no_simulation and evidence.get('generated_structures') == 0)):
+                raise ValueError('Packed recovery cannot repeat a sampled pristine draw')
+            if evidence.get('attempt_receipt_sha256'):
+                ref = refs[f'unfinished_pristine_{seed}_attempt']
+                row = json.loads(checked(ref).read_text())
+                if (ref['sha256'] != evidence['attempt_receipt_sha256']
+                        or row.get('attempt_id') != attempt or row.get('valid') is not False
+                        or row.get('structure_sha256')):
+                    raise ValueError('Unfinished pristine attempt changed')
+        else:
+            ref = refs[f'retained_pristine_{seed}_attempt']
+            row = json.loads(checked(ref).read_text())
+            structure = checked(refs[f'retained_pristine_{seed}_structure'])
+            if (evidence.get('valid') is not True or evidence.get('full_simulation_calls') != 1
+                    or ref['sha256'] != evidence.get('attempt_receipt_sha256')
+                    or row.get('attempt_id') != attempt or row.get('valid') is not True
+                    or sha(structure) != row.get('structure_sha256')
+                    or sha(structure) != evidence.get('structure_sha256')):
+                raise ValueError('Retained pristine draw changed')
 
 
 def validate(plan, *, packed=False):
@@ -62,7 +101,7 @@ def validate(plan, *, packed=False):
                     'pilot_parent_review_sha256': refs['pilot_parent_review']['sha256'],
                     'resume_receipt_sha256': refs['resume_receipt']['sha256'],
                     'generation_activation_sha256': refs['generation_activation']['sha256'],
-                    'attempt_ids': PACKED_ATTEMPTS,
+                    'attempt_ids': packed_attempts(plan),
         }
         if recovery:
             stopped = json.loads(checked(refs['prior_packed_result']).read_text())
@@ -75,15 +114,13 @@ def validate(plan, *, packed=False):
                     or stopped.get('checkpoint_receipt_sha256') != refs['resume_receipt']['sha256']
                     or stopped.get('checkpoint_state_sha256') != resume['state_sha256']
                     or stopped.get('final_adapter_selected') is not False
-                    or stopped.get('pristine_seed17', {}).get('full_simulation_calls') != 0
-                    or stopped.get('pristine_seed17', {}).get('generated_structures') != 0
-                    or stopped.get('pristine_seed23', {}).get('worker_started') is not False
                     or review.get('status') != 'parent_verified_exact_packed_resume'
                     or review.get('source_job_id') != origin or review.get('update') != expected_update
                     or review.get('resume_receipt_sha256') != refs['resume_receipt']['sha256']
                     or review.get('resume_state_sha256') != resume['state_sha256']
                     or review.get('final_selection_available') is not False):
-                raise ValueError('Packed recovery requires a parent-reviewed latest checkpoint and no completed pristine draw')
+                raise ValueError('Packed recovery requires a parent-reviewed latest checkpoint and preserved pristine evidence')
+            verify_prior_draws(plan, stopped)
             expected.update(packed_recovery_of_job_id=origin, resume_update=expected_update,
                             prior_packed_result_sha256=refs['prior_packed_result']['sha256'],
                             parent_resume_review_sha256=refs['parent_resume_review']['sha256'])

@@ -1,0 +1,79 @@
+{
+  "status": "parent_review_candidate_cpu_only",
+  "authorization": "Candidate only; do not submit before explicit parent review of exact bytes.",
+  "scope": "The 17 verified parents include one completed exact redesign, leaving 16 new calls and 23 deferred. Each upstream RNA sequence is reused.",
+  "plan": {
+    "path": "outputs/matched-joint-dispatch-final-v1/planned_attempts.json",
+    "sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812"
+  },
+  "portable_parents": {
+    "path": "outputs/ligandmpnn-primary-available-v1/parent_records.jsonl",
+    "sha256": "f8d2096d4a2f1f574d03ac4ef9bafb534a01e4b69bfe965c3ae9c970b17ca28c"
+  },
+  "fixed_40_ledger": {
+    "path": "outputs/ligandmpnn-primary-available-v1/fixed40_eligibility.json",
+    "sha256": "01ecafcae331fab4be338a9a7b11e42e55c5038c32f3fe08bb7b6871450dd7f7"
+  },
+  "approved_attempt_ids": [
+    "length_01fe6ce53f62cc0d:rfd3na_ligandmpnn:joint:17",
+    "length_01fe6ce53f62cc0d:rfd3na_ligandmpnn:joint:23",
+    "length_01fe6ce53f62cc0d:rfd3na_ligandmpnn:joint:41",
+    "length_01fe6ce53f62cc0d:rfd3na_ligandmpnn:joint:59",
+    "length_44f12d3e47dd2dcc:rfd3na_ligandmpnn:joint:17",
+    "length_44f12d3e47dd2dcc:rfd3na_ligandmpnn:joint:23",
+    "length_44f12d3e47dd2dcc:rfd3na_ligandmpnn:joint:41",
+    "length_44f12d3e47dd2dcc:rfd3na_ligandmpnn:joint:59",
+    "length_ac7a15b88be1175c:rfd3na_ligandmpnn:joint:17",
+    "length_ac7a15b88be1175c:rfd3na_ligandmpnn:joint:23",
+    "length_ac7a15b88be1175c:rfd3na_ligandmpnn:joint:41",
+    "length_ac7a15b88be1175c:rfd3na_ligandmpnn:joint:59",
+    "length_70f90a018237c35e:rfd3na_ligandmpnn:joint:17",
+    "length_70f90a018237c35e:rfd3na_ligandmpnn:joint:23",
+    "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:23",
+    "length_a3466609b01fd31f:rfd3na_ligandmpnn:independent:protein"
+  ],
+  "reused_attempt_id": "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+  "reused_output": {
+    "path": "outputs/joint-rfd3-ligandmpnn-seed17-v1/attempt.json",
+    "sha256": "bc8a85d994489483bef86349ae987c05e18e8a0c12789378ceba425b45dac8c3"
+  },
+  "reused_review": {
+    "path": "reports/joint-codesign/ligandmpnn-rfd3-seed17-result-433827.json",
+    "sha256": "57afe9b1542884611f6cce399f63bec8e1f5d54e7d2172b01afd3631189fbc75"
+  },
+  "snapshot_manifest": {
+    "path": "outputs/source-audit/ligandmpnn-primary-available-v1/SHA256SUMS",
+    "sha256": "b54c786cbeb3bdaec44aeb206c7948452264a4c315a9966bc85a6c488ee43a55"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/ligandmpnn-primary-available-v1/scripts/hpc/orix_ligandmpnn_primary_available.sbatch",
+    "sha256": "24b8fac5def702b0132a8e686e3033f2d91ee0ad37857449001295c99d16b866"
+  },
+  "runtime_ready": {
+    "path": "outputs/envs/ligandmpnn-cpu-v1/ready-433225.json",
+    "sha256": "ee9f3013b7c6385fae16eb6e816ef9a46799cea1e5c92ebae55e875193d55ba9"
+  },
+  "runtime_gate": {
+    "path": "outputs/envs/ligandmpnn-cpu-v1/cpu-verification-433225.json",
+    "sha256": "72b3573b61cdd9789e025b91fde36202f924af22cff6cb324081482c1f27e7da"
+  },
+  "checkpoint": {
+    "path": "checkpoints/joint-codesign/ligandmpnn/ligandmpnn_v_32_010_25.pt",
+    "sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970"
+  },
+  "checkpoint_receipt": {
+    "path": "checkpoints/joint-codesign/ligandmpnn/manifest.json",
+    "sha256": "3ca8793a752bebf006f1d8adf719e90cf3b1f9272c0e59218ce6163faa7a61c2"
+  },
+  "resources": {
+    "cpus": 4,
+    "host_memory_gib": 12,
+    "minutes": 15,
+    "gpus": 0,
+    "partition": "cpu-only",
+    "qos": "cpu-only",
+    "account": "pi-hohndor"
+  },
+  "resource_basis": "Matched 585-residue/129-nucleotide redesign 433827 completed in 15 seconds allocated at 468124 KiB scheduler RSS. Sixteen serial runs are bounded by a 15-minute cap. Earlier development style alone does not prove every parent runtime.",
+  "output_root": "outputs/matched-joint-rfd3-ligandmpnn-available-v1"
+}

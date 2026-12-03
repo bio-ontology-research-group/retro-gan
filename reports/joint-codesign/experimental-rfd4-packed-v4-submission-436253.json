@@ -1,0 +1,31 @@
+{
+  "job_id": 436253,
+  "cluster": "ORIX",
+  "submitted_utc": "2026-12-03T13:29:38Z",
+  "submission_count": 1,
+  "candidate_sha256": "79227c438084da0968bc7d54fa0b6b05aaf04e2dd9436a5316915b1f1f04efbd",
+  "resume_update": 150,
+  "total_update_cap": 200,
+  "only_pristine_seed": 23,
+  "retained_successful_pristine_seed": 17,
+  "prior_ledgers_preserved": true,
+  "resources": {
+    "H200": 1,
+    "CPUs": 16,
+    "memory_GiB": 64,
+    "wall_minutes": 10
+  },
+  "first_check": {
+    "utc": "2026-12-03T13:29:44Z",
+    "state": "PENDING",
+    "reason": "Resources",
+    "start_estimate": null
+  },
+  "one_shot_reservation": "work/experimental-fragments/packed/submission-79227c438084",
+  "automatic_resubmission": false,
+  "outputs": {
+    "training": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4",
+    "pristine_seed23": "outputs/experimental-generation-draws-packed-v4/51b4183133903e2fda16",
+    "scheduler_log": "logs/experimental-packed-436253.log"
+  }
+}

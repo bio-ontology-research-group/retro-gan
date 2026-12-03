@@ -31,11 +31,11 @@ def test_packed_and_standalone_approvals_are_separate(packed, tmp_path):
         'pilot_training_sha256': pilot['sha256'], 'resume_receipt_sha256': resume['sha256'],
         'ORIX_continuation_utilization_passed': False,
     })
-    activation = reference('activation.json', {'ids': packed.PACKED_ATTEMPTS})
+    activation = reference('activation.json', {'ids': packed.packed_attempts({})})
     approval = {
         'status': 'parent_approved_short_monitored_packed_resource_test',
         'pilot_parent_review_sha256': parent['sha256'], 'resume_receipt_sha256': resume['sha256'],
-        'generation_activation_sha256': activation['sha256'], 'attempt_ids': packed.PACKED_ATTEMPTS,
+        'generation_activation_sha256': activation['sha256'], 'attempt_ids': packed.packed_attempts({}),
     }
     prepared = reference('prepared.json', {})
     baseline = reference('baseline.json', {})
@@ -59,7 +59,7 @@ def test_packed_and_standalone_approvals_are_separate(packed, tmp_path):
     assert trainer.validate(plan, packed=True) == Path(resume['path'])
     with pytest.raises(ValueError, match='Standalone utilization'):
         trainer.validate(plan)
-    refs['packed_parent_approval'] = reference('approval.json', dict(approval, attempt_ids=packed.PACKED_ATTEMPTS[:1]))
+    refs['packed_parent_approval'] = reference('approval.json', dict(approval, attempt_ids=packed.packed_attempts({})[:1]))
     with pytest.raises(ValueError, match='Explicit packed resource'):
         trainer.validate(plan, packed=True)
     latest = reference('latest.json', dict(receipt, update=75))
@@ -111,7 +111,7 @@ def test_generation_manifest_must_bind_deferred_native_import(packed, monkeypatc
         'status': 'parent_approved_supplementary_generation',
         'study_id': 'experimental_fragments_v1',
         'generation_plan_sha256': packed.PLAN_SHA, 'approved_models': ['pristine_RFD4'],
-        'approved_attempt_ids': packed.PACKED_ATTEMPTS, 'output_root': str(packed.GEN_OUTPUT),
+        'approved_attempt_ids': packed.packed_attempts({}), 'output_root': str(packed.GEN_OUTPUT),
         'sampling': {'RFD4_steps': 60, 'RFD4_network_passes': 180, 'RFD3NA_steps': 200,
                      'samples': 1, 'low_memory_mode': False},
         'prepared_inputs': {packed.INPUT_ID: {'prepared': str(tmp_path), 'receipt': ref(receipt)}},
@@ -135,6 +135,37 @@ def test_generation_manifest_must_bind_deferred_native_import(packed, monkeypatc
     activation_path.write_text(json.dumps(activation))
     refs.update(generation_activation=ref(activation_path), generation_source_manifest=ref(source_manifest))
     assert packed.verify_generation({'refs': refs})[:2] == (snapshot, runner)
+
+
+def test_packed_recovery_retains_completed_draw_and_runs_only_remaining(packed, tmp_path):
+    trainer = importlib.import_module('run_experimental_rfd4_continuation')
+    seed17, seed23 = trainer.PACKED_ATTEMPTS
+    structure = tmp_path / 'draw.cif'
+    structure.write_text('retained')
+
+    def reference(name, value):
+        path = tmp_path / name
+        path.write_text(json.dumps(value))
+        return {'path': str(path), 'sha256': trainer.sha(path)}
+
+    digest = trainer.sha(structure)
+    done = reference('first.json', {'attempt_id': seed17, 'valid': True, 'structure_sha256': digest})
+    stopped = reference('second.json', {'attempt_id': seed23, 'valid': False})
+    plan = {'remaining_attempt_ids': [seed23], 'refs': {
+        'retained_pristine_17_attempt': done,
+        'retained_pristine_17_structure': {'path': str(structure), 'sha256': digest},
+        'unfinished_pristine_23_attempt': stopped,
+    }}
+    prior = {
+        'pristine_seed17': {'valid': True, 'full_simulation_calls': 1,
+                           'attempt_receipt_sha256': done['sha256'], 'structure_sha256': digest},
+        'pristine_seed23': {'worker_started': True, 'full_simulation_observed': False,
+                           'generated_structures': 0, 'attempt_receipt_sha256': stopped['sha256']},
+    }
+    trainer.verify_prior_draws(plan, prior)
+    plan['remaining_attempt_ids'] = [seed17, seed23]
+    with pytest.raises(ValueError, match='cannot repeat a sampled'):
+        trainer.verify_prior_draws(plan, prior)
 
 
 def test_low_utilization_requires_persistence_and_verified_checkpoint(packed, tmp_path):

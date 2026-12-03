@@ -2,7 +2,13 @@
 
 IBEX job **57027067** was submitted once for the five original joint RFD3 seed-17 pairs and five previously exposed observed-fragment pairs. The ledger retains all 45 frozen rows. The other 35 rows are outside this CPU job. All ten prepared payloads agreed with their source coordinates and differed from all 112 prior local binary inputs checked.
 
-IBEX verified all 12 staged hashes before submission. The job requests eight CPUs, 32 GiB of memory and up to 20 minutes. Its initial scheduler state was pending for priority at 16:17:10 IBEX time on 3 December 2026. The job name was set to `retro-rf3-supp45-inputs` to make duplicate checks unambiguous. Native parser results are pending.
+IBEX verified all 12 staged hashes before submission. The job requests eight CPUs, 32 GiB of memory and up to 20 minutes. Its initial scheduler state was pending for priority at 16:17:10 IBEX time on 3 December 2026. The job name was set to `retro-rf3-supp45-inputs` to make duplicate checks unambiguous. The job completed in 5 minutes 8 seconds with exit code 0. All ten cases passed the native sequence-only parser. Each pair retained both exact chains with no MSA, template or coordinate conditioning. The bundled checkpoint was verified without loading the model.
+
+## CPU receipts and submitted predictions
+
+The scheduler receipt is `0ed892a8914d2d1b046ade0ba63b5241781112e912185bcecf17fe3814b4c56e`. The native preparation receipt is `dd0acecd09e198caf4906b336bfa59bd1f905a89c8d74c5ebb13f371792fdd5d` and references ten prepared receipts and ten native input files. All twenty hashes, exact chain sequences and evaluator identities matched.
+
+The GPU array uses the unchanged RF3 launcher and worker for those ten inputs, with 50 diffusion steps, ten recycles, one sample and seed 17. The array plan is `10a6526c4a0851362626599cf56bfc93e445e59688995778765ead0cf2e26653`, the dispatcher snapshot inventory is `fdd4060d13e3727824af3d3e9e2f84d1872594b0856878b9334f24c7d8c5ca27` and the GPU proposal is `ccbae92ad9c6f2b300010cd7ae58c732ac97dfa57a60f9d38b63505e4cba561d`. IBEX accepted array **57027950** at 16:27:29 IBEX time on 3 December 2026 after all four staged files and the pinned evaluator passed checksum verification. It queued ten tasks with one running at a time. Each task requests one A100, eight CPUs, 64 GiB of memory and at most 30 minutes. The approved node override selects `gpu101-16-l` without changing scientific settings. The first scheduler check reported pending for priority with no estimated start. Its receipt is `3a4c802b8139a700788c336617c618382de4c86c55949d7377a033db0668c5f8`. No assessment job was submitted. Generated-pair agreement measures scaffold self-consistency. The observed binary fragments provide a separate structural calibration.
 
 ## Frozen files and evaluator
 
