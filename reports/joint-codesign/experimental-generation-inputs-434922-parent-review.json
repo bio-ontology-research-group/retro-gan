@@ -1,0 +1,13 @@
+{
+  "status": "parent_verified_supplementary_16_native_CPU_input_gates",
+  "artifact_manifest_sha256": "bd43e4082b195386c24f0ae3d59ab2552f08553c5e2c06855a4653f24e5242c5",
+  "summary_sha256": "5215ca257d17ab838027c84b6f2f995d812c1c0b90b9d537522a228815d40f99",
+  "verified_files": 117,
+  "native_passed_counts": {
+    "rfd4": 12,
+    "rfd3na": 4
+  },
+  "sampling_executed": false,
+  "review": "Parent independently verified every archived hash and actual per-task expected polymer counts, RFD4 three-encoder zero-difference gates, and RFD3 free sequence/coordinate masks plus absent parser fixture atoms.",
+  "limits": "Inputs are eligible for separately approved generation; no GPU output or model quality assessed here."
+}

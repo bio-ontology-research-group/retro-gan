@@ -1,0 +1,27 @@
+{
+  "status": "submitted_once",
+  "utc": "2026-12-03T05:18:07.844708+00:00",
+  "plan_sha256": "0888bcf138747b2bd77f8ea43dfccd7e80e9b2f837fa9c2cb84b1adb80301105",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/experimental-rfd4-training-retained-v3/scripts/hpc/orix_experimental_rfd4_train_h200_retained_pilot.sbatch",
+    "configs/hpc/experimental_rfd4_orix_h200_retained_pilot_v3.active.json",
+    "0888bcf138747b2bd77f8ea43dfccd7e80e9b2f837fa9c2cb84b1adb80301105"
+  ],
+  "native_preflight_returncode": 0,
+  "returncode": 0,
+  "stdout": "434927\n",
+  "stderr": "",
+  "job_id": "434927",
+  "initial_state": "434927 PENDING (None)",
+  "staging_receipt": {
+    "path": "work/experimental-retained-launch/stage.stdout",
+    "sha256": "ceebce3fed0337347d7678c28e232c064945802346483ee2c236a97c4a9c2a73"
+  },
+  "scientific_settings_unchanged": true,
+  "retry_of_zero_update_failure": "434897",
+  "runtime_variant": {
+    "torch_functorch_donated_buffer": false
+  }
+}

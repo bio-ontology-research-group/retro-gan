@@ -1,0 +1,37 @@
+{
+  "status": "parent_verified_experimental_25_update_pilot",
+  "pilot_training_sha256": "377d7487f2e7fc7459f622da0e67147b6e8b58db8010f01a3a0181accd748305",
+  "resume_receipt_sha256": "ba66489e523f9e3f95d4ad66973506918473ad39a34d607f5361b84338de5970",
+  "resume_state_sha256": "75acb66f65d7b91e31b2e661eb603edb36de614a25c2dd2780f2a16abc54bac5",
+  "raw_artifacts_verified": 27,
+  "optimizer_updates": 25,
+  "optimizer_tensors_at_step25": 56,
+  "changed_adapter_tensors": 56,
+  "training_draws": 100,
+  "only_training_groups_drawn": true,
+  "both_polymer_gradient_audit_passed": true,
+  "frozen_base_integrity_check_completed_in_pinned_engine": true,
+  "strict_selected_adapter_reload_loss_difference": 0,
+  "validation_losses": [
+    51.81627739800347,
+    51.813842349582245
+  ],
+  "selected_update": 25,
+  "relative_loss_reduction_percent": 0.004699388963283865,
+  "ORIX_continuation_utilization_passed": false,
+  "training_window_GPU_samples_percent": [
+    93,
+    71,
+    60,
+    71,
+    70,
+    80,
+    73,
+    83,
+    88,
+    73
+  ],
+  "training_window_mean_percent": 76.2,
+  "continuation_scope": "Scientific pilot accepted; standalone continuation not approved. A separately reviewed short packed resource test may retain the exact checkpoint and fixed scientific schedule, without representing this utilization result as passing.",
+  "limitations": "One previously exposed fragment validation group; improvement is very small. No final200 selection, held-out evaluation or generated-adapter binding result yet."
+}

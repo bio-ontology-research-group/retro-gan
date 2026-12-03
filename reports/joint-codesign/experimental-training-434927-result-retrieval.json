@@ -1,0 +1,212 @@
+{
+  "job_id": 434927,
+  "scheduler_status": "COMPLETED",
+  "wall_seconds": 124,
+  "native_exit_code": 0,
+  "artifacts": {
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/attempt.json": "37e9161b8a8775741007545feae7272357cd32b255981c2c628ef56bac1c4219",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/autograd-runtime.json": "c812226726cc8358d7a379052e210732f3b49fff08e185460843812c0dca6d06",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/device.json": "5e0f337c9093592aa4de3e5bf8481089b597c463117c6fd7c79812711003b2d7",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/driver-preflight-time.txt": "45db67f76dd0b8cf654713ca7946d943176b2c1befe8ea3070d70f005357cd15",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/gpu-utilization.csv": "7c952cec423d6da04ca7830cf5e4f01b5d97efa0586cdb39d04da6814c6fb1fa",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/gpu.csv": "15299c1219b1a2d4836af1b63a3ec48883137e1863f6b4b8940b580239ab4fd7",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/launch-sha256.txt": "ea9e976ffb0cb4e0e9d7cd861a62e84dc9a823fcfb9af0fc783721de49f24e89",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/native_exit_code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/resource-time.txt": "f12dfbc7b6dba80eca69566aeaa8697a5f1890d5faf479bfc8a5eae9d4a7d251",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/both_polymer_gradient_audit.json": "d285f2bb8ce506d49489f2d7cf6dd0018261bc01bc203352325abf7142e70a78",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0000/receipt.json": "97741b4c857258c557c1321de092cc8fd7cea3c8786d5cf1d195a370159adf3a",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0000/state.pt": "2c4d8b0f531cb8a4c8d08519bb59e442620af689b5d12488fe31b88509125cc2",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0025/receipt.json": "ba66489e523f9e3f95d4ad66973506918473ad39a34d607f5361b84338de5970",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0025/state.pt": "75acb66f65d7b91e31b2e661eb603edb36de614a25c2dd2780f2a16abc54bac5",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/experimental_training.json": "c152f141f6eb1bd997e70958c290e1f9d36cadb1c2453b65e45e72b841924efc",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/final_adapter/adapter_config.json": "d844243861bb78b4bf7bbcbd4323ca52c96987d13ed4f3ad35780ec182f9d07e",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/final_adapter/adapter_model.safetensors": "a509709d9074f44cf82a81e3d55d6ebbf4bf359c2c8bc195b63ab83aac6799a0",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/selected_adapter/adapter_config.json": "d844243861bb78b4bf7bbcbd4323ca52c96987d13ed4f3ad35780ec182f9d07e",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/selected_adapter/adapter_model.safetensors": "a509709d9074f44cf82a81e3d55d6ebbf4bf359c2c8bc195b63ab83aac6799a0",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/selected_optimizer.pt": "ea993aa16a53b3ac664172a1c4faa067341c395a379a81435fd053a71be815a6",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/step0_adapter/adapter_config.json": "d844243861bb78b4bf7bbcbd4323ca52c96987d13ed4f3ad35780ec182f9d07e",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/step0_adapter/adapter_model.safetensors": "ccba1592bbb6ebc76aab338d409287ae7567fd43159a95737cae0ab804c8d11d",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/training.json": "377d7487f2e7fc7459f622da0e67147b6e8b58db8010f01a3a0181accd748305",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/training_started.json": "35a60b44a0bdce2e30f62ebe732d0192add9c155dc57bb23fbd50ef208d38baa",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/unchanged_step0_validation.json": "9c8991d743d7a5c164133695b866551ba494c81e7dd08c55338c2aa39295ef77",
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/validation_history.json": "be9d9e10cf1342c4ab4117a57fc99c5797d1ee1b013a6973a4a4fea5057e74a7",
+    "logs/experimental-train25-retain-434927.log": "ecd907673977f8e364530de0bef99a2268fb9956c8ce6e83b35cd232da30371d"
+  },
+  "remote_mtimes": {
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/attempt.json": {
+      "utc": "2026-12-03 05:22:26.000000000 +0000",
+      "bytes": 1391
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/autograd-runtime.json": {
+      "utc": "2026-12-03 05:20:43.000000000 +0000",
+      "bytes": 1593
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/device.json": {
+      "utc": "2026-12-03 05:20:39.000000000 +0000",
+      "bytes": 1288
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/driver-preflight-time.txt": {
+      "utc": "2026-12-03 05:20:39.000000000 +0000",
+      "bytes": 1108
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/gpu-utilization.csv": {
+      "utc": "2026-12-03 05:22:25.000000000 +0000",
+      "bytes": 5409
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/gpu.csv": {
+      "utc": "2026-12-03 05:20:34.000000000 +0000",
+      "bytes": 125
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/launch-sha256.txt": {
+      "utc": "2026-12-03 05:20:28.000000000 +0000",
+      "bytes": 500
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/native_exit_code.txt": {
+      "utc": "2026-12-03 05:22:26.000000000 +0000",
+      "bytes": 2
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/resource-time.txt": {
+      "utc": "2026-12-03 05:22:26.000000000 +0000",
+      "bytes": 1125
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/both_polymer_gradient_audit.json": {
+      "utc": "2026-12-03 05:21:56.000000000 +0000",
+      "bytes": 691
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0000/receipt.json": {
+      "utc": "2026-12-03 05:21:48.000000000 +0000",
+      "bytes": 2164
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0000/state.pt": {
+      "utc": "2026-12-03 05:21:48.000000000 +0000",
+      "bytes": 4192491
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0025/receipt.json": {
+      "utc": "2026-12-03 05:22:17.000000000 +0000",
+      "bytes": 2165
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0025/state.pt": {
+      "utc": "2026-12-03 05:22:17.000000000 +0000",
+      "bytes": 12550059
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/experimental_training.json": {
+      "utc": "2026-12-03 05:22:23.000000000 +0000",
+      "bytes": 859
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/final_adapter/adapter_config.json": {
+      "utc": "2026-12-03 05:22:17.000000000 +0000",
+      "bytes": 1078
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/final_adapter/adapter_model.safetensors": {
+      "utc": "2026-12-03 05:22:17.000000000 +0000",
+      "bytes": 2071112
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/selected_adapter/adapter_config.json": {
+      "utc": "2026-12-03 05:22:19.000000000 +0000",
+      "bytes": 1078
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/selected_adapter/adapter_model.safetensors": {
+      "utc": "2026-12-03 05:22:19.000000000 +0000",
+      "bytes": 2071112
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/selected_optimizer.pt": {
+      "utc": "2026-12-03 05:22:23.000000000 +0000",
+      "bytes": 4178089
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/step0_adapter/adapter_config.json": {
+      "utc": "2026-12-03 05:21:47.000000000 +0000",
+      "bytes": 1078
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/step0_adapter/adapter_model.safetensors": {
+      "utc": "2026-12-03 05:21:47.000000000 +0000",
+      "bytes": 2071112
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/training.json": {
+      "utc": "2026-12-03 05:22:23.000000000 +0000",
+      "bytes": 10801
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/training_started.json": {
+      "utc": "2026-12-03 05:21:47.000000000 +0000",
+      "bytes": 6677
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/unchanged_step0_validation.json": {
+      "utc": "2026-12-03 05:21:41.000000000 +0000",
+      "bytes": 11540
+    },
+    "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/validation_history.json": {
+      "utc": "2026-12-03 05:22:23.000000000 +0000",
+      "bytes": 24482
+    },
+    "logs/experimental-train25-retain-434927.log": {
+      "utc": "2026-12-03 05:22:23.000000000 +0000",
+      "bytes": 5729
+    }
+  },
+  "artifact_count": 27,
+  "artifact_bytes": 27214858,
+  "driver_status": "actual_driver_discovery_and_native_CudaUtils_compile_passed",
+  "autograd_runtime_status": "compiled_autograd_retained_graph_runtime_configured",
+  "gpu_name": "NVIDIA H200",
+  "gpu_uuid": "GPU-30004886-193b-c081-e6bc-61c9c47262f8",
+  "completed_updates": 25,
+  "selected_update": 25,
+  "step0_validation_loss": 51.81627739800347,
+  "selected_validation_loss": 51.813842349582245,
+  "absolute_validation_loss_decrease": 0.002435048421226327,
+  "zero_adapter_step0_max_loss_difference": 0.0,
+  "reload_validation_max_loss_difference": 0.0,
+  "adapter_update_hash_changed": true,
+  "frozen_base_check_passed_in_completed_trainer": true,
+  "gradient_norms": {
+    "protein": 2.0880484044094425,
+    "rna": 13.55163669167821
+  },
+  "resume_checkpoint_verified": {
+    "update": 25,
+    "optimizer_entries_at_step25": 56,
+    "changed_adapter_tensors": 56,
+    "draws": 100,
+    "sampler_order": [
+      2,
+      1
+    ],
+    "rng": [
+      "python",
+      "numpy",
+      "torch",
+      "cuda"
+    ],
+    "validation_history": [
+      0,
+      25
+    ],
+    "bad_checks": 0,
+    "receipt_sha256": "ba66489e523f9e3f95d4ad66973506918473ad39a34d607f5361b84338de5970",
+    "state_sha256": "75acb66f65d7b91e31b2e661eb603edb36de614a25c2dd2780f2a16abc54bac5",
+    "resume_executed": false
+  },
+  "allocated_gpu_training_window": {
+    "scope": "Two-second samples between whole-second remote mtimes of first gradient audit and update25 checkpoint. Final validation precedes checkpoint; individual update timestamps are unavailable.",
+    "audit_mtime_utc": "2026/12/03 05:21:56",
+    "checkpoint_mtime_utc": "2026/12/03 05:22:17",
+    "samples_pct": [
+      93,
+      71,
+      60,
+      71,
+      70,
+      80,
+      73,
+      83,
+      88,
+      73
+    ],
+    "mean_pct": 76.2,
+    "samples_below_75_pct": 6,
+    "min_pct": 60,
+    "max_pct": 93,
+    "meets_sustained_75_pct": false
+  },
+  "scientific_scope": "Previously exposed observed retron protein and RNA fragments, with one validation system.",
+  "continuation_submitted": false
+}
