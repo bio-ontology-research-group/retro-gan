@@ -1,0 +1,15 @@
+{
+  "status": "checkpoint200_recovery_input_check_passed_export_pending",
+  "candidate": {
+    "path": "configs/hpc/experimental_rfd4_checkpoint200_finalization.r2.proposal.json",
+    "sha256": "5e51f0ddc02b98cbc3d75f81b30e22b7323b8eca8bf74f9901ad63b3346f9a10"
+  },
+  "verified_staged_files": 5,
+  "original_checkpoint_update": 200,
+  "validation_selected_update": 200,
+  "checkpoint_best_adapter_state_sha256": "cb157b48c2cae6538f6b327123957f4d59e898c43eea70ade09c4644c9ad7207",
+  "original_terminal_frozen_base_check_verified": false,
+  "CPU_export_started": false,
+  "native_reload_job_submitted": false,
+  "native_loss_activated": false
+}

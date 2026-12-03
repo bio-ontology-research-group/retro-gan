@@ -1,0 +1,65 @@
+{
+  "status": "parent_approved_packed_checkpoint200_native_reload",
+  "study_id": "experimental_fragments_v1",
+  "refs": {
+    "supervisor": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-reload-v1/scripts/hpc/run_experimental_rfd4_packed_reload.py",
+      "sha256": "9f9ae7d6e851d2839eb1d1a9e241100f96f5e51ee734138a731c79d16d681fc8"
+    },
+    "launcher": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-reload-v1/scripts/hpc/orix_experimental_rfd4_packed_reload.sbatch",
+      "sha256": "a72c4adfafe6c198f7a647befa5f2115f48f0a34fd6513c3a667dbc346624c73"
+    },
+    "packed_helpers": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-reload-v1/scripts/hpc/run_experimental_rfd4_packed.py",
+      "sha256": "f58d8c676812cb358d23fa8f6aa04590d6452afc496c136016004405d77cb035"
+    },
+    "continuation_helpers": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-reload-v1/scripts/hpc/run_experimental_rfd4_continuation.py",
+      "sha256": "96c69d62eb5b2a59c19f6699b36c9f50de1632c8595477a327118269d6b5c6c1"
+    },
+    "snapshot_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-reload-v1/SHA256SUMS",
+      "sha256": "aab22ea40887859df1d15a38fa5ebcc2c77c9481781918415052d6412aedee11"
+    },
+    "cpu_plan": {
+      "path": "configs/hpc/experimental_rfd4_checkpoint200_finalization.r2.active.json",
+      "sha256": "d02df4d4b569d84d6730a741711e1d52040958904f1a3dd8c69fafe17f5fea22"
+    },
+    "cpu_export": {
+      "path": "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/export.json",
+      "sha256": "cc7de096f3560ddd04dcc385542e478406fe92766e724872c0144ddd1e0b4cc2"
+    },
+    "reload_approval": {
+      "path": "configs/hpc/experimental_rfd4_checkpoint200_reload.active.json",
+      "sha256": "baa2b8e8fb269f660e3e5133c6009f757d0665f27cfe0cf7af40340e962c077d"
+    },
+    "generation_activation": {
+      "path": "configs/hpc/experimental_rfd4_remaining_eco8_joint_pilot_v1.active.json",
+      "sha256": "99326ba483fb2bfea8bbb23feb01052e35a5fd864391469820c8aa262eeeb7b6"
+    },
+    "generation_plan": {
+      "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+      "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+    },
+    "cpu_export_retrieval": {
+      "path": "reports/joint-codesign/experimental-checkpoint200-cpu-export-436294.json",
+      "sha256": "6de650431f08092eb8fdadf540771eb7bd05233938f31264def6433ace8927eb"
+    },
+    "generation_cpu_validation": {
+      "path": "outputs/experimental-rfd4-remaining-v1-CPU-validation.json",
+      "sha256": "3f4f62f3a477261730c6f1a8b11ad5056e46e2556150d32bcd524dc4159831c9"
+    }
+  },
+  "resources": {
+    "partition": "pi-hohndor",
+    "H200": 1,
+    "threads_bound": 16,
+    "memory_GiB": 64,
+    "wall_minutes": 4,
+    "reload_slots": 8,
+    "pristine_slots_per_draw": 3,
+    "supervisor_slots": 2
+  },
+  "scope": "One strict selected adapter native validation reload, no optimizer steps, and two already planned distinct pristine Eco8 joint draws. GPU telemetry retains phase state and bounded low-utilization stop; completed GPU phases can publish receipts before process exit."
+}

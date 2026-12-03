@@ -12,7 +12,7 @@ import sys
 MANIFEST = Path('outputs/experimental-rfd4-native-loss-evaluation-v2/manifest.json')
 MANIFEST_SHA = '1f01619e9d4935cdd5fe523d55382ee34e995f274d21a7414bb721c488a0e345'
 PREPARED = Path('outputs/experimental-rfd4-fragments-v1-prepared')
-TRAIN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation')
+TRAIN = Path('outputs/experimental-rfd4-fragments-v1-finalized-v4')
 OUTPUT = Path('outputs/experimental-rfd4-native-loss-final-v2')
 
 
@@ -69,6 +69,10 @@ def main():
             raise ValueError('Evaluation requires a separately approved runtime')
         selection = checked(root, plan['selection'])
         approval = checked(root, plan['evaluation_approval'])
+        final_receipt = root / TRAIN / 'train/training.json'
+        if (checked(root, plan['final_training_receipt']) != final_receipt.resolve()
+                or Path(read(selection)['selected_training_receipt']).resolve() != final_receipt.resolve()):
+            raise ValueError('Native evaluation must bind the checkpoint-200 finalization receipt')
         if (root / OUTPUT).exists():
             raise FileExistsError('Fresh native-loss output required')
         if not os.environ.get('SLURM_JOB_ID'):

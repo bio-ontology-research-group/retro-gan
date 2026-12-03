@@ -1,0 +1,10 @@
+{
+  "status": "CPU_validation_passed_no_sampling",
+  "native_calls": 70,
+  "completed_calls": 12,
+  "remaining_calls": 58,
+  "retained_failed_dispatches": 3,
+  "RFD4_prepared_inputs": 12,
+  "reused_two_worker_probe_job": 436224,
+  "proposal_sha256": "f8e27577e4c831d5ea172b20102dde6d61d975637285b386628ba8cd36d3d57a"
+}

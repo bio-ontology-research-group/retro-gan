@@ -1,0 +1,95 @@
+{
+  "status": "pending_checkpoint200_finalization_review",
+  "study_id": "experimental_fragments_v1",
+  "refs": {
+    "source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de"
+    },
+    "prepared_manifest": {
+      "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+      "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+    },
+    "environment_lock": {
+      "path": "outputs/envs/rfd4/pixi.lock",
+      "sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89"
+    },
+    "driver_preflight": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v4/scripts/hpc/prepare_triton_cuda_driver.py",
+      "sha256": "7d0162adac798f868a49e1ab0c56115e02322243528de2e0e013ae1ec6aa445c"
+    },
+    "snapshot_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-finalize-v4-r2/SHA256SUMS",
+      "sha256": "7bbc340d2d2ac9a1ccc7c5dd4b174207205a83c2ea0506b1b5cbd4b4221446a0"
+    },
+    "finalizer": {
+      "path": "outputs/source-audit/experimental-rfd4-finalize-v4-r2/scripts/hpc/finalize_experimental_rfd4_checkpoint.py",
+      "sha256": "94780c5cc120eb66c9049531fa95b12723449fc72cbf74e5e501275511c875ac"
+    },
+    "launcher": {
+      "path": "outputs/source-audit/experimental-rfd4-finalize-v4-r2/scripts/hpc/orix_experimental_rfd4_finalize_checkpoint.sbatch",
+      "sha256": "b89497a4e85d661cd404071d1fc9e0da35e2c5edb6cfc6d6d9b557c1b5a093a9"
+    },
+    "selection_validator": {
+      "path": "outputs/source-audit/experimental-rfd4-finalize-v4-r2/scripts/hpc/experimental_rfd4_selection.py",
+      "sha256": "4c3cc34f373683e926adb62ad7bd875cbe3b962646f581546c9223408274f991"
+    },
+    "interrupted_result": {
+      "path": "reports/joint-codesign/experimental-rfd4-packed-436253-result.json",
+      "sha256": "6ae948e5a1700275a82a00bdfdf9fb2c2097ca39fef657c8ab642787711ab6af"
+    },
+    "checkpoint_parent_review": {
+      "path": "reports/joint-codesign/experimental-rfd4-checkpoint200-parent-review.json",
+      "sha256": "ff1595cbca4b5117460664be4a4fb858417d4e6418d333fd252dec8ebe40e223"
+    },
+    "checkpoint_receipt": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4/train/checkpoint-0200/receipt.json",
+      "sha256": "86015bbaf65914e38cdd95c3d1c28315e3f5e281f6cea91c2522d090967d5772"
+    },
+    "checkpoint_state": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4/train/checkpoint-0200/state.pt",
+      "sha256": "8c6b026ac8a5694440a52a80eb96aff1bf0c37ca4a93e0a631bdda460286bf0c"
+    },
+    "training_started": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4/train/training_started.json",
+      "sha256": "f9dbd0da14e898d8eb97fccbc99726093cd20e82c33faec5cd8c282cd9870a67"
+    },
+    "validation_history": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4/train/validation_history.json",
+      "sha256": "52d7bd62e84c51bbeda83afb82fdf15b8c51af6c4934790e0bc62c0f53fa99c9"
+    },
+    "final_adapter_model": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4/train/final_adapter/adapter_model.safetensors",
+      "sha256": "17730ea0bbcf4c0a65143090585b85b69f95bbff1564b0131a71992d9ccfb0ed"
+    },
+    "final_adapter_config": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v4/train/final_adapter/adapter_config.json",
+      "sha256": "d844243861bb78b4bf7bbcbd4323ca52c96987d13ed4f3ad35780ec182f9d07e"
+    },
+    "original_training_approval": {
+      "path": "configs/hpc/experimental_rfd4_orix_packed_v4.active-candidate.json",
+      "sha256": "79227c438084da0968bc7d54fa0b6b05aaf04e2dd9436a5316915b1f1f04efbd"
+    }
+  },
+  "native_source": "outputs/tools/rfd4-db115afc",
+  "native_bundle": "checkpoints/joint-codesign/rfd4",
+  "cpu_export_output": "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4",
+  "native_reload_output": "outputs/experimental-rfd4-fragments-v1-finalized-v4/train",
+  "resources": {
+    "partition": "pi-hohndor",
+    "H200": 1,
+    "CPUs": 8,
+    "memory_GiB": 64,
+    "wall_minutes": 4
+  },
+  "optimizer_updates_allowed": 0,
+  "generation_calls_allowed": 0,
+  "provenance": "CPU export verifies released bundle bytes and reconstructed frozen base/AE against the original initial hash. GPU phase performs only the same-model official adapter reload and fixed validation, with bundle identity carried from CPU. The interrupted original terminal frozen audit remains unverified.",
+  "CPU_export_resources": {
+    "partition": "cpu-only",
+    "GPU_count": 0,
+    "CPUs": 8,
+    "memory_GiB": 32,
+    "wall_minutes": 5
+  }
+}

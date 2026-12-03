@@ -1,0 +1,28 @@
+{
+  "status": "parent_approved_supplementary_rf3_assessment",
+  "prediction_plan": {
+    "path": "outputs/joint-rf3-supplementary45-cpu-v1/gpu_array_plan.json",
+    "sha256": "10a6526c4a0851362626599cf56bfc93e445e59688995778765ead0cf2e26653"
+  },
+  "prediction_array_job_id": 57027950,
+  "submission_dependency": "afterany:57027950",
+  "resources": {
+    "partition": "batch",
+    "account": "pi-hohndor",
+    "cpus": 4,
+    "host_memory_gib": 8,
+    "time_minutes": 10,
+    "gpus": 0
+  },
+  "source_manifest": {
+    "path": "outputs/source-audit/rf3-supplementary45-assessment-v2/SHA256SUMS",
+    "sha256": "591ba315b8c8a2c752e4c2a1ae255022739b378d228505c648a42a01a31be206"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/rf3-supplementary45-assessment-v2/scripts/hpc/ibex_rf3_supplementary_assess.sbatch",
+    "sha256": "b8d2f295970da903f509ec6ecdd56dcfa1d3c5008f7fff68eb2e7e5eb1a16410"
+  },
+  "output": "outputs/joint-rf3-supplementary45-assessment-v1",
+  "fixed_denominator": 45,
+  "scope": "Five observed fragment references and five generated joint scaffolds in the first GPU batch. The other 35 rows remain explicit. References remain assessment-only."
+}

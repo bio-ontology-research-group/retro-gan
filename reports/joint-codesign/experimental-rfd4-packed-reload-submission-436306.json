@@ -1,0 +1,30 @@
+{
+  "job_id": 436306,
+  "cluster": "ORIX",
+  "submitted_utc": "2026-12-03T13:53:45Z",
+  "submission_count": 1,
+  "candidate_sha256": "eb21a04af2a55bc894ae286f4fc1f8af32b19008461df0c592d50d3768747c6a",
+  "checkpoint_update": 200,
+  "native_reload_optimizer_steps": 0,
+  "concurrent_pristine_Eco8_seeds": [
+    17,
+    23
+  ],
+  "cpu_export_job": 436294,
+  "generation_cpu_validation_job": 436301,
+  "resources": {
+    "H200": 1,
+    "CPU_slots": 16,
+    "memory_GiB": 64,
+    "wall_minutes": 4
+  },
+  "first_check": {
+    "utc": "2026-12-03T13:53:51Z",
+    "state": "PENDING",
+    "reason": "Resources",
+    "start_estimate": null
+  },
+  "one_shot_reservation": "work/experimental-fragments/finalization/packed-submission-eb21a04af2a5",
+  "scheduler_log": "logs/experimental-packed-reload-436306.log",
+  "automatic_resubmission": false
+}

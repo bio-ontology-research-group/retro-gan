@@ -1,0 +1,29 @@
+{
+  "job_id": 436294,
+  "scheduler_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 56,
+  "allocated_GPU_count": 0,
+  "verified_artifacts": 7,
+  "artifacts": {
+    "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/export.json": "cc7de096f3560ddd04dcc385542e478406fe92766e724872c0144ddd1e0b4cc2",
+    "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/selected_adapter/adapter_config.json": "d844243861bb78b4bf7bbcbd4323ca52c96987d13ed4f3ad35780ec182f9d07e",
+    "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/selected_adapter/adapter_model.safetensors": "17730ea0bbcf4c0a65143090585b85b69f95bbff1564b0131a71992d9ccfb0ed",
+    "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/selected_optimizer.pt": "9bcf0c77281c16b6eec5d214b5f69fe4a769be8eda650eeb248951ed8dcf1f72",
+    "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/training_evidence.json": "9dbfae1abda5628b4bc89901fb96fee4e487731968698bfe790467f7ac96b626",
+    "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/validation_history.json": "52d7bd62e84c51bbeda83afb82fdf15b8c51af6c4934790e0bc62c0f53fa99c9",
+    "logs/experimental-rfd4-finalize-cpu-436294.log": "30bfa8553a0e2e6900359438a77c80f9c207aacfa5900d6d6d0a57cf8ee3bc13"
+  },
+  "export": {
+    "path": "outputs/experimental-rfd4-fragments-v1-finalization-cpu-v4/export.json",
+    "sha256": "cc7de096f3560ddd04dcc385542e478406fe92766e724872c0144ddd1e0b4cc2"
+  },
+  "selected_update": 200,
+  "selected_validation_loss": 51.698235829671226,
+  "selected_adapter_state_sha256": "cb157b48c2cae6538f6b327123957f4d59e898c43eea70ade09c4644c9ad7207",
+  "reconstructed_frozen_base_sha256": "6969789db364b1fed427e51496ca2f89d3eaaa6f39a304a510c90cdc4b9e2c32",
+  "reconstructed_frozen_base_matches_initial_training_hash": true,
+  "original_training_terminal_frozen_audit_verified": false,
+  "new_optimizer_steps": 0,
+  "native_reload_job_submitted": false
+}

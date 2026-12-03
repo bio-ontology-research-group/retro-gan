@@ -1,0 +1,8 @@
+{
+  "status": "parent_approved_checkpoint200_native_reload_only",
+  "plan_sha256": "d02df4d4b569d84d6730a741711e1d52040958904f1a3dd8c69fafe17f5fea22",
+  "cpu_export_sha256": "cc7de096f3560ddd04dcc385542e478406fe92766e724872c0144ddd1e0b4cc2",
+  "checkpoint_receipt_sha256": "86015bbaf65914e38cdd95c3d1c28315e3f5e281f6cea91c2522d090967d5772",
+  "optimizer_updates_allowed": 0,
+  "generation_calls_allowed": 0
+}

@@ -12,6 +12,7 @@ Natural partners are inferred associations. Other combinations are unmeasured, n
 - [Current study results and uncertainty](reports/study-results.md)
 - [Public data sources and limitations](docs/data-sources.md)
 - [Model and evaluation details](docs/models.md)
+- [Joint protein–RNA model delivery and inference](docs/experimental-generation-execution-plan.md)
 - [Cluster inventory and catalog provenance](docs/cluster-inventory.md)
 - [Launch and validation report](docs/launch-report.md)
 
