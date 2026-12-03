@@ -1,0 +1,26 @@
+{
+  "status": "parent_verified",
+  "retrieval_manifest_sha256": "9a201700155e6bbad561d9b465f013e4fdef4a126c10acb94c0c101e1afaa5b9",
+  "source_report_sha256": "621a08a8cf078d155d967b9f2067736afd85ee43088c1192820aa0f55a775ed6",
+  "verified_files": 51,
+  "independently_recomputed_monomers": [
+    {
+      "mode": "rna_only",
+      "residues": 148,
+      "backbone_bond_outliers": 20
+    },
+    {
+      "mode": "protein_only",
+      "residues": 496,
+      "backbone_bond_outliers": 0
+    },
+    {
+      "mode": "rna_only",
+      "residues": 197,
+      "backbone_bond_outliers": 39
+    }
+  ],
+  "available_draws": 48,
+  "planned_draws": 48,
+  "limits": "Geometry diagnostics do not establish retron identity or binding; no interchain metric assigned to monomers."
+}

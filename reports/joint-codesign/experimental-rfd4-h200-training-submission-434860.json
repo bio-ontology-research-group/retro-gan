@@ -1,0 +1,25 @@
+{
+  "status": "submitted_once",
+  "utc": "2026-12-03T04:55:26.421717+00:00",
+  "plan_sha256": "91d74af63cac007db79035f6caefcdd33a7aff66910febf1a6bef9f5616ad2ba",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/experimental-rfd4-training-h200-v1/scripts/hpc/orix_experimental_rfd4_train_h200_pilot.sbatch",
+    "configs/hpc/experimental_rfd4_orix_h200_pilot_v1.active.json",
+    "91d74af63cac007db79035f6caefcdd33a7aff66910febf1a6bef9f5616ad2ba"
+  ],
+  "native_preflight_returncode": 0,
+  "returncode": 0,
+  "stdout": "434860\n",
+  "stderr": "",
+  "job_id": "434860",
+  "initial_state": "434860 PENDING (None)",
+  "active_plan": {
+    "path": "configs/hpc/experimental_rfd4_orix_h200_pilot_v1.active.json",
+    "sha256": "91d74af63cac007db79035f6caefcdd33a7aff66910febf1a6bef9f5616ad2ba"
+  },
+  "scope": "One first25update supplementary exposed-fragment training pilot; not primarycatalogadaptation. ResourceonlyH200change; exactscientificsource/data preserved.",
+  "remote_receipt": "outputs/experimental-rfd4-h200-pilot-submission-v1/submission.json",
+  "other_jobs_modified": false
+}

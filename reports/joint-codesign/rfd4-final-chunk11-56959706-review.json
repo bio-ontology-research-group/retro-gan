@@ -1,0 +1,105 @@
+{
+  "recorded_utc": "2026-12-03T04:58:43.062071+00:00",
+  "array_id": 56959706,
+  "chunks_audited": [
+    11
+  ],
+  "chunk11": "all_planned_attempts_accounted_for",
+  "new_draws_audited": 3,
+  "recorded_status_counts": {
+    "completed": 3
+  },
+  "new_joint_draws": 0,
+  "new_monomer_draws": 3,
+  "prior_draws_not_refetched": 44,
+  "original_fullpilot_reused": 1,
+  "total_RFD4_draws_available": 48,
+  "planned_RFD4_draws": 48,
+  "verified_files": 51,
+  "retrieval_manifest": "outputs/matched-rfd4-retrieval/chunk11-final-verified.json",
+  "retrieval_manifest_sha256": "9a201700155e6bbad561d9b465f013e4fdef4a126c10acb94c0c101e1afaa5b9",
+  "mapping_sha256": "7af18acbabbae3ed863cf1b69c406862266a7e48331ccf13f9b175caafe4dc3e",
+  "plan_sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812",
+  "source_runtime_input_conditions_verified": true,
+  "rows": [
+    {
+      "chunk": 11,
+      "attempt_id": "length_b74c75b46db0913b:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/99267ea83bbdd4a20dce8e1f",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 1845652691,
+      "lengths": {
+        "rna": 148
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunk11-final-geometry/99267ea83bbdd4a20dce8e1f.json",
+      "geometry_sha256": "990c056ff0c5c241b83ff0133033158e0e08ea04ace54b3bbddc3da2994b9b0c",
+      "geometry_bond_outliers": {
+        "B": 20
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 56.12754933908582,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "20af3b0f60357492fa9046edb74171be3bbc47ae5074805a7a374139dea39d23",
+      "runtime_sha256": "d1d17e7848f8a668932ca1d7a1525111468ddd9409595f8a751c973555afe53a",
+      "structure_sha256": "3d2f39cac8a0440474a4bcc60338d11c48cef4e0b9d50b61f705627e74beb236",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 11,
+      "attempt_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/4e7300642d00aaf0346bd584",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 2877904477,
+      "lengths": {
+        "protein": 496
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunk11-final-geometry/4e7300642d00aaf0346bd584.json",
+      "geometry_sha256": "a4d787046b93d860e32fb24ca39af4e105556b3d1d2489bf92a20258ad1240a5",
+      "geometry_bond_outliers": {
+        "A": 0
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 88.58911468833685,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "c69232a7e51e7df62371475b81b0f894184be0b2a383b99f9a86cd8b0618c552",
+      "runtime_sha256": "419f49f21601df7c2d4387b68334ef77f3da39d68bd6df1777b9745e5e0aa3d0",
+      "structure_sha256": "f843a0b79ccaa7c5223a8bacf335f050b5eea61e8a050bb366b46898d1da0069",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 11,
+      "attempt_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/6c5bf85fb8ce5d06d1f86e2c",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 2283418521,
+      "lengths": {
+        "rna": 197
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunk11-final-geometry/6c5bf85fb8ce5d06d1f86e2c.json",
+      "geometry_sha256": "02675a3d7ed0b3b7ef15138ba302b62526c84bab7c6e91c58eff7868ea27a3f8",
+      "geometry_bond_outliers": {
+        "B": 39
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 50.21929784864187,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "e26e4fb3557ca4991c918782eecae8bab0aae89e7a735a3cce7f50f744cebf0d",
+      "runtime_sha256": "ab69058b2499c1356ff011faec75687c6dc141613ef4590592e31f1cd9591f71",
+      "structure_sha256": "805a6218563806815b076ca5c53b0a24707d9389c97af65b18a93c0ac97905bf",
+      "all_condition_fields_free": 39
+    }
+  ],
+  "scope": "All new completed records retained; geometry is not retron identity or binding/function proof. No draws repeated."
+}

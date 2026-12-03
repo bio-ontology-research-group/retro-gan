@@ -1,0 +1,26 @@
+{
+  "status": "approved_H200_runtime_all_bytes_verified",
+  "created": [
+    "configs/hpc/experimental_rfd4_orix_h200_pilot_v1.active.json",
+    "outputs/source-audit/experimental-rfd4-training-h200-v1/SHA256SUMS",
+    "outputs/source-audit/experimental-rfd4-training-h200-v1/scripts/hpc/run_experimental_rfd4_pilot.py",
+    "outputs/source-audit/experimental-rfd4-training-h200-v1/scripts/hpc/orix_experimental_rfd4_train_h200_pilot.sbatch",
+    "configs/hpc/experimental_rfd4_orix_h200_pilot_v1.proposal.json"
+  ],
+  "reused": [],
+  "active_plan_sha256": "91d74af63cac007db79035f6caefcdd33a7aff66910febf1a6bef9f5616ad2ba",
+  "refs_verified": 9,
+  "native_case_caches_and_gates": 5,
+  "source_members": 7,
+  "launcher_members": 2,
+  "output_absent": true,
+  "job_submitted": false,
+  "recorded_at_utc": "2026-12-03T04:55:31.165358+00:00",
+  "host": "orix",
+  "project_root": "/mnt/data/u/hohndor/retro-gan",
+  "snapshot_manifest_sha256": "b6521f7e8457598b91962df5457bc137b6f6d7063ef944d2d0a618d2afde80a6",
+  "submission_owner": "/root/experimental_adapter",
+  "transport_owner": "/root/cluster_launch",
+  "source_and_scientific_settings_unchanged": true,
+  "old_H100_snapshot_preserved": true
+}
