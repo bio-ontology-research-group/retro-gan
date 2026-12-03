@@ -62,6 +62,69 @@ def test_packed_and_standalone_approvals_are_separate(packed, tmp_path):
     refs['packed_parent_approval'] = reference('approval.json', dict(approval, attempt_ids=packed.PACKED_ATTEMPTS[:1]))
     with pytest.raises(ValueError, match='Explicit packed resource'):
         trainer.validate(plan, packed=True)
+    failure = {
+        'status': 'packed_startup_failure_no_new_scientific_execution', 'job_id': 435004,
+        'training_updates_after_resume': 0, 'native_full_simulation_calls': 0,
+        'verified_generated_structures': 0, 'original_pilot_resume_receipt_sha256': resume['sha256'],
+        'original_pilot_resume_state_sha256': state['sha256'],
+    }
+    refs['prior_packed_failure'] = reference('failure.json', failure)
+    retry_approval = dict(approval, packed_retry_of_job_id=435004,
+                          prior_packed_failure_sha256=refs['prior_packed_failure']['sha256'])
+    refs['packed_parent_approval'] = reference('approval.json', retry_approval)
+    plan.update(packed_retry_of_job_id=435004, output=str(trainer.PACKED_RETRY_RUN / 'train'))
+    assert trainer.validate(plan, packed=True) == Path(resume['path'])
+    refs['prior_packed_failure'] = reference('failure.json', dict(failure, native_full_simulation_calls=1))
+    with pytest.raises(ValueError, match='startup-only failure'):
+        trainer.validate(plan, packed=True)
+
+
+def test_generation_manifest_must_bind_deferred_native_import(packed, monkeypatch, tmp_path):
+    def ref(path):
+        return {'path': str(path), 'sha256': packed.sha(path)}
+
+    snapshot = tmp_path / 'snapshot'
+    runner = snapshot / 'scripts/run_experimental_generation.py'
+    runner.parent.mkdir(parents=True)
+    runner.touch()
+    source_manifest = snapshot / 'SHA256SUMS'
+    source_manifest.write_text(f'{packed.sha(runner)}  {runner.relative_to(snapshot)}\n')
+    input_path = tmp_path / 'input.cif'
+    input_path.touch()
+    receipt = tmp_path / 'receipt.json'
+    receipt.write_text(json.dumps({'status': 'passed', 'input_sha256': packed.sha(input_path)}))
+    generation_plan = tmp_path / 'plan.json'
+    generation_plan.write_text('{}')
+    monkeypatch.setattr(packed, 'PLAN_SHA', packed.sha(generation_plan))
+    monkeypatch.setattr(packed, 'INPUT_RECEIPT_SHA', packed.sha(receipt))
+    activation = {
+        'status': 'parent_approved_supplementary_generation',
+        'study_id': 'experimental_fragments_v1',
+        'generation_plan_sha256': packed.PLAN_SHA, 'approved_models': ['pristine_RFD4'],
+        'approved_attempt_ids': packed.PACKED_ATTEMPTS, 'output_root': str(packed.GEN_OUTPUT),
+        'sampling': {'RFD4_steps': 60, 'RFD4_network_passes': 180, 'RFD3NA_steps': 200,
+                     'samples': 1, 'low_memory_mode': False},
+        'prepared_inputs': {packed.INPUT_ID: {'prepared': str(tmp_path), 'receipt': ref(receipt)}},
+        'backends': {'rfd4': {'source': 'outputs/tools/rfd4-db115afc', 'bundle': 'checkpoints/joint-codesign/rfd4',
+                             'minimum_GPU_bytes': 140_000_000_000, 'source_snapshot': str(snapshot),
+                             'pinned_files': [ref(runner)]}},
+    }
+    activation_path = tmp_path / 'activation.json'
+    activation_path.write_text(json.dumps(activation))
+    refs = {'generation_plan': ref(generation_plan), 'generation_activation': ref(activation_path),
+            'generation_source_manifest': ref(source_manifest), 'generation_runner': ref(runner)}
+    with pytest.raises(ValueError, match='native runtime invariance dependency'):
+        packed.verify_generation({'refs': refs})
+
+    dependency = snapshot / packed.GENERATION_INVARIANCE
+    dependency.parent.mkdir(parents=True)
+    dependency.write_bytes((Path(__file__).parents[1] / packed.GENERATION_INVARIANCE).read_bytes())
+    with source_manifest.open('a') as manifest:
+        manifest.write(f'{packed.sha(dependency)}  {dependency.relative_to(snapshot)}\n')
+    activation['backends']['rfd4']['pinned_files'].append(ref(dependency))
+    activation_path.write_text(json.dumps(activation))
+    refs.update(generation_activation=ref(activation_path), generation_source_manifest=ref(source_manifest))
+    assert packed.verify_generation({'refs': refs})[:2] == (snapshot, runner)
 
 
 def test_low_utilization_requires_persistence_and_verified_checkpoint(packed, tmp_path):

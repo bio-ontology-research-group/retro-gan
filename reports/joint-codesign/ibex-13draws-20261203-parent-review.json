@@ -1,0 +1,48 @@
+{
+  "status": "parent_verified_13_IBEX_draws_complete",
+  "primary_four": [
+    {
+      "attempt": "length_70f90a018237c35e:rfd3na_unchanged:joint:23",
+      "seed": 23,
+      "GPU": "NVIDIA A100-SXM4-80GB",
+      "peak_reserved_bytes": 25279070208,
+      "seconds": 108.33691084384918
+    },
+    {
+      "attempt": "length_a3466609b01fd31f:rfd3na_unchanged:joint:23",
+      "seed": 23,
+      "GPU": "NVIDIA A100-SXM4-80GB",
+      "peak_reserved_bytes": 21569208320,
+      "seconds": 102.12428405880928
+    },
+    {
+      "attempt": "length_a3466609b01fd31f:rfd3na_unchanged:independent:protein",
+      "seed": 1914228886,
+      "GPU": "NVIDIA A100-SXM4-80GB",
+      "peak_reserved_bytes": 12727615488,
+      "seconds": 75.70704318583012
+    },
+    {
+      "attempt": "length_70f90a018237c35e:rfd3na_unchanged:independent:rna",
+      "seed": 1502688389,
+      "GPU": "NVIDIA A100-SXM4-80GB",
+      "peak_reserved_bytes": 5857345536,
+      "seconds": 56.193962059915066
+    }
+  ],
+  "supplementary_nine_completed": [
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:ATPase_associated_IA:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Kva2_IX:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Kva2_IX:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco7_Ec78:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Ec83_development:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco8:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:ATPase_associated_IA:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Ec83_development:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco7_Ec78:joint:23"
+  ],
+  "verified_artifact_hashes": 93,
+  "remaining_primary_draws": 42,
+  "resource_scope": "All four primary pilot draws ran on A10080GB; no measured40GB run. Maximum reserved25.279GB. Frozen settings and no fallback verified.",
+  "limitations": "Execution validity is not RT identity, binding or activity; separate structure/profile assessments remain. No successful draw should be rerun."
+}

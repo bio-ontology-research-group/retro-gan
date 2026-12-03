@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation')
+PACKED_RETRY_RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2')
 ADAPTER_SHA = '32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48'
 ENGINE_SHA = '218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60'
 PACKED_MODE = 'short_monitored_packed_resource_test'
@@ -32,11 +33,13 @@ def checked(ref):
 
 
 def validate(plan, *, packed=False):
+    retry = packed and plan.get('packed_retry_of_job_id') == 435004
+    run = PACKED_RETRY_RUN if retry else RUN
     if (plan.get('status') != 'parent_approved_experimental_fragment_training'
             or plan.get('study_id') != 'experimental_fragments_v1'
             or plan.get('gpu_continuation_authorized') is not True
             or plan.get('max_updates_this_run') != 200 or plan.get('learning_rate') != 1e-5
-            or plan.get('implementation_sha256') != ADAPTER_SHA or plan.get('output') != str(RUN/'train')):
+            or plan.get('implementation_sha256') != ADAPTER_SHA or plan.get('output') != str(run/'train')):
         raise ValueError('Only separately approved exact-state continuation to 200 is allowed')
     refs = plan['refs']
     for ref in refs.values(): checked(ref)
@@ -52,15 +55,25 @@ def validate(plan, *, packed=False):
         raise ValueError('Successful actual pilot and parent scientific review required')
     if packed:
         approval = json.loads(checked(refs['packed_parent_approval']).read_text())
-        if (plan.get('resource_mode') != PACKED_MODE
-                or parent.get('ORIX_continuation_utilization_passed') is not False
-                or approval != {
+        expected = {
                     'status': 'parent_approved_short_monitored_packed_resource_test',
                     'pilot_parent_review_sha256': refs['pilot_parent_review']['sha256'],
                     'resume_receipt_sha256': refs['resume_receipt']['sha256'],
                     'generation_activation_sha256': refs['generation_activation']['sha256'],
                     'attempt_ids': PACKED_ATTEMPTS,
-                }):
+        }
+        if retry:
+            failed = json.loads(checked(refs['prior_packed_failure']).read_text())
+            if (failed.get('status') != 'packed_startup_failure_no_new_scientific_execution'
+                    or failed.get('job_id') != 435004 or failed.get('training_updates_after_resume') != 0
+                    or failed.get('native_full_simulation_calls') != 0 or failed.get('verified_generated_structures') != 0
+                    or failed.get('original_pilot_resume_receipt_sha256') != refs['resume_receipt']['sha256']
+                    or failed.get('original_pilot_resume_state_sha256') != resume['state_sha256']):
+                raise ValueError('Packed retry requires the preserved startup-only failure')
+            expected.update(packed_retry_of_job_id=435004, prior_packed_failure_sha256=refs['prior_packed_failure']['sha256'])
+        if (plan.get('resource_mode') != PACKED_MODE
+                or parent.get('ORIX_continuation_utilization_passed') is not False
+                or approval != expected):
             raise ValueError('Explicit packed resource test authorization required')
     elif plan.get('resource_mode') == PACKED_MODE or parent.get('ORIX_continuation_utilization_passed') is not True:
         raise ValueError('Standalone utilization approval required')
@@ -79,12 +92,13 @@ def validate(plan, *, packed=False):
 
 
 def command(plan, plan_path, digest, resume):
+    output = Path(plan.get('output', RUN/'train'))
     return [sys.executable, plan['refs']['runtime_entrypoint']['path'],
-            '--runtime-receipt', str(RUN/'autograd-runtime.json'), 'train',
+            '--runtime-receipt', str(output.parent/'autograd-runtime.json'), 'train',
             '--source', 'outputs/tools/rfd4-db115afc', '--bundle', 'checkpoints/joint-codesign/rfd4',
             '--prepared', str(Path(plan['refs']['prepared_manifest']['path']).parent),
             '--prepared-sha256', plan['prepared_manifest_sha256'],
-            '--baseline-execution', plan['refs']['baseline_execution']['path'], '--output', str(RUN/'train'),
+            '--baseline-execution', plan['refs']['baseline_execution']['path'], '--output', str(output),
             '--parent-approval', str(plan_path), '--parent-approval-sha256', digest,
             '--lr', '1e-5', '--max-updates', '200', '--resume', str(resume), '--threads', '8']
 

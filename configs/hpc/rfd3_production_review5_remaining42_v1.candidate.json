@@ -1,0 +1,42 @@
+{
+  "status": "parent_approved_remaining_chunks",
+  "mapping_sha256": "c4f5d618ffcc07c58ef5b587ea84822e0c706b135bb80ec304d1c3b1ef9dc966",
+  "software_and_resource_audit_passed": true,
+  "quality_or_profile_selection": false,
+  "pilot_summary": {
+    "path": "outputs/matched-rfd3-production-array-v3/results/0/summary.json",
+    "sha256": "c864d6cd32259b1585f3dfbaba5d3e2ff7322cc39aa095935e0d1626e644c869"
+  },
+  "independent_pilot_review": {
+    "path": "reports/joint-codesign/ibex-13draws-20261203-parent-review.json",
+    "sha256": "06056fbbbe0c14f5598e366f8a79e55c7b83c6f2d451201dc21fd17e73d6c16a"
+  },
+  "release_scope": {
+    "chunk_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "draws": 42,
+    "concurrency": 1
+  },
+  "resources": {
+    "requested_partition": "batch",
+    "node": "gpu108-16-r",
+    "gpu": "A100-SXM4-80GB",
+    "gpu_count": 1,
+    "cpus": 8,
+    "host_memory_gib": 64,
+    "wall_minutes": 20
+  },
+  "excluded": "The four completed pilot draws and both previously registered draws.",
+  "authorization": "Candidate for explicit parent submission approval; no later chunk submitted."
+}

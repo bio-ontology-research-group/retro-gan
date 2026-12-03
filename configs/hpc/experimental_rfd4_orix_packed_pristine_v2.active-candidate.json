@@ -1,0 +1,96 @@
+{
+  "status": "parent_approved_supplementary_generation",
+  "study_id": "experimental_fragments_v1",
+  "generation_plan_sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259",
+  "approved_models": [
+    "pristine_RFD4"
+  ],
+  "approved_attempt_ids": [
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:joint:17",
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:joint:23"
+  ],
+  "selection_binding": null,
+  "output_root": "outputs/experimental-generation-draws-packed-v2",
+  "prepared_inputs": {
+    "rfd4-306protein-38rna": {
+      "prepared": "outputs/experimental-generation-inputs-v1/inputs/rfd4-306protein-38rna",
+      "receipt": {
+        "path": "outputs/experimental-generation-inputs-v1/inputs/rfd4-306protein-38rna/receipt.json",
+        "sha256": "c378aa2d118464e7c706e74189aad55488c82c06f22766d19786658e95c08c47"
+      }
+    }
+  },
+  "sampling": {
+    "RFD4_steps": 60,
+    "RFD4_network_passes": 180,
+    "RFD3NA_steps": 200,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "backends": {
+    "rfd4": {
+      "source_snapshot": "outputs/source-audit/experimental-generation-rfd4-packed-v2",
+      "pinned_files": [
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/scripts/hpc/ibex_experimental_generation_rfd3_capacity.sbatch",
+          "sha256": "5771a637ac71aae1fbf421b4b1d5833e954f62299d0f4db990db4d1907def248"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/scripts/run_experimental_generation.py",
+          "sha256": "4b965d33bdf3961b5a89db7b1109a087e2e69f275af2f01a4f22ac690f5c702a"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/scripts/prepare_experimental_generation.py",
+          "sha256": "37f6a8513354d6e923c2b8de0870cc999924b3d94a3b10087808ae3af507b8e5"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/scripts/experimental_rfd4_selection.py",
+          "sha256": "4c3cc34f373683e926adb62ad7bd875cbe3b962646f581546c9223408274f991"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/__init__.py",
+          "sha256": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/__init__.py",
+          "sha256": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/experimental_rfd4_training.py",
+          "sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/joint_benchmark.py",
+          "sha256": "0986122b98009666b43195a6c2354cfab04c665c19996ea999aad32fb8f2a045"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/joint_cascade_policy.py",
+          "sha256": "5cc6b6a5fcbc17553817e3f6bec3a973073b8f6d74701bfdc2cea7e3a6d33eea"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/joint_diffusion.py",
+          "sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/joint_rfd4.py",
+          "sha256": "35dccaa30f5f0bbdb5eda86650d8e8b821ad0102faa28f731dd7556bba82899d"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/joint_rfd4_run.py",
+          "sha256": "40e097c8df143aa5a5e5b62518dcd95baaef06563a1e162ecdb0d543cca67e51"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/joint_rfd4_training.py",
+          "sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/src/retro_gan/models/joint_rfd4_invariance.py",
+          "sha256": "54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65"
+        }
+      ],
+      "source": "outputs/tools/rfd4-db115afc",
+      "bundle": "checkpoints/joint-codesign/rfd4",
+      "minimum_GPU_bytes": 140000000000
+    }
+  }
+}

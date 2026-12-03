@@ -12,12 +12,14 @@ import subprocess
 import sys
 import time
 
-from run_experimental_rfd4_continuation import PACKED_ATTEMPTS, RUN, checked, command, sha, validate
+from run_experimental_rfd4_continuation import PACKED_ATTEMPTS, PACKED_RETRY_RUN as RUN, checked, command, sha, validate
 
 PLAN_SHA = '766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259'
 INPUT_ID = 'rfd4-306protein-38rna'
 INPUT_RECEIPT_SHA = 'c378aa2d118464e7c706e74189aad55488c82c06f22766d19786658e95c08c47'
-GEN_OUTPUT = Path('outputs/experimental-generation-draws-v1')
+GEN_OUTPUT = Path('outputs/experimental-generation-draws-packed-v2')
+GENERATION_INVARIANCE = Path('src/retro_gan/models/joint_rfd4_invariance.py')
+GENERATION_INVARIANCE_SHA = '54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65'
 WALL_SECONDS = 600
 STARTUP_SECONDS = 120
 CHECKPOINT_GRACE_SECONDS = 30
@@ -31,14 +33,14 @@ def attempt_path(attempt):
     return GEN_OUTPUT / hashlib.sha256(attempt.encode()).hexdigest()[:20]
 
 
-def verify_generation(plan):
+def verify_generation(plan, *, pending=False):
     refs = plan['refs']
     plan_path = checked(refs['generation_plan'])
     activation_path = checked(refs['generation_activation'])
     activation = read(activation_path)
     if (sha(plan_path) != PLAN_SHA or activation['generation_plan_sha256'] != PLAN_SHA
             or activation['study_id'] != 'experimental_fragments_v1'
-            or activation['status'] != 'parent_approved_supplementary_generation'
+            or activation['status'] != ('pending_parent_approval' if pending else 'parent_approved_supplementary_generation')
             or activation['approved_models'] != ['pristine_RFD4']
             or activation['approved_attempt_ids'] != PACKED_ATTEMPTS
             or activation.get('selection_binding') is not None
@@ -68,10 +70,75 @@ def verify_generation(plan):
         expected.append(checked({'path': str(snapshot / relative), 'sha256': checksum}).resolve())
     if set(pinned) != set(expected):
         raise ValueError('Generation activation must bind the full source snapshot')
+    if (snapshot / GENERATION_INVARIANCE not in pinned
+            or sha(snapshot / GENERATION_INVARIANCE) != GENERATION_INVARIANCE_SHA):
+        raise ValueError('Pristine native runtime invariance dependency is not pinned')
     runner = snapshot / 'scripts/run_experimental_generation.py'
     if runner != checked(refs['generation_runner']).resolve():
         raise ValueError('Generation runner changed')
     return snapshot, runner, plan_path, activation_path
+
+
+def verify_native_imports(plan, generation, *, pending=False):
+    """CPU-only release import check, including imports deferred until native execution."""
+    source = Path('outputs/tools/rfd4-db115afc').resolve()
+    train_snapshot = checked(plan['refs']['source_manifest']).resolve().parent
+    gen_snapshot, runner, generation_plan, activation = generation
+    common_env = dict(os.environ, CUDA_VISIBLE_DEVICES='', PYTHONNOUSERSITE='1',
+                      PYTHONDONTWRITEBYTECODE='1', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
+                      OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+    subprocess.run([sys.executable, '-B', '-c', '''
+import inspect
+import sys
+from pathlib import Path
+
+from omegaconf import OmegaConf
+from peft import get_peft_model_state_dict, set_peft_model_state_dict
+from rfproteina.proteina import Proteina
+from rfproteina.utils.lora import add_lora_adapter, save_lora_adapter, load_lora_adapter
+from rfproteina.nn.modules.pair_bias_attn import sdpa_training_context
+from retro_gan.models import experimental_rfd4_training, joint_rfd4_training
+
+snapshot, source = map(Path, sys.argv[1:])
+for module in (experimental_rfd4_training, joint_rfd4_training):
+    assert Path(module.__file__).resolve().is_relative_to(snapshot)
+for member in (Proteina, add_lora_adapter, save_lora_adapter, load_lora_adapter, sdpa_training_context):
+    imported_from = Path(inspect.getfile(inspect.unwrap(member))).resolve()
+    if not imported_from.is_relative_to(source):
+        raise ValueError(f'{member.__name__} imported from {imported_from}, outside native release')
+print('Packed native training imports verified without CUDA')
+''', str(train_snapshot), str(source)],
+                   env=dict(common_env, PYTHONPATH=str(train_snapshot / 'src')), check=True)
+    subprocess.run([sys.executable, '-B', '-c', '''
+import inspect
+import sys
+from pathlib import Path
+
+from hydra import compose, initialize_config_dir
+from omegaconf import OmegaConf
+from rfproteina.proteina import Proteina
+from rfproteina.generate import run_generation
+from retro_gan.models.joint_rfd4_invariance import assert_free_conditions
+
+runner, plan, activation, source = map(Path, sys.argv[1:5])
+snapshot = runner.parent.parent
+assert Path(inspect.getfile(assert_free_conditions)).resolve().is_relative_to(snapshot)
+for member in (Proteina, run_generation):
+    imported_from = Path(inspect.getfile(inspect.unwrap(member))).resolve()
+    if not imported_from.is_relative_to(source):
+        raise ValueError(f'{member.__name__} imported from {imported_from}, outside native release')
+sys.path.insert(0, str(runner.parent))
+from run_experimental_generation import read, validate_activation, validate_plan
+approved = read(activation)
+rows = {item['attempt_id']: item for item in validate_plan(read(plan))['native_calls']}
+for attempt in approved['approved_attempt_ids']:
+    row = rows[attempt]
+    assert row['generator'] == 'pristine_RFD4'
+    if sys.argv[5] == 'reviewed':
+        validate_activation(approved, plan, row)
+print('Packed pristine native imports and both fixed plan rows verified without CUDA')
+''', str(runner), str(generation_plan), str(activation), str(source), 'pending' if pending else 'reviewed'],
+                   env=dict(common_env, PYTHONPATH=str(gen_snapshot / 'src')), check=True)
 
 
 def latest_checkpoint(train, initial):
@@ -318,17 +385,29 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plan', type=Path, required=True)
     parser.add_argument('--plan-sha256', required=True)
-    parser.add_argument('--validate-only', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--validate-only', action='store_true')
+    mode.add_argument('--check-imports', action='store_true')
     args = parser.parse_args()
     plan = read(checked({'path': str(args.plan), 'sha256': args.plan_sha256}))
-    resume = validate(plan, packed=True)
+    if plan.get('packed_retry_of_job_id') != 435004:
+        raise ValueError('Fresh packed paths are reserved for the reviewed startup recovery')
     if plan['resources'] != {'GPU_family': 'H200', 'minimum_GPU_bytes': 140_000_000_000,
                              'GPU_count': 1, 'CPUs': 16, 'host_memory_GiB': 64, 'wall_minutes': 10}:
         raise ValueError('Packed allocation resource bounds changed')
     if checked(plan['refs']['packed_supervisor']).resolve() != Path(__file__).resolve():
         raise ValueError('Packed supervisor identity differs')
+    if args.check_imports:
+        if plan['status'] != 'pending_parent_approval' or plan['gpu_continuation_authorized'] is not False:
+            raise ValueError('Import rehearsal requires the pending proposal')
+        verify_native_imports(plan, verify_generation(plan, pending=True), pending=True)
+        return 0
+    resume = validate(plan, packed=True)
     generation = verify_generation(plan)
     if args.validate_only:
+        if RUN.exists() or any(attempt_path(attempt).exists() for attempt in PACKED_ATTEMPTS):
+            raise FileExistsError('Fresh packed retry outputs required')
+        verify_native_imports(plan, generation)
         print(json.dumps({'status': 'packed_bindings_verified', 'attempt_ids': PACKED_ATTEMPTS,
                           'training_command': command(plan, args.plan, args.plan_sha256, resume)}))
         return 0
