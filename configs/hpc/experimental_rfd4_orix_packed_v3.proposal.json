@@ -1,0 +1,109 @@
+{
+  "status": "pending_parent_approval",
+  "study_id": "experimental_fragments_v1",
+  "gpu_continuation_authorized": false,
+  "resource_mode": "short_monitored_packed_resource_test",
+  "gpu_name": "NVIDIA H200",
+  "implementation_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "baseline_execution_sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838",
+  "max_updates_this_run": 200,
+  "learning_rate": 1e-05,
+  "output": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3/train",
+  "resources": {
+    "GPU_family": "H200",
+    "minimum_GPU_bytes": 140000000000,
+    "GPU_count": 1,
+    "CPUs": 16,
+    "host_memory_GiB": 64,
+    "wall_minutes": 10
+  },
+  "refs": {
+    "source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de"
+    },
+    "prepared_manifest": {
+      "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+      "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+    },
+    "baseline_execution": {
+      "path": "outputs/joint-rfd4-full-56953435/design/execution.json",
+      "sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838"
+    },
+    "environment_lock": {
+      "path": "outputs/envs/rfd4/pixi.lock",
+      "sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89"
+    },
+    "runtime_entrypoint": {
+      "path": "outputs/source-audit/experimental-rfd4-training-retained-v3/scripts/hpc/run_rfd4_retained_graph.py",
+      "sha256": "373b7251ca22190255ceaf57767e872d896a9b80ff1d7f63c973c25a27fc0f68"
+    },
+    "dispatcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v3/scripts/hpc/run_experimental_rfd4_continuation.py",
+      "sha256": "8a86eced2a1832bf792e04dd3711aec6cbe99d4c9144a6b6280fe83bc63a364d"
+    },
+    "launcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v3/scripts/hpc/orix_experimental_rfd4_packed.sbatch",
+      "sha256": "a5266b644ba1e2de1fbc0a10c6159f2bf3eec4383f19eab9e3c239ca4e25cbc0"
+    },
+    "driver_preflight": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v3/scripts/hpc/prepare_triton_cuda_driver.py",
+      "sha256": "7d0162adac798f868a49e1ab0c56115e02322243528de2e0e013ae1ec6aa445c"
+    },
+    "packed_supervisor": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v3/scripts/hpc/run_experimental_rfd4_packed.py",
+      "sha256": "54270013a1b5cf5a2d0256420e615b4a4e22648ad60bde444d3af93732a33932"
+    },
+    "packed_source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v3/SHA256SUMS",
+      "sha256": "d4feed8eb013aa695073e9c8628d8f71c6f70a7690cdb44c3e9b43e3c8b5f9c6"
+    },
+    "pilot_training": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/training.json",
+      "sha256": "377d7487f2e7fc7459f622da0e67147b6e8b58db8010f01a3a0181accd748305"
+    },
+    "resume_receipt": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/checkpoint-0075/receipt.json",
+      "sha256": "09e99e507d34acf438cd735f2771e4759cf63ab13870d3dbabb046b883d34b83"
+    },
+    "pilot_parent_review": {
+      "path": "reports/joint-codesign/experimental-training-434927-parent-review.json",
+      "sha256": "05986e6ae297359d8b65ca4f13b3660f3dc572bfbf73acfee1086cf635c0c613"
+    },
+    "generation_plan": {
+      "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+      "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+    },
+    "generation_activation": {
+      "path": "configs/hpc/experimental_rfd4_orix_packed_pristine_v3.proposal.json",
+      "sha256": "5240d1e084740a9ba38b78e7b8c1ccb9646489f9a829bb05682eededbfadc220"
+    },
+    "generation_source_manifest": {
+      "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/SHA256SUMS",
+      "sha256": "223215951687dced68b351cccb7565bb7a81b432aaabd588ea096331ae2fc7ac"
+    },
+    "generation_runner": {
+      "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/scripts/run_experimental_generation.py",
+      "sha256": "4b965d33bdf3961b5a89db7b1109a087e2e69f275af2f01a4f22ac690f5c702a"
+    },
+    "packed_parent_approval": {
+      "path": "configs/hpc/experimental_rfd4_orix_packed_resource_approval_v3.proposal.json",
+      "sha256": "6c7cf69b316039db6da859a762622dda37d41863c1d13e8e04f2053bc6811427"
+    },
+    "pilot_resume_receipt": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0025/receipt.json",
+      "sha256": "ba66489e523f9e3f95d4ad66973506918473ad39a34d607f5361b84338de5970"
+    },
+    "prior_packed_result": {
+      "path": "reports/joint-codesign/experimental-rfd4-packed-435631-result.json",
+      "sha256": "9d0c666dce3c89ebb1bbe4952d646fbd276de81be59e8cca08dac16da1baabd3"
+    },
+    "parent_resume_review": {
+      "path": "reports/joint-codesign/experimental-rfd4-checkpoint75-parent-review.json",
+      "sha256": "b8747472c245280d79206885dde5290ca9472aaa19513d7ac8d344b6ef058c4e"
+    }
+  },
+  "packed_recovery_of_job_id": 435631,
+  "resume_update": 75
+}

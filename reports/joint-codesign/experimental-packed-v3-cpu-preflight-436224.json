@@ -1,0 +1,30 @@
+{
+  "status": "cpu_preflight_passed_pending_separate_gpu_authorization",
+  "job_id": 436224,
+  "cluster": "ORIX",
+  "wall_seconds": 84,
+  "exit_code": "0:0",
+  "allocated_GPU_count": 0,
+  "requested_cpus": 3,
+  "slurm_allocated_cpus": 4,
+  "memory_GiB": 4,
+  "pending_plan_sha256": "c4f64fe28b0320fa288a9bcebe610879ada1d5afeeab77a62465133e3f8d71ad",
+  "candidate": {
+    "path": "configs/hpc/experimental_rfd4_orix_packed_v3.active-candidate.json",
+    "sha256": "c6efda824d058e24c6f2f34d9c75594c8b33b9986d738d14075a7c1674b01618"
+  },
+  "cpu_log_sha256": "536e9a73ae49e219a3d0d592de2241357bdd6bc5dc592dc4c81f576293e656e4",
+  "cpu_log_path": "logs/experimental-packed-v3-cpu-436224.log",
+  "real_two_worker_tensor_transfer_passed": true,
+  "native_training_and_pristine_imports_passed": true,
+  "bound_checkpoint_update": 75,
+  "verified_unused_outputs": [
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3",
+    "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318",
+    "outputs/experimental-generation-draws-packed-v3/51b4183133903e2fda16"
+  ],
+  "prior_login_attempt_failure": "POSIX semaphore creation returned Errno 28 before worker startup; separate CPU worker preflight passed.",
+  "GPU_submitted": false,
+  "resume_receipt_sha256": "09e99e507d34acf438cd735f2771e4759cf63ab13870d3dbabb046b883d34b83",
+  "future_selection_scope": "Use final v3 training receipt if eligible, then rebind the staged native-loss runtime to the actual final output. Retain both seed17 zero-simulation startup failures and any v3 occurrence in the generation inventory."
+}

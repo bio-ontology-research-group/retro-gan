@@ -1,0 +1,43 @@
+{
+  "job_id": 436229,
+  "cluster": "ORIX",
+  "submitted_utc": "2026-12-03T13:19:06Z",
+  "submission_count": 1,
+  "one_shot_reservation": "work/experimental-fragments/packed/submission-c6efda824d05",
+  "candidate": {
+    "path": "configs/hpc/experimental_rfd4_orix_packed_v3.active-candidate.json",
+    "sha256": "c6efda824d058e24c6f2f34d9c75594c8b33b9986d738d14075a7c1674b01618"
+  },
+  "cpu_preflight_job": 436224,
+  "checkpoint_update": 75,
+  "max_updates_including_resume": 200,
+  "pristine_attempt_seeds": [
+    17,
+    23
+  ],
+  "requested_resources": {
+    "partition": "pi-hohndor",
+    "H200": 1,
+    "CPUs": 16,
+    "memory_GiB": 64,
+    "wall_minutes": 10
+  },
+  "first_check": {
+    "utc": "2026-12-03T13:19:14Z",
+    "state": "PENDING",
+    "reason": "Resources",
+    "start_estimate": null
+  },
+  "prior_failed_jobs_preserved": [
+    435004,
+    435631
+  ],
+  "fresh_output_roots_and_no_duplicate_checked": true,
+  "outputs": {
+    "training": "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3",
+    "pristine_seed17": "outputs/experimental-generation-draws-packed-v3/e6c9d414f7d6cdbb1318",
+    "pristine_seed23": "outputs/experimental-generation-draws-packed-v3/51b4183133903e2fda16",
+    "scheduler_log": "logs/experimental-packed-436229.log"
+  },
+  "automatic_resubmission": false
+}

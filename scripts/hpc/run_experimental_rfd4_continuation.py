@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation')
-PACKED_RETRY_RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2')
+PACKED_RECOVERY_RUN = Path('outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v3')
 ADAPTER_SHA = '32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48'
 ENGINE_SHA = '218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60'
 PACKED_MODE = 'short_monitored_packed_resource_test'
@@ -33,8 +33,8 @@ def checked(ref):
 
 
 def validate(plan, *, packed=False):
-    retry = packed and plan.get('packed_retry_of_job_id') == 435004
-    run = PACKED_RETRY_RUN if retry else RUN
+    recovery = packed and plan.get('packed_recovery_of_job_id') is not None
+    run = PACKED_RECOVERY_RUN if recovery else RUN
     if (plan.get('status') != 'parent_approved_experimental_fragment_training'
             or plan.get('study_id') != 'experimental_fragments_v1'
             or plan.get('gpu_continuation_authorized') is not True
@@ -48,10 +48,12 @@ def validate(plan, *, packed=False):
     pilot = json.loads(checked(refs['pilot_training']).read_text())
     resume = json.loads(checked(refs['resume_receipt']).read_text())
     parent = json.loads(checked(refs['pilot_parent_review']).read_text())
+    pilot_resume_ref = refs['pilot_resume_receipt'] if recovery else refs['resume_receipt']
+    expected_update = 25
     if (pilot.get('status') != 'completed' or pilot.get('completed_updates') != 25
             or parent.get('status') != 'parent_verified_experimental_25_update_pilot'
             or parent.get('pilot_training_sha256') != refs['pilot_training']['sha256']
-            or parent.get('resume_receipt_sha256') != refs['resume_receipt']['sha256']):
+            or parent.get('resume_receipt_sha256') != pilot_resume_ref['sha256']):
         raise ValueError('Successful actual pilot and parent scientific review required')
     if packed:
         approval = json.loads(checked(refs['packed_parent_approval']).read_text())
@@ -62,27 +64,41 @@ def validate(plan, *, packed=False):
                     'generation_activation_sha256': refs['generation_activation']['sha256'],
                     'attempt_ids': PACKED_ATTEMPTS,
         }
-        if retry:
-            failed = json.loads(checked(refs['prior_packed_failure']).read_text())
-            if (failed.get('status') != 'packed_startup_failure_no_new_scientific_execution'
-                    or failed.get('job_id') != 435004 or failed.get('training_updates_after_resume') != 0
-                    or failed.get('native_full_simulation_calls') != 0 or failed.get('verified_generated_structures') != 0
-                    or failed.get('original_pilot_resume_receipt_sha256') != refs['resume_receipt']['sha256']
-                    or failed.get('original_pilot_resume_state_sha256') != resume['state_sha256']):
-                raise ValueError('Packed retry requires the preserved startup-only failure')
-            expected.update(packed_retry_of_job_id=435004, prior_packed_failure_sha256=refs['prior_packed_failure']['sha256'])
+        if recovery:
+            stopped = json.loads(checked(refs['prior_packed_result']).read_text())
+            review = json.loads(checked(refs['parent_resume_review']).read_text())
+            origin = plan['packed_recovery_of_job_id']
+            expected_update = plan['resume_update']
+            if (expected_update not in range(25, 200, 25)
+                    or stopped.get('job_id') != origin
+                    or stopped.get('checkpoint_update') != expected_update
+                    or stopped.get('checkpoint_receipt_sha256') != refs['resume_receipt']['sha256']
+                    or stopped.get('checkpoint_state_sha256') != resume['state_sha256']
+                    or stopped.get('final_adapter_selected') is not False
+                    or stopped.get('pristine_seed17', {}).get('full_simulation_calls') != 0
+                    or stopped.get('pristine_seed17', {}).get('generated_structures') != 0
+                    or stopped.get('pristine_seed23', {}).get('worker_started') is not False
+                    or review.get('status') != 'parent_verified_exact_packed_resume'
+                    or review.get('source_job_id') != origin or review.get('update') != expected_update
+                    or review.get('resume_receipt_sha256') != refs['resume_receipt']['sha256']
+                    or review.get('resume_state_sha256') != resume['state_sha256']
+                    or review.get('final_selection_available') is not False):
+                raise ValueError('Packed recovery requires a parent-reviewed latest checkpoint and no completed pristine draw')
+            expected.update(packed_recovery_of_job_id=origin, resume_update=expected_update,
+                            prior_packed_result_sha256=refs['prior_packed_result']['sha256'],
+                            parent_resume_review_sha256=refs['parent_resume_review']['sha256'])
         if (plan.get('resource_mode') != PACKED_MODE
                 or parent.get('ORIX_continuation_utilization_passed') is not False
                 or approval != expected):
             raise ValueError('Explicit packed resource test authorization required')
     elif plan.get('resource_mode') == PACKED_MODE or parent.get('ORIX_continuation_utilization_passed') is not True:
         raise ValueError('Standalone utilization approval required')
-    if (resume.get('update') != 25 or resume.get('resume_supported') is not True
+    if (resume.get('update') != expected_update or resume.get('resume_supported') is not True
             or resume.get('implementation_sha256') != ENGINE_SHA
             or resume.get('gpu_name') != plan.get('gpu_name')
             or resume.get('prepared_manifest_sha256') != plan.get('prepared_manifest_sha256')
             or resume.get('baseline_execution_sha256') != plan.get('baseline_execution_sha256')):
-        raise ValueError('Current full-state receipt must bind update 25 and the same GPU/data/engine')
+        raise ValueError('Current full-state receipt must bind the approved update and the same GPU/data/engine')
     state = checked(refs['resume_receipt']).parent/'state.pt'
     if sha(state) != resume['state_sha256']:
         raise ValueError('Current optimizer/RNG/sampler state changed')

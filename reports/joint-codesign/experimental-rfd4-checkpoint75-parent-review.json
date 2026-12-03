@@ -1,0 +1,10 @@
+{
+  "status": "parent_verified_exact_packed_resume",
+  "source_job_id": 435631,
+  "update": 75,
+  "resume_receipt_sha256": "09e99e507d34acf438cd735f2771e4759cf63ab13870d3dbabb046b883d34b83",
+  "resume_state_sha256": "17d9705a632c35bca0f42c258f1a660752e6e8bca1fb1db91142d5f9c551cfac",
+  "final_selection_available": false,
+  "verification": "Parent independently hashed all25retrievedartifacts and loaded actualcheckpoint:56optimizerstates at75,300draws,allRNGstreams,history0/25/50/75,best75,patience0. Nativegenerator traceback confirms AF_UNIX pathtoo long before sampling.",
+  "ORIX_standalone_utilization_qualified": false
+}

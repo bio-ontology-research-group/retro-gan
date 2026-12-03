@@ -10,14 +10,16 @@ from pathlib import Path
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
-from run_experimental_rfd4_continuation import PACKED_ATTEMPTS, PACKED_RETRY_RUN as RUN, checked, command, sha, validate
+from run_experimental_rfd4_continuation import PACKED_ATTEMPTS, PACKED_RECOVERY_RUN as RUN, checked, command, sha, validate
 
 PLAN_SHA = '766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259'
 INPUT_ID = 'rfd4-306protein-38rna'
 INPUT_RECEIPT_SHA = 'c378aa2d118464e7c706e74189aad55488c82c06f22766d19786658e95c08c47'
-GEN_OUTPUT = Path('outputs/experimental-generation-draws-packed-v2')
+GEN_OUTPUT = Path('outputs/experimental-generation-draws-packed-v3')
+SHORT_TMP_ROOT = Path('/mnt/data/u/hohndor/rg-t')
 GENERATION_INVARIANCE = Path('src/retro_gan/models/joint_rfd4_invariance.py')
 GENERATION_INVARIANCE_SHA = '54d40c9a058083159b4acbb7225032be23c00ad0bd984e9624ecaa90a64dda65'
 WALL_SECONDS = 600
@@ -87,6 +89,21 @@ def verify_native_imports(plan, generation, *, pending=False):
     common_env = dict(os.environ, CUDA_VISIBLE_DEVICES='', PYTHONNOUSERSITE='1',
                       PYTHONDONTWRITEBYTECODE='1', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
                       OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+    SHORT_TMP_ROOT.mkdir(mode=0o700, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='q', dir=SHORT_TMP_ROOT) as test_root:
+        directory = short_tmp(Path(test_root) / 'p')
+        subprocess.run([sys.executable, '-B', '-c', '''
+import os
+import tempfile
+import torch
+from torch.utils.data import DataLoader, TensorDataset
+
+assert tempfile.gettempdir() == os.environ['TMPDIR']
+dataset = TensorDataset(torch.arange(16))
+loader = DataLoader(dataset, batch_size=2, num_workers=2, timeout=10)
+assert torch.equal(torch.cat([value for (value,) in loader]), torch.arange(16))
+print('Packed two-worker tensor DataLoader passed with short TMPDIR and CUDA hidden')
+'''], env=dict(common_env, TMPDIR=str(directory)), timeout=45, check=True)
     subprocess.run([sys.executable, '-B', '-c', '''
 import inspect
 import sys
@@ -141,18 +158,18 @@ print('Packed pristine native imports and both fixed plan rows verified without 
                    env=dict(common_env, PYTHONPATH=str(gen_snapshot / 'src')), check=True)
 
 
-def latest_checkpoint(train, initial):
+def latest_checkpoint(train, initial, initial_update):
     for path in sorted(train.glob('checkpoint-[0-9][0-9][0-9][0-9]/receipt.json'), reverse=True):
         state = path.with_name('state.pt')
         try:
             receipt = read(path)
             update = int(path.parent.name.rsplit('-', 1)[1])
             if (receipt['update'] == update and receipt['resume_supported'] is True
-                    and update in range(25, 201, 25) and sha(state) == receipt['state_sha256']):
+                    and update in range(initial_update, 201, 25) and sha(state) == receipt['state_sha256']):
                 return path, update
         except (OSError, ValueError, KeyError):
             continue
-    return initial, 25
+    return initial, initial_update
 
 
 def utilization_low(samples):
@@ -164,12 +181,19 @@ def affinity(cpus):
     return ['taskset', '--cpu-list', ','.join(map(str, cpus))]
 
 
-def environment(name, threads, snapshot, scratch, driver):
+def short_tmp(path):
+    if not path.is_absolute() or len(os.fsencode(path)) > 45:
+        raise ValueError('Packed worker TMPDIR exceeds the native multiprocessing socket budget')
+    path.mkdir(mode=0o700, parents=True)
+    return path
+
+
+def environment(name, threads, snapshot, scratch, driver, tempdir):
     root = scratch / name
     root.mkdir()
     env = dict(os.environ, PYTHONPATH=str(snapshot / 'src'), PYTHONNOUSERSITE='1',
                PYTHONDONTWRITEBYTECODE='1', PYTHONUNBUFFERED='1', OMP_NUM_THREADS=str(threads),
-               OPENBLAS_NUM_THREADS=str(threads), MKL_NUM_THREADS=str(threads), TMPDIR=str(root),
+               OPENBLAS_NUM_THREADS=str(threads), MKL_NUM_THREADS=str(threads), TMPDIR=str(tempdir),
                LOCAL_DRIVE_MOUNT=str(root), XDG_CACHE_HOME=str(root / 'xdg'),
                TORCH_HOME=str(root / 'torch'), TORCHINDUCTOR_CACHE_DIR=str(root / 'inductor'),
                TRITON_CACHE_DIR=str(root / 'triton'), TRITON_LIBCUDA_PATH=str(driver),
@@ -242,9 +266,12 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
     RUN.mkdir()
     scratch = Path('work/experimental-fragments/packed').resolve() / os.environ['SLURM_JOB_ID']
     scratch.mkdir(parents=True)
+    temporary = SHORT_TMP_ROOT / os.environ['SLURM_JOB_ID']
+    temporary.mkdir(mode=0o700)
     driver = scratch / 'cuda-driver'
-    train_env = environment('train', 8, checked(refs['source_manifest']).resolve().parent, scratch, driver)
-    gen_env = environment('pristine', 4, snapshot, scratch, driver)
+    train_env = environment('train', 8, checked(refs['source_manifest']).resolve().parent,
+                            scratch, driver, short_tmp(temporary / 't'))
+    gen_env = environment('pristine', 4, snapshot, scratch, driver, short_tmp(temporary / 'p'))
     os.sched_setaffinity(0, cpus[14:])
     started = time.monotonic()
     preflight_log = RUN / 'driver-preflight.log'
@@ -268,11 +295,12 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
     seen_samples = 0
     active_samples = []
     overlap_samples = []
-    updates = 25
+    initial_update = plan['resume_update']
+    updates = initial_update
     simulation = 'starting'
     index = 0
     stop_at = None
-    target_checkpoint = 25
+    target_checkpoint = initial_update
     gpu_log = RUN / 'gpu-utilization.csv'
     try:
         with gpu_log.open('x') as handle:
@@ -336,7 +364,7 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
             if telemetry.poll() is not None or now - started >= WALL_SECONDS - 20:
                 reason = 'telemetry_failed' if telemetry.poll() is not None else 'wall_budget'
                 break
-            if ((updates == 25 and train_status is None and now - train_launch >= STARTUP_SECONDS)
+            if ((updates == initial_update and train_status is None and now - train_launch >= STARTUP_SECONDS)
                     or (simulation == 'starting' and draw_status is None and now - draw_launch >= STARTUP_SECONDS)):
                 reason = 'startup_budget'
                 break
@@ -348,7 +376,7 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
             elif now - last_sample > 10:
                 reason = 'telemetry_stalled'
                 break
-            training_active = updates > 25 and train_status is None
+            training_active = updates > initial_update and train_status is None
             generation_active = simulation == 'active' and draw_status is None
             if training_active or generation_active:
                 active_samples.extend(sample for _, sample in new_samples)
@@ -361,17 +389,17 @@ def supervise(plan, plan_path, plan_digest, resume, generation):
             elif new_samples:
                 active_samples.clear()
             if stop_at is None and utilization_low(active_samples):
-                target_checkpoint = latest_checkpoint(RUN / 'train', resume)[1]
+                target_checkpoint = latest_checkpoint(RUN / 'train', resume, initial_update)[1]
                 stop_at = now + CHECKPOINT_GRACE_SECONDS
                 event('persistent_low_utilization', checkpoint_at_trigger=target_checkpoint)
             if stop_at is not None and (now >= stop_at or train_status is not None
-                                        or latest_checkpoint(RUN / 'train', resume)[1] > target_checkpoint):
+                                        or latest_checkpoint(RUN / 'train', resume, initial_update)[1] > target_checkpoint):
                 reason = 'persistent_low_utilization'
                 break
             time.sleep(0.25)
     finally:
         terminate(processes)
-        checkpoint, update = latest_checkpoint(RUN / 'train', resume)
+        checkpoint, update = latest_checkpoint(RUN / 'train', resume, initial_update)
         result = {'status': reason, 'plan_sha256': plan_digest, 'gpu_uuid': uuid,
                   'planned_attempt_ids': PACKED_ATTEMPTS, 'process_exit_codes': exit_codes,
                   'observed_overlap_gpu_samples_pct': overlap_samples,
@@ -390,7 +418,7 @@ def main():
     mode.add_argument('--check-imports', action='store_true')
     args = parser.parse_args()
     plan = read(checked({'path': str(args.plan), 'sha256': args.plan_sha256}))
-    if plan.get('packed_retry_of_job_id') != 435004:
+    if plan.get('packed_recovery_of_job_id') is None:
         raise ValueError('Fresh packed paths are reserved for the reviewed startup recovery')
     if plan['resources'] != {'GPU_family': 'H200', 'minimum_GPU_bytes': 140_000_000_000,
                              'GPU_count': 1, 'CPUs': 16, 'host_memory_GiB': 64, 'wall_minutes': 10}:

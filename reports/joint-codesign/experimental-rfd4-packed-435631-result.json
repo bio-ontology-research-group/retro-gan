@@ -1,0 +1,132 @@
+{
+  "job_id": 435631,
+  "scheduler_state": "FAILED",
+  "exit_code": "1:0",
+  "wall_seconds": 121,
+  "application_status": "persistent_low_utilization",
+  "verified_artifacts": 25,
+  "artifacts": {
+    "outputs/experimental-generation-draws-packed-v2/e6c9d414f7d6cdbb1318/attempt.json": "6014040b71e935a4c7bfbdc07ee00c474d5d699089881d37be6ba92f59237fdc",
+    "outputs/experimental-generation-draws-packed-v2/e6c9d414f7d6cdbb1318/run/execution.json": "b4edaabf0fbab09824afbcec757c2245ec1f65bf1a8f215fc9ef9ded80039f2a",
+    "outputs/experimental-generation-draws-packed-v2/e6c9d414f7d6cdbb1318/run/native.log": "aa4cf91bf9a05c35732bc7210d6508a3f3d3cb6dd93086aa30d84c64d193d293",
+    "outputs/experimental-generation-draws-packed-v2/e6c9d414f7d6cdbb1318/run/native_overrides.json": "19bb6c9b77236f83cff28354b3d53435b180b78d4bd267afd21cc95ecb95d3be",
+    "outputs/experimental-generation-draws-packed-v2/e6c9d414f7d6cdbb1318/run/resolved_runtime.json": "c517c7991e0b8437bdf8f1ee040b0a4ae0a2db2b3b8d0b7dfa3a160b013617b0",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/autograd-runtime.json": "a5490fd05cb3b8cfecd492ac8b627d13e7499a9ed7594622ffe66816a2eee379",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/device.json": "9d60bd787df6129b73fc6a4c7d7f78264abc1170f18f19eb2833e012023af7fc",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/driver-preflight.log": "a45649fc8bffee6f3fd190c64fb7a3f996b06a39cb5f0af836efd7db61dc21aa",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/events.jsonl": "0a6761af15cbde4fc54637a896b09d1eca114115700607640ab238cc3b46b0a0",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/gpu-utilization.csv": "6f4244db38a2b48964ae2bc6f21ddb1c5577bb6ece7dc35ce2c54f544b154f71",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/packed-result.json": "b43509b16a2e280755a566d2ae0714a6a0f026377044abcbac7125a64eecac68",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/pristine-1.log": "22971c8ff3fbb7d3ec007e2407bd21a7893942b133ea4c9f56eedd1f19c23ea5",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/checkpoint-0025/receipt.json": "bd4f1b2aca8ededceb933e2f80d5a581f84a0f36e10d6fe36fa8e6a895278c58",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/checkpoint-0025/state.pt": "fae8dd0b8f408c89d9b749059dc452fc2a2a1dd640994022ec35a944e0f94396",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/checkpoint-0050/receipt.json": "df735a11cde67f2f0ead2768e465fbd63260039fecd42e4d78cb397b0f811ab8",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/checkpoint-0050/state.pt": "63076736db7d148fdb53f67ed4284d53f63c5b9a463a52cbae41548d8dd948f4",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/checkpoint-0075/receipt.json": "09e99e507d34acf438cd735f2771e4759cf63ab13870d3dbabb046b883d34b83",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/checkpoint-0075/state.pt": "17d9705a632c35bca0f42c258f1a660752e6e8bca1fb1db91142d5f9c551cfac",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/step0_adapter/adapter_config.json": "4ea8a18d8ff6372aae9a19261e8d2eacc80fc0dcbf59318a9c34eca6a9068bce",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/step0_adapter/adapter_model.safetensors": "ccba1592bbb6ebc76aab338d409287ae7567fd43159a95737cae0ab804c8d11d",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/training_started.json": "5d0993e221ca7352772282880d9234b518b207b5c0288a0aa36ad8599e68de85",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/unchanged_step0_validation.json": "9c8991d743d7a5c164133695b866551ba494c81e7dd08c55338c2aa39295ef77",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/train/validation_history.json": "d0c5a1bdfe63a41121ef434224dbef4ba9b124725d6a2c952858fdb1c93801ed",
+    "outputs/experimental-rfd4-fragments-v1-train-continuation-packed-v2/training.log": "8d2fd6a2220f0ff0241bf0a7a67564788b62285f8b2670e17c4775f7425c9e05",
+    "logs/experimental-packed-435631.log": "9687446ad6312b024a1666d80aa42f5cdef6c590746d0504307426dc555eb691"
+  },
+  "training_completed_updates_this_job": 50,
+  "checkpoint_update": 75,
+  "checkpoint_receipt_sha256": "09e99e507d34acf438cd735f2771e4759cf63ab13870d3dbabb046b883d34b83",
+  "checkpoint_state_sha256": "17d9705a632c35bca0f42c258f1a660752e6e8bca1fb1db91142d5f9c551cfac",
+  "checkpoint_audit": {
+    "update": 75,
+    "optimizer_steps": {
+      "75": 56
+    },
+    "draws": {
+      "ATPase_associated_IA": 100,
+      "Eco7_Ec78": 100,
+      "Ec83_development": 100
+    },
+    "sampler_order": [],
+    "rng_keys": [
+      "python",
+      "numpy",
+      "torch",
+      "cuda"
+    ],
+    "history": [
+      [
+        0,
+        51.81627739800347
+      ],
+      [
+        25,
+        51.813842349582245
+      ],
+      [
+        50,
+        51.80511983235677
+      ],
+      [
+        75,
+        51.78903367784288
+      ]
+    ],
+    "best_step": 75,
+    "bad_checks": 0,
+    "changed_adapter_tensors_since_update_25": 56
+  },
+  "validation_loss_relative_change_percent": -0.052577532637732016,
+  "active_gpu_samples_pct": [
+    73,
+    90,
+    96,
+    86,
+    76,
+    75,
+    72,
+    71,
+    62,
+    0,
+    47,
+    70,
+    71,
+    71,
+    85,
+    95,
+    95,
+    96,
+    95,
+    86,
+    73
+  ],
+  "active_mean_pct": 75.47619047619048,
+  "trigger_window_mean_pct": 69.66666666666667,
+  "samples_below75": 10,
+  "overlap_samples": [],
+  "pristine_seed17": {
+    "worker_started": true,
+    "full_simulation_calls": 0,
+    "generated_structures": 0,
+    "startup_error": "OSError: AF_UNIX path too long"
+  },
+  "pristine_seed23": {
+    "worker_started": false
+  },
+  "af_unix_cpu_reproduction": [
+    {
+      "tmpdir_length": 80,
+      "returncode": 1,
+      "path_error_observed": true,
+      "created_socket_length": 0
+    },
+    {
+      "tmpdir_length": 36,
+      "returncode": 0,
+      "path_error_observed": false,
+      "created_socket_length": 68
+    }
+  ],
+  "final_adapter_selected": false,
+  "new_job_submitted": false,
+  "recovery_proposal": "Resume exact checkpoint75 in fresh output after separate approval, with short private project-local temporary paths validated by the multiprocessing AF_UNIX listener before allocation. Keep fixed generation seeds, preserve both startup failures, and retain the same utilization stop. Confirm actual overlapping sampling before making any GPU utilization claim."
+}

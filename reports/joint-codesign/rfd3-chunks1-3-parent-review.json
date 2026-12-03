@@ -1,0 +1,11 @@
+{
+  "status": "parent_verified_completed_primary_chunks_1_to_3",
+  "array_job": 57008273,
+  "new_completed_draws": 12,
+  "artifact_hashes_verified": 84,
+  "main_RFD3_completed_draws_including_prior_six": 18,
+  "planned_total": 48,
+  "remaining": 30,
+  "scope": "Frozen plan membership, all output artifact hashes and actual200step single-sample dense-downstream runtime verified. No sequence-quality selection or biochemical success claim.",
+  "source_audit_sha256": "212c08b0cfa8f38636639e03fa05d8f4b786dd5699ea8c81f45a3f10f6f0cf0f"
+}

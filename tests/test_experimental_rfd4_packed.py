@@ -62,20 +62,30 @@ def test_packed_and_standalone_approvals_are_separate(packed, tmp_path):
     refs['packed_parent_approval'] = reference('approval.json', dict(approval, attempt_ids=packed.PACKED_ATTEMPTS[:1]))
     with pytest.raises(ValueError, match='Explicit packed resource'):
         trainer.validate(plan, packed=True)
-    failure = {
-        'status': 'packed_startup_failure_no_new_scientific_execution', 'job_id': 435004,
-        'training_updates_after_resume': 0, 'native_full_simulation_calls': 0,
-        'verified_generated_structures': 0, 'original_pilot_resume_receipt_sha256': resume['sha256'],
-        'original_pilot_resume_state_sha256': state['sha256'],
+    latest = reference('latest.json', dict(receipt, update=75))
+    refs['pilot_resume_receipt'] = resume
+    refs['resume_receipt'] = latest
+    stopped = {
+        'job_id': 42, 'checkpoint_update': 75, 'checkpoint_receipt_sha256': latest['sha256'],
+        'checkpoint_state_sha256': state['sha256'], 'final_adapter_selected': False,
+        'pristine_seed17': {'full_simulation_calls': 0, 'generated_structures': 0},
+        'pristine_seed23': {'worker_started': False},
     }
-    refs['prior_packed_failure'] = reference('failure.json', failure)
-    retry_approval = dict(approval, packed_retry_of_job_id=435004,
-                          prior_packed_failure_sha256=refs['prior_packed_failure']['sha256'])
-    refs['packed_parent_approval'] = reference('approval.json', retry_approval)
-    plan.update(packed_retry_of_job_id=435004, output=str(trainer.PACKED_RETRY_RUN / 'train'))
-    assert trainer.validate(plan, packed=True) == Path(resume['path'])
-    refs['prior_packed_failure'] = reference('failure.json', dict(failure, native_full_simulation_calls=1))
-    with pytest.raises(ValueError, match='startup-only failure'):
+    refs['prior_packed_result'] = reference('stopped.json', stopped)
+    refs['parent_resume_review'] = reference('latest-review.json', {
+        'status': 'parent_verified_exact_packed_resume', 'source_job_id': 42, 'update': 75,
+        'resume_receipt_sha256': latest['sha256'], 'resume_state_sha256': state['sha256'],
+        'final_selection_available': False,
+    })
+    recovery_approval = dict(approval, packed_recovery_of_job_id=42, resume_update=75,
+                             resume_receipt_sha256=latest['sha256'],
+                             prior_packed_result_sha256=refs['prior_packed_result']['sha256'],
+                             parent_resume_review_sha256=refs['parent_resume_review']['sha256'])
+    refs['packed_parent_approval'] = reference('approval.json', recovery_approval)
+    plan.update(packed_recovery_of_job_id=42, resume_update=75, output=str(trainer.PACKED_RECOVERY_RUN / 'train'))
+    assert trainer.validate(plan, packed=True) == Path(latest['path'])
+    refs['prior_packed_result'] = reference('stopped.json', dict(stopped, checkpoint_update=50))
+    with pytest.raises(ValueError, match='parent-reviewed latest checkpoint'):
         trainer.validate(plan, packed=True)
 
 
@@ -143,8 +153,8 @@ def test_low_utilization_requires_persistence_and_verified_checkpoint(packed, tm
         receipt = {'update': update, 'resume_supported': True, 'state_sha256': packed.sha(state)}
         (folder / 'receipt.json').write_text(json.dumps(receipt))
     (train / 'checkpoint-0075/state.pt').write_text('incomplete')
-    assert packed.latest_checkpoint(train, initial) == (train / 'checkpoint-0050/receipt.json', 50)
-    assert packed.latest_checkpoint(tmp_path / 'empty', initial) == (initial, 25)
+    assert packed.latest_checkpoint(train, initial, 25) == (train / 'checkpoint-0050/receipt.json', 50)
+    assert packed.latest_checkpoint(tmp_path / 'empty', initial, 75) == (initial, 75)
 
 
 def test_gpu_telemetry_filters_device_and_partial_lines(packed, tmp_path):
