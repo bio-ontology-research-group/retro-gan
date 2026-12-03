@@ -1,0 +1,28 @@
+{
+  "original_ledger": {
+    "path": "outputs/joint-rf3-supplementary45-cpu-v1/refold_ledger.json",
+    "sha256": "5bc43aeecde57942d3234f8ede51a9bd5af4ed525c38cb0c04ab5949f2dcff24"
+  },
+  "latest_ledger": {
+    "path": "outputs/joint-rf3-supplementary45-cpu-increment-v2/refold_ledger.json",
+    "sha256": "2e233982650b6f8680467f0e2c463b1ef4dc7471bbb39880b33116fe5a20b0b8"
+  },
+  "batches": [
+    {
+      "prediction_array_job_id": 57027950,
+      "prediction_plan": {
+        "path": "outputs/joint-rf3-supplementary45-cpu-v1/gpu_array_plan.json",
+        "sha256": "10a6526c4a0851362626599cf56bfc93e445e59688995778765ead0cf2e26653"
+      },
+      "assessment": null
+    },
+    {
+      "prediction_array_job_id": 57033202,
+      "prediction_plan": {
+        "path": "outputs/joint-rf3-supplementary45-cpu-increment-v1/gpu_array_plan.json",
+        "sha256": "f33eec12dff646e4612755219cd46cceedc75af47915dea931e22a982a35ec6e"
+      },
+      "assessment": null
+    }
+  ]
+}

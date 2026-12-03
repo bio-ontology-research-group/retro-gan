@@ -1,0 +1,52 @@
+{
+  "ledger": {
+    "path": "outputs/joint-rf3-fixed104-increment-v1/refold_ledger.json",
+    "sha256": "b9b3c3cf041d31a3854c4077d67e0343382ee3a8ce772f23a0849ebba612e385"
+  },
+  "batches": [
+    {
+      "gpu_job_id": "56963245",
+      "cpu_job_id": "56963246",
+      "plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "assessment_report": null
+    },
+    {
+      "gpu_job_id": "56964491",
+      "cpu_job_id": "56964492",
+      "plan": {
+        "path": "configs/hpc/rf3_fixed2_array_v1.json",
+        "sha256": "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed2-launch-56964491.json",
+        "sha256": "d6b7cd5c1f430545c4c7d8bb0333771aa35e6de584a961fe68493de4e759892a"
+      },
+      "assessment_report": null
+    },
+    {
+      "gpu_job_id": "56983966",
+      "cpu_job_id": "56983969",
+      "plan": {
+        "path": "configs/hpc/rf3_expanded20_array_v1.json",
+        "sha256": "63f202b0810a0e30904233217fc8041285ceacffcebe6428c250ab645b98388e"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-expanded20-launch-56983966.json",
+        "sha256": "c1622533037a8bb804673c515b49f410818505b353e2a8c852c7a969a8cac1b0"
+      },
+      "assessment_report": null
+    }
+  ],
+  "singleton": {
+    "design_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+    "assessment": null,
+    "failure": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "parent_verified_partial_aggregation_only",
+  "tests_passed": 24,
+  "panels": {
+    "primary": {
+      "config_sha256": "0905b823b19db72aada95e67669972619e513d54a120f598eb983dc20fa77e26",
+      "rows": 104,
+      "status": "partial",
+      "outcome_counts": {
+        "awaiting_native_preparation": 19,
+        "unavailable_sequences": 28,
+        "awaiting_assessment": 33,
+        "primary_adaptation_unavailable": 24
+      }
+    },
+    "supplementary": {
+      "config_sha256": "0f3ffa7fc5fad6c1b7aff948bf4901eb2a3c632d4895e86cf403b030f93ad813",
+      "rows": 45,
+      "status": "partial_snapshot",
+      "outcome_counts": {
+        "assessment_pending": 18,
+        "source_pending": 19,
+        "source_failed": 5,
+        "ready_for_native_CPU_preparation": 3
+      }
+    }
+  },
+  "limitation": "No new model predictions or structural assessments; all queued rows remain unresolved."
+}
