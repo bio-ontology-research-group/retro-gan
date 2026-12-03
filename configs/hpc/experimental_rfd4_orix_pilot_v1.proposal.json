@@ -1,0 +1,80 @@
+{
+  "status": "pending_parent_GPU_launch_review",
+  "study_id": "experimental_fragments_v1",
+  "gpu_pilot_authorized": false,
+  "implementation_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "baseline_execution_sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838",
+  "max_updates_this_run": 25,
+  "learning_rate": 1e-05,
+  "resume": null,
+  "output": "outputs/experimental-rfd4-fragments-v1-train-pilot/train",
+  "resources": {
+    "GPU_family": "H100",
+    "minimum_GPU_bytes": 80000000000,
+    "GPU_count": 1,
+    "CPUs": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 30
+  },
+  "scheduler": {
+    "partition": "batch-h100",
+    "qos": "batch",
+    "account": "pi-hohndor",
+    "gres": "gpu:nvidia_h100_80gb_hbm3:1",
+    "nodes": 1,
+    "ntasks": 1,
+    "requeue": false
+  },
+  "refs": {
+    "source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de"
+    },
+    "prepared_manifest": {
+      "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+      "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+    },
+    "CPU_runtime": {
+      "path": "outputs/experimental-rfd4-native-resources/434825/runtime.json",
+      "sha256": "5d6fd47f706ffbe44dbf572c6c086d5be4e5a8733f13653c382a3a80523911ba"
+    },
+    "CPU_postcheck": {
+      "path": "outputs/experimental-rfd4-native-resources/434825/postcheck.json",
+      "sha256": "dcabe5932c67d41adba297ee24b6870c990d2df49bdee814198f7cf83b6b9c19"
+    },
+    "CPU_parent_review": {
+      "path": "reports/joint-codesign/experimental-fragments-native-434825-parent-review.json",
+      "sha256": "4d741fd8148f7c77c5fea212a3b0a7f5a3a5fc5fe8962c754e05d4c453199357"
+    },
+    "baseline_execution": {
+      "path": "outputs/joint-rfd4-full-56953435/design/execution.json",
+      "sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838"
+    },
+    "environment_lock": {
+      "path": "outputs/envs/rfd4/pixi.lock",
+      "sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89"
+    },
+    "dispatcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-launch-v1/scripts/hpc/run_experimental_rfd4_pilot.py",
+      "sha256": "058d36734ac4dd1e79e18145d2eeb54b290858bde074f96aa7c92e775e94e4fa"
+    },
+    "launcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-launch-v1/scripts/hpc/orix_experimental_rfd4_train_pilot.sbatch",
+      "sha256": "7f7db6cc3e4e24a9ecbd81c4b57ed1c8252749bd5e9c09106fef091bc65e7d17"
+    }
+  },
+  "scientific_settings": "Unchanged reviewed32dbc experimental adapter and218e shared engine; rank8alpha16dropout0,seed17,effectivebatch4,validation9noiselevels,validationonlyselection,bothpolymergradient/frozenbase/reload proofs.",
+  "resource_change_scope": "Original A10080 statement was a resource proposal; this bounded feasibility pilot uses H10080 with identical scientific settings. Subsequent exact-state continuation must retain recordedGPUname per existing engine identity.",
+  "baseline_scope": "Existing585aa/129nt pristineRFD4 successful generation proves checkpoint execution only. It is not a matched supplementary fragment draw. Actual unchanged step0 validation is recomputed on newvalidation group in this training invocation; prospective matchedgeneration comparison remainsrequired.",
+  "utilization_policy": "Capture allocatedGPUUUID telemetry every2seconds. Parent check shortly afterstart; no filler. Any subsequentORIXjob longer thanabout1hour requires measured>=75%oneveryGPU; lowerutilization must be fixed or run elsewhere.",
+  "failure_policy": "One fixedpilot output/reservation; no automatic restart orrequeue. Preserve failedjob/logs/checkpoints. Exactcurrentstate continuation only after parent resource/scientific audit.",
+  "no_GPU_preprocessing": "Observed-coordinate extraction,nativefeature+AEpreparation alreadycompleted onCPU434825; no downloads/unpacking/preprocessing in GPUjob.",
+  "orchestration_staged": false,
+  "new_jobs": 0,
+  "orchestration_snapshot_manifest": {
+    "path": "outputs/source-audit/experimental-rfd4-training-launch-v1/SHA256SUMS",
+    "sha256": "24b747039e56b022d05f7d139e7d692a7641f43b55ddbcfbebb7073c9e5959c9"
+  },
+  "parent_training_approval": null
+}

@@ -1,0 +1,38 @@
+{
+  "status": "prospective_GPU_pilot_ready_for_parent_review_no_staging_or_submission",
+  "files": {
+    "scripts/hpc/run_experimental_rfd4_pilot.py": "058d36734ac4dd1e79e18145d2eeb54b290858bde074f96aa7c92e775e94e4fa",
+    "scripts/hpc/orix_experimental_rfd4_train_pilot.sbatch": "7f7db6cc3e4e24a9ecbd81c4b57ed1c8252749bd5e9c09106fef091bc65e7d17",
+    "tests/test_experimental_rfd4_pilot.py": "a3d8eab4c9d1a349eab09161ffc25336f14dd552800fc7916c3967b57f9a5278",
+    "configs/hpc/experimental_rfd4_orix_pilot_v1.proposal.json": "3683535dcea0b41eb8b92802429812d8fc3fdd1c1be462ef9751cc3ef5cd64da"
+  },
+  "actual_CPU_gate": {
+    "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+    "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+  },
+  "parent_CPU_review": {
+    "path": "reports/joint-codesign/experimental-fragments-native-434825-parent-review.json",
+    "sha256": "4d741fd8148f7c77c5fea212a3b0a7f5a3a5fc5fe8962c754e05d4c453199357"
+  },
+  "local_validation": "4 focused launcher tests passed: unapproved proposal rejection, fixedupdate/LR/resource/identity guard,no missing/changed runtime refs,fixed25update command withoutresume. Bash syntax,compile anddiffchecks passed.",
+  "allocation": "OneH10080,8CPU64GiB30min,batch-h100/batch, exactliveGRESnvidia_h100_80gb_hbm3, no-requeue.",
+  "baseline": "Actual successful unchanged full-sizeRFD4receipt21b96f... alreadyavailableonORIX. Usedonlycheckpointexecutionevidence, not matchedsupplementarysample.",
+  "scientific_source_modified": false,
+  "experimental_adapter_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "actual_parent_training_approval": null,
+  "orchestration_staged": false,
+  "jobs_submitted": 0,
+  "submission_template": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/experimental-rfd4-training-launch-v1/scripts/hpc/orix_experimental_rfd4_train_pilot.sbatch",
+    "ACTUAL_REVIEWED_PARENT_TRAINING_PLAN",
+    "ACTUAL_PLAN_SHA256"
+  ],
+  "remaining_gate": "Parentreview/concreteapproval,byteverifiedtargethostsource+runtimeplan staging, one actual25update submission. Latercontinuation requires actualgradients/changedadapter/frozenbase/reload/resource/utilization audit and exactcurrentstate checkpoint.",
+  "orchestration_snapshot_manifest": {
+    "path": "outputs/source-audit/experimental-rfd4-training-launch-v1/SHA256SUMS",
+    "sha256": "24b747039e56b022d05f7d139e7d692a7641f43b55ddbcfbebb7073c9e5959c9"
+  },
+  "parent_requested_fix": "Create exportedTMPDIR before native validation imports; scientific source unchanged."
+}

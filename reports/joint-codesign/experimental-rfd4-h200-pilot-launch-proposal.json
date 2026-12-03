@@ -1,0 +1,30 @@
+{
+  "status": "H200_resource_only_variant_ready_for_parent_review_no_activation_or_submission",
+  "files": {
+    "scripts/hpc/run_experimental_rfd4_pilot.py": "363ac14e78c37b2aaad681b39587642297184edd1ada87fb134b9e95fd422fb1",
+    "scripts/hpc/orix_experimental_rfd4_train_h200_pilot.sbatch": "641ff8afaa15e557b41466905ad6fb72ef9608683ef2c9c230b780773cef8454",
+    "tests/test_experimental_rfd4_pilot.py": "612cac7bfd81edfe5a4e75e4e8f4fb45bf1cefc9b3fc2c9eb5775d2306000b50",
+    "configs/hpc/experimental_rfd4_orix_h200_pilot_v1.proposal.json": "02f648a32481cf049ea3a0282dcd8b0a507a121dae072080c76ae3de7eab7320"
+  },
+  "orchestration_snapshot_manifest": {
+    "path": "outputs/source-audit/experimental-rfd4-training-h200-v1/SHA256SUMS",
+    "sha256": "b6521f7e8457598b91962df5457bc137b6f6d7063ef944d2d0a618d2afde80a6"
+  },
+  "preserved_H100_proposal": {
+    "path": "configs/hpc/experimental_rfd4_orix_pilot_v1.proposal.json",
+    "sha256": "3683535dcea0b41eb8b92802429812d8fc3fdd1c1be462ef9751cc3ef5cd64da"
+  },
+  "preserved_H100_snapshot_manifest": {
+    "path": "outputs/source-audit/experimental-rfd4-training-launch-v1/SHA256SUMS",
+    "sha256": "24b747039e56b022d05f7d139e7d692a7641f43b55ddbcfbebb7073c9e5959c9"
+  },
+  "scientific_adapter_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "shared_engine_sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "diff_scope": "Dispatcher accepts exactlyH10080GB orH200140GB boundedresourcepresets. SeparateH200launcher changes onlyjobname,partition,QoS,GRES,andGPUname/memorycheck. Model,data,seed,25updates,trainingcommand,CPUprerequisitechecks,baselinebinding andGPUtelemetry unchanged.",
+  "tests": "5focusedlauncher tests passed; bashsyntax anddiffchecks passed. H100snapshot/proposal reverifiedunchanged.",
+  "staged": false,
+  "parent_approval": null,
+  "jobs_submitted": 0,
+  "next_gate": "Parent narrowdiffreview, targethostbyteverifiedH200variant staging, finalactualapproval, exactlyoneordinaryPIjobsubmission."
+}
