@@ -1,0 +1,74 @@
+{
+  "status": "portable_read_only_evaluation_preparation_verified_no_scoring",
+  "manifest": {
+    "path": "outputs/experimental-rfd4-native-loss-evaluation-v2/manifest.json",
+    "sha256": "1f01619e9d4935cdd5fe523d55382ee34e995f274d21a7414bb721c488a0e345"
+  },
+  "preserved_v1_manifest": {
+    "path": "outputs/experimental-rfd4-native-loss-evaluation-v1/manifest.json",
+    "sha256": "759d4d1ae30a19ae711bf53d91385cae4561299aa6cd80ccc3e4c18568587192"
+  },
+  "original_prepared_manifest": {
+    "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+    "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+  },
+  "evaluator": {
+    "path": "scripts/evaluate_experimental_rfd4_native_loss.py",
+    "sha256": "f2634a80ee78d0c2d2cb1704287a2ad24665e64b5efb50758ad4a1aa51536eb9"
+  },
+  "selection_validator": {
+    "path": "scripts/experimental_rfd4_selection.py",
+    "sha256": "4c3cc34f373683e926adb62ad7bd875cbe3b962646f581546c9223408274f991"
+  },
+  "native_validation_engine": {
+    "path": "src/retro_gan/models/joint_rfd4_training.py",
+    "sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60"
+  },
+  "tests": {
+    "path": "tests/test_experimental_native_loss.py",
+    "sha256": "85364bdff2a93765e78d8170997b844fd5a6d47918b4592045c13cf7efd8ffde",
+    "result": "11passed including alternate-project-root relocation and tampered-source rejection"
+  },
+  "source_refs_project_relative": true,
+  "cases": [
+    {
+      "case_id": "ATPase_associated_IA",
+      "evaluation_group": "ATPase_associated_IA",
+      "split": "train",
+      "cache_sha256": "d23aea45b294ef4648f412a19dfbe2000177bde4620513786087a18c4113d8d3"
+    },
+    {
+      "case_id": "Ec83_development",
+      "evaluation_group": "Ec83_development",
+      "split": "train",
+      "cache_sha256": "66a3e44ff0a243e13ae92d35732fc8fd660b3471cc101182f0082b69165e8558"
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "evaluation_group": "Eco7_Ec78",
+      "split": "train",
+      "cache_sha256": "bda7997d1946b4ce566982a0949dc8a0d79b3937a498fe020a3aed35fccd7fac"
+    },
+    {
+      "case_id": "Eco8",
+      "evaluation_group": "Eco8",
+      "split": "evaluation",
+      "cache_sha256": "6c8f35877e52a4bb4bb08f77bf25d6d62087debf66d260de141c6e23d55fd702"
+    },
+    {
+      "case_id": "Kva2_IX",
+      "evaluation_group": "Kva2_IX",
+      "split": "validation",
+      "cache_sha256": "84e6cbefeb556aa149cc175294d544e42f6fe020068c4dcd929514c2cc9a9fd7"
+    }
+  ],
+  "original_split_counts": {
+    "train": 3,
+    "validation": 1,
+    "evaluation": 1
+  },
+  "model_calls": 0,
+  "new_jobs": 0,
+  "scoring_authorized": false,
+  "interpretation": "Final-selection-gated paired native losses; original v1 preserved as nonportable historical preparation. No optimizer or scientific setting changes."
+}

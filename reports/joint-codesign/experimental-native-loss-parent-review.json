@@ -1,0 +1,16 @@
+{
+  "status": "code_and_actual_preparation_accepted_scoring_pending_final_training",
+  "reviewed": {
+    "scripts/evaluate_experimental_rfd4_native_loss.py": "f2634a80ee78d0c2d2cb1704287a2ad24665e64b5efb50758ad4a1aa51536eb9",
+    "scripts/experimental_rfd4_selection.py": "4c3cc34f373683e926adb62ad7bd875cbe3b962646f581546c9223408274f991",
+    "outputs/experimental-rfd4-native-loss-evaluation-v2/manifest.json": "1f01619e9d4935cdd5fe523d55382ee34e995f274d21a7414bb721c488a0e345"
+  },
+  "focused_tests_passed": 25,
+  "parent_checks": [
+    "Read both complete implementations and validated actual five-case prepared inputs and preserved splits.",
+    "Selection uses only complete fixed validation history, earliest strict minimum, prescribed patience and final budget; interim pilot cannot be selected.",
+    "Held-out evaluation cannot update model or selection; both conditions use identical noise grids, software and GPU model.",
+    "Fixed workstation-absolute source references; fresh v2 is portable and v1 preserved."
+  ],
+  "limitations": "No native evaluation or final adapter exists yet. Prepared path identities must be preserved when staging; no binding or new-generalization claim."
+}

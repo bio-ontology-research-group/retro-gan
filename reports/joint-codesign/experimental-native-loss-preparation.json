@@ -1,0 +1,81 @@
+{
+  "status": "read_only_evaluation_preparation_verified_no_scoring",
+  "manifest": {
+    "path": "outputs/experimental-rfd4-native-loss-evaluation-v1/manifest.json",
+    "sha256": "759d4d1ae30a19ae711bf53d91385cae4561299aa6cd80ccc3e4c18568587192"
+  },
+  "original_prepared_manifest": {
+    "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+    "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+  },
+  "evaluator": {
+    "path": "scripts/evaluate_experimental_rfd4_native_loss.py",
+    "sha256": "66a7d736b8a9e533f4a8fa67f2f8968e80021ae05281a9d97f4b5ddb6319519f"
+  },
+  "selection_validator": {
+    "path": "scripts/experimental_rfd4_selection.py",
+    "sha256": "4c3cc34f373683e926adb62ad7bd875cbe3b962646f581546c9223408274f991"
+  },
+  "native_validation_engine": {
+    "path": "/mnt/data2/leechuck/retro-gan/src/retro_gan/models/joint_rfd4_training.py",
+    "sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60"
+  },
+  "experimental_preparation": {
+    "path": "/mnt/data2/leechuck/retro-gan/src/retro_gan/models/experimental_rfd4_training.py",
+    "sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48"
+  },
+  "tests": {
+    "path": "tests/test_experimental_native_loss.py",
+    "sha256": "ea7ddcbcb5fb31e243eabe99cee98d4774d510e7c28b61f41341274af1f9adce"
+  },
+  "cases": [
+    {
+      "case_id": "ATPase_associated_IA",
+      "evaluation_group": "ATPase_associated_IA",
+      "original_split": "train",
+      "native_cache_sha256": "d23aea45b294ef4648f412a19dfbe2000177bde4620513786087a18c4113d8d3"
+    },
+    {
+      "case_id": "Ec83_development",
+      "evaluation_group": "Ec83_development",
+      "original_split": "train",
+      "native_cache_sha256": "66a3e44ff0a243e13ae92d35732fc8fd660b3471cc101182f0082b69165e8558"
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "evaluation_group": "Eco7_Ec78",
+      "original_split": "train",
+      "native_cache_sha256": "bda7997d1946b4ce566982a0949dc8a0d79b3937a498fe020a3aed35fccd7fac"
+    },
+    {
+      "case_id": "Eco8",
+      "evaluation_group": "Eco8",
+      "original_split": "evaluation",
+      "native_cache_sha256": "6c8f35877e52a4bb4bb08f77bf25d6d62087debf66d260de141c6e23d55fd702"
+    },
+    {
+      "case_id": "Kva2_IX",
+      "evaluation_group": "Kva2_IX",
+      "original_split": "validation",
+      "native_cache_sha256": "84e6cbefeb556aa149cc175294d544e42f6fe020068c4dcd929514c2cc9a9fd7"
+    }
+  ],
+  "fixed_noise_grid": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "original_manifest_unchanged": true,
+  "model_calls": 0,
+  "new_jobs": 0,
+  "scoring_authorized": false,
+  "scoring_gate": "Requires final<=200-update or lawful patience-stop selection bound to actual adapter and separate parent approval; interim25 rejected by shared validator. No Eco8 scoring before final selection.",
+  "runtime_policy": "Same final-training GPU model/software and native BF16 autocast/FP32 parameters. Real-driver Triton preflight belongs to future approved launcher, not evaluator algorithm.",
+  "interpretation": "Paired descriptive native reconstruction losses; five previously exposed system groups,3TRAIN/1VAL/1held-out adaptationEVAL. No binding or unseen-generalization claim."
+}

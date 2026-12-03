@@ -1,0 +1,12 @@
+{
+  "status": "parent_verified_startup_failure",
+  "job_id": "434860",
+  "artifacts_verified": 8,
+  "failure_receipt_sha256": "f05cd4dc80ede369651e4025a6a88751cb7612ab0ee93d4325e47f11c770907f",
+  "failed_before": "Initial baseline validation, before adapter construction and optimizer creation",
+  "optimizer_updates": 0,
+  "preserved_failed_output": "outputs/experimental-rfd4-fragments-v1-train-pilot",
+  "remediation_scope": "Resolve the real driver already loaded by PyTorch for Triton; preserve objective, data, seeds, precision, update budget and failed attempt. A fresh bounded retry needs reviewed runtime code.",
+  "upstream_reference": "https://github.com/triton-lang/triton/issues/6558",
+  "limitation": "No steady training utilization or adapted model was produced."
+}

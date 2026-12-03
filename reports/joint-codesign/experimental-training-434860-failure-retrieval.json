@@ -1,0 +1,22 @@
+{
+  "job_id": "434860",
+  "status": "FAILED",
+  "exit_code": "1:0",
+  "elapsed_seconds": 79,
+  "max_RSS_KiB": 4444016,
+  "node": "orix-worker-h200-3",
+  "artifacts": {
+    "outputs/experimental-rfd4-fragments-v1-train-pilot/gpu.csv": "c509a38c8b5150e8daf89ca6e096c63edbad5f34f9a6e3a7b3ee35b3ac815b42",
+    "outputs/experimental-rfd4-fragments-v1-train-pilot/device.json": "452ef07b9d313d18c4c8dc0b4c11351c422dc86710f7131ee95a6626debede8f",
+    "outputs/experimental-rfd4-fragments-v1-train-pilot/launch-sha256.txt": "62c96c5ad9c0886722bdf25042b428af0ffa13f7e4990e33738a8d65ac59a712",
+    "outputs/experimental-rfd4-fragments-v1-train-pilot/resource-time.txt": "511040f80233ab4d2a5950c6cab85932ca2a7d82053092ec9117d65cd23d6d1e",
+    "outputs/experimental-rfd4-fragments-v1-train-pilot/native_exit_code.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "outputs/experimental-rfd4-fragments-v1-train-pilot/gpu-utilization.csv": "70e5d7336153c1c46c24e95a3e8c77a61b432d344867979f8d90ee420336215e",
+    "outputs/experimental-rfd4-fragments-v1-train-pilot/attempt.json": "ea12bdf6f1c80852acad39eb30ea45347598ee2c4acef54778c26e6470928e52",
+    "logs/experimental-train25-434860.log": "42b5703e11b91d274dab65cb75a279f884f52a8c43ebf0f19a15dd060c823a38"
+  },
+  "bytes": 20905,
+  "failure": "Native initial validation failed in Triton libcuda_dirs: libcuda.so.1 undiscovered",
+  "optimizer_completed_updates": 0,
+  "resubmitted": false
+}
