@@ -1,0 +1,45 @@
+{
+  "status": "prospective_orchestration_ready_for_review_no_staging_or_jobs",
+  "files": {
+    "scripts/hpc/run_matched_rfd3_chunk.py": "8316adc89b39ad92db6b99004aee08f99f5e3a1040209a6c59ace71e2cdfde8d",
+    "scripts/hpc/ibex_matched_rfd3_array.sbatch": "5ec945a2c2a482459726c3baf7e2033fcc828784e45ac06948e524d8cec23b8b",
+    "tests/test_matched_rfd3_chunks.py": "920d0e1f5e370355466fde9027b5aca3059ba480d979b2b132334dccf098d35d",
+    "configs/hpc/rfd3_remaining46_array_v3.proposal.json": "f30abeca5ab8e3dbf90d24721effa83717e32a9d8188bc218c8541fcc38ce3db"
+  },
+  "tests": "5 focused tests passed: fixed46 and pilot-first order, reused exclusions and exact monomer seeds, missing prerequisites, failed-reservation no-retry, failure continuation/no validity from exit0, later chunks blocked without separate software/resource approval. Bash syntax/compile/diff checks passed.",
+  "actual_production_wrapper_modified": false,
+  "runtime_bindings_external_and_pending": true,
+  "first_submission_only_chunk0": true,
+  "mapping_or_activation_created": false,
+  "new_jobs": 0,
+  "initial_pilot": [
+    {
+      "attempt_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:23",
+      "mode": "joint",
+      "seed": 23,
+      "rt_length": 467,
+      "rna_length": 225
+    },
+    {
+      "attempt_id": "length_a3466609b01fd31f:rfd3na_unchanged:joint:23",
+      "mode": "joint",
+      "seed": 23,
+      "rt_length": 585,
+      "rna_length": 129
+    },
+    {
+      "attempt_id": "length_a3466609b01fd31f:rfd3na_unchanged:independent:protein",
+      "mode": "protein_only",
+      "seed": 1914228886,
+      "rt_length": 585,
+      "rna_length": 129
+    },
+    {
+      "attempt_id": "length_70f90a018237c35e:rfd3na_unchanged:independent:rna",
+      "mode": "rna_only",
+      "seed": 1502688389,
+      "rt_length": 467,
+      "rna_length": 225
+    }
+  ]
+}

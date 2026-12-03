@@ -11,7 +11,7 @@
 set -euo pipefail
 ROOT=/ibex/scratch/projects/c2014/retro-gan
 cd "$ROOT"
-SNAPSHOT="$ROOT/outputs/source-audit/rfd3-motif-zero-production-v3-review3"
+SNAPSHOT="$ROOT/outputs/source-audit/rfd3-motif-zero-production-v3-review4"
 SNAPSHOT_SHA=${1:?Reviewed source manifest SHA required}
 ADDENDUM_SHA=${2:?Reviewed proposed active-addendum SHA required}
 APPROVAL=${3:?Parent CPU-validation approval receipt path required}
@@ -22,7 +22,7 @@ export PYTHONPATH="$SNAPSHOT/src" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 export CUDA_VISIBLE_DEVICES="" PYTHONHASHSEED=17 RFD3_LOW_MEMORY_MODE=0
 export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TMPDIR="$ROOT/work/rfd3-production-validation/$SLURM_JOB_ID"
-RUN="$ROOT/outputs/joint-rfd3-production-validation-v3"
+RUN="$ROOT/outputs/joint-rfd3-production-validation-v3-review4"
 "$PY" - "$SNAPSHOT" "$SNAPSHOT_SHA" "$CONFIG" "$ADDENDUM_SHA" "$APPROVAL" "$APPROVAL_SHA" "$RUN" <<'PY'
 from pathlib import Path
 import hashlib,json,sys

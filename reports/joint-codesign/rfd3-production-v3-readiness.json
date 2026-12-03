@@ -1,0 +1,62 @@
+{
+  "status": "historical_superseded_draft_not_current_readiness",
+  "actual_native_inputs_verified": 48,
+  "fixed_draw_counts": {
+    "raw_draws": 48,
+    "joint": 32,
+    "protein_only": 8,
+    "rna_only": 8,
+    "reused_draws": 2,
+    "remaining_eligible": 46,
+    "paired_index_rows": 200,
+    "monomer_component_rows": 56
+  },
+  "actual_capacity_references_verified": {
+    "execution": {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/execution.json",
+      "sha256": "7635cc4b418b9b2e0aabb84da518cb2262c9d0bbb61fda4afa0228acdc4da02b"
+    },
+    "runtime": {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/resolved_runtime.json",
+      "sha256": "b137f79da5279e4dffd7b6300c22f63979a8692bfb6a7a7f3c3f38e5e32b1681"
+    },
+    "verification": {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/design_verification.json",
+      "sha256": "b4b38847ce66fa0cac5f41cfb803e9a0e74fdc89964df2f876409620148feea4"
+    },
+    "record": {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/output_records.jsonl",
+      "sha256": "c89cadc2ffeed362b10f1d9ea36c02fecaaa766514387bf9ef8c0d8914791cd1"
+    }
+  },
+  "parent_capacity_review": {
+    "path": "reports/joint-codesign/rfd3-capacity-v3-parent-result-review.json",
+    "sha256": "5e7fa529fadbcbc48a501e5d8f6a239c59ba649795aeefb202c08c19ad77cab0"
+  },
+  "activation_requirements": [
+    "Separately parent-reviewed activated addendum",
+    "Independent parent activation receipt binds final addendum/wrapper",
+    "Actual successful capacity source/config/11713atoms/allfree/fast1fallback0/dense1each/restoration/resource/full467-225output gates",
+    "Both original draws registered once with exact original identities and reservation records"
+  ],
+  "implementation": "Standalone explicit native execution function; imports unchanged reviewed capacity proof validator. No runtime source rewriting or capacity-global monkeypatching.",
+  "monomers": "Exact frozen large-integer seeds preserved; native monomer=True extraction with valid_single_polymer_design. PYTHONHASHSEED17 independent of inference seed.",
+  "remaining_limits": "Nativecapacity parsing uses existing biotite in cluster environment; parent independently verified actual CIF. Local focused parser-routing tests use explicit synthetic fixtures. No full scientific production yet.",
+  "historical_or_queued_sources_changed": false,
+  "new_jobs": 0,
+  "historical_draft_file_hashes_not_current_file_refs": {
+    "scripts/run_rfd3_motif_zero_production.py": "61111fedc83e98e3d7437e9dc5ca130d75961e117e8a185ab37a886929c4d178",
+    "configs/joint_codesign/rfd3_motif_zero_runtime_addendum_v3.pending.json": "f9ec67348fdf9fca8ab8e535b2901a68da0efb1e5babb6d4346fc86b6070a790",
+    "tests/test_rfd3_motif_zero_production.py": "641aa4af73432f39e3cd03369b72dd03d3c5fd6405594f59cdf398ef1258d016"
+  },
+  "historical_test_result": "17 focused tests pass; Python compile passes; all48 real dispatch/preflight/input manifests and exact source/reference hashes checked; pending gate refuses before touching runtime. GPU/native production execution not attempted.",
+  "superseded_by": {
+    "path": "reports/joint-codesign/rfd3-production-v3-CPU-proposal.json",
+    "sha256": "089284c01e0869093aebd4136d60fa19616d0710a506a92916b9cf1c3f85016e"
+  },
+  "final_parent_CPU_approval": {
+    "path": "reports/joint-codesign/rfd3-production-v3-CPU-parent-approval.json",
+    "sha256": "da428374a5b6327ba0801d0056c0fd31729e42d1171d737dd951362424f98d92"
+  },
+  "historical_scope_notice": "Earlier61111fed wrapper/17-test draft only. Those hashes describe superseded historical bytes, not current files. Final proposal and CPU-only approval are linked above; this document does not assert actual native CPU validation passed."
+}

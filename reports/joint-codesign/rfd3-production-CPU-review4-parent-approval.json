@@ -1,0 +1,13 @@
+{
+  "status": "parent_approved_cpu_validation_only",
+  "addendum_sha256": "03a3185113b774033b12c35e28868bc57724015c63efbcbb0d7748923445c4f2",
+  "wrapper_sha256": "0ea45cc2f47cb85586af9efb798413026c5624f341ba9e268e3bccd8bee618a4",
+  "source_manifest_sha256": "4cbfe9f940275a7891f78cd46941741c66d9229bd50b318a3fe37c5c3b1272fe",
+  "launcher_sha256": "bb6600ccd99bffdfdeafc8751b4f81d6796d717daccd10518efeb69714697676",
+  "parent_validation": "Reviewed narrow unwrap-only provenance correction; independently confirmed actual decorated/underlying helper paths and pinned helper hash;26focused tests passed. Both new snapshot and preserved failed snapshot members independently hash verified.",
+  "authorized_action": "One fresh CPU validate invocation,8CPUs32GiB20minutes,noGPU; distinct review4 output preserves failed review3.",
+  "sampling_authorized": false,
+  "registration_authorized": false,
+  "production_activated": false,
+  "prior_failed_job_preserved": 56982969
+}

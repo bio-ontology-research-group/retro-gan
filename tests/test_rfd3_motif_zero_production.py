@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import importlib.util
+import inspect
 import json
 from pathlib import Path
 import sys
@@ -168,3 +169,13 @@ def test_production_A100_threshold_is40GB_not_changed_capacity80GB():
     prod.validate_production_gpu('NVIDIA A100-SXM4-80GB',85_096_874_560)
     with pytest.raises(ValueError):prod.validate_production_gpu('NVIDIA A100',39_999_999_999)
     with pytest.raises(ValueError):prod.validate_production_gpu('NVIDIA H100',80_000_000_000)
+
+
+def test_real_contextmanager_helper_provenance_unwraps_decorator():
+    import retro_gan.models.rfd3_zero_mask as helper
+    expected=Path(helper.__file__).resolve()
+    # The prior failed gate saw contextlib.py, not the decorated implementation.
+    assert Path(inspect.getsourcefile(prod.zero_mask_sinusoidal)).resolve()!=expected
+    assert prod.imported_helper_source(prod.zero_mask_sinusoidal)==expected
+    assert prod.file_sha(expected)==prod.HELPER_SHA
+    assert prod.checked({'path':str(expected),'sha256':prod.HELPER_SHA}).resolve()==expected

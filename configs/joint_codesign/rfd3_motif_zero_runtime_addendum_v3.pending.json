@@ -6,7 +6,7 @@
   "refs": {
     "wrapper": {
       "path": "scripts/run_rfd3_motif_zero_production.py",
-      "sha256": "f6fe8a02424b41cb871134280a11f403b01d87f138b595bdac08800d4c7a65c7"
+      "sha256": "0ea45cc2f47cb85586af9efb798413026c5624f341ba9e268e3bccd8bee618a4"
     },
     "capacity_wrapper": {
       "path": "scripts/run_rfd3_motif_zero_capacity.py",

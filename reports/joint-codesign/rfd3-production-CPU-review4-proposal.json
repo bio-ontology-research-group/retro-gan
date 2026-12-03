@@ -1,0 +1,30 @@
+{
+  "status": "review4_proposal_requires_fresh_parent_approval",
+  "change": "Unwrap the real contextmanager helper before source-path inspection; exact helper SHA and path equality retained. No helper/capacity/native inference/scientific setting change.",
+  "source": {
+    "path": "scripts/run_rfd3_motif_zero_production.py",
+    "sha256": "0ea45cc2f47cb85586af9efb798413026c5624f341ba9e268e3bccd8bee618a4"
+  },
+  "launcher": {
+    "path": "scripts/hpc/ibex_rfd3_production_validate_v3.sbatch",
+    "sha256": "bb6600ccd99bffdfdeafc8751b4f81d6796d717daccd10518efeb69714697676"
+  },
+  "tests": {
+    "path": "tests/test_rfd3_motif_zero_production.py",
+    "sha256": "a649f446c4fa7e1b1ef5788d1f9cb3cf74e748a61c0f50218850511fadfe453b",
+    "result": "26 focused tests passed, including real decorated helper source and exact hash regression"
+  },
+  "snapshot": "outputs/source-audit/rfd3-motif-zero-production-v3-review4",
+  "snapshot_manifest_sha256": "4cbfe9f940275a7891f78cd46941741c66d9229bd50b318a3fe37c5c3b1272fe",
+  "addendum": {
+    "path": "configs/joint_codesign/rfd3_motif_zero_runtime_addendum_v3.activation-proposal.json",
+    "sha256": "03a3185113b774033b12c35e28868bc57724015c63efbcbb0d7748923445c4f2"
+  },
+  "new_CPU_output": "outputs/joint-rfd3-production-validation-v3-review4",
+  "preserved_failed_job": 56982969,
+  "failed_review3_snapshot_sha256": "f036c92b728378f03a92e06df0eb039047b4ceec041d5b53db3c97f91e52fec0",
+  "failed_review3_snapshot_reverified_unchanged": true,
+  "approval_created": false,
+  "new_jobs": 0,
+  "sampling_or_registration": false
+}

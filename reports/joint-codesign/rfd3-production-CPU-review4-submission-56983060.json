@@ -1,0 +1,23 @@
+{
+  "status": "submitted_pending",
+  "job_id": "56983060",
+  "recorded_utc": "2026-12-03T04:17:27.202057+00:00",
+  "CPU": 8,
+  "memory_GiB": 32,
+  "walltime_minutes": 20,
+  "GPU": 0,
+  "source_manifest_sha256": "4cbfe9f940275a7891f78cd46941741c66d9229bd50b318a3fe37c5c3b1272fe",
+  "addendum_sha256": "03a3185113b774033b12c35e28868bc57724015c63efbcbb0d7748923445c4f2",
+  "approval_sha256": "54ded2fa89acd46fc45cdaf3812488967b57e8911b470534ff0f1b2fd13bdede",
+  "stage_receipt_sha256": "03907d16ca0c1c3540082dcf135c9152c79797e1d9f787a863bc2a77ea43894b",
+  "stage_files_verified": 76,
+  "stage_new_files": 56,
+  "stage_overwrites": 0,
+  "submission_receipt": {
+    "path": "outputs/rfd3-production-CPU-submission-review4.json",
+    "sha256": "3049737699feb84c254c619a0e6cb73b70366cce72fb90fb1080c1e39613d5b7"
+  },
+  "registration_or_sampling_authorized": false,
+  "failed_job56982969_preserved": true,
+  "actual_gate_result_pending": true
+}

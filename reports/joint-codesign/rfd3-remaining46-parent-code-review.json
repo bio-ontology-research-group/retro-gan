@@ -1,0 +1,11 @@
+{
+  "status": "parent_code_review_passed_actual_cluster_prerequisites_pending",
+  "implementation_sha256": "8316adc89b39ad92db6b99004aee08f99f5e3a1040209a6c59ace71e2cdfde8d",
+  "launcher_sha256": "5ec945a2c2a482459726c3baf7e2033fcc828784e45ac06948e524d8cec23b8b",
+  "production_wrapper_sha256": "0ea45cc2f47cb85586af9efb798413026c5624f341ba9e268e3bccd8bee618a4",
+  "review": "Read complete dispatcher, launcher, tests and prospective allocation. Fixed dispatch membership, reused exclusions, monomer seeds, exact source/runtime prerequisites, no-retry reservations and separate later-chunk release are preserved. Allocated GPU UUID telemetry and >=40 GB A100 gate are explicit; capacity success on 80 GB is not described as measured 40 GB success.",
+  "validation": "Parent independently ran all 31 production and orchestration tests successfully; both launchers pass bash -n and git diff --check is clean.",
+  "next_gate": "Actual successful review4 CPU validation, exact reuse registration and hash-bound runtime mapping before the first four-draw GPU submission. Later 42 draws require independent review of actual pilot software/resource evidence.",
+  "GPU_submission_authorized": false,
+  "biological_quality_established": false
+}

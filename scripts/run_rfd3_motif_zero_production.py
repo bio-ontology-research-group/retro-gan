@@ -43,6 +43,11 @@ def read(path):return json.loads(Path(path).read_text())
 def reference(path):return {'path':str(path),'sha256':file_sha(path)}
 
 
+def imported_helper_source(function):
+    """Resolve the reviewed implementation beneath standard functools decorators."""
+    return Path(inspect.getsourcefile(inspect.unwrap(function))).resolve()
+
+
 def validate_software(actual,expected):
     if set(actual)!=set(SOFTWARE_PACKAGES) or set(expected)!=set(SOFTWARE_PACKAGES) or actual!=expected:
         raise ValueError('Actual software versions differ from verified capacity runtime')
@@ -177,7 +182,7 @@ def activate(addendum_path,addendum_sha,activation_path,*,validation_only=False)
     checked(refs['wrapper'],file_sha(__file__))
     if checked(refs['capacity_wrapper'],CAPACITY_WRAPPER_SHA).resolve()!=Path(capacity.__file__).resolve():raise ValueError('Wrong imported capacity validator')
     helper=checked(refs['helper'],HELPER_SHA);baseline=checked(refs['baseline_project_reference'],BASELINE_PROJECT_SHA)
-    if Path(inspect.getsourcefile(zero_mask_sinusoidal)).resolve()!=helper.resolve():
+    if imported_helper_source(zero_mask_sinusoidal)!=helper.resolve():
         raise ValueError('Imported optimization helper is not the reviewed file')
     for function in [file_sha,fresh,write_json,verify_source,verify_checkpoint,validate_case,extract_cif]:
         if Path(inspect.getsourcefile(function)).resolve()!=baseline.resolve():

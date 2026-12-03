@@ -1,0 +1,22 @@
+{
+  "status": "failed_before_native_validation_no_retry",
+  "job_id": 56982969,
+  "scheduler_state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed_seconds": 1,
+  "CPU_time_seconds": 0.246,
+  "batch_peak_RSS_KiB": 70044,
+  "failure": "Imported optimization helper is not the reviewed file",
+  "cause": "inspect.getsourcefile on the contextmanager-decorated helper identifies Python contextlib wrapper rather than underlying reviewed function; local read-only introspection confirms inspect.unwrap exposes actual rfd3_zero_mask.py. This is an identity-gate implementation bug, not failed capacity or model execution.",
+  "proposed_narrow_fix": "Inspect the unwrapped helper function and retain exact snapshot-path/hash equality; add decorated-function regression before a separately reviewed fresh CPU attempt. No changes or resubmission made.",
+  "raw_retrieval_receipt": {
+    "path": "outputs/rfd3-production-CPU-failed-retrieval-56982969.json",
+    "sha256": "e23ba0156ab19d252bea2795db799f99bb4824989c375df84d944428e9faa987"
+  },
+  "native_validation_passed": false,
+  "registration_output_exists": false,
+  "production_reservations_exist": false,
+  "native_sampling_called": false,
+  "retry_submitted": false,
+  "failed_artifacts_preserved": true
+}

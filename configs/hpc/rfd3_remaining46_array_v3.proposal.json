@@ -1,0 +1,250 @@
+{
+  "status": "prospective_orchestration_pending_actual_CPU_validation_registration_and_parent_launch_review",
+  "schema_version": "retro_gan.rfd3_remaining_array_proposal.v3",
+  "implementation": {
+    "path": "scripts/hpc/run_matched_rfd3_chunk.py",
+    "sha256": "8316adc89b39ad92db6b99004aee08f99f5e3a1040209a6c59ace71e2cdfde8d"
+  },
+  "launcher": {
+    "path": "scripts/hpc/ibex_matched_rfd3_array.sbatch",
+    "sha256": "5ec945a2c2a482459726c3baf7e2033fcc828784e45ac06948e524d8cec23b8b"
+  },
+  "actual_CPU_validation": null,
+  "actual_registered_mapping": null,
+  "parent_production_activation": null,
+  "actual_chunk_mapping": null,
+  "orchestration_snapshot": null,
+  "remaining_draws": 46,
+  "reused_draws": 2,
+  "chunks": 12,
+  "draws_per_chunk": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    2
+  ],
+  "concurrency": 1,
+  "resources": {
+    "GPU": "gpu:a100:1",
+    "minimum_GPU_bytes": 40000000000,
+    "node_constraint": null,
+    "CPU_cores": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 20,
+    "requeue": false
+  },
+  "draw_policy": {
+    "seed": "exact individual frozen plan row, including separately declared monomer seeds",
+    "PYTHONHASHSEED": "17",
+    "native_steps": 200,
+    "native_samples": 1,
+    "low_memory_mode": false,
+    "source": "unchanged frozen production wrapper; separate orchestration snapshot only",
+    "existing_outputs_or_reservations": "never call native again",
+    "individual_failure": "preserved; continue later distinct planned draws",
+    "interrupted_chunk": "partial summary/reservations preserved, no automatic requeue",
+    "resources": "allocatedGPU UUID telemetry2seconds plus per-draw time/RSS and nativepeakdevice metrics"
+  },
+  "build_command_template": [
+    "python",
+    "FROZEN_ORCHESTRATION/scripts/hpc/run_matched_rfd3_chunk.py",
+    "build",
+    "--registered",
+    "outputs/matched-joint-rfd3-production-v3/remaining_draws.json",
+    "--cpu-validation",
+    "ACTUAL_CPU_GATE",
+    "--parent-activation",
+    "ACTUAL_PARENT_PRODUCTION_APPROVAL",
+    "--runtime-bindings",
+    "ACTUAL_REVIEWED_RUNTIME_BINDINGS",
+    "--output",
+    "outputs/matched-rfd3-production-array-v3"
+  ],
+  "submit_command_template": [
+    "sbatch",
+    "--parsable",
+    "FROZEN_ORCHESTRATION/scripts/hpc/ibex_matched_rfd3_array.sbatch",
+    "ACTUAL_CHUNKS_JSON",
+    "ACTUAL_CHUNKS_SHA256"
+  ],
+  "GPU_submission_authorized": false,
+  "production_activation_created": false,
+  "production_wrapper_modified": false,
+  "candidate_production_pending_actual_CPU_gate": {
+    "snapshot": "outputs/source-audit/rfd3-motif-zero-production-v3-review4",
+    "snapshot_sha256": "4cbfe9f940275a7891f78cd46941741c66d9229bd50b318a3fe37c5c3b1272fe",
+    "wrapper_sha256": "0ea45cc2f47cb85586af9efb798413026c5624f341ba9e268e3bccd8bee618a4",
+    "addendum_sha256": "03a3185113b774033b12c35e28868bc57724015c63efbcbb0d7748923445c4f2",
+    "note": "Actual runtime bindings remain null until successful CPUgate and parentreview; earlier review3failed premodel and is preserved."
+  },
+  "runtime_bindings": null,
+  "runtime_bindings_schema": {
+    "status": "parent_reviewed_runtime_bindings",
+    "production_snapshot_manifest": {
+      "path": "ACTUAL_SNAPSHOT/SHA256SUMS",
+      "sha256": null
+    },
+    "production_wrapper": {
+      "path": "ACTUAL_SNAPSHOT/scripts/run_rfd3_motif_zero_production.py",
+      "sha256": null
+    },
+    "addendum": {
+      "path": "ACTUAL_REVIEWED_ADDENDUM",
+      "sha256": null
+    }
+  },
+  "initial_submission_array": "0%1",
+  "later_submission_array": "1-11%1 only after separate parent software/resource review",
+  "initial_chunk_software_resource_pilot": [
+    {
+      "attempt_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:23",
+      "case_id": "length_70f90a018237c35e",
+      "condition": "rfd3na_unchanged",
+      "design_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:23",
+      "evaluation_group": "partner_component:a6b28bf501a102c0dda05150",
+      "family_is_condition": false,
+      "generator": "rfd3na_unchanged",
+      "independent_refolding_selected": false,
+      "mode": "joint",
+      "rna_family": "TypeXIIIB_Ne144",
+      "rna_length": 225,
+      "rt_length": 467,
+      "seed": 23,
+      "source_pair_id": "model_pair:7065977d913cdf0577ec2348",
+      "source_partition": "previously_exposed_catalog_test_transfer"
+    },
+    {
+      "attempt_id": "length_a3466609b01fd31f:rfd3na_unchanged:joint:23",
+      "case_id": "length_a3466609b01fd31f",
+      "condition": "rfd3na_unchanged",
+      "design_id": "length_a3466609b01fd31f:rfd3na_unchanged:joint:23",
+      "evaluation_group": "partner_component:b8e3be2a9ea9b3ec8bfc1df7",
+      "family_is_condition": false,
+      "generator": "rfd3na_unchanged",
+      "independent_refolding_selected": false,
+      "mode": "joint",
+      "rna_family": "TypeIC1_IC2",
+      "rna_length": 129,
+      "rt_length": 585,
+      "seed": 23,
+      "source_pair_id": "model_pair:77b1d2fe362842343c5571da",
+      "source_partition": "previously_exposed_catalog_test_transfer"
+    },
+    {
+      "attempt_id": "length_a3466609b01fd31f:rfd3na_unchanged:independent:protein",
+      "case_id": "length_a3466609b01fd31f",
+      "condition": "rfd3na_unchanged_independent",
+      "design_id": "length_a3466609b01fd31f:rfd3na_unchanged:independent:protein",
+      "evaluation_group": "partner_component:b8e3be2a9ea9b3ec8bfc1df7",
+      "family_is_condition": false,
+      "generator": "rfd3na_unchanged",
+      "mode": "protein_only",
+      "polymer": "protein",
+      "rna_family": "TypeIC1_IC2",
+      "rna_length": 129,
+      "rt_length": 585,
+      "seed": 1914228886,
+      "source_pair_id": "model_pair:77b1d2fe362842343c5571da",
+      "source_partition": "previously_exposed_catalog_test_transfer"
+    },
+    {
+      "attempt_id": "length_70f90a018237c35e:rfd3na_unchanged:independent:rna",
+      "case_id": "length_70f90a018237c35e",
+      "condition": "rfd3na_unchanged_independent",
+      "design_id": "length_70f90a018237c35e:rfd3na_unchanged:independent:rna",
+      "evaluation_group": "partner_component:a6b28bf501a102c0dda05150",
+      "family_is_condition": false,
+      "generator": "rfd3na_unchanged",
+      "mode": "rna_only",
+      "polymer": "rna",
+      "rna_family": "TypeXIIIB_Ne144",
+      "rna_length": 225,
+      "rt_length": 467,
+      "seed": 1502688389,
+      "source_pair_id": "model_pair:7065977d913cdf0577ec2348",
+      "source_partition": "previously_exposed_catalog_test_transfer"
+    }
+  ],
+  "pilot_selection_basis": "Prospective largest atom-pair joint,largest token-count joint,largest protein monomer,largest RNA monomer; original exact plan seeds; no quality/profile selection.",
+  "later_order": "Remaining42 original fixeddispatch order after excluding two reused draws and initial4; chunks1-11 max4,last2.",
+  "anticipated_chunks_only_not_actual_registered_mapping": [
+    [
+      "length_70f90a018237c35e:rfd3na_unchanged:joint:23",
+      "length_a3466609b01fd31f:rfd3na_unchanged:joint:23",
+      "length_a3466609b01fd31f:rfd3na_unchanged:independent:protein",
+      "length_70f90a018237c35e:rfd3na_unchanged:independent:rna"
+    ],
+    [
+      "length_01fe6ce53f62cc0d:rfd3na_unchanged:joint:17",
+      "length_01fe6ce53f62cc0d:rfd3na_unchanged:joint:23",
+      "length_01fe6ce53f62cc0d:rfd3na_unchanged:joint:41",
+      "length_01fe6ce53f62cc0d:rfd3na_unchanged:joint:59"
+    ],
+    [
+      "length_44f12d3e47dd2dcc:rfd3na_unchanged:joint:17",
+      "length_44f12d3e47dd2dcc:rfd3na_unchanged:joint:23",
+      "length_44f12d3e47dd2dcc:rfd3na_unchanged:joint:41",
+      "length_44f12d3e47dd2dcc:rfd3na_unchanged:joint:59"
+    ],
+    [
+      "length_ac7a15b88be1175c:rfd3na_unchanged:joint:17",
+      "length_ac7a15b88be1175c:rfd3na_unchanged:joint:23",
+      "length_ac7a15b88be1175c:rfd3na_unchanged:joint:41",
+      "length_ac7a15b88be1175c:rfd3na_unchanged:joint:59"
+    ],
+    [
+      "length_70f90a018237c35e:rfd3na_unchanged:joint:41",
+      "length_70f90a018237c35e:rfd3na_unchanged:joint:59",
+      "length_a3466609b01fd31f:rfd3na_unchanged:joint:41",
+      "length_a3466609b01fd31f:rfd3na_unchanged:joint:59"
+    ],
+    [
+      "length_170fdbf6934de4da:rfd3na_unchanged:joint:17",
+      "length_170fdbf6934de4da:rfd3na_unchanged:joint:23",
+      "length_170fdbf6934de4da:rfd3na_unchanged:joint:41",
+      "length_170fdbf6934de4da:rfd3na_unchanged:joint:59"
+    ],
+    [
+      "length_b74c75b46db0913b:rfd3na_unchanged:joint:17",
+      "length_b74c75b46db0913b:rfd3na_unchanged:joint:23",
+      "length_b74c75b46db0913b:rfd3na_unchanged:joint:41",
+      "length_b74c75b46db0913b:rfd3na_unchanged:joint:59"
+    ],
+    [
+      "length_6c8372ee7e98b3a6:rfd3na_unchanged:joint:17",
+      "length_6c8372ee7e98b3a6:rfd3na_unchanged:joint:23",
+      "length_6c8372ee7e98b3a6:rfd3na_unchanged:joint:41",
+      "length_6c8372ee7e98b3a6:rfd3na_unchanged:joint:59"
+    ],
+    [
+      "length_01fe6ce53f62cc0d:rfd3na_unchanged:independent:protein",
+      "length_01fe6ce53f62cc0d:rfd3na_unchanged:independent:rna",
+      "length_44f12d3e47dd2dcc:rfd3na_unchanged:independent:protein",
+      "length_44f12d3e47dd2dcc:rfd3na_unchanged:independent:rna"
+    ],
+    [
+      "length_ac7a15b88be1175c:rfd3na_unchanged:independent:protein",
+      "length_ac7a15b88be1175c:rfd3na_unchanged:independent:rna",
+      "length_70f90a018237c35e:rfd3na_unchanged:independent:protein",
+      "length_a3466609b01fd31f:rfd3na_unchanged:independent:rna"
+    ],
+    [
+      "length_170fdbf6934de4da:rfd3na_unchanged:independent:protein",
+      "length_170fdbf6934de4da:rfd3na_unchanged:independent:rna",
+      "length_b74c75b46db0913b:rfd3na_unchanged:independent:protein",
+      "length_b74c75b46db0913b:rfd3na_unchanged:independent:rna"
+    ],
+    [
+      "length_6c8372ee7e98b3a6:rfd3na_unchanged:independent:protein",
+      "length_6c8372ee7e98b3a6:rfd3na_unchanged:independent:rna"
+    ]
+  ]
+}
