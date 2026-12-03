@@ -1,0 +1,240 @@
+{
+  "job_id": 436367,
+  "scheduler_state": "FAILED",
+  "exit_code": "1:0",
+  "supervisor_status": "persistent_low_utilization",
+  "wall_seconds": 186.0,
+  "plan_sha256": "7550b1e6851a2a46e81e5b919ea097125d2eb9379845485a497fd2695890a7d4",
+  "metrics": {
+    "all_monitored_samples": 86,
+    "all_monitored_mean_pct": 41.01,
+    "active_samples": 38,
+    "active_mean_pct": 89.79,
+    "stop_window_samples_pct": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      12,
+      0,
+      0,
+      0
+    ],
+    "stop_window_mean_pct": 74.13,
+    "first_sample_after_start_seconds": 13.574,
+    "last_sample_before_end_seconds": 2.096,
+    "allocation_mean_pct_estimate_range_linear_interpolation_unmeasured_0_to_100": [
+      37.99,
+      46.42
+    ],
+    "peak_sampled_GPU_memory_MiB": 22889,
+    "job_cgroup_memory_limit_bytes": 206158430208,
+    "job_cgroup_peak_bytes_as_of_last_probe_not_final": 34296254464
+  },
+  "outputs": {
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17": {
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/9aee4e0c7a8310189acf/attempt.json",
+      "attempt_sha256": "9330633a6c3f4099b9c218ab5b4e0ebe7c51d1e4f7470e9ce26a11054001c8ec",
+      "structure": "outputs/experimental-generation-rfd4-remaining-v1/9aee4e0c7a8310189acf/run/native/inference_samples/input/input_generated.cif",
+      "structure_sha256": "2b7545c4c89d5c3e219c52af9730d0a3a10102a04c0b842f47701402e97e2409",
+      "native_artifact_hashes_verified": 8,
+      "chains": [
+        {
+          "chain": "A",
+          "polymer": "protein",
+          "residues": 368,
+          "sequence_sha256": "c18a64ce93a956c3e1c1e3e954a593e9e41c97b6bf8d2573e9324b31b5651be1"
+        },
+        {
+          "chain": "B",
+          "polymer": "rna",
+          "residues": 65,
+          "sequence_sha256": "d9874699263015988e2e9276c1244ada2a5a5c59774984682ab7bfce14292c31"
+        }
+      ]
+    },
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:17:protein": {
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/f1c8fa440fb01f9be122/attempt.json",
+      "attempt_sha256": "ac00e1618a7a8681bad8b5f8fd650247cae77667e0975ba05d5e71e375901b30",
+      "structure": "outputs/experimental-generation-rfd4-remaining-v1/f1c8fa440fb01f9be122/run/native/inference_samples/input/input_generated.cif",
+      "structure_sha256": "6a08480862386fd9b4b2d464ab53a2143d0721278341f8e908d6bf5f690d37cd",
+      "native_artifact_hashes_verified": 8,
+      "chains": [
+        {
+          "chain": "A",
+          "polymer": "protein",
+          "residues": 368,
+          "sequence_sha256": "40a8f7bddd1896fdbef9e96ea4ac31268cf37b362d78d62e3ef60e265071f7c4"
+        }
+      ]
+    },
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:17:rna": {
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/31f39ddd7d4ccae89811/attempt.json",
+      "attempt_sha256": "d8f96f2af947e4244fae76a725e909f1456c595ebba0dd0f2959903f0e84db8d",
+      "structure": "outputs/experimental-generation-rfd4-remaining-v1/31f39ddd7d4ccae89811/run/native/inference_samples/input/input_generated.cif",
+      "structure_sha256": "e20a448b8d0027951076081af3b260f02b692d1694ad1a2ce8b5db09c5fc44a7",
+      "native_artifact_hashes_verified": 8,
+      "chains": [
+        {
+          "chain": "B",
+          "polymer": "rna",
+          "residues": 65,
+          "sequence_sha256": "3e61cd75bb1b3021735c1a172faa4b3cdbcaa995dbb320926cad59b0899a729e"
+        }
+      ]
+    },
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23": {
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/f21cca8a77474682885c/attempt.json",
+      "attempt_sha256": "ffdc637251056038b4fba16fe86db4861eddaf5f0a9998df6a2418670ceeebc0",
+      "structure": "outputs/experimental-generation-rfd4-remaining-v1/f21cca8a77474682885c/run/native/inference_samples/input/input_generated.cif",
+      "structure_sha256": "a37c01e8264ca9b75a8077ce29f01e103b4d817f3e1df326f4cecbc91708b6c3",
+      "native_artifact_hashes_verified": 8,
+      "chains": [
+        {
+          "chain": "A",
+          "polymer": "protein",
+          "residues": 368,
+          "sequence_sha256": "32225010d5ccac650729ee953ae2f8950de685c2a5537519fcc9cd39f31f4c37"
+        },
+        {
+          "chain": "B",
+          "polymer": "rna",
+          "residues": 65,
+          "sequence_sha256": "91231504dc8e06a1f802199ddff006be3d70ff827949f060139a779c88308874"
+        }
+      ]
+    },
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:23:protein": {
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/95ffdb7c49962636f590/attempt.json",
+      "attempt_sha256": "4487f9d2930fdc957397b08a71b1d25426dfe788ceafe075efe47651d4b0943e",
+      "structure": "outputs/experimental-generation-rfd4-remaining-v1/95ffdb7c49962636f590/run/native/inference_samples/input/input_generated.cif",
+      "structure_sha256": "3fbe9542b24420032a7c40247d0e9bb34446697901e19627e8a5a6eca0820bd5",
+      "native_artifact_hashes_verified": 8,
+      "chains": [
+        {
+          "chain": "A",
+          "polymer": "protein",
+          "residues": 368,
+          "sequence_sha256": "a4591c9a307b91fe51415db118f9c70a301f700a162a03280f9a42cfcb05cc99"
+        }
+      ]
+    },
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:23:rna": {
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/0d046fb0be96997b724e/attempt.json",
+      "attempt_sha256": "bd282dc1e5197a97e8ab5431b469075a117e25384d81ed9480e34ce8a7f4abe3",
+      "structure": "outputs/experimental-generation-rfd4-remaining-v1/0d046fb0be96997b724e/run/native/inference_samples/input/input_generated.cif",
+      "structure_sha256": "a0b26f40b781d047bc4b9678437204a6e9ef311f8fa117f4c8e78abcf73c230d",
+      "native_artifact_hashes_verified": 8,
+      "chains": [
+        {
+          "chain": "B",
+          "polymer": "rna",
+          "residues": 65,
+          "sequence_sha256": "e1e57523df89d994d0b50914c0173614641e871c765ca990bb47d986ebb90778"
+        }
+      ]
+    }
+  },
+  "failed": {
+    "experimental_fragments_v1:pristine_RFD4:Kva2_IX:joint:17": {
+      "exit_code": -15,
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/01b3503ffaae017c2d46/attempt.json",
+      "attempt_sha256": "36e8b60f776849ef27a55d33746860ab0bec0df8c3981a2097283765e93acc35",
+      "full_simulation_calls": 1,
+      "runtime_sha256": "7c089227565fe70f21ab3c4fbe74557eb41c8210f4bb39a5a9d8d25a50e68d0c"
+    },
+    "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:17:protein": {
+      "exit_code": -15,
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/a01e8c8a91ff0051ef4e/attempt.json",
+      "attempt_sha256": "18c5aef8909eff9e672adc2d54bfbe9a545bb0cbeced8399f7278be936e93da8",
+      "full_simulation_calls": 1,
+      "runtime_sha256": "f7a6153bd6943a975d501b82609da0616c621bf91da4dfc5bd8c8fdfd44945e3"
+    },
+    "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:17:rna": {
+      "exit_code": -15,
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/6c7c01d5fc9e1f808dec/attempt.json",
+      "attempt_sha256": "493cdaf769ebaa5d7e1d5b20f0e69e3349bd5247f1dac9f0f7677c45173281f0",
+      "full_simulation_calls": null,
+      "runtime_sha256": null
+    },
+    "experimental_fragments_v1:pristine_RFD4:Kva2_IX:joint:23": {
+      "exit_code": -15,
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/0ee1d01d96c565c2130f/attempt.json",
+      "attempt_sha256": "c557ee1a45fd856992d495a3be9236d9e4660113d5d6b643fb0646ab13580dfd",
+      "full_simulation_calls": null,
+      "runtime_sha256": null
+    },
+    "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:23:protein": {
+      "exit_code": -15,
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/191d04e67168ecfdd2cf/attempt.json",
+      "attempt_sha256": "5c1ab69af03c11b92bf7d30dc8d47235a469c6806f42b04be4f9384acde882f9",
+      "full_simulation_calls": null,
+      "runtime_sha256": null
+    },
+    "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:23:rna": {
+      "exit_code": -15,
+      "attempt": "outputs/experimental-generation-rfd4-remaining-v1/8a28759f75809e71c4c8/attempt.json",
+      "attempt_sha256": "20cf781f6c65bdf09e3f93998dcff11769121c54e2ce5eaab27dea466a3f8e12",
+      "full_simulation_calls": null,
+      "runtime_sha256": null
+    }
+  },
+  "not_started": [
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:joint:17",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:17:protein",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:17:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:joint:23",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:23:protein",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:23:rna",
+    "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:joint:17",
+    "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:17:protein",
+    "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:17:rna",
+    "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:joint:23",
+    "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:23:protein",
+    "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:23:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:joint:17",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:17:protein",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:17:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:joint:23",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:23:protein",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:23:rna",
+    "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:joint:17",
+    "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:17:protein",
+    "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:17:rna",
+    "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:joint:23",
+    "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:23:protein",
+    "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:23:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:joint:17",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:17:protein",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:17:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:joint:23",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:23:protein",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:23:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:joint:17",
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:17:protein",
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:17:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:joint:23",
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:23:protein",
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:23:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:17:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:23:rna",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:17:protein",
+    "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:23:protein"
+  ],
+  "artifact_sha256": {
+    "pool-result.json": "52d4c2053d5ada0be3d766ba6f80664b5667cffe67505322021dea9d48641cdc",
+    "phase-samples.jsonl": "fcdef53679d0b86ab700f580394ff7caab25436508da756fd8e733584d6adf2e",
+    "gpu-utilization.csv": "8ec654a123126453379f3c4bbfbaa2974e37df8f4a7abe9969167856ff2234b7"
+  },
+  "scheduler_receipt_sha256": "f68f1c20901be8ad51bd9bbb3d7ed27b271301b03565f8b2630e50bb47e158fc",
+  "cgroup_probes_sha256": "d02c1439f652bd8a0725afa73cbace6d268167ef08b7bc2c646d302dbf9c8cbb",
+  "local_retrieval_prefix": "work/supplementary-rfd4-dispatch/436367",
+  "long_ORIX_production_qualified": false
+}

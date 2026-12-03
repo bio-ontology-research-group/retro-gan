@@ -1,0 +1,49 @@
+{
+  "status": "parent_verified_first_adapted_joint_generation",
+  "job_id": 436367,
+  "draws": [
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "seed": 17,
+      "artifact_hashes_checked": 8,
+      "structure_sha256": "2b7545c4c89d5c3e219c52af9730d0a3a10102a04c0b842f47701402e97e2409",
+      "actual_lengths": {
+        "protein": 368,
+        "rna": 65
+      },
+      "actual_selected_state_verified": true,
+      "both_structure_sequences_match_receipt": true,
+      "all_sequence_and_coordinate_conditions_verified_free": true,
+      "geometry": {
+        "residue_contacts_4p5A": 55,
+        "severe_atom_clashes_below1p5A": 0,
+        "backbone_bond_outliers": {
+          "A": 0,
+          "B": 11
+        }
+      }
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "seed": 23,
+      "artifact_hashes_checked": 8,
+      "structure_sha256": "a37c01e8264ca9b75a8077ce29f01e103b4d817f3e1df326f4cecbc91708b6c3",
+      "actual_lengths": {
+        "protein": 368,
+        "rna": 65
+      },
+      "actual_selected_state_verified": true,
+      "both_structure_sequences_match_receipt": true,
+      "all_sequence_and_coordinate_conditions_verified_free": true,
+      "geometry": {
+        "residue_contacts_4p5A": 90,
+        "severe_atom_clashes_below1p5A": 0,
+        "backbone_bond_outliers": {
+          "A": 0,
+          "B": 10
+        }
+      }
+    }
+  ],
+  "scope": "Both sequences and joint coordinates generated with the selected adapter and reviewed all-free inputs. No RT function, RNA recognition or binding claim."
+}

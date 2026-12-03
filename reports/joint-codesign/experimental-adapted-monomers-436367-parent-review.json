@@ -1,0 +1,43 @@
+{
+  "status": "parent_verified_four_adapted_monomers",
+  "job_id": 436367,
+  "draws": [
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:17:protein",
+      "structure_sha256": "6a08480862386fd9b4b2d464ab53a2143d0721278341f8e908d6bf5f690d37cd",
+      "polymer": "protein",
+      "length": 368,
+      "sequence_verified": true,
+      "adapter_state_verified": true,
+      "backbone_bond_outliers": 0
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:17:rna",
+      "structure_sha256": "e20a448b8d0027951076081af3b260f02b692d1694ad1a2ce8b5db09c5fc44a7",
+      "polymer": "rna",
+      "length": 65,
+      "sequence_verified": true,
+      "adapter_state_verified": true,
+      "backbone_bond_outliers": 2
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:23:protein",
+      "structure_sha256": "3fbe9542b24420032a7c40247d0e9bb34446697901e19627e8a5a6eca0820bd5",
+      "polymer": "protein",
+      "length": 368,
+      "sequence_verified": true,
+      "adapter_state_verified": true,
+      "backbone_bond_outliers": 0
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:23:rna",
+      "structure_sha256": "a0b26f40b781d047bc4b9678437204a6e9ef311f8fa117f4c8e78abcf73c230d",
+      "polymer": "rna",
+      "length": 65,
+      "sequence_verified": true,
+      "adapter_state_verified": true,
+      "backbone_bond_outliers": 5
+    }
+  ],
+  "scope": "Sequence and coordinate generation only; no binding or RT activity claim."
+}
