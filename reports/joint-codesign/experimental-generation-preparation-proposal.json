@@ -1,0 +1,55 @@
+{
+  "status": "CPU_launch_proposal_no_job_submitted",
+  "generation_plan": {
+    "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+    "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+  },
+  "protocol_sha256": "83ffd284541e4ae462e0cdeb3da661c597d400f91bfb1f3aff8413a8c81a5304",
+  "counts": {
+    "native_calls": 70,
+    "paired_rows": 80,
+    "RF3_rows": 45,
+    "CPU_tasks": 16
+  },
+  "tests": {
+    "generation": 8,
+    "final_selection": 14
+  },
+  "code": {
+    "scripts/prepare_experimental_generation.py": "37f6a8513354d6e923c2b8de0870cc999924b3d94a3b10087808ae3af507b8e5",
+    "scripts/run_experimental_generation.py": "4b965d33bdf3961b5a89db7b1109a087e2e69f275af2f01a4f22ac690f5c702a",
+    "scripts/prepare_experimental_generation_inputs.py": "d51ad85d192ae93a129cc84ef01a9a29df1b55e59b042f828682619048b3fd11",
+    "scripts/hpc/orix_experimental_generation_inputs.sbatch": "f606f8d308c16e619c0c254b62dfde29e7c509601d580ecb6c704e7ce427d93f",
+    "tests/test_experimental_generation.py": "aa063d3574f53e841765530eb62b8a0a786f0fadc84eb654501e506e1dd41017"
+  },
+  "snapshot": {
+    "path": "outputs/source-audit/experimental-generation-inputs-v1/SHA256SUMS",
+    "sha256": "14d9bc21d0388c7b8fd49595340f1b6897884d40fdcdd2b56448f65aecec6535"
+  },
+  "CPU_proposal": {
+    "path": "configs/hpc/experimental_generation_inputs_v1.proposal.json",
+    "sha256": "882715bc1693b3b0566d01c4c73d5c1e4c0ed63ec895df07b5c920af7c4798a9"
+  },
+  "ORIX_read_only_checks": {
+    "both_python_targets_executable": true,
+    "RFD3_checkpoint_bytes": 2690139762,
+    "RFD3_receipt_sha256": "597131eb6ad0277e5cb1b693c997f51fe0febd8931907445d2de612720f6d923",
+    "native_sources_present": true,
+    "prior_successful_job": 434825,
+    "account": "pi-hohndor",
+    "partition": "cpu-only",
+    "QOS": "cpu-only",
+    "prior_resources": "8CPU32GiB",
+    "observed_CPUs_idle": 62,
+    "availability_not_guaranteed": true
+  },
+  "pending": [
+    "CPU16task gates",
+    "final training completion and parent selection activation",
+    "RFD3 largest368aa65nt original draw capacity measurement",
+    "all generation/refolding"
+  ],
+  "frozen_native_sources_modified": false,
+  "training_submitted": false,
+  "generation_submitted": false
+}

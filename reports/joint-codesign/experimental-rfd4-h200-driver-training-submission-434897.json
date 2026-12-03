@@ -1,0 +1,24 @@
+{
+  "status": "submitted_once",
+  "utc": "2026-12-03T05:09:26.720429+00:00",
+  "plan_sha256": "70493e1af68dbbbbf66e9939e479e78f04a118e4a6630cb942a7e7080809f228",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "outputs/source-audit/experimental-rfd4-training-driver-v2/scripts/hpc/orix_experimental_rfd4_train_h200_driver_pilot.sbatch",
+    "configs/hpc/experimental_rfd4_orix_h200_driver_pilot_v2.active.json",
+    "70493e1af68dbbbbf66e9939e479e78f04a118e4a6630cb942a7e7080809f228"
+  ],
+  "native_preflight_returncode": 0,
+  "returncode": 0,
+  "stdout": "434897\n",
+  "stderr": "",
+  "job_id": "434897",
+  "initial_state": "434897 PENDING (Priority)",
+  "staging_receipt": {
+    "path": "work/experimental-driver-launch/stage.stdout",
+    "sha256": "81b237ba7c6d0c2f44511e859421dc403ca45d547c4ed8c965972abc4e62a4c8"
+  },
+  "scientific_settings_unchanged": true,
+  "retry_of_preoptimizer_failure": "434860"
+}

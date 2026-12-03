@@ -1,0 +1,79 @@
+{
+  "status": "pending_parent_review_no_submission",
+  "study_id": "experimental_fragments_v1",
+  "snapshot": "outputs/source-audit/experimental-generation-inputs-v1",
+  "snapshot_manifest": {
+    "path": "outputs/source-audit/experimental-generation-inputs-v1/SHA256SUMS",
+    "sha256": "14d9bc21d0388c7b8fd49595340f1b6897884d40fdcdd2b56448f65aecec6535"
+  },
+  "generation_plan": {
+    "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+    "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+  },
+  "input_files": [
+    {
+      "path": "configs/joint_codesign/experimental_fragments_v1.json",
+      "sha256": "83ffd284541e4ae462e0cdeb3da661c597d400f91bfb1f3aff8413a8c81a5304"
+    },
+    {
+      "path": "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+      "sha256": "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa"
+    },
+    {
+      "path": "configs/joint_codesign/upstream/AMP.pdb",
+      "sha256": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95"
+    },
+    {
+      "path": "data/structure_reference/joint_parser_templates_v1/manifest.json",
+      "sha256": "493c16898adbaeb03ec70c4382ec54382468af5eb6e4a90b8c60bc5548a63118"
+    },
+    {
+      "path": "data/structure_reference/joint_parser_templates_v1/protein.pdb",
+      "sha256": "c2f7cbea974f93bb6304a16b11213acd7c8d94cd42135b06a296c208f09d3a33"
+    },
+    {
+      "path": "data/structure_reference/joint_parser_templates_v1/rna.pdb",
+      "sha256": "17b7ae6f4cc0f03ff72d0391bb55f345e76b72d1c4f3059f303a209e22e1cd3b"
+    },
+    {
+      "path": "data/structure_reference/joint_parser_templates_v1/protein_mapping.jsonl",
+      "sha256": "f514ff751706ea73b8894ab831673ce1f5a08c885312ca5bc7e37f6aa7ca168b"
+    },
+    {
+      "path": "data/structure_reference/joint_parser_templates_v1/rna_mapping.jsonl",
+      "sha256": "5f068e3415be563e39eba1d40b7265c16726edb95b1e9d0275d561ecf4507266"
+    },
+    {
+      "path": "checkpoints/joint-codesign/rfd3na/manifest.json",
+      "sha256": "597131eb6ad0277e5cb1b693c997f51fe0febd8931907445d2de612720f6d923"
+    }
+  ],
+  "output": "outputs/experimental-generation-inputs-v1",
+  "backends": {
+    "rfd4": {
+      "python": "/mnt/data/u/hohndor/retro-gan/outputs/envs/rfd4/.pixi/envs/default/bin/python",
+      "source": "outputs/tools/rfd4-db115afc",
+      "bundle": "checkpoints/joint-codesign/rfd4"
+    },
+    "rfd3na": {
+      "python": "/mnt/data/u/hohndor/retro-gan/outputs/envs/rfd3na/.pixi/envs/default/bin/python",
+      "source": "outputs/tools/foundry-1acc43ad",
+      "checkpoint": "checkpoints/joint-codesign/rfd3na/rfd3na-1190.ckpt",
+      "checkpoint_receipt": "checkpoints/joint-codesign/rfd3na/manifest.json"
+    }
+  },
+  "resources": {
+    "CPUs": 8,
+    "host_memory_GiB": 32,
+    "wall_minutes": 20,
+    "GPU_count": 0
+  },
+  "generation_executed": false,
+  "capacity_basis": "Prior native input gates; all16 tasks run sequentially, no model denoising or optimizer.",
+  "scheduler": {
+    "account": "pi-hohndor",
+    "partition": "cpu-only",
+    "QOS": "cpu-only",
+    "basis": "Successful same8CPU32GiB allocation434825 confirmed by sacct"
+  }
+}
