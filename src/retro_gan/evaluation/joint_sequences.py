@@ -143,6 +143,16 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
         if not train_ids.issubset(pair_rows):raise ValueError('Qualified training pair missing')
         if any(r.get('filter_pass') is not True for r in q['cases']):raise ValueError('Qualified manifest contains a failing structure')
         training=[pair_rows[i] for i in sorted(train_ids)]
+    sources=(index,index_manifest,planned,pairs,qualified,panel,split_manifest,quality_policy,derived_condition_manifest)
+    return prepare_rows(rows, plan_by_id, requested, training, models, hmm, output, sources,
+                        profiles_only=profiles_only, derived_context=derived_context,
+                        training_provenance=training_provenance)
+
+
+def prepare_rows(rows, plan_by_id, requested, training, models, hmm, output, sources, *,
+                 profiles_only=False, derived_context=None, training_provenance=None,
+                 training_scope=None, training_similarity_status=None, check_structure=None):
+    if output.exists():raise ValueError('Output must be new')
     model_sources=json.loads((Path(__file__).parents[1]/'data/rna_model_sources.json').read_text());cm_files=[r for r in model_sources['files'] if r['path'].endswith('.cm')]
     if len(cm_files)!=21:raise ValueError('Expected21 pinned CMs')
     cm_bytes=[]
@@ -159,7 +169,9 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
         row['full_planned_lengths']=all(v['matches_plan'] for v in row['planned_length_audit'].values())
         for polymer,prefix in [('protein','rt'),('rna','rna')]:
             ok,reason=sequence_check(row,polymer);row['searchable'][polymer]=ok;row['sequence_issues'][polymer]=reason
-        if row.get('structure_path'):
+        if check_structure is not None:
+            check_structure(row)
+        elif row.get('structure_path'):
             from retro_gan.evaluation.joint_structure import read_atoms,remap_chains,geometry_report
             try:
                 structure=Path(row['structure_path'])
@@ -186,7 +198,9 @@ def prepare(index,index_manifest,planned,pairs,qualified,panel,models,hmm,output
                 for name,seq in sequences.items():handle.write(f'>{name}\n'+(seq.replace('U','T') if polymer=='rna' else seq)+'\n')
     (output/'retron_models.cm').write_bytes(b'\n'.join(cm_bytes));shutil.copyfile(hmm,output/'retron_RT.hmm')
     lengths=model_lengths(output/'retron_models.cm');bases=sum(len(r['rna_sequence']) for r in rows if r['searchable']['rna']);z=max(10.,2*bases/1e6)
-    prepared={'source_files':{str(p):file_hash(p) for p in (index,index_manifest,planned,pairs,qualified,panel,split_manifest,quality_policy,derived_condition_manifest) if p is not None},'n_all_planned_attempts':len(rows),'n_actual_adaptation_training_pairs':None if profiles_only else len(training),'training_scope':'unavailable; no qualified adaptation reference supplied' if profiles_only else 'qualified adaptation training only; no validation or broader prior exposure pool','profiles_only':profiles_only,'profile_requested_design_ids':sorted(requested),'profile_requested_attempts':len(requested),'query_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in queries.items()},'target_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in targets.items()},'CM_lengths':lengths,'CM_two_strand_Z_Mb':z,'CM_filter_Z_Mb':max(500.,z),'RT_HMM_Z':sum(r['searchable']['protein'] for r in rows),'RT_pooled_database_scope':'all searchable proteins in this immutable all-attempt index, including rows not requested in this interim batch','RT_HMM_length':209,'RT_reporting_E':10.,'raw_RT_scanner_tier_labels_used':False,'RT_significance_recomputed_at':1e-10,'RT_strict_E':1e-10,'RT_strict_bits':160.,'source_family_match':'descriptive only; family was not supplied to length-only generator','CM_thresholds':'existing strict diagnostic: included,E<=1e-5,modelcoverage>=0.8,nottruncated,forwardstrand','denominator':'all planned paired attempts; invalid and missing rows retained','files':{p.name:file_hash(p) for p in output.iterdir() if p.is_file()}}
+    prepared={'source_files':{str(p):file_hash(p) for p in sources if p is not None},'n_all_planned_attempts':len(rows),'n_actual_adaptation_training_pairs':None if profiles_only else len(training),'training_scope':'unavailable; no qualified adaptation reference supplied' if profiles_only else 'qualified adaptation training only; no validation or broader prior exposure pool','profiles_only':profiles_only,'profile_requested_design_ids':sorted(requested),'profile_requested_attempts':len(requested),'query_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in queries.items()},'target_lengths':{k:{i:len(s) for i,s in v.items()} for k,v in targets.items()},'CM_lengths':lengths,'CM_two_strand_Z_Mb':z,'CM_filter_Z_Mb':max(500.,z),'RT_HMM_Z':sum(r['searchable']['protein'] for r in rows),'RT_pooled_database_scope':'all searchable proteins in this immutable all-attempt index, including rows not requested in this interim batch','RT_HMM_length':209,'RT_reporting_E':10.,'raw_RT_scanner_tier_labels_used':False,'RT_significance_recomputed_at':1e-10,'RT_strict_E':1e-10,'RT_strict_bits':160.,'source_family_match':'descriptive only; family was not supplied to length-only generator','CM_thresholds':'existing strict diagnostic: included,E<=1e-5,modelcoverage>=0.8,nottruncated,forwardstrand','denominator':'all planned paired attempts; invalid and missing rows retained','files':{p.name:file_hash(p) for p in output.iterdir() if p.is_file()}}
+    if training_scope is not None:prepared['training_scope']=training_scope
+    if training_similarity_status is not None:prepared['training_similarity_status']=training_similarity_status
     if derived_context is not None:
         from retro_gan.models import joint_msa_provenance
         prepared['input_condition_provenance']={'condition_id':joint_msa_provenance.CONDITION_ID,
@@ -224,10 +238,11 @@ def summarize(directory):
     groups=defaultdict(list)
     for row in rows:
         name=row['assessment_id'];cms=by_cm[name];hit=hits.get(name)
+        group=f"{row['panel_kind']}:{row['condition']}" if p.get('panel_denominators') else row['condition']
         if row.get('profile_search_requested',True) is False:
-            mark_unrequested(row);groups[row['condition']].append(row);continue
+            mark_unrequested(row);groups[group].append(row);continue
         row['CM_status']='searched' if row['searchable']['rna'] else 'unassessable_sequence'
-        row['training_similarity_status']='unavailable_qualified_reference' if p.get('profiles_only') else 'assessed_against_qualified_training'
+        row['training_similarity_status']='unavailable_qualified_reference' if p.get('profiles_only') else p.get('training_similarity_status','assessed_against_qualified_training')
         row['CM_any_retron_strict']=any(h['strict_diagnostic'] for h in cms)
         row['CM_any_retron_included']=any(h['included'] for h in cms)
         row['CM_source_family_strict_descriptive']=any(h['strict_diagnostic'] and h['model']==row.get('rna_family') for h in cms) if row.get('rna_family') in p['CM_lengths'] else None
@@ -241,8 +256,10 @@ def summarize(directory):
         row['joint_retron_sequence_compatible']=row['partial_sequence_retron_compatible'] and row['full_planned_lengths']
         row['valid_full_length_joint_retron_compatible']=row['joint_retron_sequence_compatible'] and row.get('valid') is True
         row['training_local_matches']={polymer:best[polymer].get(name) for polymer in best}
-        groups[row['condition']].append(row)
-    summary={'prepared_sha256':file_hash(directory/'prepared.json'),'groups':{},'all_attempts':len(rows),'profile_requested_attempts':p.get('profile_requested_attempts',len(rows)),'training_similarity_status':'unavailable_qualified_reference' if p.get('profiles_only') else 'assessed_against_qualified_training','interpretation':'Family/domain sequence diagnostics and reported local training similarity; neither proves binding, function or sequence novelty.'}
+        groups[group].append(row)
+    summary={'prepared_sha256':file_hash(directory/'prepared.json'),'groups':{},'all_attempts':len(rows),'profile_requested_attempts':p.get('profile_requested_attempts',len(rows)),'training_similarity_status':'unavailable_qualified_reference' if p.get('profiles_only') else p.get('training_similarity_status','assessed_against_qualified_training'),'interpretation':'Family/domain sequence diagnostics and reported local training similarity; neither proves binding, function or sequence novelty.'}
+    if p.get('panel_denominators'):
+        summary.update(panel_denominators=p['panel_denominators'],assessment_scope=p['assessment_scope'])
     for condition,records in groups.items():
         summary['groups'][condition]={**diversity(records),'CM_any_retron_strict':sum(r['CM_any_retron_strict'] is True for r in records),'RT_spire_score_compatible':sum(bool(r['RT_profile'] and r['RT_profile']['spire_score_compatible']) for r in records),'joint_retron_sequence_compatible':sum(r['joint_retron_sequence_compatible'] is True for r in records),'valid_full_length_joint_retron_compatible':sum(r['valid_full_length_joint_retron_compatible'] is True for r in records),'profile_requested_attempts':sum(r.get('profile_search_requested',True) for r in records),'profile_not_requested_attempts':sum(not r.get('profile_search_requested',True) for r in records),'profile_assessed_proteins':sum(r.get('profile_search_requested',True) and r['searchable']['protein'] for r in records),'profile_assessed_RNAs':sum(r.get('profile_search_requested',True) and r['searchable']['rna'] for r in records),'missing_protein_sequences':sum(r['sequence_issues']['protein']=='missing_sequence' for r in records),'missing_RNA_sequences':sum(r['sequence_issues']['rna']=='missing_sequence' for r in records),'planned_length_failures':sum(not r['full_planned_lengths'] for r in records)}
     write_jsonl(directory/'assessed_records.jsonl',rows);write_jsonl(directory/'cm_hits.jsonl',cm);dump(directory/'summary.json',summary);return summary

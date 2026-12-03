@@ -88,4 +88,46 @@ class RF3FixedArrayIntegrity(unittest.TestCase):
             p['cases'][0]['design_id']=bad;m.write(config,p)
             with self.assertRaisesRegex(ValueError,'Duplicate case or already queued'):m.plan(config,m.sha(config))
 
+    def test_supplementary_increment_preserves_main_denominator_and_prior_rows(self):
+        rows = [{'design_id': f'case-{i}'} for i in range(45)]
+        frozen = self.root / 'generation.json'
+        earlier = self.root / 'previous.json'
+        ledger = self.root / 'ledger.json'
+        manifest = self.root / 'manifest.json'
+        receipt = self.root / 'receipt.json'
+        plan = self.root / 'increment.json'
+        m.write(frozen, {'refolding_rows': rows})
+        m.write(earlier, {'cases': rows[:10], 'fixed_subset_count': 45, 'array_task_count': 10})
+        scoped = [{**row, 'status': 'already_registered_for_prediction' if i < 10 else
+                   'ready_for_native_CPU_preparation' if i < 18 else 'source_pending',
+                   'commands': {'prepare': ['worker', '--phase', 'prepare']}}
+                  for i, row in enumerate(rows)]
+        configuration = {'cases': scoped, 'fixed_subset_count': 45, 'CPU_preparation_count': 8,
+                         'generation_plan': self.ref(frozen), 'prior_arrays': [self.ref(earlier)],
+                         'worker': {'sha256': m.WORKER_SHA}, 'settings': {'sha256': m.SETTINGS_SHA}}
+        m.write(ledger, configuration)
+        m.write(manifest, {'ledger': self.ref(ledger)})
+        prepared = {'status': 'completed', 'manifest': self.ref(manifest), 'attempts': [
+            {**row, 'status': 'completed', 'returncode': 0, 'command': ['python', 'worker', '--phase', 'prepare'],
+             'prepared': {}, 'native_input': {}} for row in rows[10:18]]}
+        m.write(receipt, prepared)
+        real_verify = m.verify_ref
+        with patch.object(m, 'SUPPLEMENTARY_PLAN_SHA', m.sha(frozen)), \
+                patch.object(m, 'SUPPLEMENTARY_ORIGINAL_ARRAY_SHA', m.sha(earlier)), \
+                patch.object(m, 'verify_ref', side_effect=lambda ref: real_verify(ref) if 'path' in ref else None), \
+                patch.object(m, 'case_identity', return_value=(None, {})), \
+                patch.object(m, 'audit_supplementary_input'):
+            m.build_supplementary_increment(manifest, receipt, plan)
+            actual = m.plan(plan, m.sha(plan))
+            self.assertEqual(actual['fixed_subset_count'], 45)
+            self.assertEqual(actual['array_task_count'], 8)
+            self.assertEqual([case['design_id'] for case in actual['cases']],
+                             [row['design_id'] for row in rows[10:18]])
+            self.assertTrue(all(case['ledger_row']['commands'] == {'predict': ['worker', '--phase', 'predict']}
+                                for case in actual['cases']))
+            prepared['attempts'][0]['design_id'] = rows[0]['design_id']
+            m.write(receipt, prepared)
+            with self.assertRaisesRegex(ValueError, 'completed CPU preparations'):
+                m.build_supplementary_increment(manifest, receipt, self.root / 'rejected')
+
 if __name__=='__main__':unittest.main()

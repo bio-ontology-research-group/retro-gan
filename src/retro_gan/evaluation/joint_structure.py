@@ -104,27 +104,31 @@ def interface_pairs(atoms, cutoff=4.5):
     return pairs,clashes,minimum
 
 
+def chain_geometry(atoms, chain, expected_sequence=None):
+    residues=chain_residues(atoms,chain)
+    if not residues:raise ValueError('Missing canonical protein/RNA chain')
+    sequence=sequence_from_residues(residues,chain);positions=sorted(residues)
+    missing=[{'position':p,'atoms':sorted(BACKBONE[chain]-set(r))} for p,r in residues.items() if BACKBONE[chain]-set(r)]
+    bonds=[]
+    for p,r in residues.items():
+        for x,y,low,high in BONDS[chain]:
+            if x in r and y in r:
+                length=float(np.linalg.norm(np.array(r[x]['xyz'])-r[y]['xyz']));bonds.append((length,low,high))
+        x,y,low,high=('C','N',1.10,1.60) if chain=='A' else ("O3'",'P',1.35,1.90)
+        if p+1 in residues and x in r and y in residues[p+1]:
+            length=float(np.linalg.norm(np.array(r[x]['xyz'])-residues[p+1][y]['xyz']));bonds.append((length,low,high))
+    return {'sequence':sequence,'sequence_sha256':hashlib.sha256(sequence.encode()).hexdigest(),
+        'residues':len(residues),'positions':positions,'contiguous_from_one':positions==list(range(1,len(positions)+1)),
+        'exact_expected_sequence':None if expected_sequence is None else sequence==expected_sequence,
+        'missing_required_backbone_atoms':missing,'checked_backbone_bonds':len(bonds),
+        'backbone_bond_outliers':sum(not low<=length<=high for length,low,high in bonds),
+        'backbone_bond_ranges_angstrom':BONDS[chain]}
+
+
 def geometry_report(atoms, expected=None):
     report={'chains':{},'interpretation':'geometry_only_not_binding_or_activity','interchain_clash_cutoff_angstrom':1.5}
     for chain in ('A','B'):
-        residues=chain_residues(atoms,chain)
-        if not residues:raise ValueError('Missing canonical protein/RNA chain')
-        sequence=sequence_from_residues(residues,chain);positions=sorted(residues)
-        missing=[{'position':p,'atoms':sorted(BACKBONE[chain]-set(r))} for p,r in residues.items() if BACKBONE[chain]-set(r)]
-        bonds=[]
-        for p,r in residues.items():
-            for x,y,low,high in BONDS[chain]:
-                if x in r and y in r:
-                    length=float(np.linalg.norm(np.array(r[x]['xyz'])-r[y]['xyz']));bonds.append((length,low,high))
-            x,y,low,high=('C','N',1.10,1.60) if chain=='A' else ("O3'",'P',1.35,1.90)
-            if p+1 in residues and x in r and y in residues[p+1]:
-                length=float(np.linalg.norm(np.array(r[x]['xyz'])-residues[p+1][y]['xyz']));bonds.append((length,low,high))
-        report['chains'][chain]={'sequence':sequence,'sequence_sha256':hashlib.sha256(sequence.encode()).hexdigest(),
-            'residues':len(residues),'positions':positions,'contiguous_from_one':positions==list(range(1,len(positions)+1)),
-            'exact_expected_sequence':None if expected is None else sequence==expected[chain],
-            'missing_required_backbone_atoms':missing,'checked_backbone_bonds':len(bonds),
-            'backbone_bond_outliers':sum(not low<=length<=high for length,low,high in bonds),
-            'backbone_bond_ranges_angstrom':BONDS[chain]}
+        report['chains'][chain]=chain_geometry(atoms,chain,None if expected is None else expected[chain])
     pairs,clashes,minimum=interface_pairs(atoms)
     report.update(RNA_RT_distinct_residue_contacts_4p5A=len(pairs),interchain_heavy_atom_pairs_below_1p5A=clashes,
                   minimum_interchain_heavy_atom_distance_angstrom=minimum,

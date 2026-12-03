@@ -15,6 +15,7 @@ EXCLUDED_ID='length_a3466609b01fd31f:rfd4_unchanged:joint:17'
 SUPPLEMENTARY_LEDGER_SHA='5bc43aeecde57942d3234f8ede51a9bd5af4ed525c38cb0c04ab5949f2dcff24'
 SUPPLEMENTARY_MANIFEST_SHA='0abf71165d6a29a717dc523ca32229e3740fa7ccf60f414d43823147978fc116'
 SUPPLEMENTARY_PLAN_SHA='766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259'
+SUPPLEMENTARY_ORIGINAL_ARRAY_SHA='10a6526c4a0851362626599cf56bfc93e445e59688995778765ead0cf2e26653'
 RF3_CHECKPOINT_SHA='364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0'
 RF3_REVISION='1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb'
 
@@ -39,8 +40,12 @@ def supplementary_cases(ledger, receipt):
         raise ValueError('Supplementary CPU preparation is incomplete or differs from the approved scope')
     if ledger['worker']['sha256'] != WORKER_SHA or ledger['settings']['sha256'] != SETTINGS_SHA:
         raise ValueError('Unreviewed supplementary evaluator')
+    return prediction_cases(ready, receipt['attempts'])
+
+
+def prediction_cases(ready, attempts):
     cases = []
-    for row, attempt in zip(ready, receipt['attempts'], strict=True):
+    for row, attempt in zip(ready, attempts, strict=True):
         prepare = row['commands']['prepare']
         if (attempt['status'] != 'completed' or attempt['returncode'] != 0
                 or prepare[-2:] != ['--phase', 'prepare']
@@ -65,6 +70,61 @@ def supplementary_plan(plan):
     verify_ref(ledger['worker'])
     verify_ref(ledger['settings'])
     return plan
+
+
+def supplementary_increment_cases(manifest_ref, receipt_ref):
+    manifest = load(verify_ref(manifest_ref))
+    ledger = load(verify_ref(manifest['ledger']))
+    frozen_rows = load(verify_ref(ledger['generation_plan']))['refolding_rows']
+    if (ledger['generation_plan']['sha256'] != SUPPLEMENTARY_PLAN_SHA
+            or ledger['fixed_subset_count'] != 45 or len(ledger['cases']) != 45
+            or len(frozen_rows) != 45
+            or any(any(row.get(key) != value for key, value in exact.items())
+                   for row, exact in zip(ledger['cases'], frozen_rows, strict=True))):
+        raise ValueError('Increment ledger differs from the frozen 45 rows')
+    if SUPPLEMENTARY_ORIGINAL_ARRAY_SHA not in {ref['sha256'] for ref in ledger['prior_arrays']}:
+        raise ValueError('Original supplementary prediction array must be excluded')
+    previous = set()
+    allowed = {row['design_id'] for row in frozen_rows}
+    for ref in ledger['prior_arrays']:
+        earlier = load(verify_ref(ref))
+        ids = {row['design_id'] for row in earlier['cases']}
+        if (earlier['fixed_subset_count'] != 45 or len(ids) != earlier['array_task_count']
+                or len(ids) != len(earlier['cases']) or ids & previous or ids - allowed):
+            raise ValueError('Prior supplementary arrays contain duplicate or unfrozen rows')
+        previous.update(ids)
+    registered = {row['design_id'] for row in ledger['cases'] if row['status'] == 'already_registered_for_prediction'}
+    if registered != previous:
+        raise ValueError('Previously registered predictions differ from the ledger')
+    ready = [row for row in ledger['cases'] if row['status'] == 'ready_for_native_CPU_preparation']
+    receipt = load(verify_ref(receipt_ref))
+    ready_ids = [row['design_id'] for row in ready]
+    if (set(ready_ids) & previous or not ready_ids or ledger['CPU_preparation_count'] != len(ready)
+            or receipt['status'] != 'completed' or receipt['manifest'] != manifest_ref
+            or [row['design_id'] for row in receipt['attempts']] != ready_ids):
+        raise ValueError('Increment does not match its completed CPU preparations')
+    if ledger['worker']['sha256'] != WORKER_SHA or ledger['settings']['sha256'] != SETTINGS_SHA:
+        raise ValueError('Unreviewed supplementary evaluator')
+    verify_ref(ledger['worker'])
+    verify_ref(ledger['settings'])
+    cases = prediction_cases(ready, receipt['attempts'])
+    for case in cases:
+        _, prepared = case_identity(case)
+        audit_supplementary_input(case, prepared)
+    return cases
+
+
+def build_supplementary_increment(manifest, receipt, output):
+    manifest_ref = {'path': str(manifest), 'sha256': sha(manifest)}
+    receipt_ref = {'path': str(receipt), 'sha256': sha(receipt)}
+    cases = supplementary_increment_cases(manifest_ref, receipt_ref)
+    result = {'supplementary_increment': True, 'fixed_subset_count': 45, 'array_task_count': len(cases),
+              'manifest': manifest_ref, 'ledger': load(manifest)['ledger'],
+              'CPU_preparation_receipt': receipt_ref, 'cases': cases,
+              'array_concurrency': 1, 'status': 'proposed_parent_review_required'}
+    with output.open('x') as handle:
+        json.dump(result, handle, indent=2, sort_keys=True)
+        handle.write('\n')
 
 
 def audit_supplementary_input(case, prepared):
@@ -98,6 +158,12 @@ def audit_supplementary_input(case, prepared):
 def plan(path,digest):
     if sha(path)!=digest:raise ValueError('Array plan changed')
     p=load(path)
+    if p.get('supplementary_increment') is True:
+        cases = supplementary_increment_cases(p['manifest'], p['CPU_preparation_receipt'])
+        if (p['fixed_subset_count'] != 45 or p['array_task_count'] != len(cases) or p['cases'] != cases
+                or p['ledger'] != load(verify_ref(p['manifest']))['ledger']):
+            raise ValueError('Supplementary increment array differs from the CPU evidence')
+        return p
     if p.get('fixed_subset_count') == 45:
         return supplementary_plan(p)
     ledger=load(verify_ref(p['ledger']));gate=load(verify_ref(p['CPU_ready_report']))
@@ -196,8 +262,15 @@ def assess(a,p):
     write(a.output/'report.json',report)
 
 def main():
-    q=argparse.ArgumentParser(description=__doc__);q.add_argument('--phase',choices=['predict','assess'],required=True);q.add_argument('--plan',type=Path,required=True);q.add_argument('--plan-sha256',required=True);q.add_argument('--task',type=int);q.add_argument('--output',type=Path)
-    a=q.parse_args();p=plan(a.plan,a.plan_sha256)
+    q=argparse.ArgumentParser(description=__doc__);q.add_argument('--phase',choices=['predict','assess','build-increment'],required=True);q.add_argument('--plan',type=Path);q.add_argument('--plan-sha256');q.add_argument('--task',type=int);q.add_argument('--output',type=Path)
+    q.add_argument('--manifest',type=Path);q.add_argument('--cpu-receipt',type=Path)
+    a=q.parse_args()
+    if a.phase == 'build-increment':
+        if not all((a.manifest, a.cpu_receipt, a.output)):q.error('--manifest, --cpu-receipt and --output required')
+        build_supplementary_increment(a.manifest, a.cpu_receipt, a.output)
+        return
+    if not (a.plan and a.plan_sha256):q.error('--plan and --plan-sha256 required')
+    p=plan(a.plan,a.plan_sha256)
     if a.phase=='predict':
         if a.task is None:q.error('--task required')
         predict(a,p)

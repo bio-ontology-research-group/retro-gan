@@ -1,0 +1,22 @@
+{
+  "source": {
+    "path": "outputs/experimental-rfd4-fragments-v1-finalized-v4/selection.json",
+    "sha256": "b7066871d2902f33e686f8cca2487092314df1a5d6334636dc87e11ca49086a8"
+  },
+  "portable": {
+    "path": "outputs/experimental-rfd4-fragments-v1-finalized-v4/selection-ibex-v1.json",
+    "sha256": "f682c2656ce8a5c61c857dae41e25c1378ad1f4fe7eefb4f29f058b301067547"
+  },
+  "changed_fields": [
+    "selected_training_receipt",
+    "selected_adapter"
+  ],
+  "training_receipt_sha256": "0c53d08b45d973ee741dbd12d7e3daedb647ad749e7c3ba3ef42d9adcc0c1d07",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "adapter_file_sha256": "17730ea0bbcf4c0a65143090585b85b69f95bbff1564b0131a71992d9ccfb0ed",
+  "adapter_state_sha256": "cb157b48c2cae6538f6b327123957f4d59e898c43eea70ade09c4644c9ad7207",
+  "original_parent_approval": {
+    "path": "configs/hpc/experimental_rfd4_checkpoint200_selection.active.json",
+    "sha256": "c3bfb24a0ca36b5fca37719a16de0eaf0b27bdf9b6d261a157420f4ee42f4b0f"
+  }
+}

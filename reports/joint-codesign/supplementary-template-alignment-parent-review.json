@@ -1,0 +1,31 @@
+{
+  "status": "parent_verified",
+  "all_result_rows": 500,
+  "assessed_comparisons": 180,
+  "unavailable_comparisons": 320,
+  "all_plan_identities_and_anchor_hashes_verified": true,
+  "all_split_summaries_recomputed": true,
+  "independent_native_reruns": [
+    [
+      "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "protein",
+      0.2714
+    ],
+    [
+      "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "rna",
+      0.2648
+    ],
+    [
+      "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "protein",
+      0.2437
+    ],
+    [
+      "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "rna",
+      0.2883
+    ]
+  ],
+  "scope": "Partial generation ledger; descriptive template similarity only."
+}

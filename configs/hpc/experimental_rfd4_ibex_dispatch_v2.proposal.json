@@ -1,0 +1,306 @@
+{
+  "status": "proposed_IBEX_fallback_not_authorized",
+  "refs": {
+    "pristine": {
+      "path": "configs/hpc/experimental_rfd4_ibex_pristine_v1.proposal.json",
+      "sha256": "478f098ce17e27fd3ea3861282662557ac30f03e222d49b096624e0e4ee5b518"
+    },
+    "adapted": {
+      "path": "configs/hpc/experimental_rfd4_ibex_adapted_v1.proposal.json",
+      "sha256": "c86e9f37e438edf5626314a98d186e010e618dc0c3674a7586e88e247f818f69"
+    },
+    "recovery": {
+      "path": "configs/hpc/experimental_rfd4_ibex_recovery_v1.proposal.json",
+      "sha256": "27e6e569f66083120d0fc85bf1ab8f2388edb0cebc93170a160df51d02307699"
+    },
+    "runner": {
+      "path": "scripts/hpc/run_experimental_rfd4_ibex.py",
+      "sha256": "ef84dd740779c2800c0a86e2b4e0c2efa70cce85d8874a80fcff684d883248bf"
+    },
+    "launcher": {
+      "path": "scripts/hpc/ibex_experimental_rfd4_fallback_v2.sbatch",
+      "sha256": "58688d0fee5139ded605be6d21654144511ba956cab789645eb6ae5cfe37cf10"
+    },
+    "snapshot": {
+      "path": "outputs/source-audit/experimental-generation-rfd4-packed-v2/SHA256SUMS",
+      "sha256": "223215951687dced68b351cccb7565bb7a81b432aaabd588ea096331ae2fc7ac"
+    },
+    "inventory": {
+      "path": "reports/joint-codesign/experimental-rfd4-ibex-436367-inventory.json",
+      "sha256": "8df40babeba5e65e29b52995af1a8a7332e728c303869e59d5ee67275807d8fb"
+    },
+    "frozen": {
+      "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+      "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+    },
+    "ORIX_result": {
+      "path": "reports/joint-codesign/experimental-rfd4-generation-pool-436367-result.json",
+      "sha256": "3d9853049b9e85980f4341384e786ae66d6b58fb3e6a356142551259cc7902f5"
+    },
+    "source_selection": {
+      "path": "outputs/experimental-rfd4-fragments-v1-finalized-v4/selection.json",
+      "sha256": "b7066871d2902f33e686f8cca2487092314df1a5d6334636dc87e11ca49086a8"
+    },
+    "portable_selection": {
+      "path": "outputs/experimental-rfd4-fragments-v1-finalized-v4/selection-ibex-v1.json",
+      "sha256": "f682c2656ce8a5c61c857dae41e25c1378ad1f4fe7eefb4f29f058b301067547"
+    },
+    "portable_binding": {
+      "path": "reports/joint-codesign/experimental-rfd4-ibex-portable-selection.json",
+      "sha256": "9bc2db1b7cb79c538d4b0320bb5a6f3482164a083570c7daf1bd6c76da93c0cd"
+    },
+    "IBEX_environment_lock": {
+      "path": "outputs/envs/rfd4-cached-v2/pixi.lock",
+      "sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89"
+    }
+  },
+  "tasks": [
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:joint:17",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:joint:17",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:17:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:17:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:joint:23",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:23:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:23:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:17:protein",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:17:rna",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:joint:23",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:23:protein",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:23:rna",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:joint:17",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:17:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:17:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:joint:23",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:23:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:23:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:joint:17",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:17:protein",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:17:rna",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:joint:23",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:23:protein",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:23:rna",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:joint:17",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:17:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:17:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:joint:23",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:23:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:23:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:joint:17",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:17:protein",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:17:rna",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:joint:23",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:23:protein",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:23:rna",
+      "activation": "pristine"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:17:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:23:rna",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:17:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:23:protein",
+      "activation": "adapted"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:17:rna",
+      "activation": "recovery"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Kva2_IX:joint:23",
+      "activation": "recovery"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:23:protein",
+      "activation": "recovery"
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:23:rna",
+      "activation": "recovery"
+    }
+  ],
+  "approved_task_indices": [],
+  "proposed_pilot_indices": [
+    0,
+    1
+  ],
+  "eligible_nodes": [
+    "gpu101-16-l",
+    "gpu108-09-l",
+    "gpu108-16-r"
+  ],
+  "exclude_other_a100_nodes": [
+    "gpu101-02-l",
+    "gpu101-02-r",
+    "gpu101-09-l",
+    "gpu101-09-r",
+    "gpu101-16-r",
+    "gpu102-02",
+    "gpu102-09",
+    "gpu102-16",
+    "gpu102-23",
+    "gpu108-02-l",
+    "gpu108-02-r",
+    "gpu108-09-r",
+    "gpu108-16-l",
+    "gpu108-23-l",
+    "gpu108-23-r",
+    "gpu109-02-l",
+    "gpu109-02-r",
+    "gpu109-09-l",
+    "gpu109-09-r",
+    "gpu109-16-l",
+    "gpu109-16-r",
+    "gpu109-23-l",
+    "gpu109-23-r",
+    "gpu110-02",
+    "gpu110-09",
+    "gpu110-16",
+    "gpu110-23",
+    "gpu201-02-l",
+    "gpu201-02-r",
+    "gpu201-09-l",
+    "gpu201-09-r",
+    "gpu201-16-l",
+    "gpu201-16-r",
+    "gpu201-23-l",
+    "gpu201-23-r",
+    "gpu202-02-l",
+    "gpu202-02-r",
+    "gpu202-09-l",
+    "gpu202-09-r",
+    "gpu202-16-l",
+    "gpu202-16-r",
+    "gpu202-23-l",
+    "gpu202-23-r",
+    "gpu203-02-l",
+    "gpu203-02-r",
+    "gpu203-09-l",
+    "gpu203-09-r",
+    "gpu203-16-l",
+    "gpu203-16-r",
+    "gpu203-23-l",
+    "gpu203-23-r",
+    "gpu510-02"
+  ],
+  "scheduler": {
+    "partition": "batch",
+    "min_gpu_bytes": 75000000000,
+    "cpus_per_task": 8,
+    "host_memory_GiB": 64,
+    "minutes": 10
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "status": "partial_ledger_cross_length_template_alignments_completed_profile_search_pending",
+  "source_snapshot": {
+    "path": "work/supplementary-intrinsic-436367/paired_index.json",
+    "sha256": "3095e0e2d1488e6be6ff61e96ba73ba9e00319e8e49962adf93957809d45b615"
+  },
+  "prepared_intrinsic_sha256": "90af2e67e80c28405bc9e39a3cfb452ad78c31d1bc145d86fdb1f7fe355809cf",
+  "alignment_plan_sha256": "46fbb9497e94fe4fdbd97713b2bee4217279100da771eb14d1d2825535c5cbff",
+  "alignment_results_sha256": "ff7564be599d0ef3090bdc95a8dbfce3af69df7a72ec95fad4f9dbdd1367d844",
+  "alignment_cpu_session": 93245,
+  "native_status_counts": {
+    "valid": 22,
+    "never_started": 40,
+    "sampled_terminal_failure": 2,
+    "pre_simulation_failure": 4,
+    "failed": 2
+  },
+  "alignment_status_counts": {
+    "assessed": 180,
+    "unavailable_generated_anchor_structure": 320
+  },
+  "reference_split_summaries": {
+    "protein:train": {
+      "comparisons": 54,
+      "median_template_anchor_normalized_TM": 0.30310000000000004,
+      "range": [
+        0.2198,
+        0.3467
+      ]
+    },
+    "protein:validation": {
+      "comparisons": 18,
+      "median_template_anchor_normalized_TM": 0.2905,
+      "range": [
+        0.2287,
+        0.3386
+      ]
+    },
+    "protein:evaluation": {
+      "comparisons": 18,
+      "median_template_anchor_normalized_TM": 0.27615,
+      "range": [
+        0.2028,
+        0.321
+      ]
+    },
+    "rna:train": {
+      "comparisons": 54,
+      "median_template_anchor_normalized_TM": 0.27535,
+      "range": [
+        0.1597,
+        0.3953
+      ]
+    },
+    "rna:validation": {
+      "comparisons": 18,
+      "median_template_anchor_normalized_TM": 0.21345,
+      "range": [
+        0.1608,
+        0.2442
+      ]
+    },
+    "rna:evaluation": {
+      "comparisons": 18,
+      "median_template_anchor_normalized_TM": 0.28345,
+      "range": [
+        0.2092,
+        0.3751
+      ]
+    }
+  },
+  "adapted_eco8_joint_template_comparisons": [
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "protein",
+      "reference_case": "Ec83_development",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2535,
+      "template_normalized_TM": 0.2911,
+      "aligned_anchors": 142
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "protein",
+      "reference_case": "Eco7_Ec78",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2598,
+      "template_normalized_TM": 0.2986,
+      "aligned_anchors": 138
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "protein",
+      "reference_case": "ATPase_associated_IA",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2542,
+      "template_normalized_TM": 0.2919,
+      "aligned_anchors": 135
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "protein",
+      "reference_case": "Kva2_IX",
+      "reference_split": "validation",
+      "query_normalized_TM": 0.26,
+      "template_normalized_TM": 0.2842,
+      "aligned_anchors": 147
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "protein",
+      "reference_case": "Eco8",
+      "reference_split": "evaluation",
+      "query_normalized_TM": 0.2714,
+      "template_normalized_TM": 0.2714,
+      "aligned_anchors": 148
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "rna",
+      "reference_case": "Ec83_development",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2337,
+      "template_normalized_TM": 0.3043,
+      "aligned_anchors": 21
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "rna",
+      "reference_case": "Eco7_Ec78",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2481,
+      "template_normalized_TM": 0.3156,
+      "aligned_anchors": 23
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "rna",
+      "reference_case": "ATPase_associated_IA",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2375,
+      "template_normalized_TM": 0.2932,
+      "aligned_anchors": 24
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "rna",
+      "reference_case": "Kva2_IX",
+      "reference_split": "validation",
+      "query_normalized_TM": 0.1889,
+      "template_normalized_TM": 0.1993,
+      "aligned_anchors": 19
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+      "polymer": "rna",
+      "reference_case": "Eco8",
+      "reference_split": "evaluation",
+      "query_normalized_TM": 0.2648,
+      "template_normalized_TM": 0.2648,
+      "aligned_anchors": 25
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "protein",
+      "reference_case": "Ec83_development",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2233,
+      "template_normalized_TM": 0.2552,
+      "aligned_anchors": 132
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "protein",
+      "reference_case": "Eco7_Ec78",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2269,
+      "template_normalized_TM": 0.2579,
+      "aligned_anchors": 134
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "protein",
+      "reference_case": "ATPase_associated_IA",
+      "reference_split": "train",
+      "query_normalized_TM": 0.2397,
+      "template_normalized_TM": 0.2729,
+      "aligned_anchors": 143
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "protein",
+      "reference_case": "Kva2_IX",
+      "reference_split": "validation",
+      "query_normalized_TM": 0.2318,
+      "template_normalized_TM": 0.2529,
+      "aligned_anchors": 136
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "protein",
+      "reference_case": "Eco8",
+      "reference_split": "evaluation",
+      "query_normalized_TM": 0.2437,
+      "template_normalized_TM": 0.2437,
+      "aligned_anchors": 154
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "rna",
+      "reference_case": "Ec83_development",
+      "reference_split": "train",
+      "query_normalized_TM": 0.208,
+      "template_normalized_TM": 0.2779,
+      "aligned_anchors": 19
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "rna",
+      "reference_case": "Eco7_Ec78",
+      "reference_split": "train",
+      "query_normalized_TM": 0.246,
+      "template_normalized_TM": 0.2993,
+      "aligned_anchors": 23
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "rna",
+      "reference_case": "ATPase_associated_IA",
+      "reference_split": "train",
+      "query_normalized_TM": 0.225,
+      "template_normalized_TM": 0.2631,
+      "aligned_anchors": 23
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "rna",
+      "reference_case": "Kva2_IX",
+      "reference_split": "validation",
+      "query_normalized_TM": 0.1596,
+      "template_normalized_TM": 0.1716,
+      "aligned_anchors": 18
+    },
+    {
+      "design_id": "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23",
+      "polymer": "rna",
+      "reference_case": "Eco8",
+      "reference_split": "evaluation",
+      "query_normalized_TM": 0.2883,
+      "template_normalized_TM": 0.2883,
+      "aligned_anchors": 31
+    }
+  ],
+  "US_align": {
+    "path": "outputs/tools/usalign-23f14ff/USalign",
+    "sha256": "712f140332145538c8d92f60b5801c47b57a5e2713ad4a915599114c8bc2092b",
+    "source_commit": "23f14ffcf8647f2dc1c0e01043db3a7f3a661c28"
+  },
+  "profile_search_executed": false,
+  "sampling_executed": false,
+  "scope": "Five known observed templates. Per-polymer scores describe structural similarity for available partial-ledger draws and do not exclude memorization, measure binding or affect selection."
+}
