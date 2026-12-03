@@ -1,0 +1,304 @@
+{
+  "status": "independently_audited_five_native_CPU_preparations_passed",
+  "job_id": "434825",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 61,
+    "MaxRSS_KiB": 3761884,
+    "node": "orix-worker-cpu-2"
+  },
+  "native_command_resources": {
+    "elapsed_seconds": 53.16,
+    "peak_RSS_KiB": 2952776,
+    "user_cpu_seconds": 56.91,
+    "system_cpu_seconds": 5.65
+  },
+  "prepared_manifest": {
+    "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+    "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+  },
+  "runtime": {
+    "status": "CPU_preflight_verified",
+    "slurm_job_id": "434825",
+    "host": "orix-worker-cpu-2",
+    "python": "3.12.16",
+    "allocated_cpus": "8",
+    "source_snapshot_manifest_sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de",
+    "inputs_sha256": "c489e00aa0b9cc2c38f00e740d52e8e4c653e8d62364afa7f328309f64cc23da",
+    "software": {
+      "torch": "2.11.0+cu128",
+      "atomworks": "3.0.4",
+      "biotite": "1.6.0",
+      "lightning": "2.6.6",
+      "peft": "0.21.3"
+    },
+    "cuda_initialized": false,
+    "purpose": "Native feature/frozen AE validation only; no denoiser, optimizer or samples"
+  },
+  "remote_retrieval": {
+    "files": [
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+        "bytes": 94142,
+        "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/started.json",
+        "bytes": 558,
+        "sha256": "48e29798b2cf9cc64db83440f56312922972af0f286452259eff3e86c0a5a96b"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/ATPase_associated_IA/batch.pt",
+        "bytes": 2510737,
+        "sha256": "d23aea45b294ef4648f412a19dfbe2000177bde4620513786087a18c4113d8d3"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/ATPase_associated_IA/gate.json",
+        "bytes": 23144,
+        "sha256": "d8b4f2d2e86f404a4e1c159dfccccf72a341b9e25db49a885fb9ccbdfb792336"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/ATPase_associated_IA/input.cif",
+        "bytes": 440881,
+        "sha256": "c1fd5775c55bce4412a6377978ef6b9775d8cd2ab09c72a4047984354f095bee"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Ec83_development/batch.pt",
+        "bytes": 2457873,
+        "sha256": "66a3e44ff0a243e13ae92d35732fc8fd660b3471cc101182f0082b69165e8558"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Ec83_development/gate.json",
+        "bytes": 16315,
+        "sha256": "9c396badcbb134f0bc90328d43ddc8b4465988453c22019f859230730c3a659f"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Ec83_development/input.cif",
+        "bytes": 435296,
+        "sha256": "8cfb56c1e51642eca1bf33095f8b0d325f7a849c6b684c1fc1c8b34208a6117e"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Eco7_Ec78/batch.pt",
+        "bytes": 2510737,
+        "sha256": "bda7997d1946b4ce566982a0949dc8a0d79b3937a498fe020a3aed35fccd7fac"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Eco7_Ec78/gate.json",
+        "bytes": 11794,
+        "sha256": "c5245304f5488ec55e35c1339e7cdbbd9238468a3324901d31b4216d6f44b1f2"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Eco7_Ec78/input.cif",
+        "bytes": 449161,
+        "sha256": "b6ee06da43de6959ec3a49156154822033ea2b651004762516b91df75ac5dbaf"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Eco8/batch.pt",
+        "bytes": 3475153,
+        "sha256": "6c8f35877e52a4bb4bb08f77bf25d6d62087debf66d260de141c6e23d55fd702"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Eco8/gate.json",
+        "bytes": 12665,
+        "sha256": "bee5fe618cf02657c4f2ea875a5fc956a84e657df05e397737ffd36b1cfa5cf9"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Eco8/input.cif",
+        "bytes": 565894,
+        "sha256": "6a6374931d2fdd3b3b022522b9f2f6488adfd3c4b8cf4599542dd8eef83190fc"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Kva2_IX/batch.pt",
+        "bytes": 2672401,
+        "sha256": "84e6cbefeb556aa149cc175294d544e42f6fe020068c4dcd929514c2cc9a9fd7"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Kva2_IX/gate.json",
+        "bytes": 12169,
+        "sha256": "a63d45dbe292d0d7982c1dbd1dc6e5d3d36f5aa7b2eede085448631f1ca02643"
+      },
+      {
+        "path": "outputs/experimental-rfd4-fragments-v1-prepared/Kva2_IX/input.cif",
+        "bytes": 459775,
+        "sha256": "85c21f117a1c0ecf94cf509f8dd3a8cfbd6c30ffa5e7f4a2e7d2d1d4ecb149b3"
+      },
+      {
+        "path": "outputs/experimental-rfd4-native-resources/434825/native_exit_code.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "outputs/experimental-rfd4-native-resources/434825/postcheck.json",
+        "bytes": 311,
+        "sha256": "dcabe5932c67d41adba297ee24b6870c990d2df49bdee814198f7cf83b6b9c19"
+      },
+      {
+        "path": "outputs/experimental-rfd4-native-resources/434825/runtime.json",
+        "bytes": 608,
+        "sha256": "5d6fd47f706ffbe44dbf572c6c086d5be4e5a8733f13653c382a3a80523911ba"
+      },
+      {
+        "path": "outputs/experimental-rfd4-native-resources/434825/time.txt",
+        "bytes": 1182,
+        "sha256": "4682095581396eb7fe27b82cdbc3685e22e52bcf92ec7dd1fbf4e7993cf5b9b8"
+      },
+      {
+        "path": "logs/experimental-native-434825.log",
+        "bytes": 2116,
+        "sha256": "a22fca983975d9174390b69abdf63d9b8dd32e7177918dde1eb3336f63e0ddd7"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "Ec83_development",
+      "split": "train",
+      "counts": {
+        "protein": {
+          "supervised": 291,
+          "total": 306,
+          "unsupervised": 15
+        },
+        "rna": {
+          "supervised": 38,
+          "total": 38,
+          "unsupervised": 0
+        }
+      },
+      "observed_atom_mask_count": 3222,
+      "exact_missing_residue_supervision_mask": true,
+      "all_coordinates_conditions_free": true,
+      "AE_latent_shape": [
+        1,
+        344,
+        32
+      ],
+      "all_actual_native_AE_loss_gate_flags_passed": true,
+      "input_CIF_max_coordinate_serialization_error_angstrom": 0.0,
+      "native_removed_terminal_atoms": []
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "split": "train",
+      "counts": {
+        "protein": {
+          "supervised": 308,
+          "total": 308,
+          "unsupervised": 0
+        },
+        "rna": {
+          "supervised": 41,
+          "total": 41,
+          "unsupervised": 0
+        }
+      },
+      "observed_atom_mask_count": 3342,
+      "exact_missing_residue_supervision_mask": true,
+      "all_coordinates_conditions_free": true,
+      "AE_latent_shape": [
+        1,
+        349,
+        32
+      ],
+      "all_actual_native_AE_loss_gate_flags_passed": true,
+      "input_CIF_max_coordinate_serialization_error_angstrom": 0.0,
+      "native_removed_terminal_atoms": []
+    },
+    {
+      "case_id": "ATPase_associated_IA",
+      "split": "train",
+      "counts": {
+        "protein": {
+          "supervised": 276,
+          "total": 308,
+          "unsupervised": 32
+        },
+        "rna": {
+          "supervised": 41,
+          "total": 41,
+          "unsupervised": 0
+        }
+      },
+      "observed_atom_mask_count": 3270,
+      "exact_missing_residue_supervision_mask": true,
+      "all_coordinates_conditions_free": true,
+      "AE_latent_shape": [
+        1,
+        349,
+        32
+      ],
+      "all_actual_native_AE_loss_gate_flags_passed": true,
+      "input_CIF_max_coordinate_serialization_error_angstrom": 0.0,
+      "native_removed_terminal_atoms": []
+    },
+    {
+      "case_id": "Kva2_IX",
+      "split": "validation",
+      "counts": {
+        "protein": {
+          "supervised": 327,
+          "total": 327,
+          "unsupervised": 0
+        },
+        "rna": {
+          "supervised": 37,
+          "total": 37,
+          "unsupervised": 0
+        }
+      },
+      "observed_atom_mask_count": 3431,
+      "exact_missing_residue_supervision_mask": true,
+      "all_coordinates_conditions_free": true,
+      "AE_latent_shape": [
+        1,
+        364,
+        32
+      ],
+      "all_actual_native_AE_loss_gate_flags_passed": true,
+      "input_CIF_max_coordinate_serialization_error_angstrom": 0.0,
+      "native_removed_terminal_atoms": [
+        [
+          "A",
+          327,
+          "OXT"
+        ]
+      ]
+    },
+    {
+      "case_id": "Eco8",
+      "split": "evaluation",
+      "counts": {
+        "protein": {
+          "supervised": 366,
+          "total": 368,
+          "unsupervised": 2
+        },
+        "rna": {
+          "supervised": 65,
+          "total": 65,
+          "unsupervised": 0
+        }
+      },
+      "observed_atom_mask_count": 4372,
+      "exact_missing_residue_supervision_mask": true,
+      "all_coordinates_conditions_free": true,
+      "AE_latent_shape": [
+        1,
+        433,
+        32
+      ],
+      "all_actual_native_AE_loss_gate_flags_passed": true,
+      "input_CIF_max_coordinate_serialization_error_angstrom": 0.0,
+      "native_removed_terminal_atoms": []
+    }
+  ],
+  "all_groups_previously_exposed": true,
+  "parent_source_and_atom_inventory_unchanged": true,
+  "primary_catalog_gate_not_used": true,
+  "scientific_training_executed": false,
+  "gpu_allocated": false,
+  "native_AE_recomputed_in_independent_audit": false,
+  "independent_audit": "Verified22remoteartifacthashes, actual saved masks/counts/observed coordinates and nativegate controls; localtorch2.11CPU tensor inspection only",
+  "limitation": "Valid supplementary targets do not prove adaptation/generalization/function; incomplete residues remain contextual but unsupervised."
+}

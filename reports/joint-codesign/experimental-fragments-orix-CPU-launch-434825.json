@@ -1,5 +1,5 @@
 {
-  "status": "RUNNING_initial_check",
+  "status": "COMPLETED_0_0_five_native_gates_independently_verified",
   "recorded_at_utc": "2026-12-03T04:42:23.554180+00:00",
   "job_id": "434825",
   "host": "orix",
@@ -46,5 +46,20 @@
     "gpus": 0,
     "requeue": 0,
     "log": "Initial AtomWorks optional-mirror warnings only; no terminal/native gate claim"
+  },
+  "terminal_state": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 61,
+    "peak_RSS_KiB": 3761884,
+    "node": "orix-worker-cpu-2"
+  },
+  "result_report": {
+    "path": "reports/joint-codesign/experimental-fragments-native-CPU-result-434825.json",
+    "sha256": "20e9c0a2a5a7726640e5a96c47fb5227be5a5dc78e590b44337df49b7715bb72"
+  },
+  "parent_review": {
+    "path": "reports/joint-codesign/experimental-fragments-native-434825-parent-review.json",
+    "sha256": "4d741fd8148f7c77c5fea212a3b0a7f5a3a5fc5fe8962c754e05d4c453199357"
   }
 }

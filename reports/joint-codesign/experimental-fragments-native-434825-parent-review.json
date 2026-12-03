@@ -1,0 +1,19 @@
+{
+  "status": "parent_verified_five_native_experimental_CPU_gates",
+  "job_id": 434825,
+  "prepared_manifest": {
+    "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+    "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+  },
+  "source_snapshot_manifest_sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de",
+  "adapter_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "raw_artifact_inventory": {
+    "path": "outputs/experimental-rfd4-native-resources/434825/remote-hashes.json",
+    "sha256": "10c1a546c4588faa1c026a5f50d3694c97826723ff6913c5d00c26fc23f63e2c"
+  },
+  "parent_checks": "Independently verified22retrieved artifact hashes/sizes and loaded all5actualtensorcaches weights_only. Exact3TRAIN1VAL engineinputs andseparateEco8evaluation. Bothpolymer counts/supervised counts match originalobserved inventory;49incompleteprotein residues excluded,allRNAretained. Actualatom37 count equals observedatoms minusexplicitnative optionalterminalremovals; observedcoordsfinite,alltokensgenerated/latent-supported,allinsertiontargetsignored. FiveactualAE/native modalityandauxloss gates passed including missingcoordinate invariance and positivecontrols. Parent didnot rerun nativeAEforward.",
+  "evidence_scope": "Observed exposed experimental fragments only; no qualifiedcatalogpseudo-labels or unseen-generalizationclaim.",
+  "GPU_training_authorized": false,
+  "scientific_training_executed": false,
+  "next_gate": "Review bounded25updateORIXGPUtrainingpilot exactlauncher/resources/baselinebinding before one submission."
+}

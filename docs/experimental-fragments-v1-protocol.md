@@ -22,7 +22,7 @@ The extraction retains **17,638 observed heavy atoms**, all required backbones, 
 
 RNA is the experimentally observed mature/product-associated fragment, not a verified full precursor. DNA and effectors are omitted from the binary input but retained in the source assembly and provenance. The observed binary pose does not establish autonomous two-partner binding.
 
-## Native training eligibility — still pending
+## Native training eligibility — fixed gate definition
 
 The experimental adapter must parse these actual PDBs without adding missing atoms, apply all-free sequence and coordinate conditions, and preserve chain lengths/identities. Complete-residue tokens may receive native supervision. For each incomplete canonical residue, the provisionally approved policy sets `is_resolved_mask=False`: its actual observed partial geometry remains context, but it receives no optimized coordinate/latent/sequence target. Expected supervised protein counts are 291, 308, 276, 327 and 366 respectively; RNA counts remain 38, 41, 41, 37 and 65. These counts require confirmation by the actual feature and frozen-autoencoder gates, including atom masks and loss masks.
 
@@ -38,6 +38,13 @@ RFD4 keeps 60 integration steps/180 network passes; RFD3NA keeps 200 native step
 
 Report native validation loss, decoded identities, structure integrity, known-template similarity/memorization, profile diagnostics and independent refolding with its calibration limitations. Fragment lengths limit interpretation of RT profile sensitivity. This study can show real joint-generator adaptation on a small exposed structural set; it cannot establish full-length RT activity, precursor recognition or fresh generalization.
 
-## Current evidence and stop point
+## Initial preparation evidence
 
 Five meaningful preparation regressions pass: split order invariance, missing-side-chain retention, changed-coordinate rejection, internal-gap rejection and lossy-serialization rejection. Frozen source and every prepared file hash are recorded. Earlier preparation drafts are preserved and explicitly superseded by the final manifest above. No native autoencoder gate, scientific training, generation or cluster job was executed in this preparation step.
+
+
+## Completed native CPU gate
+
+The separately approved ORIX CPU job completed in 61 seconds with all five actual frozen-autoencoder and modality-loss gates passing. All 22 retrieved artifacts were checksum-verified. Independent inspection of every saved tensor cache confirmed full fragment lengths, exact excluded-residue masks, observed-atom masks, all-free sequence/coordinate conditions and the fixed three/one/one assignment. Protein supervised counts are 291/308/276/327/366; every RNA token remains supervised. No missing atom was invented. The native pipeline explicitly removed Kva2's optional terminal OXT atom; the original observed input retains it and the removal is recorded. This yields 17,637 encoded atoms from 17,638 original observed atoms without changing residue supervision.
+
+The prepared manifest is `outputs/experimental-rfd4-fragments-v1-prepared/manifest.json`, SHA256 `6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1`. Scheduler peak memory was 3,761,884 KiB; the timed native command took 53.16 seconds. No denoiser, optimizer, GPU allocation or generation ran. See [native CPU result](../reports/joint-codesign/experimental-fragments-native-CPU-result-434825.json) and [independent parent review](../reports/joint-codesign/experimental-fragments-native-434825-parent-review.json). Training still requires its separately reviewed finite launch.

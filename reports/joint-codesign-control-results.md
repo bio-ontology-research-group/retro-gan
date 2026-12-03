@@ -1,5 +1,19 @@
 # Joint-design structural controls: interim results
 
+## Current overview — 3 December 2026
+
+The matched study has usable execution evidence but no demonstrated retron binding or activity. **All 32 unchanged RFD4 joint designs failed both strict RT-domain and retron-RNA sequence diagnostics; all eight native catalog controls passed both.** These controls are inferred natural pairs, not experimentally proven binding pairs. One uniform search retained all 200 planned paired rows; earlier searches used different statistical denominators. See the [parent profile review](joint-codesign/rfd4-joint32-native8-parent-profile-review.json).
+
+RFD4 has completed **45 of 48 planned draws**: all 32 joint designs and 13 independent monomers; three monomers remain pending. The [parent batch review](joint-codesign/rfd4-chunks2-10-parent-review.json) preserves geometry defects. Boltz without alignments completed **49 of 49 predictions, with zero qualified training structures** ([parent review](joint-codesign/boltz-noMSA-full49-parent-review.json)). The separately declared TRAIN-donor alignment condition has completed **38 of 49** at the latest check; full-cohort assessment remains pending, with no partial-quality selection or no-alignment fallback.
+
+**33 of 104 fixed RF3 evaluations are registered and queued, not completed**, including the [approved additional 20 cases](joint-codesign/rf3-expanded20-parent-launch-approval.json). RFD3 passed its [optimized capacity check](joint-codesign/rfd3-capacity-v3-parent-result-review.json); the corrected production CPU validation awaits account capacity, so production is not activated.
+
+A separate observed-fragment adapter uses **five experimental groups split 3/1/1**. Its implementation passed [parent code review](joint-codesign/experimental-rfd4-parent-code-review.json); all five native gates passed [independent parent receipt and tensor-cache review](joint-codesign/experimental-fragments-native-434825-parent-review.json). No optimizer training has run. These supplementary groups were previously exposed; they are not unseen tests. Historical structural-transfer labels likewise do not establish absence from foundation training.
+
+## Historical detailed checks
+
+The entries below preserve earlier checkpoints in the study. Their completion counts, pending statements, and interim search denominators describe those earlier checks; the overview above gives current status. None establishes universal model failure or biological binding.
+
 All seven preselected experimental controls now have completed RF3 GPU predictions. The fixed sequence-only, binary protein–RNA setup recovered at most 8% of observed native contacts in any case. This limits its usefulness as an interface validator under these conditions; it does not establish that RF3 fails generally. These are checks of the structure evaluator, not outputs from a retron-adapted generator.
 
 | Experimental system | Evaluation role | Contacts recovered | RNA displacement |
