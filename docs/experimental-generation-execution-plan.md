@@ -1,46 +1,22 @@
 # Joint protein–RNA model delivery
 
-The supplementary RFD4 adapter was selected at update 200, when loss on the one validation group reached 51.69824 from 51.81628 before training. The original process stopped before its terminal frozen-base audit. During recovery, the frozen base reconstructed on CPU matched the original hash, and native reload reproduced all nine fixed-noise validation results exactly, with zero loss difference. An adapted joint draw remains pending. [Final adapter review](../reports/joint-codesign/experimental-rfd4-final-adapter-parent-review.json)
+The supplementary RFD4 adapter was selected at update 200, when loss on the one validation group reached 51.69824 from 51.81628 before training. The original process stopped before its terminal frozen-base audit. During recovery, the frozen base reconstructed on CPU matched the original hash, and native reload reproduced all nine fixed-noise validation results exactly, with zero loss difference. [Final adapter review](../reports/joint-codesign/experimental-rfd4-final-adapter-parent-review.json)
 
-## Run one approved joint draw
+## Load the selected adapter
 
-The released RFD4 base and the approved adapter run together. In the ORIX project root, the base repository is `outputs/tools/rfd4-db115afc`, the model bundle is `checkpoints/joint-codesign/rfd4`, and the verified length inputs and CPU receipts are under `outputs/experimental-generation-inputs-v1/inputs`. The prepared training cache is `outputs/experimental-rfd4-fragments-v1-prepared`. All 16 frozen CPU input checks passed. [CPU input audit](../reports/joint-codesign/experimental-generation-inputs-434922-parent-review.json)
+Use the released RFD4-Proteina source at commit `db115afc6ebd9e00157e22151dda3dea94b8f183` and the NVIDIA model bundle at revision `5ec66c399bf0b48727ab24e6b298dcf33864fa07`. The selection receipt binds the base model and configuration checksums. Keep the adapter configuration and weights together. The selected weights use PEFT 0.21.3 and LoRA rank 8, with alpha 16. [Selection receipt audit](../reports/joint-codesign/experimental-rfd4-checkpoint200-selection-result.json)
 
-The finalized package is under `outputs/experimental-rfd4-fragments-v1-finalized-v4`. Its `selection.json` has SHA256 `b7066871d2902f33e686f8cca2487092314df1a5d6334636dc87e11ca49086a8`. Keep it with the two files in `train/selected_adapter`, the completed `train/training.json` and `train/experimental_training.json` receipts, the validation history and finalization evidence. The approved generation JSON binds that selection and training cache, the exact draw ID and its CPU receipt, the released checkpoint, an immutable inference snapshot, and a fresh output root. Set `ACTIVATION` to the approved generation JSON. The example ID comes from the frozen plan and still requires workload approval.
+In the benchmark checkout, the selected adapter is at `outputs/experimental-rfd4-fragments-v1-finalized-v4/train/selected_adapter`. The existing supplementary runner at `scripts/run_experimental_generation.py` takes a reviewed `--plan`, `--activation` and pending `--attempt-id`. The activation binds the validation-only selection, training cache, model and source files, CPU input receipt, and fresh output directory. The frozen runner uses that selection to supply the adapter path to native RFD4, then verifies the loaded adapter tensor and file hashes.
 
-Run the existing command from the ORIX project root inside an approved Slurm allocation on one BF16-capable H200. The reviewed driver helper binds Triton to the worker's real CUDA driver. Use the short temporary path shown here so the native DataLoader can open its multiprocessing socket. The command keeps caches and driver evidence in the job's working directory.
+Use the [IBEX pilot record](../reports/joint-codesign/experimental-rfd4-ibex-fallback.md) for approved pending attempts and scheduler receipts. The seed-17 and seed-23 pilots have separate submissions. The seed-23 placement uses 13 measured A100 80 GB nodes and checks the allocated device at startup. The IBEX fallback preserves earlier ORIX attempts and records startup failures separately from draws that reached full simulation.
 
-```bash
-set -euo pipefail
-PY=outputs/envs/rfd4/.pixi/envs/default/bin/python
-PLAN=outputs/experimental-generation-inventory-v1/generation_plan.json
-DRAW=experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17
-SNAPSHOT=$(realpath "$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["backends"]["rfd4"]["source_snapshot"])' "${ACTIVATION:?Set the approved generation JSON path}")")
-DRIVER_HELPER=outputs/source-audit/experimental-rfd4-training-packed-v4/scripts/hpc/prepare_triton_cuda_driver.py
-printf '%s  %s\n' 7d0162adac798f868a49e1ab0c56115e02322243528de2e0e013ae1ec6aa445c "$DRIVER_HELPER" | sha256sum --strict --check
-RFD4_WORK="$PWD/work/rfd4-generation/${SLURM_JOB_ID:?Requires an approved Slurm allocation}"
-export TMPDIR="/mnt/data/u/hohndor/rg-t/$SLURM_JOB_ID/g"
-test "${#TMPDIR}" -le 45
-mkdir -p "$TMPDIR" "$RFD4_WORK"
-export LOCAL_DRIVE_MOUNT="$RFD4_WORK" XDG_CACHE_HOME="$RFD4_WORK/xdg"
-export TORCH_HOME="$RFD4_WORK/torch" TORCHINDUCTOR_CACHE_DIR="$RFD4_WORK/inductor"
-export TRITON_CACHE_DIR="$RFD4_WORK/triton" TRITON_LIBCUDA_PATH="$RFD4_WORK/cuda-driver"
-export CUDA_CACHE_PATH="$RFD4_WORK/cuda" HF_HOME="$RFD4_WORK/huggingface"
-export PYTHONPATH="$SNAPSHOT/src" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=offline
-"$PY" -B "$DRIVER_HELPER" --directory "$TRITON_LIBCUDA_PATH" \
-  --output "$RFD4_WORK/device.json" --max-updates 200
-"$PY" "$SNAPSHOT/scripts/run_experimental_generation.py" \
-  --plan "$PLAN" --activation "$ACTIVATION" --attempt-id "$DRAW"
-```
-
-The command performs one 60-step full-noise joint draw with both sequences and coordinates free. Check the printed `"valid": true` field. The attempt directory under the configured output root contains `attempt.json` with the generated protein and RNA sequences, their hashes and the joint CIF path. The CIF contains both chains' coordinates. The execution and resolved-runtime receipts bind the adapter weights and record the full-noise call. Preserve failed attempts in place. The current entry point accepts only approved IDs and lengths from the frozen benchmark. [Frozen protocol](experimental-fragments-v1-protocol.md)
+A successful joint call returns both sequences in `attempt.json` and both chains' coordinates in the generated CIF. Execution and runtime receipts identify the loaded adapter and sampling settings. [Frozen protocol](experimental-fragments-v1-protocol.md)
 
 ## Interpret the comparisons
 
 The supplementary study uses five previously exposed experimental groups, split into three for training, one for validation and one for evaluation. Adapted and pristine RFD4 use the same fragment lengths, masks, seeds and sampling settings. The unchanged dense RFD3 baseline uses the same fragment lengths and seeds with its own frozen 200-step schedule. The frozen 80 paired rows include 30 joint pairs, 20 independently generated pairs and 30 seed-based swaps. The swaps reuse outputs. The two biological groups with the same 308-residue/41-nucleotide lengths share nominal stochastic settings and are counted accordingly. All ten dense RFD3 draws and both Ec83 pristine RFD4 joint draws have completed. [Current benchmark evidence](../reports/joint-codesign-control-results.md), [pristine seed 17](../reports/joint-codesign/experimental-rfd4-packed-436229-result.json), [pristine seed 23](../reports/joint-codesign/experimental-rfd4-packed-436253-result.json)
 
-The 70-call generation ledger has 16 successes, two failures and 52 remaining calls. The latest four successes are Eco8 monomer draws. Both Eco8 pristine RFD4 joint attempts in job 436306 hit the cold-compilation guard before producing structures. Full-allocation GPU utilization was below the cluster requirement, so the next group of draws is being prepared. An adapted joint output is still pending. [Eco8 joint attempt review](../reports/joint-codesign/experimental-rfd4-packed-reload-436306-result.json), [monomer review](../reports/joint-codesign/experimental-monomers-436339-parent-review.json)
+At the ORIX-to-IBEX handoff, 22 of 70 planned native calls had verified outputs, four had failed after entering full simulation, four dispatches had failed before simulation, and 40 had never started. The latest successful group included two adapted Eco8 joint draws and four adapted Eco8 monomer draws. [Generation reconciliation](../reports/joint-codesign/experimental-rfd4-ibex-436367-inventory.json), [adapted joint review](../reports/joint-codesign/experimental-adapted-joints-436367-parent-review.json), [adapted monomer review](../reports/joint-codesign/experimental-adapted-monomers-436367-parent-review.json)
 
 The fixed RF3 panel refolds 45 sequence pairs without experimental coordinates, templates or alignments. Agreement with observed binary fragments calibrates structural accuracy on those fragments. Agreement with generated joint CIFs measures scaffold self-consistency. Independently paired and swapped sequences carry no joint generator pose. [RF3 assessment](../reports/joint-codesign/supplementary-rf3-assessment-proposal.md)
 

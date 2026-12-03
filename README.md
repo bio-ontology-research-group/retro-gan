@@ -9,6 +9,18 @@ The supplementary adapter trained on previously exposed observed fragments and p
 
 Natural partners are inferred associations. Other combinations are unmeasured, not presumed nonbinders. RNA activity with a fixed RT is a separate task from recognizing different RT–RNA partners.
 
+## Interim joint adapter
+
+The [model card](docs/joint-adapter-model-card.md) records the selected fragment adapter, its exact base model and the current benchmark limits. A local checkout with the finalized receipts and weights can build and verify the bundle.
+
+```bash
+python scripts/build_joint_adapter_bundle.py build
+python scripts/build_joint_adapter_bundle.py verify outputs/joint-adapter-delivery-v1 \
+  --manifest-sha256 c9e6c9ef20cd08a3aff12dee33c6c507f6aca47a95c54139b955e17e62585ca9
+```
+
+The local transfer archive is `outputs/joint-adapter-delivery-v1.tar.gz`. [Archive checksum and size](reports/joint-codesign/joint-adapter-delivery-archive.json)
+
 ## Start here
 
 - [Scientific design and acceptance gates](DESIGN.md)
