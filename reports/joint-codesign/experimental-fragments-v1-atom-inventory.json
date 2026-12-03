@@ -1,0 +1,240 @@
+{
+  "status": "supplementary_atom_inventory_complete_native_AE_gate_pending",
+  "study_id": "experimental_fragments_v1",
+  "parent_authorization": "Separate preparation/implementation authorized 2026-12-03; no GPU training submission",
+  "manifest": {
+    "path": "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+    "sha256": "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa"
+  },
+  "protocol": {
+    "path": "configs/joint_codesign/experimental_fragments_v1.json",
+    "sha256": "83ffd284541e4ae462e0cdeb3da661c597d400f91bfb1f3aff8413a8c81a5304"
+  },
+  "implementation": {
+    "path": "/mnt/data2/leechuck/retro-gan/scripts/prepare_experimental_fragments.py",
+    "sha256": "e3a7f4ecded5ed9c0e21df34c60b438e71d78e6b97c6f98939bd92992d92bf08"
+  },
+  "tests": {
+    "path": "tests/test_experimental_fragments.py",
+    "sha256": "1c521965f19b71fead406be614d3d49f80ce89a75204854b413290ae83a087a2",
+    "passed": 5
+  },
+  "cases": [
+    {
+      "case_id": "Ec83_development",
+      "pdb_id": "9E8Z",
+      "study_split": "train",
+      "fragment_lengths": {
+        "A": 306,
+        "B": 38
+      },
+      "observed_atom_counts": {
+        "A": 2420,
+        "B": 802
+      },
+      "incomplete_canonical_residue_counts": {
+        "A": 15
+      },
+      "provisional_supervised_residues_after_whole_token_mask": {
+        "A": 291,
+        "B": 38
+      },
+      "missing_required_backbone_residues": 0,
+      "source_coordinate_sha256": "a1d6254717691ce7bb94af8f3040d005b36fccf11378ac9badc6b0bd1cdbee06",
+      "files": {
+        "input.pdb": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/input.pdb",
+          "sha256": "7bf300cf821687fc1525b20dac901fd838915c1c2c469aed570c11d9dc911349",
+          "bytes": 260986
+        },
+        "observed_atoms.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/observed_atoms.jsonl",
+          "sha256": "ea79af7a851945f543b3d15a9f10e290f84a91ec414c28f80237a40d8f89f2a9",
+          "bytes": 874920
+        },
+        "residue_mapping.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Ec83_development/residue_mapping.jsonl",
+          "sha256": "e2e9cd5de829b7b7e6b05aad7a4346ea21972e1927f1f046c5592a8b2566d96f",
+          "bytes": 122954
+        }
+      }
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "pdb_id": "9KJX",
+      "study_split": "train",
+      "fragment_lengths": {
+        "A": 308,
+        "B": 41
+      },
+      "observed_atom_counts": {
+        "A": 2473,
+        "B": 869
+      },
+      "incomplete_canonical_residue_counts": {},
+      "provisional_supervised_residues_after_whole_token_mask": {
+        "A": 308,
+        "B": 41
+      },
+      "missing_required_backbone_residues": 0,
+      "source_coordinate_sha256": "bca0a3a4c85a8d15ba4d6da93b07a12b07790cc11e452012a96379742464e9af",
+      "files": {
+        "input.pdb": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/input.pdb",
+          "sha256": "72e505024e326ba80b64af3be29effd5de334ef3fdda426d841ddf878fc6beb4",
+          "bytes": 270706
+        },
+        "observed_atoms.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/observed_atoms.jsonl",
+          "sha256": "d20ecac3a2fd64eecba4dd37759f6bfd128900872fab28411dbbae7e42e302df",
+          "bytes": 907232
+        },
+        "residue_mapping.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco7_Ec78/residue_mapping.jsonl",
+          "sha256": "4d371682b5459f66812cdd52dec7e97681ef948d2392092e50c7db92bbf19eac",
+          "bytes": 124876
+        }
+      }
+    },
+    {
+      "case_id": "ATPase_associated_IA",
+      "pdb_id": "9N69",
+      "study_split": "train",
+      "fragment_lengths": {
+        "A": 308,
+        "B": 41
+      },
+      "observed_atom_counts": {
+        "A": 2398,
+        "B": 872
+      },
+      "incomplete_canonical_residue_counts": {
+        "A": 32
+      },
+      "provisional_supervised_residues_after_whole_token_mask": {
+        "A": 276,
+        "B": 41
+      },
+      "missing_required_backbone_residues": 0,
+      "source_coordinate_sha256": "b9db57804dc8d461aab9de2cefa578ca1dcf931562ddcc99c859fe7fc62b8054",
+      "files": {
+        "input.pdb": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/input.pdb",
+          "sha256": "b60856510a7a5a2d6316a66616952f683192f539908292265f1a60cee59c5551",
+          "bytes": 264874
+        },
+        "observed_atoms.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/observed_atoms.jsonl",
+          "sha256": "39130b2c2aee540b3b52f041fd3e3c47d7d597ee434ec32ddad62825691afce7",
+          "bytes": 890007
+        },
+        "residue_mapping.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/ATPase_associated_IA/residue_mapping.jsonl",
+          "sha256": "c4890a09a03f5e3b16da5ca69055efd3e1f1e40264268af0ecd49b039efea64c",
+          "bytes": 125301
+        }
+      }
+    },
+    {
+      "case_id": "Kva2_IX",
+      "pdb_id": "36HT",
+      "study_split": "validation",
+      "fragment_lengths": {
+        "A": 327,
+        "B": 37
+      },
+      "observed_atom_counts": {
+        "A": 2643,
+        "B": 789
+      },
+      "incomplete_canonical_residue_counts": {},
+      "provisional_supervised_residues_after_whole_token_mask": {
+        "A": 327,
+        "B": 37
+      },
+      "missing_required_backbone_residues": 0,
+      "source_coordinate_sha256": "b97a5a11f02c957efe5c75f58f6fc06abb60b2a9afb873696b2b899c8752eef0",
+      "files": {
+        "input.pdb": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/input.pdb",
+          "sha256": "661231de759704cb8cb0c3f20a244722c0a791c566ef9e57028fb721367d49cb",
+          "bytes": 277996
+        },
+        "observed_atoms.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/observed_atoms.jsonl",
+          "sha256": "dfc5cf0f46fe204a3bb189d92025780682cdbeaedaf40d4350db9abf74010e69",
+          "bytes": 934622
+        },
+        "residue_mapping.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Kva2_IX/residue_mapping.jsonl",
+          "sha256": "e0923d2c4544df3c824c820910d20622de436bd98e2581351e95ff4336637f6e",
+          "bytes": 129562
+        }
+      }
+    },
+    {
+      "case_id": "Eco8",
+      "pdb_id": "9P4J",
+      "study_split": "evaluation",
+      "fragment_lengths": {
+        "A": 368,
+        "B": 65
+      },
+      "observed_atom_counts": {
+        "A": 2983,
+        "B": 1389
+      },
+      "incomplete_canonical_residue_counts": {
+        "A": 2
+      },
+      "provisional_supervised_residues_after_whole_token_mask": {
+        "A": 366,
+        "B": 65
+      },
+      "missing_required_backbone_residues": 0,
+      "source_coordinate_sha256": "9a830e2b9e944efca77bbe52b2259eeac0324efbdfa9a88046d08924b4a416ac",
+      "files": {
+        "input.pdb": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/input.pdb",
+          "sha256": "67ecf4614c197db13506bae988057898661db6ee2d3ac5d2141f8b3b08c98c67",
+          "bytes": 354136
+        },
+        "observed_atoms.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/observed_atoms.jsonl",
+          "sha256": "28967240ab61bd545ec9b7834baa3df3fb8b565a469ce0d3f2bdd94c93eea1da",
+          "bytes": 1186472
+        },
+        "residue_mapping.jsonl": {
+          "path": "data/structure_reference/experimental_fragments_v1_45refolds/Eco8/residue_mapping.jsonl",
+          "sha256": "d38e45f197e7646cb5f2a47640f631610f6cf11505e2bc681292f8b4212cc9df",
+          "bytes": 158107
+        }
+      }
+    }
+  ],
+  "totals": {
+    "groups": 5,
+    "train_groups": 3,
+    "validation_groups": 1,
+    "evaluation_groups": 1,
+    "observed_atoms": 17638,
+    "incomplete_protein_residues": 49,
+    "incomplete_RNA_residues": 0,
+    "missing_backbone_residues": 0
+  },
+  "old_transfer_labels_unchanged": true,
+  "all_groups_previously_exposed": true,
+  "all_selected_source_atoms_equal_frozen_observed_targets": true,
+  "serialized_PDB_atom_coordinates_and_properties_equal_original": true,
+  "imputed_atoms": 0,
+  "native_AE_executed": false,
+  "scientific_training_executed": false,
+  "jobs_submitted": 0,
+  "prior_preparation_snapshots": [
+    "data/structure_reference/experimental_fragments_v1",
+    "data/structure_reference/experimental_fragments_v1_prepared",
+    "data/structure_reference/experimental_fragments_v1_frozen"
+  ],
+  "prior_snapshot_note": "Retained preparation drafts. Only this final frozen manifest binds final protocol and tested source; no native training preparation was run from drafts.",
+  "matched_refolding_fixed_rows": 45
+}

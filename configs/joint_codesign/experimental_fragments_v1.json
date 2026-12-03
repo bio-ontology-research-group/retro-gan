@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "study_id": "experimental_fragments_v1",
+  "status": "parent_authorized_supplementary_preparation_not_training_authorization",
+  "primary_catalog_protocol_unchanged": true,
+  "all_groups_previously_exposed": true,
+  "unseen_generalization_claim": false,
+  "source_manifest": {
+    "path": "data/structure_reference/transfer_panel_v1/manifest.json",
+    "sha256": "b1636a9b8a39410edd0e3b049c2096952321753f5985b29e62c52466d63a5fdd"
+  },
+  "partition": {
+    "seed": 17,
+    "rule": "Ec83 fixed TRAIN; sort remaining case IDs by SHA256(experimental-fragments-v1:17:CASE_ID), assign first two TRAIN, next VAL, last EVAL",
+    "assignments": {
+      "Ec83_development": "train",
+      "Eco7_Ec78": "train",
+      "ATPase_associated_IA": "train",
+      "Kva2_IX": "validation",
+      "Eco8": "evaluation"
+    },
+    "ranking": [
+      {
+        "case_id": "Eco7_Ec78",
+        "rank_sha256": "3e41426863cb094a329ca731d7b3832a86f4fae49d9c017a8c49d79928f612f2"
+      },
+      {
+        "case_id": "ATPase_associated_IA",
+        "rank_sha256": "42759275918aa84aca30b636f0c1e513836b2ebab5067286acd317cc364d1b6e"
+      },
+      {
+        "case_id": "Kva2_IX",
+        "rank_sha256": "829f2ba24519622facdd292a030faedef42db88d66f0571e38b9de5b4b657927"
+      },
+      {
+        "case_id": "Eco8",
+        "rank_sha256": "db8bc5644e638ccbb9127e53b923a8b848e880ca1e2930d8a437cb77155ebb41"
+      }
+    ]
+  },
+  "selection_basis": "Five pre-existing system groups with contiguous observed segments in both polymers; no model outcome/teacher confidence/profile selection",
+  "case_sources": [
+    {
+      "case_id": "Ec83_development",
+      "role": "development",
+      "pdb_id": "9E8Z",
+      "group_pdb_ids": [
+        "9E8Z"
+      ],
+      "source_coordinate_path": "data/structure_reference/coordinates/9E8Z.cif.gz",
+      "source_coordinate_sha256": "a1d6254717691ce7bb94af8f3040d005b36fccf11378ac9badc6b0bd1cdbee06",
+      "citation_doi": "10.1126/science.adv3344"
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "role": "structural_transfer",
+      "pdb_id": "9KJX",
+      "group_pdb_ids": [
+        "22ET",
+        "22EU",
+        "9KJX",
+        "9KJY",
+        "9KJZ",
+        "9KK1",
+        "9KK2",
+        "9L7P",
+        "9NNB",
+        "9NNH",
+        "9VHE",
+        "9VHL"
+      ],
+      "source_coordinate_path": "data/structure_reference/coordinates/9KJX.cif.gz",
+      "source_coordinate_sha256": "bca0a3a4c85a8d15ba4d6da93b07a12b07790cc11e452012a96379742464e9af",
+      "citation_doi": "10.1038/s41467-025-66589-9"
+    },
+    {
+      "case_id": "Eco8",
+      "role": "structural_transfer",
+      "pdb_id": "9P4J",
+      "group_pdb_ids": [
+        "23OR",
+        "9LBQ",
+        "9LP9",
+        "9LPA",
+        "9P4J",
+        "9P4K",
+        "9WN8",
+        "9X94",
+        "9X9B"
+      ],
+      "source_coordinate_path": "data/structure_reference/coordinates/9P4J.cif.gz",
+      "source_coordinate_sha256": "9a830e2b9e944efca77bbe52b2259eeac0324efbdfa9a88046d08924b4a416ac",
+      "citation_doi": "10.1016/j.molcel.2025.10.007"
+    },
+    {
+      "case_id": "ATPase_associated_IA",
+      "role": "structural_transfer",
+      "pdb_id": "9N69",
+      "group_pdb_ids": [
+        "9N69",
+        "9N6B",
+        "9N6C",
+        "9XFP"
+      ],
+      "source_coordinate_path": "data/structure_reference/coordinates/9N69.cif.gz",
+      "source_coordinate_sha256": "b9db57804dc8d461aab9de2cefa578ca1dcf931562ddcc99c859fe7fc62b8054",
+      "citation_doi": "10.1038/s41467-025-63285-6"
+    },
+    {
+      "case_id": "Kva2_IX",
+      "role": "structural_transfer",
+      "pdb_id": "36HT",
+      "group_pdb_ids": [
+        "36HT"
+      ],
+      "source_coordinate_path": "data/structure_reference/coordinates/36HT.cif.gz",
+      "source_coordinate_sha256": "b97a5a11f02c957efe5c75f58f6fc06abb60b2a9afb873696b2b899c8752eef0",
+      "citation_doi": "10.64898/2026.07.11.737809"
+    }
+  ],
+  "omitted_groups": {
+    "Eco1_Ec86": "internal RNA unresolved interval",
+    "Eco2_Ec67": "internal protein unresolved interval"
+  },
+  "atom_policy": {
+    "model": 1,
+    "occupancy": "strictly positive",
+    "elements": "heavy atoms only",
+    "alternate_locations": [
+      "blank",
+      ".",
+      "?",
+      "A"
+    ],
+    "canonical_polymers_only": true,
+    "internal_gaps": "reject; never concatenate",
+    "missing_atoms": "retain absent and explicitly mask; no coordinates imputed",
+    "coordinates": "exact original selected coordinates; serialization roundtrip required",
+    "omitted_context": "DNA/effectors excluded from binary input but source assembly retained"
+  },
+  "training_proposal": {
+    "base": "pinned released RFD4-Proteina",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "learning_rate": 1e-05,
+    "seed": 17,
+    "effective_batch": 4,
+    "physical_batch": 1,
+    "max_updates": 200,
+    "validation_interval": 25,
+    "patience_checks": 3,
+    "selection": "minimum fixed-noise native validation loss on supplementary validation group only",
+    "learning_rate_selection": false,
+    "native_model_loss_unchanged": true,
+    "first_training_pilot_updates": 25,
+    "first_training_pilot_resource_proposal": {
+      "gpu": "one verified A100 80GB",
+      "cpus": 8,
+      "host_memory_gib": 64,
+      "minutes": 30
+    },
+    "training_authorized": false
+  },
+  "scope": "Experimental observed RT and processed/product-associated RNA fragments in native binary pose; not full precursor, autonomous binary binding, unseen transfer or primary catalog completion",
+  "native_missing_atom_policy": {
+    "status": "parent_provisionally_approved_pending_native_AE_gate",
+    "retain_observed_atoms": true,
+    "impute_absent_atoms": false,
+    "canonical_missing_atom_residue_is_resolved_mask": false,
+    "retain_full_contiguous_fragment_length": true,
+    "optional_terminal_atoms_not_required": [
+      "OXT",
+      "OP3"
+    ],
+    "partial_residue_context": "Observed partial geometry remains context; no native optimized coordinate/latent/sequence supervision for incomplete tokens"
+  },
+  "matched_evaluation": {
+    "status": "prospectively_frozen_before_supplementary_training",
+    "cases": "all five frozen experimental fragment lengths",
+    "seeds": [
+      17,
+      23
+    ],
+    "joint_models": [
+      "pristine_RFD4",
+      "supplementary_adapted_RFD4",
+      "released_RFD3NA_with_separately_declared_approved_compute_variant"
+    ],
+    "samples_per_case_seed_model": 1,
+    "joint_draws": 30,
+    "all_sequence_and_coordinate_conditions_free": true,
+    "RFD4_steps": 60,
+    "RFD4_network_passes": 180,
+    "RFD3NA_steps": 200,
+    "RFD3NA_low_memory_mode": false,
+    "independent_partner_controls": {
+      "models": [
+        "pristine_RFD4",
+        "supplementary_adapted_RFD4"
+      ],
+      "cases": "same five lengths",
+      "paired_seeds": [
+        17,
+        23
+      ],
+      "each_pair_requires_two_native_monomer_draws": true,
+      "pair_count": 20,
+      "monomer_draws": 40,
+      "protein_seed_rule": "first 8 hexadecimal SHA256 characters of STUDY:MODEL:CASE:PAIR_SEED:protein interpreted as uint32",
+      "rna_seed_rule": "first 8 hexadecimal SHA256 characters of STUDY:MODEL:CASE:PAIR_SEED:rna interpreted as uint32"
+    },
+    "swapped_partner_controls": {
+      "models": "all three joint models",
+      "rule": "Within model and case swap RNA between seeds17 and23, keep protein; no new native draw",
+      "pair_count": 30,
+      "label": "unmeasured alternative pairing, not confirmed nonbinder"
+    },
+    "total_native_generation_calls": 70,
+    "total_paired_assessment_rows": 80,
+    "resource_failure_policy": "retain failed attempt; no quality-based redraw; resource remediation requires separately reviewed provenance",
+    "existing_baseline_reuse": "only exact length/mode/seed/settings/source match; no assumed reuse",
+    "refolding": {
+      "predictor": "pinned existing RF3 checkpoint and native implementation",
+      "fixed_rows": 45,
+      "row_counts": {
+        "joint_seed17_all5cases_3models": 15,
+        "independent_seed17_all5cases_2models": 10,
+        "swapped_protein_seed17_RNA_seed23_all5cases_3models": 15,
+        "observed_native_fragment_pairs_all5cases": 5
+      },
+      "input_scope": "exact protein and RNA sequences only; no MSA/templates/coordinates",
+      "steps": 50,
+      "recycles": 10,
+      "samples": 1,
+      "prediction_seed": 17,
+      "selection": "fixed source case/model/control/seed cells; no confidence or outcome subset",
+      "missing_source_policy": "retain unavailable row; no replacement generation or substitute sequence",
+      "reuse": "only exact two sequence hashes, settings, checkpoint and native input identity; full deposited RNA is not observed fragment RNA"
+    },
+    "intrinsic_assessment": {
+      "paired_rows": 80,
+      "monomer_rows": 40,
+      "scope": "all available attempted source structures and sequences, retaining failures/unavailability; no predicted joint coordinates for swaps or independent pairing before refolding"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-12-03T04:31:42.518399+00:00",
+  "staging_receipt_sha256": "d6409d83d8033abfa54ae41925fef13036f44183ace78ccc475e3a59dd862b16",
+  "submissions": [
+    {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--array=0-19%1",
+        "outputs/source/rf3-expanded20-array-v1/scripts/hpc/ibex_rf3_fixed10_predict.sbatch",
+        "63f202b0810a0e30904233217fc8041285ceacffcebe6428c250ab645b98388e",
+        "2710d00ae5e43c9c81a1ddfc9276c193241e6478a0d9d0743acbb493ba45495d",
+        "configs/hpc/rf3_expanded20_array_v1.json",
+        "outputs/source/rf3-expanded20-array-v1"
+      ],
+      "returncode": 0,
+      "stdout": "56983966\n",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    },
+    {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--dependency=afterany:56983966",
+        "outputs/source/rf3-expanded20-array-v1/scripts/hpc/ibex_rf3_fixed10_assess.sbatch",
+        "63f202b0810a0e30904233217fc8041285ceacffcebe6428c250ab645b98388e",
+        "2710d00ae5e43c9c81a1ddfc9276c193241e6478a0d9d0743acbb493ba45495d",
+        "configs/hpc/rf3_expanded20_array_v1.json",
+        "outputs/source/rf3-expanded20-array-v1",
+        "outputs/joint-rf3-expanded20-assessment-v1"
+      ],
+      "returncode": 0,
+      "stdout": "56983969\n",
+      "stderr": "######################################################################\n#  ___ _                ___ _         _                              #\n# |_ _| |__  _____ __  / __| |_  _ __| |_ ___ _ _                    #\n#  | || '_ \\/ -_) \\ / | (__| | || (_-<  _/ -_) '_|                   #\n# |___|_.__/\\___/_\\_\\  \\___|_|\\_,_/__/\\__\\___|_|                     #\n#                                                                    #\n# Access is only permitted to authorised users.                      #\n#                                                                    #\n# All access must comply with the acceptable use policy.             #\n#                                                                    #\n#                                             - Your Ibex Admin Team #\n#                                                  ibex@kaust.edu.sa #\n#                              https://kaust-ibex.slack.com #general #\n######################################################################\n"
+    }
+  ],
+  "GPU_array_job_id": "56983966",
+  "CPU_job_id": "56983969",
+  "initial_scontrol": "JobId=56983966 ArrayJobId=56983966 ArrayTaskId=0-19%1 ArrayTaskThrottle=1 JobName=retro-rf3-fixed10\n   UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A\n   Priority=576 Nice=0 Account=pi-hohndor QOS=normal\n   JobState=PENDING Reason=Priority Dependency=(null)\n   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A\n   SubmitTime=2026-12-03T07:31:43 EligibleTime=2026-12-03T07:31:45\n   AccrueTime=2026-12-03T07:31:45\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-03T07:31:45 Scheduler=Main\n   Partition=gpu,gpu1,gpu4,gpu24,gpu72 AllocNode:Sid=login509-02-r:247307\n   ReqNodeList=gpu108-09-l ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=8,mem=64G,node=1,billing=8,gres/gpu=1,gres/gpu:a100=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=8 MinMemoryNode=64G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/ibex/project/c2014/retro-gan/outputs/source/rf3-expanded20-array-v1/scripts/hpc/ibex_rf3_fixed10_predict.sbatch\n   WorkDir=/ibex/project/c2014/retro-gan\n   StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-fixed10-56983966_4294967294.log\n   StdIn=/dev/null\n   StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-fixed10-56983966_4294967294.log\n   TresPerNode=gres/gpu:a100:1\n   TresPerTask=cpu=8\n   \n\nJobId=56983969 JobName=retro-rf3-fixed10-assess\n   UserId=hohndor(135466) GroupId=g-hohndor(1135466) MCS_label=N/A\n   Priority=576 Nice=0 Account=pi-hohndor QOS=normal\n   JobState=PENDING Reason=Dependency Dependency=afterany:56983966_*(unfulfilled)\n   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A\n   SubmitTime=2026-12-03T07:31:44 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-03T07:31:44 Scheduler=Main\n   Partition=batch AllocNode:Sid=login509-02-r:247490\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=8,mem=16G,node=1,billing=8\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=8 MinMemoryNode=16G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/ibex/project/c2014/retro-gan/outputs/source/rf3-expanded20-array-v1/scripts/hpc/ibex_rf3_fixed10_assess.sbatch\n   WorkDir=/ibex/project/c2014/retro-gan\n   StdErr=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-fixed10-assess-56983969.log\n   StdIn=/dev/null\n   StdOut=/ibex/scratch/projects/c2014/retro-gan/logs/rf3-fixed10-assess-56983969.log\n   TresPerTask=cpu=8\n   \n\n",
+  "verified_whole_array_afterany": true
+}

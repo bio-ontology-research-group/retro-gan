@@ -1,0 +1,24 @@
+{
+  "status": "parent_verified_observed_atom_preparation_native_training_gate_pending",
+  "protocol": {
+    "path": "configs/joint_codesign/experimental_fragments_v1.json",
+    "sha256": "83ffd284541e4ae462e0cdeb3da661c597d400f91bfb1f3aff8413a8c81a5304"
+  },
+  "manifest": {
+    "path": "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+    "sha256": "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa"
+  },
+  "parent_checks": "Read extraction and test code;5focused tests pass. Independently compared all17638prepared atoms to originalCIF through explicit residue map, exact coordinates/identity/occupancy/Bfactor. Verified49incompleteprotein residues and0incompleteRNA, nofabricatedatoms,disjoint sourcePDBgroup memberships,deterministic3TRAIN1VAL1EVAL assignment. Final45refold manifest input files are byte-identical to independently inspected preparation.",
+  "counts": {
+    "observed_atoms": 17638,
+    "incomplete_protein_residues": 49,
+    "incomplete_RNA_residues": 0,
+    "train_groups": 3,
+    "validation_groups": 1,
+    "evaluation_groups": 1
+  },
+  "scope": "Independent supplementary feasibility study. All5systems previously exposed; evaluation only withheld from this adapter optimization, foundation overlap uncertain. Primarycatalogexperiment unchanged.",
+  "native_AE_or_training_validated": false,
+  "GPU_training_authorized": false,
+  "next_gate": "Independent review of experimental evidence adapter followed by actual nativeCPUfeature/AE checks and complete missing-atom supervision-mask audit."
+}

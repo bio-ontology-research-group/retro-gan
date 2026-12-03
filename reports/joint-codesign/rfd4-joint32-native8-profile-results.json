@@ -1,0 +1,186 @@
+{
+  "status": "completed_uniform32_RFD4_plus8_native_profile_analysis",
+  "recorded_utc": "2026-12-03T04:37:08.975485+00:00",
+  "elapsed_seconds": 10.111817855853587,
+  "all_planned_paired_rows": 200,
+  "requested_rows": 40,
+  "unrequested_rows_retained": 160,
+  "native_CM_models_completed": 21,
+  "CM_native_ok": true,
+  "RT_pooled_Z": 61,
+  "CM_Z_Mb": 10,
+  "CM_FZ_Mb": 500,
+  "groups": {
+    "RFD4_joint": {
+      "attempts": 32,
+      "RT_reported": 0,
+      "RT_strict": 0,
+      "RNA_any_retron_CM_included": 0,
+      "RNA_any_retron_CM_strict": 0,
+      "both_strict_profiles": 0,
+      "unique_proteins": 32,
+      "unique_RNAs": 32
+    },
+    "native_controls": {
+      "attempts": 8,
+      "RT_reported": 8,
+      "RT_strict": 8,
+      "RNA_any_retron_CM_included": 8,
+      "RNA_any_retron_CM_strict": 8,
+      "both_strict_profiles": 8,
+      "unique_proteins": 8,
+      "unique_RNAs": 8
+    }
+  },
+  "native_controls": [
+    {
+      "design_id": "length_01fe6ce53f62cc0d:native_genomic_pair",
+      "rna_family": "Ec107_like",
+      "source_pair_id": "model_pair:1c7d8767c2f4acd5f2999848",
+      "RT_profile": {
+        "Evalue": 8.239582001142796e-71,
+        "best_domain_HMM_coverage": 0.9712918660287081,
+        "best_domain_protein_coverage": 0.6128048780487805,
+        "best_domain_score_bits": 229.49142456054688,
+        "score_bits": 229.88571166992188,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:native_genomic_pair",
+      "rna_family": "OutgroupA",
+      "source_pair_id": "model_pair:5a811981abfaacb2637c900a",
+      "RT_profile": {
+        "Evalue": 4.736491001208239e-68,
+        "best_domain_HMM_coverage": 0.9665071770334929,
+        "best_domain_protein_coverage": 0.5203619909502263,
+        "best_domain_score_bits": 220.4123077392578,
+        "score_bits": 220.87049865722656,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:native_genomic_pair",
+      "rna_family": "TypeIA_IIAI",
+      "source_pair_id": "model_pair:4153608cf7a69951645f26bb",
+      "RT_profile": {
+        "Evalue": 6.840892766702683e-61,
+        "best_domain_HMM_coverage": 0.9760765550239234,
+        "best_domain_protein_coverage": 0.6625386996904025,
+        "best_domain_score_bits": 196.9920654296875,
+        "score_bits": 197.48052978515625,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    },
+    {
+      "design_id": "length_70f90a018237c35e:native_genomic_pair",
+      "rna_family": "TypeXIIIB_Ne144",
+      "source_pair_id": "model_pair:7065977d913cdf0577ec2348",
+      "RT_profile": {
+        "Evalue": 2.34881445481473e-77,
+        "best_domain_HMM_coverage": 0.9712918660287081,
+        "best_domain_protein_coverage": 0.4689507494646681,
+        "best_domain_score_bits": 250.7173614501953,
+        "score_bits": 251.26783752441406,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:native_genomic_pair",
+      "rna_family": "TypeIC1_IC2",
+      "source_pair_id": "model_pair:77b1d2fe362842343c5571da",
+      "RT_profile": {
+        "Evalue": 4.690739087301846e-72,
+        "best_domain_HMM_coverage": 0.9760765550239234,
+        "best_domain_protein_coverage": 0.3811965811965812,
+        "best_domain_score_bits": 233.10226440429688,
+        "score_bits": 233.95191955566406,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:native_genomic_pair",
+      "rna_family": "TypeIIIA1",
+      "source_pair_id": "model_pair:05d58011ccbcea5a9926d00d",
+      "RT_profile": {
+        "Evalue": 6.574476042318442e-73,
+        "best_domain_HMM_coverage": 0.9712918660287081,
+        "best_domain_protein_coverage": 0.5865102639296188,
+        "best_domain_score_bits": 236.00384521484375,
+        "score_bits": 236.73983764648438,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    },
+    {
+      "design_id": "length_b74c75b46db0913b:native_genomic_pair",
+      "rna_family": "TypeXIII_Mx65",
+      "source_pair_id": "model_pair:833ae4a42220fe95da52aafd",
+      "RT_profile": {
+        "Evalue": 5.371330323341437e-66,
+        "best_domain_HMM_coverage": 0.9712918660287081,
+        "best_domain_protein_coverage": 0.5163551401869159,
+        "best_domain_score_bits": 213.43338012695312,
+        "score_bits": 214.15821838378906,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    },
+    {
+      "design_id": "length_6c8372ee7e98b3a6:native_genomic_pair",
+      "rna_family": "TypeXIIIA_firmi",
+      "source_pair_id": "model_pair:c06259ac5de2697c031abed4",
+      "RT_profile": {
+        "Evalue": 1.1189245295712251e-70,
+        "best_domain_HMM_coverage": 0.9712918660287081,
+        "best_domain_protein_coverage": 0.45161290322580644,
+        "best_domain_score_bits": 229.45155334472656,
+        "score_bits": 229.45155334472656,
+        "spire_score_compatible": true
+      },
+      "CM_any_retron_strict": true,
+      "CM_any_retron_included": true,
+      "joint_retron_sequence_compatible": true
+    }
+  ],
+  "raw_reported_CM_hits": 13,
+  "raw_reported_RT_hits": 8,
+  "artifact_manifest": {
+    "path": "outputs/joint-rfd4-joint32-native8-profiles-v1/verification_manifest.json",
+    "sha256": "0562e06961eb20ea8f30b2c4a3fda310e6a77ec98d5bbd4a4bb196a909e6eb04"
+  },
+  "summary": {
+    "path": "outputs/joint-rfd4-joint32-native8-profiles-v1/assessment/summary.json",
+    "sha256": "4a63e9dcacb8be68a7eb2f2ae41cd8246ca0a3a673c92a100ad765e6d8d2cce8"
+  },
+  "raw_outputs": "outputs/joint-rfd4-joint32-native8-profiles-v1/assessment",
+  "interpretation": "RT-domain and retron-RNA-family diagnostics only; native controls are inferred catalog pairs, not experimentally proven binding. No training-novelty reference; no earlier differently scaled E-value comparisons. No new sequence generation or quality-based resampling.",
+  "strict_CM_rules_independently_recomputed": true,
+  "strict_RT_rules_independently_recomputed": true,
+  "max_RSS_KiB": 117804,
+  "CM_reporting_E": 10.0,
+  "CM_strict_E": 1e-05,
+  "CM_min_model_coverage": 0.8,
+  "RT_reporting_E": 10.0,
+  "RT_strict_E": 1e-10,
+  "RT_strict_score_bits": 160
+}

@@ -1,0 +1,17 @@
+{
+  "status": "parent_code_review_passed_native_CPU_execution_pending",
+  "source": {
+    "path": "src/retro_gan/models/experimental_rfd4_training.py",
+    "sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48"
+  },
+  "shared_engine_sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60",
+  "review": "Read entire new evidence adapter and existing training/validation loop, native AE/flow mask and auxiliary loss implementations. Experimental inventory remains separate from primary qualification. ThreeTRAIN/oneVAL records enter unchanged engine; evaluation record separate. Incomplete canonical residues excluded from both coordinate/latent supervision; observed partialgeometry remains AE context. No unindexed insertion targets allowed. ActualCPUgate tests missing-slot perturbation, native loss masks and positivecontrols. Native chemistry/sequence slotchecks included.",
+  "tests": "Parent independently ran5extraction+7adaptertests:12passed. Toy actualTorch boolean indexing for auxiliary perturbation independently confirmed.",
+  "experimental_input_parent_audit": {
+    "path": "reports/joint-codesign/experimental-fragments-v1-parent-atom-review.json",
+    "sha256": "f4b9b8179121b056a925255d2fa2d8a8c402d43bd7139bc04ed666b5413930c7"
+  },
+  "runtime_gate_unexecuted": true,
+  "GPU_training_authorized": false,
+  "next_action": "Review exactimmutableCPUlauncher/snapshot andstage actualnative fivecase feature/AE validation; no denoiser/optimizer or biologicalsuccess claim from unit tests."
+}

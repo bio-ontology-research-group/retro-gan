@@ -1,0 +1,22 @@
+{
+  "status": "parent_verified_full32_RFD4_joint_profile_result",
+  "artifact_manifest": {
+    "path": "outputs/joint-rfd4-joint32-native8-profiles-v1/verification_manifest.json",
+    "sha256": "0562e06961eb20ea8f30b2c4a3fda310e6a77ec98d5bbd4a4bb196a909e6eb04"
+  },
+  "independently_checked_artifacts": 83,
+  "parent_raw_checks": "Verified all artifact hashes/sizes;200rows40requested160unrequestednull. Direct raw RTtable has8hits,allnative andstrict. Independently applied strictCMthresholds to13rawhits;passingIDs exactly8native,noRFD4joint. All21CMmodelblocks completed with nativeok.",
+  "RFD4_joint_strict_RT": {
+    "pass": 0,
+    "total": 32
+  },
+  "RFD4_joint_strict_RNA_CM": {
+    "pass": 0,
+    "total": 32
+  },
+  "native_controls_both_strict": {
+    "pass": 8,
+    "total": 8
+  },
+  "interpretation": "Family/domain sequence compatibility only; unrestricted generic generator has not produced recognizable retron pairs in this fixedpanel. WeaknonincludedCMhits retained. OutgroupA control not labeled demonstrated defence retron. No qualified training reference exists,so no trainingnoveltyclaim."
+}

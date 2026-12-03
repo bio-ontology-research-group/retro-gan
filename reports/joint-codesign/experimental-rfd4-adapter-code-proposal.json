@@ -1,0 +1,72 @@
+{
+  "status": "implementation_and_local_evidence_checks_complete_native_CPU_execution_pending",
+  "study_id": "experimental_fragments_v1",
+  "implementation": {
+    "path": "src/retro_gan/models/experimental_rfd4_training.py",
+    "sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48"
+  },
+  "tests": {
+    "path": "tests/test_experimental_rfd4_training.py",
+    "sha256": "fe5df21e9b6971807e61223c5831f8a88125384d20c48a77400c6ac8149326d5"
+  },
+  "shared_training_engine": {
+    "path": "src/retro_gan/models/joint_rfd4_training.py",
+    "sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60",
+    "modified": false
+  },
+  "evidence_manifest": {
+    "path": "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+    "sha256": "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa"
+  },
+  "study_protocol": {
+    "path": "configs/joint_codesign/experimental_fragments_v1.json",
+    "sha256": "83ffd284541e4ae462e0cdeb3da661c597d400f91bfb1f3aff8413a8c81a5304"
+  },
+  "local_validation": "Agent ran tests/test_experimental_rfd4_training.py (7 new tests) plus tests/test_models_joint_rfd4_training.py (3 existing tests,10 subtests):10 tests and10 subtests passed. Parent separately ran tests/test_experimental_fragments.py (5 extraction tests) plus the7 new adapter tests:12 tests passed. Compilation and diff checks passed; final five-case inventory and all source/observed/mapping/input hashes independently verified.",
+  "native_gate_design": [
+    "CPU-only exact pinned RFD4 release load; both-polymer observed coordinate and native slot-mask audit.",
+    "No missing-atom addition; optional OXT/OP3 not required; entire incomplete residues excluded with is_resolved_mask=False while observed partial geometry remains contextual AE input.",
+    "All contiguous fragment residues retained. Native reference atom must actually exist. All sequence and coordinate conditions free. Unindexed insertion targets rejected.",
+    "Actual frozen AE repeated with changed absent-slot coordinates under equal RNG; require exact mean/logscale/latent equality and finite latents.",
+    "Actual native bb_ca and local_latents losses: excluded-output perturbation invariance and positive supervised-output controls. Native auxiliary loss invariance and zero insertion loss.",
+    "Only three training and one validation case enter shared train(); evaluation remains in a separate list. No fake primary qualification receipts."
+  ],
+  "CPU_command": [
+    "RFD4_PYTHON",
+    "-m",
+    "retro_gan.models.experimental_rfd4_training",
+    "prepare",
+    "--source",
+    "outputs/tools/rfd4-db115afc",
+    "--bundle",
+    "checkpoints/joint-codesign/rfd4",
+    "--manifest",
+    "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+    "--manifest-sha256",
+    "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa",
+    "--output",
+    "outputs/experimental-rfd4-fragments-v1-prepared",
+    "--threads",
+    "8"
+  ],
+  "CPU_resource_proposal": {
+    "cpus": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 20,
+    "GPUs": 0,
+    "runtime_measured": false
+  },
+  "training_entry_restrictions": "Separate hash-bound parent approval and successful CPU manifest required; LR1e-5 only, first25updates then exact checkpoint continuation to200. Shared native engine preserves both-polymer gradients, frozen foundation/AE checks, validation selection and reload proof.",
+  "native_model_executed": false,
+  "scientific_training_executed": false,
+  "jobs_submitted": 0,
+  "scope": "Previously exposed experimental RT/processed-RNA fragments. Does not complete catalog adaptation or establish unseen generalization, autonomous binding, full precursor recognition or activity.",
+  "test_counts": {
+    "new_adapter_tests": 7,
+    "existing_catalog_gate_tests": 3,
+    "existing_catalog_gate_subtests": 10,
+    "agent_combined_test_total": 10,
+    "parent_extraction_tests": 5,
+    "parent_combined_extraction_and_adapter_total": 12
+  }
+}

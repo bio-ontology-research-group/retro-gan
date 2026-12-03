@@ -1,0 +1,283 @@
+{
+  "scope": "interim_profiles_only_no_training_novelty",
+  "refs": {
+    "planned": {
+      "path": "outputs/matched-joint-dispatch-final-v1/planned_attempts.json",
+      "sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812"
+    },
+    "pairs": {
+      "path": "data/benchmark/full5518_model_v1/model_pairs.jsonl",
+      "sha256": "ea2b365c9a79be5c5af4000af65de2f3d2e07ab3b259504b0398a9a14a1937ca"
+    },
+    "split": {
+      "path": "data/benchmark/full5518_model_v1/split_manifest.json",
+      "sha256": "5a4ab2560b7f870644f529204c304bd3edfa55cb9e70d391e110989f41b17062"
+    },
+    "panel": {
+      "path": "data/structure_reference/boltz_panel_v1/manifest.json",
+      "sha256": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae"
+    },
+    "policy": {
+      "path": "configs/joint_codesign/boltz_quality_filter_v1.json",
+      "sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324"
+    },
+    "hmm": {
+      "path": "data/reference/general_retron_RT.hmm",
+      "sha256": "790369febe47f4ad5981622251e354f58ef01ee8ac0f29740360fb2a2b0e6b0a"
+    }
+  },
+  "records": [
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/000.jsonl",
+      "sha256": "52e8dac823c71301030f20fb1990b19bb4c55b9f04f6ce5512a86f5953503b8b"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/001.jsonl",
+      "sha256": "b93dc24e67dd8800f2d80671bb5ec20f08070d400c98f2834663e62ad1ecc19a"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/002.jsonl",
+      "sha256": "b2aa69e2fbda4f454486005ab2cc29d313a39686b444e648be1e35ffc9541ea7"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/003.jsonl",
+      "sha256": "284edc1efa0090e5e5ccc9094c06a1603f921a30c39dd0c656f3747d9d8f8371"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/004.jsonl",
+      "sha256": "46ad10e28bf5a29caacb9a9efa1bdaf37416461eae072963cce370ac74eadf8b"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/005.jsonl",
+      "sha256": "09619acb284f625c3631ffce85fa6436d700dc1315529069c1258813470b1d46"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/006.jsonl",
+      "sha256": "ad4953dda2dea1d0f7d5162632b9f8e95e1870047d8e5a69c9720773cd44a7dc"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/007.jsonl",
+      "sha256": "c38866d5ffe54be5d8cdfeb5c97f3f38cd74c9af30f08ece611f6fa9c4c37b87"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/008.jsonl",
+      "sha256": "de94a01c5966282410b104812888a811a65d8d157252301db01705664d7a15cd"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/009.jsonl",
+      "sha256": "ad8a8f02b58ef3858ac3c298a806852ed3293961c5e7520ca24ebf35600a71dc"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/010.jsonl",
+      "sha256": "03eb2c881e0365ec9585bba3575d6ca3ea8f553213cd046d927264e4ddf886f3"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/011.jsonl",
+      "sha256": "382f30c3ebf0b37d0da93efa06ea037bc6a258673a1fa6be140178fc98247b8b"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/012.jsonl",
+      "sha256": "0cbfd1be399843f3942b1f5157f91a248b93ba321dec1d5a4e3a108e11f59ef3"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/013.jsonl",
+      "sha256": "63937f54d849e5a88d27ec0bc5e44b13238f4d1d712a552f6e746623ec203d31"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/014.jsonl",
+      "sha256": "5b46c1a7d2d177ea2d46986916ecdd476938ab943c3e9e2e63b75363bf0be647"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/015.jsonl",
+      "sha256": "cdd553e0f39d93e9930a2b2f52390ecce4d2334a1177439044a1519a8caaa97a"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/016.jsonl",
+      "sha256": "da918e3eddde21f1c099efb522eef680a7369bb641090d8f522cf563666be14c"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/017.jsonl",
+      "sha256": "300ce8af0a08d59fd89ae3cb2334f9ac95488074ccda81e0fa490ed6da35a500"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/018.jsonl",
+      "sha256": "c2f45ea6549546a715a4d2b3eab7682aa7dccca25dc98eca6734ebf4d7327fdf"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/019.jsonl",
+      "sha256": "b9f24e4e55a5006934eaa11a4af7559e349f1451aee81861d07bb5113f88a803"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/020.jsonl",
+      "sha256": "056994a7a889b280d0c36c3eefaf1a6d7dfd6cb353163da5bbd0c3a49ea365d4"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/021.jsonl",
+      "sha256": "50b861379888c5072122de9cef5079f092097aa4fbcbae4256344e732ac9f87e"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/022.jsonl",
+      "sha256": "a33aa13273a354d3a8b270a3610e8eac9826866a9933ffed2a61fe15b77b5264"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/023.jsonl",
+      "sha256": "98748ffc847b59219d23d0a12ee4cbf68d5b0aa59bffa178a8a38c6ad04d3dd5"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/024.jsonl",
+      "sha256": "309e5a633286004cb2f4efa5b216fa781cbd78a5450b5cba2fd46478b2bc5e68"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/025.jsonl",
+      "sha256": "4dab32b55f3f56022667349c1a0869fa442b0bbde429c133aaa034960e85e6c4"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/026.jsonl",
+      "sha256": "c9d3386c2157d4efa8cca26258db6bf4d8f2be11b46bcd724b9d3d42e19b0499"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/027.jsonl",
+      "sha256": "18b838f0d453dce5d0df0c8f05e6a842531393348e757d4c57277073acbd3065"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/028.jsonl",
+      "sha256": "c09f31d356972a6bfbc8f26bf50d28682a8317b4feac429e81978ea72fee49b3"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/029.jsonl",
+      "sha256": "6d09295af9e8824d8dac00d3d81a51ec2e7c852376d6f50521b64a370e9cab42"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/030.jsonl",
+      "sha256": "d5879f8e66893c7dbfcdd8976620f338d52053550412e42af73db58162cc0480"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/031.jsonl",
+      "sha256": "427c45bc8a69a0344d491183bca1db488fcbe27a45e787c3f12d2513ef9ce17e"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/032.jsonl",
+      "sha256": "81d3a1c84401099bc7b846aa3b9c827f74fba5063bcdfce0c3ff4137b641f7d5"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/033.jsonl",
+      "sha256": "6ff796d037a7725263fe73471e44d2c67fd893f75380e8e9bb05ed02afbb9f6d"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/034.jsonl",
+      "sha256": "25e09162930b99fd2d22ff478911c6690017ae13bc2574e22bee73f9665c117e"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/035.jsonl",
+      "sha256": "328d03185103da339b1ac8c098289b2dfe246931253a0d4d1238a281c00cfbe1"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/036.jsonl",
+      "sha256": "cf93a757bfdbf8e368f46ba57283962742f804a46e341e31c41f297e7ff14e35"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/037.jsonl",
+      "sha256": "99bbfb8e9fb417e8900e059648b08c8ecc33f7340d9e916f37b40b6cf4dfe046"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/038.jsonl",
+      "sha256": "fdb1c6da29e9ca08b1a7388d1ed3d2756caf0f51ec92f6b1e63635ba44df8751"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/039.jsonl",
+      "sha256": "c85d851c3adee20a1bc0a5376ec41aeb2850c2ac6c7d6ec7018094cc5f4e7a9f"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/040.jsonl",
+      "sha256": "ce56232fabe4d9fd8132777c4ffd718f73cca773a06bfba6db4e4d0f38239e83"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/041.jsonl",
+      "sha256": "4c6ee7fe5ef149ecdf56ebfa755f8a9c9dd4647982c9fe5ed6a7afe1c99a9498"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/042.jsonl",
+      "sha256": "05b88f8c3cbc99b80f60f64e3303ef1832e1e13d8d2b333bb2e28de22b820ccb"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/043.jsonl",
+      "sha256": "cc2e1b6515e4ac7bdef776f4ce74b44877bf9267af09faded1babb8d52aeb868"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/044.jsonl",
+      "sha256": "1557b98227f08aa44f4cc486da9a28038b7837cdd2803b53632cd10c0e9dfddc"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/045.jsonl",
+      "sha256": "3c5ab6c65a6ab167a43084665a16e8ef3a09c4deb2aab568c6f097769e709755"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/046.jsonl",
+      "sha256": "77737363148cf490297f973880ea2cd1a10510fab94803ec74f9a12805e8f043"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/047.jsonl",
+      "sha256": "f2a7e7d0784b59a848a1c16d77264569225cafa7b61435f7ef4114130f80794c"
+    }
+  ],
+  "query_design_ids": [
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:23",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:41",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:59",
+    "length_01fe6ce53f62cc0d:native_genomic_pair",
+    "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+    "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:23",
+    "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:41",
+    "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:59",
+    "length_44f12d3e47dd2dcc:native_genomic_pair",
+    "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+    "length_ac7a15b88be1175c:rfd4_unchanged:joint:23",
+    "length_ac7a15b88be1175c:rfd4_unchanged:joint:41",
+    "length_ac7a15b88be1175c:rfd4_unchanged:joint:59",
+    "length_ac7a15b88be1175c:native_genomic_pair",
+    "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+    "length_70f90a018237c35e:rfd4_unchanged:joint:23",
+    "length_70f90a018237c35e:rfd4_unchanged:joint:41",
+    "length_70f90a018237c35e:rfd4_unchanged:joint:59",
+    "length_70f90a018237c35e:native_genomic_pair",
+    "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+    "length_a3466609b01fd31f:rfd4_unchanged:joint:23",
+    "length_a3466609b01fd31f:rfd4_unchanged:joint:41",
+    "length_a3466609b01fd31f:rfd4_unchanged:joint:59",
+    "length_a3466609b01fd31f:native_genomic_pair",
+    "length_170fdbf6934de4da:rfd4_unchanged:joint:17",
+    "length_170fdbf6934de4da:rfd4_unchanged:joint:23",
+    "length_170fdbf6934de4da:rfd4_unchanged:joint:41",
+    "length_170fdbf6934de4da:rfd4_unchanged:joint:59",
+    "length_170fdbf6934de4da:native_genomic_pair",
+    "length_b74c75b46db0913b:rfd4_unchanged:joint:17",
+    "length_b74c75b46db0913b:rfd4_unchanged:joint:23",
+    "length_b74c75b46db0913b:rfd4_unchanged:joint:41",
+    "length_b74c75b46db0913b:rfd4_unchanged:joint:59",
+    "length_b74c75b46db0913b:native_genomic_pair",
+    "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17",
+    "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:23",
+    "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:41",
+    "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:59",
+    "length_6c8372ee7e98b3a6:native_genomic_pair"
+  ],
+  "models": "data/reference/rna_models",
+  "all_planned_pairs": 200,
+  "resource_proposal": {
+    "CPU": 8,
+    "memory_GiB": 4,
+    "walltime_minutes": 10
+  },
+  "search_status": "not_submitted",
+  "pooled_statistics": "One uniform new batch: all32 RFD4 joint designs plus8 native controls. Pooled RT Z counts every searchable protein in this frozen200-row index. Prior first4/second4 E-values are not compared or silently reused. CM10/500Mb minimum search spaces unchanged.",
+  "previous_batch_config": [
+    "configs/joint_codesign/rfd4_first4_profiles_v1.json",
+    "configs/joint_codesign/rfd4_second4_profiles_v1.json"
+  ],
+  "source_index_manifest": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/index/design_index_manifest.json",
+    "sha256": "48e360ccdda2b254ae528570f4aba48694154197539f16e7bc2713b754e9449a"
+  },
+  "raw_monomer_diagnostics": "Not included in this paired-only batch; immutable56-component index retained at source, no adapter added."
+}

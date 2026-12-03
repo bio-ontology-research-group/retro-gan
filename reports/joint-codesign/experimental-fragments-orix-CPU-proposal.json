@@ -1,0 +1,120 @@
+{
+  "status": "execution_proposal_source_review_pending_no_submission",
+  "checked_at_utc": "2026-12-03T04:36:50Z",
+  "task": "Five supplementary observed experimental fragments: native feature/atom-mask/frozen-AE gates only",
+  "host": "orix",
+  "project_root": "/mnt/data/u/hohndor/retro-gan",
+  "resources": {
+    "partition": "cpu-only",
+    "account": "pi-hohndor",
+    "qos": "cpu-only",
+    "nodes": 1,
+    "tasks": 1,
+    "cpus_per_task": 8,
+    "host_memory_gib": 32,
+    "time_minutes": 20,
+    "gpus": 0,
+    "requeue": false
+  },
+  "official_docs": [
+    {
+      "url": "https://orix.kaust.edu.sa/cluster_policy/",
+      "retrieved_text_sha256": "692993a017c4af54b0cd121537f9c2607def68ced1c6b6d5b704f746da1b9b14",
+      "relevant_policy": "CPU-only preprocessing/quick tests on four32-vCPU nodes; group32vCPU/124GiB documented,3hour walllimit; noGPUheld"
+    },
+    {
+      "url": "https://orix.kaust.edu.sa/ai-agents/",
+      "retrieved_text_sha256": "9398113f1d58c140771ef58ec7bc7bb4fe833dc86454f49e363a6bd4a55fa02c",
+      "relevant_policy": "CPU-only work in CPU-only partition; no direct workerSSH; no secrets; approved scopes"
+    }
+  ],
+  "live_controller": {
+    "partition_state": "UP",
+    "total_nodes": 4,
+    "total_cpus": 128,
+    "allocated_cpus": 60,
+    "idle_cpus": 68,
+    "total_memory_TRES": "448G",
+    "max_time": "03:00:00",
+    "allow_accounts": "pi-root ancestor",
+    "allow_qos": "cpu-only",
+    "user_account": "pi-hohndor",
+    "association_qos": [
+      "batch",
+      "cpu-only",
+      "freecycle",
+      "pi-hohndor"
+    ],
+    "association_max_submitted": 16,
+    "qos_max_TRES_per_account": "cpu=32,mem=118G",
+    "own_CPU_jobs": 0,
+    "scope": "Read-only snapshot; availability can change; actual controller limits take precedence over documentation"
+  },
+  "test_only": {
+    "command": "sbatch --test-only --partition=cpu-only --account=pi-hohndor --qos=cpu-only --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=32G --time=00:20:00 --job-name=retro-exp-native-gate --wrap=true",
+    "exit_code": 0,
+    "stdout_stderr": "sbatch: Job 434816 to start at 2026-12-03T06:06:31 a using 8 processors on nodes orix-worker-cpu-2 in partition cpu-only",
+    "job_submitted": false,
+    "limitation": "Job number in test-only output is a forecast, not a submitted job; forecast is not guaranteed and displayed timezone was not independently checked"
+  },
+  "runtime": {
+    "python": "outputs/envs/rfd4/.pixi/envs/default/bin/python",
+    "resolved_python": "outputs/envs/rfd4/.pixi/envs/default/bin/python3.12",
+    "source": "outputs/tools/rfd4-db115afc",
+    "source_revision": "db115afc6ebd9e00157e22151dda3dea94b8f183",
+    "bundle": "checkpoints/joint-codesign/rfd4",
+    "bundle_manifest_sha256": "b4808886e2e380daddd4ce28292a5d6ef1393b5d037358d88f2e5cfa552c1e4a",
+    "config_sha256": "154ea927ab8005b7eac2d047a792147fb4606ab4878e496aa8414b6b40dad368",
+    "model_bytes": 1742660596,
+    "model_sha256_from_previously_verified_staging_receipt": "5b549dd61adb2f6c6b5cb95bda13f40f5e31556b4e6c755edc0ca6f011c68fb0",
+    "model_checksum_read_on_login_this_check": false,
+    "model_checksum_required_inside_CPU_gate": true,
+    "pixi_lock_sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89",
+    "historical_import_receipt": "outputs/envs/rfd4/environment-432666.json",
+    "historical_import_receipt_sha256": "3bebabed0107f3ffdca92345cb4d9b5035c77cfaf98dedd87153039924c791e6",
+    "observed_package_directory_versions": {
+      "torch": "2.11.0+cu128",
+      "atomworks": "3.0.4",
+      "biotite": "1.6.0",
+      "lightning": "2.6.6"
+    },
+    "environment_mutated": false,
+    "new_import_or_forward_on_login": false
+  },
+  "inputs": {
+    "manifest": "data/structure_reference/experimental_fragments_v1_45refolds/manifest.json",
+    "sha256": "76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa",
+    "case_count": 5,
+    "observed_atoms": 17638,
+    "largest_case_tokens": 433
+  },
+  "source_snapshot": null,
+  "adapter_sha256": null,
+  "output_proposal": "outputs/experimental-rfd4-fragments-v1-prepared",
+  "command_proposal": "PYTHONPATH=REVIEWED_SNAPSHOT/src outputs/envs/rfd4/.pixi/envs/default/bin/python -m retro_gan.models.experimental_rfd4_training prepare --source outputs/tools/rfd4-db115afc --bundle checkpoints/joint-codesign/rfd4 --manifest data/structure_reference/experimental_fragments_v1_45refolds/manifest.json --manifest-sha256 76340909a3ec5a41bc44b31eb5e66167399449f85270ca87b8736cdafc5ea3aa --output outputs/experimental-rfd4-fragments-v1-prepared --threads 8",
+  "environment_policy": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "8",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "WANDB_MODE": "offline",
+    "TMPDIR": "/mnt/data/u/hohndor/retro-gan/work/experimental-fragments/tmp",
+    "LOCAL_DRIVE_MOUNT": "/mnt/data/u/hohndor/retro-gan/work/experimental-fragments"
+  },
+  "required_evidence": [
+    "Exact frozen source/input checksums and imported project/native module paths",
+    "Five native prepared receipts, not aggregate exit0 only",
+    "Per-polymer observed and supervised token/atom masks; no imputed atoms",
+    "FrozenAE absence-mask invariance and synthetic-output native loss controls",
+    "Actual CPU/RSS/time and no CUDA initialization, optimizer updates or generated samples"
+  ],
+  "blocking_before_submission": [
+    "Parent final adapter source review",
+    "Immutable minimal project source snapshot and all transitive observed reference inputs staged/verified",
+    "Concrete launcher review; no job submitted by this proposal"
+  ],
+  "other_jobs_mutated": false
+}
