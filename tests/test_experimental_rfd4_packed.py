@@ -1,0 +1,93 @@
+import importlib
+import json
+from pathlib import Path
+
+import pytest
+
+
+@pytest.fixture
+def packed(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / 'scripts/hpc'))
+    return importlib.import_module('run_experimental_rfd4_packed')
+
+
+def test_packed_and_standalone_approvals_are_separate(packed, tmp_path):
+    trainer = importlib.import_module('run_experimental_rfd4_continuation')
+
+    def reference(name, value):
+        p = tmp_path / name
+        p.write_text(json.dumps(value))
+        return {'path': str(p), 'sha256': trainer.sha(p)}
+
+    state = reference('state.pt', 'current optimizer and RNG')
+    resume = reference('receipt.json', {
+        'update': 25, 'resume_supported': True, 'implementation_sha256': trainer.ENGINE_SHA,
+        'gpu_name': 'NVIDIA H200', 'prepared_manifest_sha256': 'p', 'baseline_execution_sha256': 'b',
+        'state_sha256': state['sha256'],
+    })
+    pilot = reference('pilot.json', {'status': 'completed', 'completed_updates': 25})
+    parent = reference('parent.json', {
+        'status': 'parent_verified_experimental_25_update_pilot',
+        'pilot_training_sha256': pilot['sha256'], 'resume_receipt_sha256': resume['sha256'],
+        'ORIX_continuation_utilization_passed': False,
+    })
+    activation = reference('activation.json', {'ids': packed.PACKED_ATTEMPTS})
+    approval = {
+        'status': 'parent_approved_short_monitored_packed_resource_test',
+        'pilot_parent_review_sha256': parent['sha256'], 'resume_receipt_sha256': resume['sha256'],
+        'generation_activation_sha256': activation['sha256'], 'attempt_ids': packed.PACKED_ATTEMPTS,
+    }
+    prepared = reference('prepared.json', {})
+    baseline = reference('baseline.json', {})
+    receipt = json.loads(Path(resume['path']).read_text())
+    receipt.update(prepared_manifest_sha256=prepared['sha256'], baseline_execution_sha256=baseline['sha256'])
+    resume = reference('receipt.json', receipt)
+    parent_value = json.loads(Path(parent['path']).read_text())
+    parent = reference('parent.json', dict(parent_value, resume_receipt_sha256=resume['sha256']))
+    approval.update(pilot_parent_review_sha256=parent['sha256'], resume_receipt_sha256=resume['sha256'])
+    refs = {'dispatcher': {'path': trainer.__file__, 'sha256': trainer.sha(trainer.__file__)},
+            'pilot_training': pilot, 'resume_receipt': resume, 'pilot_parent_review': parent,
+            'generation_activation': activation, 'packed_parent_approval': reference('approval.json', approval),
+            'prepared_manifest': prepared, 'baseline_execution': baseline}
+    plan = {'status': 'parent_approved_experimental_fragment_training',
+            'study_id': 'experimental_fragments_v1', 'gpu_continuation_authorized': True,
+            'implementation_sha256': trainer.ADAPTER_SHA, 'output': str(trainer.RUN / 'train'),
+            'max_updates_this_run': 200, 'learning_rate': 1e-5, 'resource_mode': trainer.PACKED_MODE,
+            'gpu_name': 'NVIDIA H200', 'prepared_manifest_sha256': prepared['sha256'],
+            'baseline_execution_sha256': baseline['sha256'], 'refs': refs}
+
+    assert trainer.validate(plan, packed=True) == Path(resume['path'])
+    with pytest.raises(ValueError, match='Standalone utilization'):
+        trainer.validate(plan)
+    refs['packed_parent_approval'] = reference('approval.json', dict(approval, attempt_ids=packed.PACKED_ATTEMPTS[:1]))
+    with pytest.raises(ValueError, match='Explicit packed resource'):
+        trainer.validate(plan, packed=True)
+
+
+def test_low_utilization_requires_persistence_and_verified_checkpoint(packed, tmp_path):
+    assert not packed.utilization_low([60] * 9)
+    assert packed.utilization_low([60] * 10)
+    assert not packed.utilization_low([93, 71, 60, 71, 70, 80, 73, 83, 88, 73])
+    assert packed.utilization_low([76, 50] * 8)
+    assert not packed.utilization_low([75] * 15)
+    initial = tmp_path / 'pilot/receipt.json'
+    train = tmp_path / 'train'
+    for update in [50, 75]:
+        folder = train / f'checkpoint-{update:04d}'
+        folder.mkdir(parents=True, exist_ok=True)
+        state = folder / 'state.pt'
+        state.write_text('complete')
+        receipt = {'update': update, 'resume_supported': True, 'state_sha256': packed.sha(state)}
+        (folder / 'receipt.json').write_text(json.dumps(receipt))
+    (train / 'checkpoint-0075/state.pt').write_text('incomplete')
+    assert packed.latest_checkpoint(train, initial) == (train / 'checkpoint-0050/receipt.json', 50)
+    assert packed.latest_checkpoint(tmp_path / 'empty', initial) == (initial, 25)
+
+
+def test_gpu_telemetry_filters_device_and_partial_lines(packed, tmp_path):
+    log = tmp_path / 'gpu.csv'
+    log.write_text('timestamp, uuid, utilization.gpu [%], memory.used [MiB]\n'
+                   '2026/12/03 10:00:00.000, GPU-a, 81 %, 1024 MiB\n'
+                   '2026/12/03 10:00:02.000, GPU-b, 3 %, 0 MiB\n'
+                   '2026/12/03 10:00:04.000, GPU-a, 70 %,')
+    assert list(packed.gpu_rows(log, 'GPU-a')) == [('2026/12/03 10:00:00.000', 81)]

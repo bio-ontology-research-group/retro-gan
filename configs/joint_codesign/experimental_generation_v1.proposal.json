@@ -1,0 +1,73 @@
+{
+  "status": "native_input_gates_passed_pending_parent_activation_and_final_adapter_selection",
+  "study_id": "experimental_fragments_v1",
+  "generation_plan": {
+    "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+    "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+  },
+  "selection_binding": null,
+  "parent_activation": null,
+  "approved_attempt_ids": null,
+  "prepared_inputs": null,
+  "output_root": "outputs/experimental-generation-draws-v1",
+  "RFD3_runtime_variant": "original_native_default_dense_no_optimization",
+  "RFD3_first_resource_draw": "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco8:joint:17",
+  "RFD3_first_resource_draw_counts": {
+    "protein": 368,
+    "rna": 65,
+    "steps": 200,
+    "seed": 17,
+    "samples": 1
+  },
+  "RFD3_preferred_pilot_resource": {
+    "cluster": "IBEX",
+    "partition": "gpu4",
+    "account": "pi-hohndor",
+    "node": "gpu101-16-l",
+    "GPU": "A10080GB",
+    "minimum_GPU_bytes": 80000000000,
+    "CPUs": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 30
+  },
+  "RFD3_capacity_pilot": {
+    "status": "proposal_only",
+    "source_snapshot": "outputs/source-audit/experimental-generation-rfd3-capacity-v2",
+    "source_manifest_sha256": "1f10c77a23c0c7dd25f98059f42c1a3a4da3aebc03c9b7c83b59c9557d33e54c",
+    "launcher": "scripts/hpc/ibex_experimental_generation_rfd3_capacity.sbatch",
+    "launcher_sha256": "466522d90009bf3995da3ec047ebdec2b451ee0d88f4ab02d3520994e619065e",
+    "python": "outputs/envs/rfd3na-cached-v2/.pixi/envs/default/bin/python",
+    "source": "outputs/tools/foundry-1acc43ad",
+    "checkpoint": "checkpoints/joint-codesign/rfd3na/rfd3na-1190.ckpt",
+    "checkpoint_receipt": {
+      "path": "checkpoints/joint-codesign/rfd3na/manifest.json",
+      "sha256": "597131eb6ad0277e5cb1b693c997f51fe0febd8931907445d2de612720f6d923"
+    },
+    "input_task_id": "rfd3na-368protein-65rna",
+    "cpu_input_job": "434922",
+    "cpu_input_summary_sha256": "5215ca257d17ab838027c84b6f2f995d812c1c0b90b9d537522a228815d40f99",
+    "cpu_input_artifact_manifest_sha256": "bd43e4082b195386c24f0ae3d59ab2552f08553c5e2c06855a4653f24e5242c5",
+    "prepared_inputs": {
+      "rfd3na-368protein-65rna": {
+        "prepared": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-368protein-65rna/input",
+        "receipt": {
+          "path": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-368protein-65rna/preflight/receipt.json",
+          "sha256": "b3bbb18806d1ae52852344ac32c34c72f3b1ef4956668fc64090c408ed2cb588"
+        }
+      }
+    },
+    "source_staging": "Verify the complete local snapshot on IBEX. Pin its files in the active backend. Stage the original plan, protocol and manifest at their existing relative paths. Transfer the approved CPU input and receipt without edits and check artifact hashes on IBEX before activating only the first declared Eco8 RFD3 attempt.",
+    "resource_measurement": "Record allocated GPU UUID and model, device utilization and device memory every two seconds, maximum host RSS, and native peak allocated and reserved GPU bytes. The result is the first scientific draw. Retain any failure and assess before any further activation."
+  },
+  "sampling": {
+    "RFD4_steps": 60,
+    "RFD4_network_passes": 180,
+    "RFD3NA_steps": 200,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "nominal_duplicates": "Eco7 and ATPase308aa41nt share same nominal joint stochastic inputs for each model and seed; all calls retained, no independent-biological-evidence or bitwise-equality claim",
+  "native_calls": 70,
+  "paired_rows": 80,
+  "RF3_rows": 45
+}

@@ -1,0 +1,54 @@
+{
+  "status": "submitted_pending_priority",
+  "job_id": "56986476",
+  "submitted_utc": "2026-12-03T05:33:58Z",
+  "scope": "One predeclared Eco8 joint scientific draw doubles as the largest-input capacity measurement. Preserve any failure without a replacement draw.",
+  "attempt_id": "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco8:joint:17",
+  "sampling": {
+    "protein_residues": 368,
+    "rna_nucleotides": 65,
+    "seed": 17,
+    "steps": 200,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "activation": {
+    "path": "configs/hpc/experimental_generation_rfd3_eco8_capacity_v1.candidate.json",
+    "sha256": "1a4ca53723258c8ed4186650329e0af13177dcb95324ff5528f136df9ce1a23f"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/experimental-generation-rfd3-capacity-v2/scripts/hpc/ibex_experimental_generation_rfd3_capacity.sbatch",
+    "sha256": "466522d90009bf3995da3ec047ebdec2b451ee0d88f4ab02d3520994e619065e"
+  },
+  "source_manifest_sha256": "1f10c77a23c0c7dd25f98059f42c1a3a4da3aebc03c9b7c83b59c9557d33e54c",
+  "native_checkpoint_sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+  "approved_submission": "Parent reviewed exact activation, source snapshot, native CPU receipts and launcher. Parent authorized one corrected submission with a batch partition override and otherwise identical resources and draw.",
+  "rejected_scheduler_request": {
+    "requested_partition": "gpu4",
+    "status": "access_denied_before_allocation",
+    "job_id": null,
+    "error": "specifying the 'gpu4' partition is not permitted"
+  },
+  "requested_partition": "batch",
+  "scheduler_pending_partitions": [
+    "gpu",
+    "gpu1",
+    "gpu4",
+    "gpu24",
+    "gpu72"
+  ],
+  "allocated_partition": null,
+  "scheduler_resources": {
+    "account": "pi-hohndor",
+    "node": "gpu101-16-l",
+    "gpu_type": "A100",
+    "gpu_count": 1,
+    "cpus": 8,
+    "host_memory_gib": 64,
+    "time_limit_minutes": 30,
+    "requeue": false
+  },
+  "logs": "logs/experimental-generation-rfd3-capacity-56986476.log",
+  "resource_artifacts": "work/experimental-generation-rfd3-capacity/56986476",
+  "draw_artifacts": "outputs/experimental-generation-draws-v1/7b038bf89b82674de081"
+}

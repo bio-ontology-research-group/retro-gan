@@ -51,6 +51,7 @@ def create_aliases(actual, directory):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--directory', type=Path, required=True); p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--max-updates', type=int, choices=[25,200], default=25)
     args = p.parse_args()
     directory = args.directory.resolve()
     if Path(os.environ.get('TRITON_LIBCUDA_PATH', '')).resolve() != directory:
@@ -86,7 +87,7 @@ def main():
     identifier = 'GPU-' + str(uuid.UUID(str(gpu.uuid).removeprefix('GPU-')))
     result = {'status': 'actual_driver_discovery_and_native_CudaUtils_compile_passed',
               'GPU_name': gpu.name, 'GPU_total_bytes': gpu.total_memory, 'GPU_UUID': identifier,
-              'slurm_job_id': os.environ.get('SLURM_JOB_ID'), 'max_updates': 25,
+              'slurm_job_id': os.environ.get('SLURM_JOB_ID'), 'max_updates': args.max_updates,
               'loaded_driver_path': str(actual), 'loaded_driver_sha256': sha(actual),
               'cuInit_result': init, 'CUDA_driver_version': version.value,
               'TRITON_LIBCUDA_PATH': str(directory), 'job_local_aliases': aliases,

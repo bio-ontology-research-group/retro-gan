@@ -1,0 +1,88 @@
+{
+  "status": "pending_actual_pilot_and_continuation_review",
+  "study_id": "experimental_fragments_v1",
+  "implementation_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "baseline_execution_sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838",
+  "max_updates_this_run": 200,
+  "learning_rate": 1e-05,
+  "resume": null,
+  "output": "outputs/experimental-rfd4-fragments-v1-train-continuation/train",
+  "resources": {
+    "GPU_family": "H200",
+    "minimum_GPU_bytes": 140000000000,
+    "GPU_count": 1,
+    "CPUs": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 30
+  },
+  "scheduler": {
+    "partition": "pi-hohndor",
+    "qos": "pi-hohndor",
+    "account": "pi-hohndor",
+    "gres": "gpu:nvidia_h200:1",
+    "nodes": 1,
+    "ntasks": 1,
+    "requeue": false
+  },
+  "refs": {
+    "source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de"
+    },
+    "prepared_manifest": {
+      "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+      "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+    },
+    "baseline_execution": {
+      "path": "outputs/joint-rfd4-full-56953435/design/execution.json",
+      "sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838"
+    },
+    "environment_lock": {
+      "path": "outputs/envs/rfd4/pixi.lock",
+      "sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89"
+    },
+    "dispatcher": {
+      "path": "scripts/hpc/run_experimental_rfd4_continuation.py",
+      "sha256": "347e3f85f4736555fe63704e89df869c4035707ba56f0507c13f82e4f11c96f7"
+    },
+    "launcher": {
+      "path": "scripts/hpc/orix_experimental_rfd4_train_h200_continuation.sbatch",
+      "sha256": "0a7355eee2ebd0713e836f3be468f6328960c1031163485a4d639a071d91df76"
+    },
+    "driver_preflight": {
+      "path": "scripts/hpc/prepare_triton_cuda_driver.py",
+      "sha256": "7d0162adac798f868a49e1ab0c56115e02322243528de2e0e013ae1ec6aa445c"
+    },
+    "pilot_training": null,
+    "resume_receipt": null,
+    "pilot_parent_review": null,
+    "runtime_entrypoint": {
+      "path": "outputs/source-audit/experimental-rfd4-training-retained-v3/scripts/hpc/run_rfd4_retained_graph.py",
+      "sha256": "373b7251ca22190255ceaf57767e872d896a9b80ff1d7f63c973c25a27fc0f68"
+    }
+  },
+  "scientific_settings": "Unchanged reviewed32dbc experimental adapter and218e shared engine; rank8alpha16dropout0,seed17,effectivebatch4,validation9noiselevels,validationonlyselection,bothpolymergradient/frozenbase/reload proofs.",
+  "resource_change_scope": "Same reviewed ordinary PI H200 allocation, 1 GPU, 8 CPUs, 64 GiB, 30 minutes. No resource or scientific changes from failed pre-optimizer attempt.",
+  "baseline_scope": "Existing585aa/129nt pristineRFD4 successful generation proves checkpoint execution only. It is not a matched supplementary fragment draw. Actual unchanged step0 validation is recomputed on newvalidation group in this training invocation; prospective matchedgeneration comparison remainsrequired.",
+  "utilization_policy": "Capture allocatedGPUUUID telemetry every2seconds. Parent check shortly afterstart; no filler. Any subsequentORIXjob longer thanabout1hour requires measured>=75%oneveryGPU; lowerutilization must be fixed or run elsewhere.",
+  "failure_policy": "No launch while any actual binding is unresolved. One fresh continuation output; no restart, fallback, scheduler duplicate or budget reset.",
+  "no_GPU_preprocessing": "Observed-coordinate extraction,nativefeature+AEpreparation alreadycompleted onCPU434825; no downloads/unpacking/preprocessing in GPUjob.",
+  "orchestration_staged": false,
+  "new_jobs": 0,
+  "orchestration_snapshot_manifest": null,
+  "parent_training_approval": null,
+  "environment_retry_scope": "Actual driver helper retains identical mechanism; new optional max-updates CLI only labels continuation receipt200 rather than pilot25. Pilot frozen helper bytes remain unchanged.",
+  "limitation": "Prospective orchestration only; no successful adapted model or eligible utilization receipt yet.",
+  "gpu_continuation_authorized": false,
+  "gpu_name": null,
+  "continuation_scope": "Existing experimental train wrapper invokes unchanged shared engine --resume on update25 complete state.pt receipt, total cap200. Restores current adapter+optimizer, all RNGs, sampler, selection history and patience; never substitutes selected_optimizer.pt. GPU model name, checkpoint identity, software and frozen objective must match. Uses identical reviewed retained-graph runtime entrypoint with donated_buffer=False, recorded in actual runtime provenance.",
+  "unresolved_before_authorization": [
+    "Successful actual pilot25 and gradient/frozen-base/reload proofs",
+    "Actual latest update25 receipt/state hashes",
+    "Exact measured GPU model",
+    "Parent pilot and >=75% steady utilization review",
+    "Runtime budget adequacy from actual update duration",
+    "Final orchestration snapshot and approval"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "pending_parent_approval",
+  "pilot_parent_review_sha256": "05986e6ae297359d8b65ca4f13b3660f3dc572bfbf73acfee1086cf635c0c613",
+  "resume_receipt_sha256": "ba66489e523f9e3f95d4ad66973506918473ad39a34d607f5361b84338de5970",
+  "generation_activation_sha256": "79d1ab19b83ae60dba227569d5c0e44fae4d222496a6e53a943010ead8a7d43d",
+  "attempt_ids": [
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:joint:17",
+    "experimental_fragments_v1:pristine_RFD4:Ec83_development:joint:23"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "status": "parent_approved_experimental_fragment_training",
+  "study_id": "experimental_fragments_v1",
+  "gpu_continuation_authorized": true,
+  "resource_mode": "short_monitored_packed_resource_test",
+  "gpu_name": "NVIDIA H200",
+  "implementation_sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "baseline_execution_sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838",
+  "max_updates_this_run": 200,
+  "learning_rate": 1e-05,
+  "output": "outputs/experimental-rfd4-fragments-v1-train-continuation/train",
+  "resources": {
+    "GPU_family": "H200",
+    "minimum_GPU_bytes": 140000000000,
+    "GPU_count": 1,
+    "CPUs": 16,
+    "host_memory_GiB": 64,
+    "wall_minutes": 10
+  },
+  "refs": {
+    "source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-native-v1/SHA256SUMS",
+      "sha256": "241152e2a0bd14e28014e0df2892ab31bee2b415c2a1366040beec5e9b78a9de"
+    },
+    "prepared_manifest": {
+      "path": "outputs/experimental-rfd4-fragments-v1-prepared/manifest.json",
+      "sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1"
+    },
+    "baseline_execution": {
+      "path": "outputs/joint-rfd4-full-56953435/design/execution.json",
+      "sha256": "21b96f934157f8e3067b5b2001d6ece93160bc6a954fdc74dcbd4eb75332a838"
+    },
+    "environment_lock": {
+      "path": "outputs/envs/rfd4/pixi.lock",
+      "sha256": "6684a622a587af48cb6a96824cd071afd493168865dd4236f510a2b82b3d3c89"
+    },
+    "runtime_entrypoint": {
+      "path": "outputs/source-audit/experimental-rfd4-training-retained-v3/scripts/hpc/run_rfd4_retained_graph.py",
+      "sha256": "373b7251ca22190255ceaf57767e872d896a9b80ff1d7f63c973c25a27fc0f68"
+    },
+    "dispatcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v1/scripts/hpc/run_experimental_rfd4_continuation.py",
+      "sha256": "347e3f85f4736555fe63704e89df869c4035707ba56f0507c13f82e4f11c96f7"
+    },
+    "launcher": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v1/scripts/hpc/orix_experimental_rfd4_packed.sbatch",
+      "sha256": "a5266b644ba1e2de1fbc0a10c6159f2bf3eec4383f19eab9e3c239ca4e25cbc0"
+    },
+    "driver_preflight": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v1/scripts/hpc/prepare_triton_cuda_driver.py",
+      "sha256": "7d0162adac798f868a49e1ab0c56115e02322243528de2e0e013ae1ec6aa445c"
+    },
+    "packed_supervisor": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v1/scripts/hpc/run_experimental_rfd4_packed.py",
+      "sha256": "741de9aeb96e91ce923728b084ff059ecd6ec61df71b82eb6f497e7a2dfc71bf"
+    },
+    "packed_source_manifest": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v1/SHA256SUMS",
+      "sha256": "9f48f3821bf2c931c004e8093f007655ee1aa9c78333895c05b9ff9c1d8f6fdc"
+    },
+    "pilot_training": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/training.json",
+      "sha256": "377d7487f2e7fc7459f622da0e67147b6e8b58db8010f01a3a0181accd748305"
+    },
+    "resume_receipt": {
+      "path": "outputs/experimental-rfd4-fragments-v1-train-retained-v3/train/checkpoint-0025/receipt.json",
+      "sha256": "ba66489e523f9e3f95d4ad66973506918473ad39a34d607f5361b84338de5970"
+    },
+    "pilot_parent_review": {
+      "path": "reports/joint-codesign/experimental-training-434927-parent-review.json",
+      "sha256": "05986e6ae297359d8b65ca4f13b3660f3dc572bfbf73acfee1086cf635c0c613"
+    },
+    "generation_plan": {
+      "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+      "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+    },
+    "generation_activation": {
+      "path": "configs/hpc/experimental_rfd4_orix_packed_pristine_v1.active.json",
+      "sha256": "6c92965fbe4c075eb4e2505f510f737c1f6c71363d6c3d809a5053b44a4976d7"
+    },
+    "generation_source_manifest": {
+      "path": "outputs/source-audit/experimental-generation-rfd3-capacity-v1/SHA256SUMS",
+      "sha256": "ca36c1ce7ef1df8c41efcdda4b84d45ccc0780e6706f63603c0f0ad6839d400f"
+    },
+    "generation_runner": {
+      "path": "outputs/source-audit/experimental-generation-rfd3-capacity-v1/scripts/run_experimental_generation.py",
+      "sha256": "4b965d33bdf3961b5a89db7b1109a087e2e69f275af2f01a4f22ac690f5c702a"
+    },
+    "packed_parent_approval": {
+      "path": "configs/hpc/experimental_rfd4_orix_packed_resource_approval_v1.active.json",
+      "sha256": "c6ac43f457830702999b0b907c14d4846987567eefd7ad098cf5d129284e46c4"
+    }
+  },
+  "parent_review": {
+    "scope": "One short monitored packed resource test only: exact saved update25 state to original total cap200 plus two fixed pristine Ec83 joint draws17/23. No new hyperparameter trial or quality-based redraw.",
+    "validation": "Parent read full supervisor, launcher, resource guard and activations, verified frozen source manifests and actual pilot/CPU evidence, ran5focusedtests. 16CPU affinity via Slurm step, isolated processes/caches, actual overlap and allocatedUUID telemetry, low-utilization shutdown with checksum-complete checkpoint retention.",
+    "limits": "Standalone utilization remains explicitly false. Concurrent memory, utilization and timing are not yet measured; this ten-minute bounded test measures them.",
+    "execution_condition": "Stage and verify exact bytes and unused training/draw outputs; native validate-only must pass, then submit once ordinary PI H200. No automatic resubmission."
+  }
+}
