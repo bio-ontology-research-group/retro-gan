@@ -1,0 +1,9 @@
+{
+  "status": "pending_parent_final_selection_review",
+  "study_id": "experimental_fragments_v1",
+  "prepared_manifest_sha256": "6aaa6145d515b11327e42d0e0b2d567b30e49f0a02ac45029359f392529ac7f1",
+  "training_receipt_sha256": "0c53d08b45d973ee741dbd12d7e3daedb647ad749e7c3ba3ef42d9adcc0c1d07",
+  "selected_adapter_file_sha256": "17730ea0bbcf4c0a65143090585b85b69f95bbff1564b0131a71992d9ccfb0ed",
+  "selected_adapter_state_sha256": "cb157b48c2cae6538f6b327123957f4d59e898c43eea70ade09c4644c9ad7207",
+  "test_or_evaluation_metrics_used": false
+}

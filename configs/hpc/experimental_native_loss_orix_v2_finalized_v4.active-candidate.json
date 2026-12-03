@@ -1,0 +1,44 @@
+{
+  "status": "parent_approved_final_experimental_native_loss_evaluation_runtime",
+  "study_id": "experimental_fragments_v1",
+  "source_snapshot_manifest": {
+    "path": "outputs/source-audit/experimental-rfd4-native-loss-v2-finalized-v4/SHA256SUMS",
+    "sha256": "e1c606d54ea381608e18bfa75a23fc150950b0eeca9ded28d2419b3317923db8"
+  },
+  "runtime_launcher": {
+    "path": "outputs/source-audit/experimental-rfd4-native-loss-v2-finalized-v4/scripts/hpc/run_experimental_native_loss_eval.py",
+    "sha256": "83ef4a95d004ee78d71957fa5093b601a0e55ba0fdf76902e2c0df16989d7777"
+  },
+  "batch_script": {
+    "path": "outputs/source-audit/experimental-rfd4-native-loss-v2-finalized-v4/scripts/hpc/orix_experimental_native_loss_eval.sbatch",
+    "sha256": "c462bc0ddbef3a42618ed6761d2228cbb6019700261f738f10dd6df18b3e1f1f"
+  },
+  "evaluation_manifest_sha256": "1f01619e9d4935cdd5fe523d55382ee34e995f274d21a7414bb721c488a0e345",
+  "output": "outputs/experimental-rfd4-native-loss-final-v2",
+  "selection": {
+    "path": "outputs/experimental-rfd4-fragments-v1-finalized-v4/selection.json",
+    "sha256": "b7066871d2902f33e686f8cca2487092314df1a5d6334636dc87e11ca49086a8"
+  },
+  "evaluation_approval": {
+    "path": "configs/hpc/experimental_native_loss_orix_v2_finalized_v4.evaluation-approval.active-candidate.json",
+    "sha256": "f10f6c8461008295e9f38b6304666b7a4dd99cec68d9813c9fc35cc4c4113f54"
+  },
+  "resources": {
+    "GPU": "NVIDIA H200",
+    "GPU_count": 1,
+    "CPUs": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 10,
+    "partition": "pi-hohndor"
+  },
+  "selection_review": {
+    "training_receipt": "outputs/experimental-rfd4-fragments-v1-finalized-v4/train/training.json",
+    "selector": "outputs/source-audit/experimental-rfd4-native-loss-v2-finalized-v4/scripts/experimental_rfd4_selection.py",
+    "training_prepared": "outputs/experimental-rfd4-fragments-v1-prepared"
+  },
+  "staging_scope": "Stage and verify the isolated source snapshot, retain and link the existing ORIX prepared data and portable original configs/data paths. Selection and scoring require separate final approval.",
+  "final_training_receipt": {
+    "path": "outputs/experimental-rfd4-fragments-v1-finalized-v4/train/training.json",
+    "sha256": "0c53d08b45d973ee741dbd12d7e3daedb647ad749e7c3ba3ef42d9adcc0c1d07"
+  }
+}

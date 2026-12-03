@@ -1,0 +1,273 @@
+{
+  "job_id": 436333,
+  "status": "completed_read_only_paired_native_loss",
+  "batch_wall_seconds": 93,
+  "native_seconds": 35.8030008636415,
+  "verified_artifacts": 8,
+  "artifacts": {
+    "outputs/experimental-rfd4-native-loss-final-v2/comparison.json": "6b492c3271efb878319032174421390f26911d8cb31ee214691f01aa80fd4d1c",
+    "outputs/experimental-rfd4-native-loss-final-v2/execution.json": "eea9900af104f43b47ffd9563a582b9f3cf4adeff8345dea2f3afa31ac198361",
+    "outputs/experimental-rfd4-native-loss-final-v2/pristine.json": "3a5bcb3455a9beba01199dc83e48f4499642f800cf8ac91ddb84b9605739481b",
+    "outputs/experimental-rfd4-native-loss-final-v2/selected_adapter.json": "cffbf8ee2a9a83949efe9b952ad2c47843768c82e64ddc0bfbad606018ccc8d6",
+    "work/experimental-fragments/native-loss/436333/device.json": "00df55506c25c556f1a877367ce8b48ed4444ab5f03b444fce5f9ab0f8d2c59d",
+    "work/experimental-fragments/native-loss/436333/driver-preflight.log": "782162ad9d37d6deec3b022dfa915f5122a216f531c0e8da6152bff3d6e46006",
+    "work/experimental-fragments/native-loss/436333/gpu-utilization.csv": "6f6b0a42df7d4f05e19dfc8aeecb19042949fec9ce78150ef3ac921c739ae67c",
+    "logs/experimental-native-loss-436333.log": "dbeefa5d91a59620edbb9c453d5535e770aac7901c292e00a83a7db48c58e14e"
+  },
+  "comparison_recomputed_from_both_raw_arms": true,
+  "selected_update": 200,
+  "fixed_cases": 5,
+  "noise_grid_points_per_case_per_arm": 9,
+  "optimizer_called": false,
+  "selection_updated": false,
+  "case_losses": [
+    {
+      "adapted_minus_pristine": -0.1739150153266067,
+      "case_id": "ATPase_associated_IA",
+      "evaluation_group": "ATPase_associated_IA",
+      "noise_grid_points": 9,
+      "original_split": "train",
+      "polymer_modality_diagnostics": {
+        "protein": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.028997576898998734,
+            "pristine": 1.239043053653505,
+            "selected_adapter": 1.2100454767545064
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.08440950181749685,
+            "pristine": 49.00183614095052,
+            "selected_adapter": 48.917426639133026
+          }
+        },
+        "rna": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.09633368584844781,
+            "pristine": 2.8122049735652075,
+            "selected_adapter": 2.7158712877167597
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.3573854234483491,
+            "pristine": 45.924481285942925,
+            "selected_adapter": 45.567095862494575
+          }
+        }
+      },
+      "previously_exposed": true,
+      "pristine_native_loss": 51.562752193874786,
+      "selected_adapter_native_loss": 51.38883717854818
+    },
+    {
+      "adapted_minus_pristine": -0.15721850925022096,
+      "case_id": "Ec83_development",
+      "evaluation_group": "Ec83_development",
+      "noise_grid_points": 9,
+      "original_split": "train",
+      "polymer_modality_diagnostics": {
+        "protein": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.01963917414347338,
+            "pristine": 1.0328737911250856,
+            "selected_adapter": 1.0132346169816122
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.0927526685926594,
+            "pristine": 49.21548419528537,
+            "selected_adapter": 49.12273152669271
+          }
+        },
+        "rna": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.05910421742333272,
+            "pristine": 2.3166877726713815,
+            "selected_adapter": 2.2575835552480488
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.2893223232693174,
+            "pristine": 46.53346464369032,
+            "selected_adapter": 46.244142320421005
+          }
+        }
+      },
+      "previously_exposed": true,
+      "pristine_native_loss": 51.63159306844076,
+      "selected_adapter_native_loss": 51.47437455919054
+    },
+    {
+      "adapted_minus_pristine": -0.1104634602864607,
+      "case_id": "Eco7_Ec78",
+      "evaluation_group": "Eco7_Ec78",
+      "noise_grid_points": 9,
+      "original_split": "train",
+      "polymer_modality_diagnostics": {
+        "protein": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.001344640221860871,
+            "pristine": 1.1428857280148401,
+            "selected_adapter": 1.1415410877929792
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.06354353162977588,
+            "pristine": 48.31201171875,
+            "selected_adapter": 48.248468187120224
+          }
+        },
+        "rna": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.02616991599400853,
+            "pristine": 2.595999264054828,
+            "selected_adapter": 2.5698293480608196
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.3397577073839031,
+            "pristine": 40.512016720241974,
+            "selected_adapter": 40.17225901285807
+          }
+        }
+      },
+      "previously_exposed": true,
+      "pristine_native_loss": 50.21577368842231,
+      "selected_adapter_native_loss": 50.10531022813585
+    },
+    {
+      "adapted_minus_pristine": -0.07895999484591698,
+      "case_id": "Eco8",
+      "evaluation_group": "Eco8",
+      "noise_grid_points": 9,
+      "original_split": "evaluation",
+      "polymer_modality_diagnostics": {
+        "protein": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.015402563744121078,
+            "pristine": 1.2173611687289343,
+            "selected_adapter": 1.2019586049848132
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.06825129191081203,
+            "pristine": 48.62763341267904,
+            "selected_adapter": 48.55938212076823
+          }
+        },
+        "rna": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.011558079057269577,
+            "pristine": 2.39779602487882,
+            "selected_adapter": 2.3862379458215504
+          },
+          "local_latents": {
+            "adapted_minus_pristine": 0.019355350070526356,
+            "pristine": 42.215533362494575,
+            "selected_adapter": 42.2348887125651
+          }
+        }
+      },
+      "previously_exposed": true,
+      "pristine_native_loss": 50.516176011827255,
+      "selected_adapter_native_loss": 50.43721601698134
+    },
+    {
+      "adapted_minus_pristine": -0.1180415683322451,
+      "case_id": "Kva2_IX",
+      "evaluation_group": "Kva2_IX",
+      "noise_grid_points": 9,
+      "original_split": "validation",
+      "polymer_modality_diagnostics": {
+        "protein": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.004291628797848945,
+            "pristine": 1.3106004297733307,
+            "selected_adapter": 1.3063088009754817
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.09688652886284643,
+            "pristine": 49.418929206000435,
+            "selected_adapter": 49.32204267713759
+          }
+        },
+        "rna": {
+          "bb_ca": {
+            "adapted_minus_pristine": -0.03520922859509801,
+            "pristine": 2.409620248609119,
+            "selected_adapter": 2.374411020014021
+          },
+          "local_latents": {
+            "adapted_minus_pristine": -0.08700731065538037,
+            "pristine": 43.90470504760742,
+            "selected_adapter": 43.81769773695204
+          }
+        }
+      },
+      "previously_exposed": true,
+      "pristine_native_loss": 51.81627739800347,
+      "selected_adapter_native_loss": 51.698235829671226
+    }
+  ],
+  "macro_group_means": {
+    "all_five_descriptive": {
+      "independent_system_groups": 5,
+      "mean_adapted_minus_pristine": -0.1277197096082901,
+      "polymer_diagnostic_mean_differences": {
+        "protein": {
+          "bb_ca": -0.013935116761260602,
+          "local_latents": -0.08116870456271812
+        },
+        "rna": {
+          "bb_ca": -0.04567502538363133,
+          "local_latents": -0.21082348293728473
+        }
+      }
+    },
+    "evaluation": {
+      "independent_system_groups": 1,
+      "mean_adapted_minus_pristine": -0.07895999484591698,
+      "polymer_diagnostic_mean_differences": {
+        "protein": {
+          "bb_ca": -0.015402563744121078,
+          "local_latents": -0.06825129191081203
+        },
+        "rna": {
+          "bb_ca": -0.011558079057269577,
+          "local_latents": 0.019355350070526356
+        }
+      }
+    },
+    "train": {
+      "independent_system_groups": 3,
+      "mean_adapted_minus_pristine": -0.14719899495442945,
+      "polymer_diagnostic_mean_differences": {
+        "protein": {
+          "bb_ca": -0.01666046375477766,
+          "local_latents": -0.08023523401331072
+        },
+        "rna": {
+          "bb_ca": -0.06053593975526302,
+          "local_latents": -0.3288218180338565
+        }
+      }
+    },
+    "validation": {
+      "independent_system_groups": 1,
+      "mean_adapted_minus_pristine": -0.1180415683322451,
+      "polymer_diagnostic_mean_differences": {
+        "protein": {
+          "bb_ca": -0.004291628797848945,
+          "local_latents": -0.09688652886284643
+        },
+        "rna": {
+          "bb_ca": -0.03520922859509801,
+          "local_latents": -0.08700731065538037
+        }
+      }
+    }
+  },
+  "evaluation_relative_loss_reduction_percent": 0.15630635784353863,
+  "peak_GPU_allocated_bytes": 3676941312,
+  "gpu_telemetry": {
+    "sample_interval_seconds": 2,
+    "whole_monitored_window_mean_pct": 3.35,
+    "peak_sample_pct": 70,
+    "qualification_for_long_run": false
+  },
+  "scope": "One held-out group for local adaptation, previously exposed, and four development groups. Paired native reconstruction losses do not establish novel-sequence generalization or biochemical binding.",
+  "evaluation_RNA_modality_interpretation": "Eco8 RNA local latent loss increased by 0.01935535 while its RNA backbone-coordinate loss decreased; improvement in the combined objective did not extend to every diagnostic."
+}

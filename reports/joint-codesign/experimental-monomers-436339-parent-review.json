@@ -1,0 +1,8 @@
+{
+  "status": "parent_verified_native_monomer_outputs",
+  "job_id": 436339,
+  "valid_monomers": 4,
+  "artifact_hashes_checked": 32,
+  "actual_structure_sequences_and_lengths_verified": true,
+  "long_ORIX_production_qualified": false
+}

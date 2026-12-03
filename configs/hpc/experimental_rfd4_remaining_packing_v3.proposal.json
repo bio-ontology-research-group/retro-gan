@@ -1,0 +1,232 @@
+{
+  "status": "proposed_short_resource_packing_no_authorization",
+  "remaining_inventory": {
+    "path": "configs/hpc/experimental_rfd4_remaining_v1.proposal.json",
+    "sha256": "f8e27577e4c831d5ea172b20102dde6d61d975637285b386628ba8cd36d3d57a"
+  },
+  "failed_job_id": 436306,
+  "failed_activation": {
+    "path": "configs/hpc/experimental_rfd4_remaining_eco8_joint_pilot_v1.active.json",
+    "sha256": "99326ba483fb2bfea8bbb23feb01052e35a5fd864391469820c8aa262eeeb7b6"
+  },
+  "terminal_failed_attempts": [
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco8:joint:17",
+      "status": "terminal_failed_no_redraw",
+      "reason": "persistent_low_utilization_guard_terminated_native_sampling",
+      "attempt": {
+        "path": "outputs/experimental-generation-rfd4-remaining-v1/e37818d6f9187b09fdf9/attempt.json",
+        "sha256": "461fa71e5798dbe49d98448717766a58db3d9314193eb5d4163e6e369bf9a588"
+      },
+      "runtime": {
+        "path": "outputs/experimental-generation-rfd4-remaining-v1/e37818d6f9187b09fdf9/run/resolved_runtime.json",
+        "sha256": "8cd1569d26e34d3fb3b13ebb0a6bfb8eea94fc5758954e5f145ffc9c7d0d477b"
+      }
+    },
+    {
+      "attempt_id": "experimental_fragments_v1:pristine_RFD4:Eco8:joint:23",
+      "status": "terminal_failed_no_redraw",
+      "reason": "persistent_low_utilization_guard_terminated_native_sampling",
+      "attempt": {
+        "path": "outputs/experimental-generation-rfd4-remaining-v1/310d8aac3f7fc19d3947/attempt.json",
+        "sha256": "bb7129b377c0e45f23847579c43508e8b783b44364beea6e27f0aa44ca001d5e"
+      },
+      "runtime": {
+        "path": "outputs/experimental-generation-rfd4-remaining-v1/310d8aac3f7fc19d3947/run/resolved_runtime.json",
+        "sha256": "19eeef2db8ba19280d076d53498123cf6b751c85f056f82fd11254c69f30f88f"
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "supplementary_adapted_RFD4-joint-01",
+      "model": "supplementary_adapted_RFD4",
+      "mode": "joint",
+      "role": "resource_pilot",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:17",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:joint:23"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-joint-02",
+      "model": "supplementary_adapted_RFD4",
+      "mode": "joint",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:joint:17",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:joint:23"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-joint-03",
+      "model": "supplementary_adapted_RFD4",
+      "mode": "joint",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:joint:17",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:joint:23"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-joint-04",
+      "model": "supplementary_adapted_RFD4",
+      "mode": "joint",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:joint:17",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:joint:23"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-joint-05",
+      "model": "supplementary_adapted_RFD4",
+      "mode": "joint",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:joint:17",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:joint:23"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-joint-02",
+      "model": "pristine_RFD4",
+      "mode": "joint",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:Kva2_IX:joint:17",
+        "experimental_fragments_v1:pristine_RFD4:Kva2_IX:joint:23"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-joint-03",
+      "model": "pristine_RFD4",
+      "mode": "joint",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:joint:17",
+        "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:joint:23"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-joint-04",
+      "model": "pristine_RFD4",
+      "mode": "joint",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:joint:17",
+        "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:joint:23"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-mixed_monomer-Eco8",
+      "model": "pristine_RFD4",
+      "role": "resource_pilot",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:Eco8:independent:17:protein",
+        "experimental_fragments_v1:pristine_RFD4:Eco8:independent:23:protein",
+        "experimental_fragments_v1:pristine_RFD4:Eco8:independent:17:rna",
+        "experimental_fragments_v1:pristine_RFD4:Eco8:independent:23:rna"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-mixed_monomer-Kva2_IX",
+      "model": "pristine_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:17:protein",
+        "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:23:protein",
+        "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:17:rna",
+        "experimental_fragments_v1:pristine_RFD4:Kva2_IX:independent:23:rna"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-mixed_monomer-Eco7_Ec78",
+      "model": "pristine_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:17:protein",
+        "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:23:protein",
+        "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:17:rna",
+        "experimental_fragments_v1:pristine_RFD4:Eco7_Ec78:independent:23:rna"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-mixed_monomer-ATPase_associated_IA",
+      "model": "pristine_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:17:protein",
+        "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:23:protein",
+        "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:17:rna",
+        "experimental_fragments_v1:pristine_RFD4:ATPase_associated_IA:independent:23:rna"
+      ]
+    },
+    {
+      "id": "pristine_RFD4-mixed_monomer-Ec83_development",
+      "model": "pristine_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:17:protein",
+        "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:23:protein",
+        "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:17:rna",
+        "experimental_fragments_v1:pristine_RFD4:Ec83_development:independent:23:rna"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-mixed_monomer-Eco8",
+      "model": "supplementary_adapted_RFD4",
+      "role": "resource_pilot",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:17:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:23:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:17:rna",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco8:independent:23:rna"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-mixed_monomer-Kva2_IX",
+      "model": "supplementary_adapted_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:17:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:23:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:17:rna",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Kva2_IX:independent:23:rna"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-mixed_monomer-Eco7_Ec78",
+      "model": "supplementary_adapted_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:17:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:23:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:17:rna",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Eco7_Ec78:independent:23:rna"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-mixed_monomer-ATPase_associated_IA",
+      "model": "supplementary_adapted_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:17:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:23:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:17:rna",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:ATPase_associated_IA:independent:23:rna"
+      ]
+    },
+    {
+      "id": "supplementary_adapted_RFD4-mixed_monomer-Ec83_development",
+      "model": "supplementary_adapted_RFD4",
+      "role": "remaining",
+      "attempt_ids": [
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:17:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:23:protein",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:17:rna",
+        "experimental_fragments_v1:supplementary_adapted_RFD4:Ec83_development:independent:23:rna"
+      ]
+    }
+  ]
+}

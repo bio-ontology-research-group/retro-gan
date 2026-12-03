@@ -1,0 +1,13 @@
+{
+  "status": "parent_verified_final_adapter_recovery",
+  "training_receipt_sha256": "0c53d08b45d973ee741dbd12d7e3daedb647ad749e7c3ba3ef42d9adcc0c1d07",
+  "selected_update": 200,
+  "artifact_hashes_checked": 8,
+  "all_nine_fixed_validation_noise_results_exactly_reproduced": true,
+  "reload_loss_difference": 0.0,
+  "original_terminal_frozen_audit_verified": false,
+  "reconstructed_frozen_base_matches_initial": true,
+  "new_optimizer_updates": 0,
+  "evaluation_used_for_selection": false,
+  "scope": "Only previously exposed experimental fragment study; no catalog qualification or binding/activity claim."
+}

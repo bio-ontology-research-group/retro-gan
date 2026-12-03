@@ -1,0 +1,13 @@
+{
+  "status": "validation_only_selection_published",
+  "selection": {
+    "path": "outputs/experimental-rfd4-fragments-v1-finalized-v4/selection.json",
+    "sha256": "b7066871d2902f33e686f8cca2487092314df1a5d6334636dc87e11ca49086a8"
+  },
+  "selected_update": 200,
+  "selected_validation_loss": 51.698235829671226,
+  "selected_adapter_state_sha256": "cb157b48c2cae6538f6b327123957f4d59e898c43eea70ade09c4644c9ad7207",
+  "training_receipt_sha256": "0c53d08b45d973ee741dbd12d7e3daedb647ad749e7c3ba3ef42d9adcc0c1d07",
+  "test_or_evaluation_metrics_used": false,
+  "held_out_scoring_started": false
+}

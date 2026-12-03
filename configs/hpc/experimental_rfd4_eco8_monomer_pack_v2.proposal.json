@@ -1,0 +1,58 @@
+{
+  "status": "proposal_pending_parent_review",
+  "pack_id": "pristine_RFD4-mixed_monomer-Eco8",
+  "refs": {
+    "launcher": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-reload-v1/scripts/hpc/orix_experimental_rfd4_packed_reload.sbatch",
+      "sha256": "a72c4adfafe6c198f7a647befa5f2115f48f0a34fd6513c3a667dbc346624c73"
+    },
+    "packed_helpers": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-generation-v2/scripts/hpc/run_experimental_rfd4_packed.py",
+      "sha256": "f58d8c676812cb358d23fa8f6aa04590d6452afc496c136016004405d77cb035"
+    },
+    "continuation_helpers": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-generation-v2/scripts/hpc/run_experimental_rfd4_continuation.py",
+      "sha256": "96c69d62eb5b2a59c19f6699b36c9f50de1632c8595477a327118269d6b5c6c1"
+    },
+    "supervisor": {
+      "path": "outputs/source-audit/experimental-rfd4-packed-generation-v2/scripts/hpc/run_experimental_rfd4_generation_pack.py",
+      "sha256": "bf8c5461baf8f0fcdf15956d7da63e60d5961790c774444803c199472aab259a"
+    },
+    "driver_preflight": {
+      "path": "outputs/source-audit/experimental-rfd4-training-packed-v4/scripts/hpc/prepare_triton_cuda_driver.py",
+      "sha256": "7d0162adac798f868a49e1ab0c56115e02322243528de2e0e013ae1ec6aa445c"
+    },
+    "cpu_validation": {
+      "path": "outputs/experimental-rfd4-remaining-v1-CPU-validation.json",
+      "sha256": "3f4f62f3a477261730c6f1a8b11ad5056e46e2556150d32bcd524dc4159831c9"
+    },
+    "generation_plan": {
+      "path": "outputs/experimental-generation-inventory-v1/generation_plan.json",
+      "sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259"
+    },
+    "remaining_inventory": {
+      "path": "configs/hpc/experimental_rfd4_remaining_v1.proposal.json",
+      "sha256": "f8e27577e4c831d5ea172b20102dde6d61d975637285b386628ba8cd36d3d57a"
+    },
+    "generation_activation": {
+      "path": "configs/hpc/experimental_rfd4_remaining_eco8_monomer_pilot_v1.proposal.json",
+      "sha256": "d3ab4f1337251417c2ed246cb8f60202b277efa46eb26f06b3e72369497dbd52"
+    },
+    "packing": {
+      "path": "configs/hpc/experimental_rfd4_remaining_packing_v3.proposal.json",
+      "sha256": "1d60728fc0625a70af65d47991bfa4b203b1a4fc5bf8fe870cd56a4a36c98b1b"
+    },
+    "failed_activation": {
+      "path": "configs/hpc/experimental_rfd4_remaining_eco8_joint_pilot_v1.active.json",
+      "sha256": "99326ba483fb2bfea8bbb23feb01052e35a5fd864391469820c8aa262eeeb7b6"
+    }
+  },
+  "resources": {
+    "GPU_count": 1,
+    "GPU_type": "H200",
+    "cpus": 16,
+    "memory_GiB": 64,
+    "minutes": 10
+  },
+  "qualified_for_production": false
+}

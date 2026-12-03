@@ -1,0 +1,38 @@
+{
+  "status": "parent_verified_paired_native_losses",
+  "job_id": 436333,
+  "comparison_sha256": "6b492c3271efb878319032174421390f26911d8cb31ee214691f01aa80fd4d1c",
+  "case_count": 5,
+  "native_noise_evaluations": 90,
+  "same_seed_and_noise_grid_verified": true,
+  "all_case_means_and_polymer_diagnostics_recomputed": true,
+  "optimizer_or_selection_updated": false,
+  "results": [
+    {
+      "case_id": "ATPase_associated_IA",
+      "split": "train",
+      "relative_loss_reduction_pct": 0.33728807700700336
+    },
+    {
+      "case_id": "Ec83_development",
+      "split": "train",
+      "relative_loss_reduction_pct": 0.30450059722507195
+    },
+    {
+      "case_id": "Eco7_Ec78",
+      "split": "train",
+      "relative_loss_reduction_pct": 0.21997761295457055
+    },
+    {
+      "case_id": "Eco8",
+      "split": "evaluation",
+      "relative_loss_reduction_pct": 0.15630635784353555
+    },
+    {
+      "case_id": "Kva2_IX",
+      "split": "validation",
+      "relative_loss_reduction_pct": 0.22780789022252948
+    }
+  ],
+  "limitation": "One group withheld from adaptation; previously exposed fragments. Eco8 RNA latent diagnostic worsened despite lower combined loss. No binding, activity, population-level or unseen-generalization evidence."
+}

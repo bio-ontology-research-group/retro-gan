@@ -1,0 +1,29 @@
+{
+  "job_id": 436333,
+  "cluster": "ORIX",
+  "submitted_utc": "2026-12-03T14:00:24Z",
+  "submission_count": 1,
+  "candidate_sha256": "9930999aa8701e42137bd6ca771c41e672cf8b42abbe19665dde45569e547afd",
+  "approval_sha256": "f10f6c8461008295e9f38b6304666b7a4dd99cec68d9813c9fc35cc4c4113f54",
+  "selected_adapter_sha256": "cb157b48c2cae6538f6b327123957f4d59e898c43eea70ade09c4644c9ad7207",
+  "selected_update": 200,
+  "all_fixed_cases": 5,
+  "fixed_noise_levels_per_case": 9,
+  "optimizer_steps_allowed": 0,
+  "selection_changes_allowed": false,
+  "resources": {
+    "H200": 1,
+    "CPUs": 8,
+    "memory_GiB": 64,
+    "wall_minutes": 10
+  },
+  "first_status": {
+    "utc": "2026-12-03T14:00:30Z",
+    "state": "PENDING",
+    "reason": "Resources"
+  },
+  "output": "outputs/experimental-rfd4-native-loss-final-v2",
+  "scheduler_log": "logs/experimental-native-loss-436333.log",
+  "one_shot_reservation": "work/experimental-fragments/native-loss/submission-9930999aa870",
+  "automatic_resubmission": false
+}

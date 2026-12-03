@@ -1,0 +1,7 @@
+{
+  "status": "parent_approved_final_experimental_native_loss_evaluation",
+  "evaluation_manifest_sha256": "1f01619e9d4935cdd5fe523d55382ee34e995f274d21a7414bb721c488a0e345",
+  "selection_sha256": "b7066871d2902f33e686f8cca2487092314df1a5d6334636dc87e11ca49086a8",
+  "implementation_sha256": "f2634a80ee78d0c2d2cb1704287a2ad24665e64b5efb50758ad4a1aa51536eb9",
+  "no_selection_on_evaluation": true
+}
