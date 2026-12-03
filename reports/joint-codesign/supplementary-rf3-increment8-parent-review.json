@@ -1,0 +1,12 @@
+{
+  "status": "parent_verified_eight_completed_native_CPU_preparations",
+  "CPU_job_id": 57032558,
+  "GPU_plan_sha256": "f33eec12dff646e4612755219cd46cceedc75af47915dea931e22a982a35ec6e",
+  "native_preparation_sha256": "f54a5c87938d02df7710efde34b9a5ea906ff2bdc537460588d4ab3d43ce8e37",
+  "cases_checked": 8,
+  "all_actual_parser_sequences_match_frozen_generated_pairs": true,
+  "templates_coordinates_and_MSAs_absent": true,
+  "fixed_RF3_denominator": 45,
+  "previous_ten_excluded": true,
+  "GPU_submission": "not_yet_authorized"
+}

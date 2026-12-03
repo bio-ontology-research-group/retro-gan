@@ -1,0 +1,28 @@
+{
+  "status": "parent_approved_supplementary_rf3_assessment",
+  "prediction_plan": {
+    "path": "outputs/joint-rf3-supplementary45-cpu-increment-v1/gpu_array_plan.json",
+    "sha256": "f33eec12dff646e4612755219cd46cceedc75af47915dea931e22a982a35ec6e"
+  },
+  "prediction_array_job_id": 57033202,
+  "submission_dependency": "afterany:57033202",
+  "resources": {
+    "partition": "batch",
+    "account": "pi-hohndor",
+    "cpus": 4,
+    "host_memory_gib": 8,
+    "time_minutes": 10,
+    "gpus": 0
+  },
+  "source_manifest": {
+    "path": "outputs/source-audit/rf3-supplementary45-increment-assessment-v3/SHA256SUMS",
+    "sha256": "5a5b3002f2490cd63efaa8844bcabe991358d394ce8942f6d4cc7f6b53f78f4b"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/rf3-supplementary45-increment-assessment-v3/scripts/hpc/ibex_rf3_supplementary_assess.sbatch",
+    "sha256": "359f8f35224abb84958b31f6cbca4fbe6b59472003b05949ecbaa3e48d9db128"
+  },
+  "output": "outputs/joint-rf3-supplementary45-increment-assessment-v1",
+  "fixed_denominator": 45,
+  "scope": "One generated joint scaffold comparison and seven geometry-only refolds. The other 37 fixed rows remain explicit. References remain assessment-only."
+}

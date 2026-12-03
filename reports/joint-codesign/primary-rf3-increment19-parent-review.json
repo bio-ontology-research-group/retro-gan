@@ -1,0 +1,13 @@
+{
+  "status": "parent_verified_19_primary_RF3_authored_inputs",
+  "manifest_sha256": "846e3427069b53f729fe7630fccbeec54b40080883691215af0caa8e2b44b3b9",
+  "fixed_RF3_denominator": 104,
+  "status_counts": {
+    "ready_for_native_CPU_preparation": 19,
+    "unavailable_sequences": 28,
+    "existing_prediction_registered_no_new_attempt": 33,
+    "primary_adaptation_unavailable": 24
+  },
+  "sequence_only_payloads_verified": 19,
+  "references_reserved_for_assessment": true
+}

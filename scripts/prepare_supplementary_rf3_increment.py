@@ -76,6 +76,19 @@ def build(output, attempt_paths, prior_plans, supervisor_reports=()):
         report = load(path)
         if report["scheduler_state"] != "FAILED":
             raise ValueError("Supervisor report does not confirm terminal failure")
+        if "failed" in report:
+            for row in report["failed"].values():
+                if row["full_simulation_calls"] != 1:
+                    continue
+                attempted = Path(report["local_retrieval_prefix"]) / relative_artifact(row["attempt"])
+                checked(attempted, row["attempt_sha256"])
+                runtime = attempted.parent / "run/resolved_runtime.json"
+                checked(runtime, row["runtime_sha256"])
+                if (row["exit_code"] in (None, 0) or load(attempted)["valid"] is not False
+                        or load(runtime)["full_simulation_calls"] != 1):
+                    raise ValueError("Pool report does not confirm a sampled terminal failure")
+                supervised_failures[attempted] = ref(path)
+            continue
         for row in report["pristine_Eco8_attempts"].values():
             if row["valid"] is not False or row["exit_code"] in (None, 0):
                 raise ValueError("Supervisor report does not confirm a failed draw")

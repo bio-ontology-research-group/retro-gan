@@ -1,6 +1,8 @@
 # Supplementary generation reconciliation, 3 December 2026
 
-At 14:40 UTC, the eight new RF3 inputs were queued for CPU preparation on IBEX as job 57032558. The ten original RF3 predictions in array 57027950 were still queued, and their assessment was waiting on the full array. The first increment uses a frozen earlier inventory snapshot. Later generation outputs from the ORIX pool can enter a separate increment once reconciled. [Latest ORIX pool result](experimental-rfd4-generation-pool-436367-result.json)
+At 14:49 UTC, IBEX accepted eight additional RF3 predictions as array 57033202 and CPU preparation of three additional inputs as job 57033203. The first eight passed native preparation in job 57032558. The ten original predictions in array 57027950 and their assessment retain their existing job IDs and dependency. Of the 45 frozen rows, 18 have prediction jobs, three await CPU preparation, five have failed generation sources, and 19 await generation. [Eight-input audit](supplementary-rf3-increment8-parent-review.json), [ORIX pool result](experimental-rfd4-generation-pool-436367-result.json).
+
+The new eight-case array and the five existing RF3 arrays can run on 13 measured 80 GB A100 nodes. The scheduler accepted the placement changes in place for the five pending arrays. Their task lists, limits and assessment dependencies matched before and after. The new array also retains the minimum GPU-memory check at startup. Scheduler records are in `work/ibex-reconcile-current/rf3-node-expansion-before-after.txt` and `work/ibex-reconcile-current/rf3-increment-launch-receipts.txt`.
 
 ## Earlier snapshot before the first pristine RFD4 completion
 
@@ -21,3 +23,9 @@ Of the 45 fixed RF3 rows, ten remain registered to array 57027950, eight new inp
 The eight inputs and checksummed ledger were staged and verified on IBEX. CPU job 57032558 was submitted once at 14:37:16 UTC with eight CPU cores, 32 GiB and a 20-minute cap. At 14:38:06 UTC it was pending for priority. The proposal is `outputs/joint-rf3-supplementary45-cpu-increment-v1/cpu_increment_proposal.json`, SHA256 `92bfc26441deb4d9ad74ff3cb4175f7182d9bbc8b50b76f5b63c35668d7de316`. The paired index in the same directory has SHA256 `f263b00255cea9a676142a76aad4539f8941e5f7fbc0f3d28a5a5eda7d5797a2`. [Monomer audit](experimental-monomers-436339-parent-review.json), [Eco8 joint failures](experimental-rfd4-packed-reload-436306-result.json).
 
 The additive GPU dispatcher can build a new array plan once all eight native CPU receipts are available. It verifies ordered membership against the 45-row ledger, excludes every case in the prior immutable array plans, checks sequence-only native preparation and uses the original predictor. The live ten-case snapshot is unchanged. A local mapping check used the exact staged eight input IDs and synthetic completion receipts to exercise the mapping without launching prediction. A production plan still requires actual CPU receipts and separate GPU approval.
+
+## Eight-case assessment
+
+At 14:52:48 UTC, IBEX accepted CPU assessment 57033350 with an `afterany` dependency on all eight tasks in array 57033202. The assessment retains all 45 rows and checks the geometry of each available prediction. One row also compares with its generated scaffold. The other 37 rows remain outside this batch. The existing ten-case assessment 57029894 was still waiting for its own array. The three-input preparation job 57033203 was pending.
+
+The repository copy of the eight-case GPU launcher, `scripts/hpc/ibex_rf3_fixed_panel_unpinned_predict.sbatch`, matches its frozen copy byte for byte (SHA256 `52324e806b078d9f2131905c8da5b0bad07446adc918468b61ae19db450e9d4b`). The CPU launcher, `scripts/hpc/ibex_rf3_supplementary_increment_assess.sbatch`, matches its frozen copy byte for byte (SHA256 `359f8f35224abb84958b31f6cbca4fbe6b59472003b05949ecbaa3e48d9db128`). The scheduler receipt is `work/ibex-reconcile-current/rf3-increment-assessment-launch.txt`.

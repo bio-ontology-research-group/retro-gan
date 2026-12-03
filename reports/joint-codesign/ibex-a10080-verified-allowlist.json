@@ -1,0 +1,143 @@
+{
+  "nodes": {
+    "gpu101-16-l": {
+      "completed_job": "56959706_10",
+      "telemetry": {
+        "path": "outputs/matched-rfd4-array-resources/56959706/10/gpu.csv",
+        "sha256": "0f7a7ac8a53033c9d7942b6cfd10336a3cb3d408137297c8af006261f9d806d9"
+      }
+    },
+    "gpu102-16": {
+      "completed_job": "56959706_9",
+      "telemetry": {
+        "path": "outputs/matched-rfd4-array-resources/56959706/9/gpu.csv",
+        "sha256": "b354f70c1771e47a85b80b3ee4835e63550d246f8a3bbba60c3c344a759d2046"
+      }
+    },
+    "gpu102-23": {
+      "completed_job": "56959706_2",
+      "telemetry": {
+        "path": "outputs/matched-rfd4-array-resources/56959706/2/gpu.csv",
+        "sha256": "b8e102f067f60f2ca4e5c4ceb036402b24c996e8d92e44092367def6b1c1c211"
+      }
+    },
+    "gpu108-09-l": {
+      "completed_job": "56955285",
+      "telemetry": {
+        "path": "outputs/joint-boltz-training-msa-v1/resource/gpu-56955285.csv",
+        "sha256": "6cc8922123d534a108f1dcc58238d6b5ff45ec86c1c0c2f7258e1c6af580c843"
+      }
+    },
+    "gpu108-09-r": {
+      "completed_job": "56951821_5",
+      "telemetry": {
+        "path": "outputs/joint-rf3-transfer-panel-v1/resource/predict-56951821_5/gpu.csv",
+        "sha256": "72856ede5d6fe3ecf70d7a8d1010be1374871ced61a1c2a60848e053cd93df6f"
+      }
+    },
+    "gpu108-16-l": {
+      "completed_job": "56951821_2",
+      "telemetry": {
+        "path": "outputs/joint-rf3-transfer-panel-v1/resource/predict-56951821_2/gpu.csv",
+        "sha256": "da23a5c7070324b8516bb2653ef20d09472c86609608665adff85a00b79b2d6a"
+      }
+    },
+    "gpu108-16-r": {
+      "completed_job": "57008273_1",
+      "telemetry": {
+        "path": "outputs/matched-rfd3-v3-array-resources/57008273/1/gpu.csv",
+        "sha256": "feec6417c0ad66f4be82e4610d0f7f5f5514699ef1c700ab7b328b5767060d44"
+      }
+    },
+    "gpu108-23-r": {
+      "completed_job": "56959706_8",
+      "telemetry": {
+        "path": "outputs/matched-rfd4-array-resources/56959706/8/gpu.csv",
+        "sha256": "7fe083b01a9ac71404a95922274f0ff2315043a5c9d3d35374a37b4b2398db8f"
+      }
+    },
+    "gpu109-02-r": {
+      "completed_job": "56951821_0",
+      "telemetry": {
+        "path": "outputs/joint-rf3-transfer-panel-v1/resource/predict-56951821_0/gpu.csv",
+        "sha256": "2269ff8dc75416e2fedc1eb4cdc42daf3639ac71bd4b3dd268af3ca1df802789"
+      }
+    },
+    "gpu109-16-l": {
+      "completed_job": "56951821_3",
+      "telemetry": {
+        "path": "outputs/joint-rf3-transfer-panel-v1/resource/predict-56951821_3/gpu.csv",
+        "sha256": "1eb70e1eb0285ee16b1156db053863cd65027813f24966281af806613df17a66"
+      }
+    },
+    "gpu110-09": {
+      "completed_job": "56959706_1",
+      "telemetry": {
+        "path": "outputs/matched-rfd4-array-resources/56959706/1/gpu.csv",
+        "sha256": "299e29fc4ec2394d58665379820b28a84b3980a9cbe2ea57e4e80dd4030626ca"
+      }
+    },
+    "gpu110-16": {
+      "completed_job": "56959706_0",
+      "telemetry": {
+        "path": "outputs/matched-rfd4-array-resources/56959706/0/gpu.csv",
+        "sha256": "f3d55ddffadd1eb004f65313547e8494aa8d79f2dec8ac549aeceec433c2dd64"
+      }
+    },
+    "gpu203-02-l": {
+      "completed_job": "56951821_1",
+      "telemetry": {
+        "path": "outputs/joint-rf3-transfer-panel-v1/resource/predict-56951821_1/gpu.csv",
+        "sha256": "f85ea110b0914f6b3ec37230288f398ac74a77e207d628750ef6a0d3d7885e4e"
+      }
+    }
+  },
+  "excluded_a100_nodes": [
+    "gpu101-02-l",
+    "gpu101-02-r",
+    "gpu101-09-l",
+    "gpu101-09-r",
+    "gpu101-16-r",
+    "gpu102-02",
+    "gpu102-09",
+    "gpu108-02-l",
+    "gpu108-02-r",
+    "gpu108-23-l",
+    "gpu109-02-l",
+    "gpu109-09-l",
+    "gpu109-09-r",
+    "gpu109-16-r",
+    "gpu109-23-l",
+    "gpu109-23-r",
+    "gpu110-02",
+    "gpu110-23",
+    "gpu201-02-l",
+    "gpu201-02-r",
+    "gpu201-09-l",
+    "gpu201-09-r",
+    "gpu201-16-l",
+    "gpu201-16-r",
+    "gpu201-23-l",
+    "gpu201-23-r",
+    "gpu202-02-l",
+    "gpu202-02-r",
+    "gpu202-09-l",
+    "gpu202-09-r",
+    "gpu202-16-l",
+    "gpu202-16-r",
+    "gpu202-23-l",
+    "gpu202-23-r",
+    "gpu203-02-r",
+    "gpu203-09-l",
+    "gpu203-09-r",
+    "gpu203-16-l",
+    "gpu203-16-r",
+    "gpu203-23-l",
+    "gpu203-23-r",
+    "gpu510-02"
+  ],
+  "scheduler_accounting": {
+    "path": "reports/joint-codesign/ibex-a10080-verified-allocations.txt",
+    "sha256": "033ce5ce7da1472cfa87b244a46131f1486861eedda6c8a0f34742aedf282e54"
+  }
+}

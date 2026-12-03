@@ -1,0 +1,132 @@
+{
+  "status": "pending_parent_CPU_preparation_review",
+  "manifest": {
+    "path": "outputs/joint-rf3-fixed104-increment-v1/manifest.json",
+    "sha256": "846e3427069b53f729fe7630fccbeec54b40080883691215af0caa8e2b44b3b9"
+  },
+  "refold_ledger": {
+    "path": "outputs/joint-rf3-fixed104-increment-v1/refold_ledger.json",
+    "sha256": "b9b3c3cf041d31a3854c4077d67e0343382ee3a8ce772f23a0849ebba612e385"
+  },
+  "source_snapshot": "outputs/source/rf3-fixed104-preparation-v3",
+  "source_snapshot_sha256": "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+  "launcher": "outputs/source/rf3-fixed104-preparation-v3/scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+  "launcher_sha256": "1fa52352648d41b3f5cedcaa8082ea48ae0a0d3280d2374c61cadda87eb64bb2",
+  "expected_cases": 19,
+  "already_registered_excluded": 33,
+  "primary_adapter_unavailable": 24,
+  "other_unavailable": 28,
+  "denominators": {
+    "paired": 200,
+    "monomers": 56,
+    "fixed_RF3": 104
+  },
+  "source_valid_draw_counts": {
+    "rfd3na_ligandmpnn": 17,
+    "rfd3na_unchanged": 18,
+    "rfd4_unchanged": 48
+  },
+  "cases_by_condition": {
+    "rfd3na_unchanged": 3,
+    "rfd3na_unchanged_swapped": 5,
+    "rfd3na_ligandmpnn": 4,
+    "rfd3na_ligandmpnn_swapped": 5,
+    "rfd4_unchanged_independent": 2
+  },
+  "input_files": [
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_7237bed0676bb4608ec7.json",
+      "sha256": "87c800a19176143b6f48a7bb2153092b8e8d34365b4d509aa50214dfe17069df"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_f4bf1339ce6c4141a876.json",
+      "sha256": "19d44da8eb951c2c2b342a79b1421fe6597ad6702357d4516b5b4cd6a5acbdd0"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_0a9927e428003efe5cd7.json",
+      "sha256": "668ddbe03149201b66f6fbbd9e5b88dae0095201403bbb2f19a097392d888984"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_f478fc1517314926e13b.json",
+      "sha256": "3ec5efc3e8195fbdecf68f30127f0c37e4ef8bc235e44da411645ab603b956ed"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_282bcb078ec80579dfcd.json",
+      "sha256": "6a59f0e25894878cdbf86fe6f82f5c59ab89a7d1e8509a92a2b956d31e9d1067"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_ec4d034971e1a5bf64dc.json",
+      "sha256": "759172b106056d5035e46734947a85d78731084676fbcbd8b100b2b6b91f269d"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_90f615170b3a87b47c30.json",
+      "sha256": "f76ea37be218b7008d36203020763f0b8385b4805c31a30780a4343c3f0d259a"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_1232c52b4870e869f57d.json",
+      "sha256": "bebcc98b381c8ac1c3bf37ec9701758c152a668b8be796899fa79ea304390190"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_c1d40ab73832f60c600b.json",
+      "sha256": "f54487ae004e5a643f23979261dfbb6219b9f315edfec8d3bafdf511c02ffe95"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_bbdad77a7a5180c025c0.json",
+      "sha256": "523e0fc650975e80deec3dd274e575f7a1ddfec737f7a78d010bce4af98b4595"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_9065ca94f6f8b838b7e6.json",
+      "sha256": "b7cdf8f10570593eca22a72e9be658bfb7b48825a7721887bba4620254c01d04"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_9052c9c42641760ea6cf.json",
+      "sha256": "cc339c90bb7fbeec7a569f292625a3feee8c5dc6c38675313e68f5ab29296bf5"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_06c29918b05509875f66.json",
+      "sha256": "356318ab7f20d365512954e8695b8de8806f5299a15e0116ebc81362787d8f0b"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_61082f8f13a8b0781d86.json",
+      "sha256": "c7aada5cf8bfc4d82286dcac674fde05f64a66737c3245538cbc382144282791"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_f82469e42310136e4b80.json",
+      "sha256": "335109570af6ddce3cd00f2d7d7a2ed1be9876f96b59ba122339b30136b8873e"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_a7b1792e2d7f2adadc75.json",
+      "sha256": "b5369615aa5ac248d1a0f811c042bc700cb692e4f891933d7f255a0e0eeb9014"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_6bb83497edd0f56eb1b4.json",
+      "sha256": "7954422aaf5fd0bdf6b350e52ff1703a95b749aed0cbe53455a3fa4177652af2"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_740e9197b69142bd45ce.json",
+      "sha256": "658def04e13646492f95fdeb99a777a4e2f201fca4a8a7b75fa5e7b19ac4a4dd"
+    },
+    {
+      "path": "outputs/joint-rf3-fixed104-increment-v1/inputs/refold_a0a909f6a1751bbd5854.json",
+      "sha256": "08f54ac52a15350e2152dd14b72bde0fa66e95576da67a6a632a06c0791b0a1f"
+    }
+  ],
+  "IBEX_partition": "batch",
+  "resources": {
+    "CPUs": 8,
+    "host_memory_GiB": 32,
+    "wall_minutes": 20,
+    "GPUs": 0
+  },
+  "submit_argv_after_parent_review": [
+    "sbatch",
+    "--parsable",
+    "outputs/source/rf3-fixed104-preparation-v3/scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+    "outputs/joint-rf3-fixed104-increment-v1/manifest.json",
+    "846e3427069b53f729fe7630fccbeec54b40080883691215af0caa8e2b44b3b9",
+    "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+    "outputs/source/rf3-fixed104-preparation-v3"
+  ],
+  "native_inference_submitted": false,
+  "CPU_jobs_submitted": 0
+}

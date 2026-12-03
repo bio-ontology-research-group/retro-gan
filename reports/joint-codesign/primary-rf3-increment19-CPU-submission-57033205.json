@@ -1,0 +1,50 @@
+{
+  "status": "submitted_once",
+  "utc": "2026-12-03T14:49:46Z",
+  "slurm_job_id": "57033205",
+  "manifest": {
+    "path": "outputs/joint-rf3-fixed104-increment-v1/manifest.json",
+    "sha256": "846e3427069b53f729fe7630fccbeec54b40080883691215af0caa8e2b44b3b9"
+  },
+  "refold_ledger": {
+    "path": "outputs/joint-rf3-fixed104-increment-v1/refold_ledger.json",
+    "sha256": "b9b3c3cf041d31a3854c4077d67e0343382ee3a8ce772f23a0849ebba612e385"
+  },
+  "source_snapshot": "outputs/source/rf3-fixed104-preparation-v3",
+  "source_snapshot_sha256": "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+  "launcher_sha256": "1fa52352648d41b3f5cedcaa8082ea48ae0a0d3280d2374c61cadda87eb64bb2",
+  "expected_cases": 19,
+  "already_registered_excluded": 33,
+  "denominators": {
+    "paired": 200,
+    "monomers": 56,
+    "fixed_RF3": 104
+  },
+  "resources": {
+    "CPUs": 8,
+    "host_memory_GiB": 32,
+    "wall_minutes": 20,
+    "GPUs": 0
+  },
+  "staged_input_and_manifest_files_verified": 21,
+  "GPU_submission": false,
+  "submission": {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "outputs/source/rf3-fixed104-preparation-v3/scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+      "outputs/joint-rf3-fixed104-increment-v1/manifest.json",
+      "846e3427069b53f729fe7630fccbeec54b40080883691215af0caa8e2b44b3b9",
+      "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+      "outputs/source/rf3-fixed104-preparation-v3"
+    ],
+    "returncode": 0,
+    "stdout": "57033205\n",
+    "remote_reservation": "work/rf3-fixed-panel-inputs/submission-846e3427069b"
+  },
+  "initial_state": {
+    "utc": "2026-12-03T14:49:53Z",
+    "state": "PENDING",
+    "reason": "Priority"
+  }
+}
