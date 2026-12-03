@@ -1,0 +1,19 @@
+{
+  "status": "parent_verified_complete_noMSA_failure",
+  "cases": 49,
+  "partitions": {
+    "train": 33,
+    "validation": 16
+  },
+  "qualified_train": 0,
+  "qualified_validation": 0,
+  "every_case_fails_at_least_one_independently_recomputed_confidence_gate": true,
+  "confidence_failure_counts": {
+    "A:low_mean_plddt": 49,
+    "B:low_mean_plddt": 48,
+    "low_bidirectional_pair_iptm": 49
+  },
+  "assessment_summary_sha256": "1768967bc5e9ee3d9c5137d4e7d0f98b861387b3c34231047bebb1afab1160c9",
+  "qualified_manifest_sha256": "0732dfdb080f5a7bac2e9564411d19bd0a17fc4046fe97e0c8d92b7faf7e8a65",
+  "scope": "Verified every structure/assessment/confidence hash, fixed membership and policy, raw per-residue pLDDT aggregation and both directed ipTM values. Full contact geometry not recomputed in this parent audit; independent confidence failures suffice to reject all cases. NoMSA remains comparison-only."
+}

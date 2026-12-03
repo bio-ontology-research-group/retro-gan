@@ -1,0 +1,315 @@
+{
+  "scope": "All13 already submitted fixed-subset predictions retained: original single plus ten-case and two-case arrays. No new prepare/predict commands for these IDs.",
+  "attempts": [
+    {
+      "design_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+      "input": {
+        "path": "data/structure_reference/rf3_rfd4_seed17_final_v1/sequence_input.json",
+        "sha256": "7b8ef2656a5794966a1dfc2e0d0a959ff4f1f0616bb2dc0e903c7ff7506e0579"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-rfd4-seed17-v1/prepared.json",
+        "sha256": "3299ee4bf23ec5f9841439a12b51629b800a82ca324b1e0bd06495a8f3c45f2e"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-rfd4-seed17-GPU-launch-56959892.json",
+        "sha256": "42abc8e27c1e6cad0ed3ca82e7b90d3cc7154d30a8b9e3ced9f4aa8268fc5820"
+      },
+      "output": "outputs/joint-rf3-rfd4-seed17-v1",
+      "GPU_job_id": "56959892",
+      "CPU_job_id": "56959893"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_01fe6ce53f62cc0d:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_f7f627c7078351bd72a7.json",
+        "sha256": "dac28ca1b5982388c80a67d3e4882f1bc749ce7c26f90e7c0289193671381baf"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f7f627c7078351bd72a7/prepared.json",
+        "sha256": "f3de14c0704e07e37b860627b5b246c7339247a12a6d92124727b061574b46d3"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 0,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_f7f627c7078351bd72a7",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_44f12d3e47dd2dcc:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_3f4dd536dca04f9c9909.json",
+        "sha256": "13f0e7426889bc09d36b810b7dd6330ecf25d07bbd9574196f0794d5f59451c9"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_3f4dd536dca04f9c9909/prepared.json",
+        "sha256": "7d215f4d1c6808a0278e6d29577f1c334329e564555fce89b118bdb9748216b3"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 1,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_3f4dd536dca04f9c9909",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_ac7a15b88be1175c:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_be02f6d312287177e914.json",
+        "sha256": "930e60405133e39bde00f5fcf49b0711e0c628f2c9bf57dfcb27a59f2081e445"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_be02f6d312287177e914/prepared.json",
+        "sha256": "13578c55af81b803822969a0874247528bec30ceb3432e6de0b4dc5c72a35a2b"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 2,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_be02f6d312287177e914",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_70f90a018237c35e:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_217cfd7a00468a891784.json",
+        "sha256": "7d8f40a34efcaa4dbc7c47f524c22d78813b621e76f69e31314c485d78962982"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_217cfd7a00468a891784/prepared.json",
+        "sha256": "00fa170a7504d1309b0ce69829df3c8c99eb97d86fbeffe8e77db247636a68cb"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 3,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_217cfd7a00468a891784",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_a3466609b01fd31f:rfd3na_unchanged:joint:17",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_36c0d60da698222eae24.json",
+        "sha256": "bc69e0d5cfa3e21b0c9a1bea011f3fc4211d84a0b94efbc93eb43c3e1897b76e"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_36c0d60da698222eae24/prepared.json",
+        "sha256": "f7610540246bb6abf35cce2e3e574588a9f6476e03df2a40a163315240958964"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 4,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_36c0d60da698222eae24",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_669598cd1c6cbb21ce4d.json",
+        "sha256": "d76776c0e7f0e050b5e1e098405b0a59adbf3f92cdad96b7631f761cb8f184a1"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_669598cd1c6cbb21ce4d/prepared.json",
+        "sha256": "6ac7d27aecfbef9789da5d378275901433443e6db8243975215dfc56e5f6f210"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 5,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_669598cd1c6cbb21ce4d",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_a3466609b01fd31f:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_327bcc531a03484a67d9.json",
+        "sha256": "b3a0b76a1b05dc245cb962825f2d5539c6b271c4dfb0bd6f3ff1fc21c9c4b9b4"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_327bcc531a03484a67d9/prepared.json",
+        "sha256": "5a4fee46cb35bb1c1b68695f7250003b68a64cd079c68a90ec5e8cc13410c18d"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 6,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_327bcc531a03484a67d9",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_170fdbf6934de4da:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_5f02ea0915d1e99dea44.json",
+        "sha256": "a35c8f1ad8291b8f0e9e926cd4230e320391b16f38e94afa3c0c8d66daa8078f"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_5f02ea0915d1e99dea44/prepared.json",
+        "sha256": "74841a71717ace42bd7346bc53aba55b33af2d9fedfa144f12070298c254c6e5"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 7,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_5f02ea0915d1e99dea44",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_b74c75b46db0913b:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_6529bd32a6d1402920fe.json",
+        "sha256": "8c0e3a38fd2aa832ba5a277da8f1271fc09482c87114a04b0b69417b11c60b38"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_6529bd32a6d1402920fe/prepared.json",
+        "sha256": "39268a9801c87456f47783cf9d07651344cc11ef397da0accaf95f865074ca57"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 8,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_6529bd32a6d1402920fe",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_6c8372ee7e98b3a6:native_genomic_pair",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v2/inputs/refold_f17884cd18c7c0230b3b.json",
+        "sha256": "f25164266acd0c79597605418087a2fe88f48014da23a4af7ddcdcd07462656f"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f17884cd18c7c0230b3b/prepared.json",
+        "sha256": "ffbc69a221b25fb00021aa18e48433d613a2b0b99046abb0db5e296d83f78227"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed10-launch-56963245.json",
+        "sha256": "cfc6bc9f8adc783961541173c66dff4d698aa0704b93a164d7cbe47ca6fa712e"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed10_array_v1.json",
+        "sha256": "b68706b1606bc0999782e0b2113c8c2d578a8134cfed82324f47f8759731d78f"
+      },
+      "array_task_id": 9,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_f17884cd18c7c0230b3b",
+      "GPU_job_id": "56963245",
+      "CPU_job_id": "56963246"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v3/inputs/refold_a82197121de8bb30150c.json",
+        "sha256": "21db8de83517d2d09f03c3ad02f5e736f69bfe3a54d2d8b527d7d841fe85cdfc"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_a82197121de8bb30150c/prepared.json",
+        "sha256": "8bfbb132d6afc54bf58e4fa30331e604d8bd4c48ee40d9b83ba8dee68d7ecde5"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed2-launch-56964491.json",
+        "sha256": "d6b7cd5c1f430545c4c7d8bb0333771aa35e6de584a961fe68493de4e759892a"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed2_array_v1.json",
+        "sha256": "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd"
+      },
+      "array_task_id": 0,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_a82197121de8bb30150c",
+      "GPU_job_id": "56964491",
+      "CPU_job_id": "56964492"
+    },
+    {
+      "launch_kind": "fixed_array",
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:partner_swap",
+      "input": {
+        "path": "outputs/joint-rf3-fixed104-partial-v3/inputs/refold_f233b2e643f070efd1c2.json",
+        "sha256": "d8c6a3730c2ffaf4155c694ee159f22fad699e09f80ad14a6947c51f62c52039"
+      },
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_f233b2e643f070efd1c2/prepared.json",
+        "sha256": "90d774ef1944e657b8f5408f558c7f59a4b572e4b15fe1727c25f7e3ccd08ff8"
+      },
+      "launch_receipt": {
+        "path": "reports/joint-codesign/rf3-fixed2-launch-56964491.json",
+        "sha256": "d6b7cd5c1f430545c4c7d8bb0333771aa35e6de584a961fe68493de4e759892a"
+      },
+      "array_plan": {
+        "path": "configs/hpc/rf3_fixed2_array_v1.json",
+        "sha256": "5d6a415ffdf44701eebabcf4a688704567ec5e5f1af56c1e05e2b1da0b2fc3cd"
+      },
+      "array_task_id": 1,
+      "output": "outputs/joint-rf3-fixed104-predictions-v1/refold_f233b2e643f070efd1c2",
+      "GPU_job_id": "56964491",
+      "CPU_job_id": "56964492"
+    }
+  ],
+  "extends_registry": {
+    "path": "configs/joint_codesign/rf3_existing_predictions_v2.json",
+    "sha256": "a7837466d5cb6d1e7843b9f4fafe8decb4566f3b5cfed10dc4618e32cfbb538f"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "parent_verified",
+  "source_review_sha256": "55c7516aefc94624a166861aa03cf8f1404420b07f1f7f752b20a51a555dbe16",
+  "artifact_hashes_verified": 594,
+  "new_draws": 36,
+  "modes": {
+    "joint": 23,
+    "protein_only": 7,
+    "rna_only": 6
+  },
+  "validation": "Independently checked all594 transferred hashes, native execution and source structure identities, and reproduced all23 joint geometry reports plus13 monomer sequence/backbone reports. Monomer interface metrics remain null.",
+  "available_RFD4_draws": 45,
+  "planned_RFD4_draws": 48,
+  "limits": "Geometry and complete sequences do not establish retron identity or function; remaining3 monomers not in this snapshot."
+}

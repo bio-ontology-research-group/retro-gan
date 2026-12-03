@@ -1,0 +1,192 @@
+{
+  "status": "expanded_fixed104_index_and_sequence_inputs_prepared_for_review_no_jobs",
+  "counts": {
+    "existing_prediction_registered_no_new_attempt": 13,
+    "ready_for_native_CPU_preparation": 20,
+    "unavailable_sequences": 71
+  },
+  "paired_index_rows": 200,
+  "monomer_index_rows": 56,
+  "fixed_refolding_denominator": 104,
+  "source_RFD4_draws": 45,
+  "planned_RFD4_draws": 48,
+  "remaining_three_RFD4_monomers_unavailable_at_freeze": true,
+  "capacity_draw_included": true,
+  "capacity_record_relocation": {
+    "derived": {
+      "path": "outputs/joint-rf3-fixed104-partial-v4/records/047.jsonl",
+      "sha256": "f2a7e7d0784b59a848a1c16d77264569225cafa7b61435f7ef4114130f80794c"
+    },
+    "original": {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/output_records.jsonl",
+      "sha256": "c89cadc2ffeed362b10f1d9ea36c02fecaaa766514387bf9ef8c0d8914791cd1"
+    },
+    "records": [
+      {
+        "changed_paths": {
+          "execution_receipt_path": {
+            "derived": "outputs/joint-rfd3-motif-zero-capacity-v3/design/execution.json",
+            "original": "/ibex/project/c2014/retro-gan/outputs/joint-rfd3-motif-zero-capacity-v3/design/execution.json"
+          },
+          "structure_path": {
+            "derived": "outputs/joint-rfd3-motif-zero-capacity-v3/design/native/input_synthetic_joint_0_model_0.cif.gz",
+            "original": "/ibex/project/c2014/retro-gan/outputs/joint-rfd3-motif-zero-capacity-v3/design/native/input_synthetic_joint_0_model_0.cif.gz"
+          }
+        },
+        "derived_canonical_sha256": "f92a8681b4ead86283bfc4141065bf1a213ceaec4cd66a0734dbb0d6b70d562e",
+        "design_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+        "original_canonical_sha256": "ce32d2eab29317e73ccd02358784949ea71491733d0613b7576d656e010546af"
+      }
+    ]
+  },
+  "plan": {
+    "path": "outputs/matched-joint-final-plan-v1/planned_attempts.json",
+    "sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812"
+  },
+  "reuse_registry": {
+    "path": "configs/joint_codesign/rf3_existing_predictions_v3.json",
+    "sha256": "7c00df8744fe1472cc625a7f59fa16024ffd4ff534f570cfa16ad7d5141a49a6"
+  },
+  "ledger": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/refold_ledger.json",
+    "sha256": "a3fafabd0f626b765724ce8c254188f82fc1e7e6de3d43a4517f48c8105813df"
+  },
+  "manifest": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/manifest.json",
+    "sha256": "13450f7099c388315a744800cc3159b7a12a5e6db699346a51afdda59263480d"
+  },
+  "builder": {
+    "path": "scripts/prepare_joint_rf3_panel.py",
+    "sha256": "fd345d137c21c838715adb39e347a7b05b5b5cceda2459568ccd3cb26a19046b"
+  },
+  "ready_design_ids": [
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:independent_pair",
+    "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+    "length_44f12d3e47dd2dcc:rfd4_unchanged:independent_pair",
+    "length_44f12d3e47dd2dcc:rfd4_unchanged:partner_swap",
+    "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+    "length_ac7a15b88be1175c:rfd4_unchanged:independent_pair",
+    "length_ac7a15b88be1175c:rfd4_unchanged:partner_swap",
+    "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+    "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+    "length_70f90a018237c35e:rfd4_unchanged:independent_pair",
+    "length_70f90a018237c35e:rfd4_unchanged:partner_swap",
+    "length_a3466609b01fd31f:rfd4_unchanged:independent_pair",
+    "length_a3466609b01fd31f:rfd4_unchanged:partner_swap",
+    "length_170fdbf6934de4da:rfd4_unchanged:joint:17",
+    "length_170fdbf6934de4da:rfd4_unchanged:independent_pair",
+    "length_170fdbf6934de4da:rfd4_unchanged:partner_swap",
+    "length_b74c75b46db0913b:rfd4_unchanged:joint:17",
+    "length_b74c75b46db0913b:rfd4_unchanged:partner_swap",
+    "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17",
+    "length_6c8372ee7e98b3a6:rfd4_unchanged:partner_swap"
+  ],
+  "reused_design_ids": [
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:partner_swap",
+    "length_01fe6ce53f62cc0d:native_genomic_pair",
+    "length_44f12d3e47dd2dcc:native_genomic_pair",
+    "length_ac7a15b88be1175c:native_genomic_pair",
+    "length_70f90a018237c35e:native_genomic_pair",
+    "length_a3466609b01fd31f:rfd3na_unchanged:joint:17",
+    "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+    "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+    "length_a3466609b01fd31f:native_genomic_pair",
+    "length_170fdbf6934de4da:native_genomic_pair",
+    "length_b74c75b46db0913b:native_genomic_pair",
+    "length_6c8372ee7e98b3a6:native_genomic_pair"
+  ],
+  "build_command": [
+    "/mnt/data2/leechuck/retro-gan/.venv/bin/python",
+    "scripts/prepare_joint_rf3_panel.py",
+    "build",
+    "--planned",
+    "outputs/matched-joint-final-plan-v1/planned_attempts.json",
+    "--pairs",
+    "data/benchmark/full5518_model_v1/model_pairs.jsonl",
+    "--output",
+    "outputs/joint-rf3-fixed104-partial-v4",
+    "--worker",
+    "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+    "--settings",
+    "configs/joint_codesign/rf3_evaluation_v1.json",
+    "--source",
+    "outputs/tools/foundry-1acc43ad",
+    "--bundle",
+    "checkpoints/joint-codesign/rf3",
+    "--records",
+    "data/structure_reference/ligandmpnn_rfd3_seed17_v1/parent_record.jsonl",
+    "outputs/joint-rfd3-ligandmpnn-seed17-v1/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/012f9f2477f3d9834351ccd5/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/0586f5931efad13ffcda75f1/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/05b8f23cfbdd5671eea93baa/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/0a392e925a217c1c2b96238e/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/0ad83651d4ceff81bf3ff4d7/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/0b35e96eadf7cc6f3d3b5440/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/0e2744fc13d47e3740c765dc/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/0ea7852340d9487f5ba2496c/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/1fc5bc54f5ede791fc67cf47/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/21db4facaec6132bfad9f56d/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/28ec3e08e286dcef328d395a/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/37b04484f71dc60fdfafdf76/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/3e54380e3e9199bfcf1eba2b/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/3e9ad1d522ba6c386e7682db/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/47b1e81592d12139e3b2e2a4/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/4ab93e14657cb60428fb4223/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/5655358bfa5180c13e61ef14/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/56c1dc58e0362b2a8ec53710/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/5cfac691620099807008c95a/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/62ca5d44aa52e1f75e51e11c/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/6461c365fa8571bf06d8d861/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/64fd5b7d21c390ccd4cfcabb/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/6ab5741769797efafe2ff0d8/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/6c5cf23abe48c1158aca9551/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/6c7aadbfdfbd784cb5ef6db0/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/7484e4c7a15c9e3adf3f79b0/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/759eacb35f6728586842c8a2/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/75fd67e17fdab22bde080191/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/7c96c1b067e73b36aa692357/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/930268d291cbff278de97939/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/98b8ac9f72fef1f986648510/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/99de1e02f4429487a0e7625f/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/9fb54f93bbb9d70c70a2b22e/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/a10c8aee8c2eafe252d473a6/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/a1e05ffdb2e84e3bdc685d5d/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/a82197121de8bb30150c1b7c/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/b6a1dc189817949dd59d1ae6/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/b76f2594ed845138998262e2/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/c0498dfc2dbd2fa3e7a9c93a/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/c602dc83178c7ff331ac27c1/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/ca1889deadeb46e588b20243/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/d05dcacb3e11dd281f140fb6/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/d3931eef18409b8b38ee428c/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/e8a404610c64296759a822bf/output_records.jsonl",
+    "outputs/matched-joint-draws-v1/fc91b83320c830393b1efeda/output_records.jsonl",
+    "outputs/joint-rfd3-motif-zero-capacity-v3/design/output_records.jsonl",
+    "--lineage-evidence",
+    "outputs/matched-joint-draws-v1/36c0d60da698222eae24d665/output_records.jsonl",
+    "data/structure_reference/ligandmpnn_rfd3_seed17_v1/parent_record_relocation.json",
+    "data/structure_reference/ligandmpnn_rfd3_seed17_v1/manifest.json",
+    "reports/joint-codesign/rfd3-motif-zero-capacity-v3-result-56966510.json",
+    "reports/joint-codesign/rfd3-capacity-v3-parent-result-review.json",
+    "reports/joint-codesign/rfd4-chunks2-10-56959706-review.json",
+    "--reuse",
+    "configs/joint_codesign/rf3_existing_predictions_v3.json"
+  ],
+  "proposed_next_CPU_gate": {
+    "cluster": "IBEX",
+    "GPU": 0,
+    "CPU_cores": 8,
+    "memory_GiB": 32,
+    "wall_minutes": 20,
+    "existing_launcher": "scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+    "note": "New immutable source snapshot and manifest SHA required after parent review; native prep must use sameIBEX checkpoint metadata, no timestamp rewriting."
+  },
+  "native_cpu_preparation_executed": false,
+  "GPU_sampling_submitted": false,
+  "scientific_settings_changed": false,
+  "generated_coordinates_used_only_for_assessment": true,
+  "capacity_not_an_existing_RF3_prediction": true,
+  "prior_prediction_retries": 0,
+  "no_quality_selection": true
+}

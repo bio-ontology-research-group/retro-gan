@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-03T04:07:08.354136+00:00",
+  "artifacts": {
+    "outputs/joint-boltz-full49-training-msa-v1": [
+      "outputs/joint-boltz-full49-training-msa-v1/native_preparation_progress.json",
+      "outputs/joint-boltz-full49-training-msa-v1/native_preparation_manifest.json",
+      "outputs/joint-boltz-full49-training-msa-v1/native_preparation_execution.json"
+    ],
+    "outputs/matched-joint-dispatch-final-v1/rfd4-array/results/11": [],
+    "outputs/joint-rf3-fixed104-partial-v4": [
+      "outputs/joint-rf3-fixed104-partial-v4/CPU_submission.json",
+      "outputs/joint-rf3-fixed104-partial-v4/manifest.json",
+      "outputs/joint-rf3-fixed104-partial-v4/refold_ledger.json"
+    ]
+  },
+  "squeue": {
+    "returncode": 0,
+    "stdout": "56982455|retro-rf3-fixed-panel-inputs|PENDING|(Priority)|0:00|\n56964492|retro-rf3-fixed10-assess|PENDING|(Dependency)|0:00|\n56963246|retro-rf3-fixed10-assess|PENDING|(Dependency)|0:00|\n56959893|retro-rf3-rfd4-assess|PENDING|(Dependency)|0:00|\n56958712|retro-boltz-msa49-assess|PENDING|(Dependency)|0:00|\n56964491_0|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56964491_1|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_0|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_1|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_2|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_3|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_4|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_5|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_6|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_7|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_8|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56963245_9|retro-rf3-fixed10|PENDING|(Priority)|0:00|\n56959892|retro-rf3-rfd4-predict|PENDING|(Priority)|0:00|\n56959706_11|retro-rfd4-matched|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_36|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_37|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_38|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_39|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_40|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_41|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_42|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_43|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_44|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_45|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_46|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n56958711_47|retro-boltz-msa49|PENDING|(JobArrayTaskLimit)|0:00|\n",
+    "stderr": ""
+  },
+  "scope": "One bounded read-only status check; no partial MSA quality examined, no job changes."
+}

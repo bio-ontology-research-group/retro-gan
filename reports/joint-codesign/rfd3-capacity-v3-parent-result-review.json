@@ -1,0 +1,20 @@
+{
+  "status": "parent_verified_capacity_pass",
+  "execution_sha256": "7635cc4b418b9b2e0aabb84da518cb2262c9d0bbb61fda4afa0228acdc4da02b",
+  "runtime_sha256": "b137f79da5279e4dffd7b6300c22f63979a8692bfb6a7a7f3c3f38e5e32b1681",
+  "structure_sha256": "a7e659dafc900de4e339be95994b9e436b8f1c0d3ba8f95143fb0365ce5f0787",
+  "sequence_and_atom_extraction_exact": true,
+  "geometry_independently_reproduced": true,
+  "raw_files_verified": 13,
+  "native_steps": 200,
+  "actual_expanded_atoms": 11713,
+  "peak_allocated_bytes": 21479137280,
+  "peak_reserved_bytes": 25279070208,
+  "geometry_caveat": {
+    "protein_backbone_outliers": 0,
+    "RNA_backbone_outliers": 0,
+    "severe_interchain_atom_clashes": 17
+  },
+  "production_status": "Capacity prerequisite accepted; new production wrapper/addendum/activation still require independent review.",
+  "scope": "Memory and unchanged native runtime validated; not retron identity, binding/activity or full-sampler bitwise reproducibility."
+}

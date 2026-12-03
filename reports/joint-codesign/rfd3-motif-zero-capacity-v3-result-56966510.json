@@ -1,0 +1,106 @@
+{
+  "status": "capacity_execution_and_native_contract_verified",
+  "job_id": 56966510,
+  "scheduler": {
+    "source": "parent authoritative sacct03:56UTC Dec3",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 127
+  },
+  "native_elapsed_seconds": 112.65765221044421,
+  "peak_gpu_allocated_bytes": 21479137280,
+  "peak_gpu_reserved_bytes": 25279070208,
+  "gpu_total_bytes": 85095874560,
+  "GPU": "NVIDIA A100-SXM4-80GB",
+  "time_command_peak_RSS_KiB": 8848712,
+  "actual_transformed_atoms": 11713,
+  "output_polymers": {
+    "protein": 467,
+    "rna": 225
+  },
+  "source_runtime_proof_input_guards_verified": true,
+  "implementation_sha256": "ffd631fa66f625509cf0d864e6f3dc0d49c419d0fa533be0d943eeaf9af3cf5f",
+  "helper_sha256": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824",
+  "boundary_proof_sha256": "2c1b3e652c99f4c1f0268c1341fdb497bb5f7aa2cf8231c6d95dcb249c592688",
+  "execution_sha256": "7635cc4b418b9b2e0aabb84da518cb2262c9d0bbb61fda4afa0228acdc4da02b",
+  "runtime_sha256": "b137f79da5279e4dffd7b6300c22f63979a8692bfb6a7a7f3c3f38e5e32b1681",
+  "verification_sha256": "b4b38847ce66fa0cac5f41cfb803e9a0e74fdc89964df2f876409620148feea4",
+  "structure_sha256": "a7e659dafc900de4e339be95994b9e436b8f1c0d3ba8f95143fb0365ce5f0787",
+  "geometry_path": "outputs/joint-rfd3-motif-zero-capacity-v3/independent-geometry.json",
+  "geometry_sha256": "2aed157c8938187c5d3ea18f50ef4601f87ca763a8aa4dfcec6de1286c7ad83b",
+  "geometry_summary": {
+    "protein_bond_outliers": 0,
+    "RNA_bond_outliers": 0,
+    "distinct_interchain_residue_contacts_4p5A": 298,
+    "severe_interchain_atom_clashes_below1p5A": 17
+  },
+  "raw_artifacts": [
+    {
+      "path": "logs/rfd3-motif-capacity-v3-56966510.log",
+      "bytes": 2946,
+      "sha256": "c5d9ccdecdab321793e73bf49f1997cb2be431ea8c1e36e06d283cec15180160"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/attempt.json",
+      "bytes": 2618,
+      "sha256": "37665d6188fe4d86da972a89b9ed7a79081add8a059b83e04394a33532f32e3f"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/design_verification.json",
+      "bytes": 14703,
+      "sha256": "b4b38847ce66fa0cac5f41cfb803e9a0e74fdc89964df2f876409620148feea4"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/execution.json",
+      "bytes": 4377,
+      "sha256": "7635cc4b418b9b2e0aabb84da518cb2262c9d0bbb61fda4afa0228acdc4da02b"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/native/input_synthetic_joint_0_model_0.cif.gz",
+      "bytes": 176062,
+      "sha256": "a7e659dafc900de4e339be95994b9e436b8f1c0d3ba8f95143fb0365ce5f0787"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/native/input_synthetic_joint_0_model_0.json",
+      "bytes": 1581,
+      "sha256": "3a39318e92db2fe9a5df85da053eb1b47a55b81494c7c244f140b4d08bcea76c"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/output_records.jsonl",
+      "bytes": 2542,
+      "sha256": "c89cadc2ffeed362b10f1d9ea36c02fecaaa766514387bf9ef8c0d8914791cd1"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/resolved_runtime.json",
+      "bytes": 2071,
+      "sha256": "b137f79da5279e4dffd7b6300c22f63979a8692bfb6a7a7f3c3f38e5e32b1681"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/gpu-utilization.csv",
+      "bytes": 5722,
+      "sha256": "f9fe54b7745ea0316be825ca448b32497cfc8b1356f84013192f0c470d571998"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/gpu.csv",
+      "bytes": 133,
+      "sha256": "0f7a7ac8a53033c9d7942b6cfd10336a3cb3d408137297c8af006261f9d806d9"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/launch-sha256.txt",
+      "bytes": 737,
+      "sha256": "4e64021a46cfa6521e3ce7417bb775dc237272146753ecce448d1110e363f760"
+    },
+    {
+      "path": "outputs/joint-rfd3-motif-zero-capacity-v3/resource-time.txt",
+      "bytes": 1632,
+      "sha256": "3c961afc8cef70328392ef0cdac831f8484090c8b3be80244c1430ad3a3fb972"
+    },
+    {
+      "path": "outputs/matched-joint-capacity-reservations/rfd3-motif-zero-467-225-seed17-v1.json",
+      "bytes": 957,
+      "sha256": "a143e48fffcb810d7515254101030e6d9313ba06f441e0d48dd9d18ca508bd30"
+    }
+  ],
+  "production_activated": false,
+  "interpretation": "Single predeclared capacity draw; complete chains/geometry alone do not establish retron identity, binding, or function. Strict whole-sampler test remains failed independently."
+}

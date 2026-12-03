@@ -1,0 +1,41 @@
+{
+  "status": "submitted_once",
+  "utc": "2026-12-03T04:05:53.662897+00:00",
+  "slurm_job_id": "56982455",
+  "new_native_preparations": 20,
+  "existing_predictions_reused": 13,
+  "manifest_sha256": "13450f7099c388315a744800cc3159b7a12a5e6db699346a51afdda59263480d",
+  "snapshot": "outputs/source/rf3-fixed104-preparation-v3",
+  "snapshot_sha256": "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+  "source_files_and_inputs_verified": 105,
+  "resources": {
+    "CPUs": 8,
+    "RAM_GiB": 32,
+    "wall_minutes": 20,
+    "GPUs": 0
+  },
+  "GPU_submission": false,
+  "submission": {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "outputs/source/rf3-fixed104-preparation-v3/scripts/hpc/ibex_rf3_fixed_panel_prepare.sbatch",
+      "outputs/joint-rf3-fixed104-partial-v4/manifest.json",
+      "13450f7099c388315a744800cc3159b7a12a5e6db699346a51afdda59263480d",
+      "b6b647ca81444aad1a4457efd306030a7305fc206a14b8a87e528a98e2f3834f",
+      "outputs/source/rf3-fixed104-preparation-v3"
+    ],
+    "returncode": 0,
+    "stdout": "56982455\n",
+    "stderr": ""
+  },
+  "raw_submission_receipt": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/CPU_submission.json",
+    "sha256": "c5eb7445b002f6444644851d763101a64cf73f81937c115ec60cbc13029c0350"
+  },
+  "initial_state": {
+    "utc": "2026-12-03T04:06:13.359206+00:00",
+    "state": "PENDING",
+    "reason": "Priority"
+  }
+}

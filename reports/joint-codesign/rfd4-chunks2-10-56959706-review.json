@@ -1,0 +1,1038 @@
+{
+  "recorded_utc": "2026-12-03T04:01:15.934241+00:00",
+  "array_id": 56959706,
+  "chunks_audited": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "chunk11": "summary_absent_at_retrieval",
+  "new_draws_audited": 36,
+  "recorded_status_counts": {
+    "completed": 36
+  },
+  "new_joint_draws": 23,
+  "new_monomer_draws": 13,
+  "prior_draws_not_refetched": 8,
+  "original_fullpilot_reused": 1,
+  "total_RFD4_draws_available": 45,
+  "planned_RFD4_draws": 48,
+  "verified_files": 594,
+  "retrieval_manifest": "outputs/matched-rfd4-retrieval/chunks2plus-verified.json",
+  "retrieval_manifest_sha256": "7d05b4ef634525aedf153478bff0c326787bb49758a9900d9c97a25db4c61727",
+  "mapping_sha256": "7af18acbabbae3ed863cf1b69c406862266a7e48331ccf13f9b175caafe4dc3e",
+  "plan_sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812",
+  "source_runtime_input_conditions_verified": true,
+  "rows": [
+    {
+      "chunk": 2,
+      "attempt_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/28ec3e08e286dcef328d395a",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 17,
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/28ec3e08e286dcef328d395a.json",
+      "geometry_sha256": "7c55e9b1b6a9e9c8a2b04652af2407ae88f2aee37ad95173df90659fa68f5708",
+      "geometry_bond_outliers": {
+        "A": 2,
+        "B": 60
+      },
+      "contacts_4p5A": 69,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 100.08214511722326,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "c8a054a0f25e15b5df3a9e115a756baee03d0998bb8c101be82fe45f5ab12120",
+      "runtime_sha256": "c1f05274b9b825b69f9d81d9389a2ab3580e3073d514cfc4ba331103fa2b82ee",
+      "structure_sha256": "9e5eb110dd232eabd4ab802da5917a820f432a54afe04190b2cc4fc8c2c2ae62",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 2,
+      "attempt_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:23",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/c0498dfc2dbd2fa3e7a9c93a",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 23,
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/c0498dfc2dbd2fa3e7a9c93a.json",
+      "geometry_sha256": "167b07c2beb39e2a0232c559d7624251ee9414eb41515367989217e709002310",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 45
+      },
+      "contacts_4p5A": 73,
+      "severe_interchain_clashes_1p5A": 1,
+      "native_elapsed_seconds": 92.47063493728638,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "a3f09f5753541cf1c16ddb8c38026ab8fad0027c56b99e61ce834d01a94d9b92",
+      "runtime_sha256": "79eefda34d5f9427d18581bb427a26a5930a2bbde8839ff36ad660545be641f7",
+      "structure_sha256": "c00f359b229f60f6099da5cbad5908a67d3dc1f806d89158ffb90b79989be312",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 2,
+      "attempt_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:41",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/c602dc83178c7ff331ac27c1",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 41,
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/c602dc83178c7ff331ac27c1.json",
+      "geometry_sha256": "60c7e68392203fe212663e5bb55bf3b5bbf97a0fe446ac7728e0cb52eb4ab5bc",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 42
+      },
+      "contacts_4p5A": 142,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 92.07466546446085,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "38776fc489aeb104daf306a17bfd588fe9ec9d1a263268412a1639ca81a80a5c",
+      "runtime_sha256": "b36afa731fb585154b0e4f4a1a04f66b75260fe458ed6f2b34131ca1c165fa46",
+      "structure_sha256": "99106c37a62299e9f2d4dfe5bd05242ed0f55f1f51fb7e1793031aea92ce37ae",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 2,
+      "attempt_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:59",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/0ea7852340d9487f5ba2496c",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 59,
+      "lengths": {
+        "protein": 323,
+        "rna": 162
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/0ea7852340d9487f5ba2496c.json",
+      "geometry_sha256": "d280814df8cae2acdd6495cb0595ef87d018a1b4ebf2926979f5972446ec1b60",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 22
+      },
+      "contacts_4p5A": 100,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 92.21942355111241,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "bcee64045e5f67cd6b6f8f132b8e8895445fc4a0954b67556ac528264990a09a",
+      "runtime_sha256": "fd92d92ef3903cde02d6bf03236543b931d37f21246cc99053cc726ef77a9167",
+      "structure_sha256": "5e25f9806512cfb5e403921225de0dc5731197a41cbafce1b1ae9a20e691bb44",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 3,
+      "attempt_id": "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/1fc5bc54f5ede791fc67cf47",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 17,
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/1fc5bc54f5ede791fc67cf47.json",
+      "geometry_sha256": "996924a500e43bf368f5410f00149362d537915ea498598053bc5b8cbf27be13",
+      "geometry_bond_outliers": {
+        "A": 1,
+        "B": 40
+      },
+      "contacts_4p5A": 155,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 202.92833572253585,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "298210d32c717a3bb6f6949b112ba1ab8ad98ee045d34604c76c557b2abc68a9",
+      "runtime_sha256": "40d84f9c865d541f2f3d088d83a8ea1ec89aa13bf8d8f3a7824ba78b7ed2a86d",
+      "structure_sha256": "39602943cefb093eadfb2e2e5e6dbcef5036ae7134ccdd0fa9b25af825a38244",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 3,
+      "attempt_id": "length_70f90a018237c35e:rfd4_unchanged:joint:23",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/759eacb35f6728586842c8a2",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 23,
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/759eacb35f6728586842c8a2.json",
+      "geometry_sha256": "b4138846fd54d84fd8ac729426afba5c794b2dc6b7d98492d92eefecf8c1490b",
+      "geometry_bond_outliers": {
+        "A": 2,
+        "B": 59
+      },
+      "contacts_4p5A": 161,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 180.98534059897065,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "26905a54df988a2123c48442882e08c114eb99c5e5d6392b1b6a5a0dc2443cfc",
+      "runtime_sha256": "79ea772774178b93325a25e118ee8b4256c5c9f9b5eeb52a560f96685edf8ffc",
+      "structure_sha256": "f3d2e509bd14b5803b3b9383b3c31692666485dff07854d25be510d675a734a9",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 3,
+      "attempt_id": "length_70f90a018237c35e:rfd4_unchanged:joint:41",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/56c1dc58e0362b2a8ec53710",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 41,
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/56c1dc58e0362b2a8ec53710.json",
+      "geometry_sha256": "93b821a446ca665e5dee9c5b2282fa86be1f23f97540af3a9dab7bac22322715",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 56
+      },
+      "contacts_4p5A": 167,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 182.74944113567472,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "c97791d61dd9ff78ad6cfc30a617b926a44ebce399585292222c735a0764b693",
+      "runtime_sha256": "ef03e8d69856f8f3423b511415c2bc8a5bc09e537369a431499af263dbd95564",
+      "structure_sha256": "ec6c30bee39c76fe11198e8a4aec723fd8bdd35b4c811707ca64b6c6fc9754b5",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 3,
+      "attempt_id": "length_70f90a018237c35e:rfd4_unchanged:joint:59",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/0e2744fc13d47e3740c765dc",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 59,
+      "lengths": {
+        "protein": 467,
+        "rna": 225
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/0e2744fc13d47e3740c765dc.json",
+      "geometry_sha256": "e0e9ab54f95495bb7f4b8773f7e2553381ff8bae3a76e317b4b02dc407c94ab6",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 50
+      },
+      "contacts_4p5A": 172,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 150.00061018392444,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "3414eb568dc7f038ec295d5baf5209946d52ccae3011f8acf9ab1aa9fa989489",
+      "runtime_sha256": "dab7e6853c24ffb485a92e1dc800bd1c308c5d5e2d287e543bc5bc23dc634db6",
+      "structure_sha256": "876ec6d4605aba3aab730e8ed6bd809112921941fafd17aa9a1f6919f24f145f",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 4,
+      "attempt_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:23",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/4ab93e14657cb60428fb4223",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 23,
+      "lengths": {
+        "protein": 585,
+        "rna": 129
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/4ab93e14657cb60428fb4223.json",
+      "geometry_sha256": "431aa7b94ba83bb05a7fa1cd6de19536aa47d2e1312eb79b7544a46541104dc5",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 27
+      },
+      "contacts_4p5A": 168,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 166.5313249975443,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "8289706330de1ffc0eb0172f2aee7fabeb46e02c10c9837a684b575dcc6b0082",
+      "runtime_sha256": "e4ff94515fc8f3571e1d73ea7a26cee6f4abd79bbc07dda5572401fe7d09014e",
+      "structure_sha256": "43b7db7a79a5187a48c71d5bfb31c34332d2084efdda1da0eaa1ee9489bf5f03",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 4,
+      "attempt_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:41",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/d05dcacb3e11dd281f140fb6",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 41,
+      "lengths": {
+        "protein": 585,
+        "rna": 129
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/d05dcacb3e11dd281f140fb6.json",
+      "geometry_sha256": "1f3c22b077a092a2de3f16ea43e108f8472bbb5b49692a01737ca728aeb71cbb",
+      "geometry_bond_outliers": {
+        "A": 2,
+        "B": 36
+      },
+      "contacts_4p5A": 155,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 157.03792970627546,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "b933ecd34e323bcc2ad92a0d4516fe77d787f6691bc243688b532416163d6631",
+      "runtime_sha256": "724c05e89c29b3f69d7492a4b2f36e4c166da024edd448b8ec96c9ab209a3553",
+      "structure_sha256": "a5b308dcc7a4d1a6d32c428b64c092c429fe18d03ed833e5f8917d0e51c5d63b",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 4,
+      "attempt_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:59",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/b6a1dc189817949dd59d1ae6",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 59,
+      "lengths": {
+        "protein": 585,
+        "rna": 129
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/b6a1dc189817949dd59d1ae6.json",
+      "geometry_sha256": "076f8e22ad286023f1d075072aa5ad2e9db952a5addd575bda5c8f6f5dc4a238",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 36
+      },
+      "contacts_4p5A": 213,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 156.34162216633558,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "0deea34bd882e23acc99922e051fc583e036b51673fda1ba9b7e3832ce426859",
+      "runtime_sha256": "3d6c0b1c5fcf62696374cf1c6e608d41035d94ad4cb0129f2905df5c37abc628",
+      "structure_sha256": "1cd79a5fc31dd2b1e81c8ca801ddc0c74205d515ddffd7128123f70f4fe1144b",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 4,
+      "attempt_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:17",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/0b35e96eadf7cc6f3d3b5440",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 17,
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/0b35e96eadf7cc6f3d3b5440.json",
+      "geometry_sha256": "35d69badc526070d0698c9b0e8cc3f492981030d5b469e7bdbcc6d9c0d94e2c6",
+      "geometry_bond_outliers": {
+        "A": 2,
+        "B": 31
+      },
+      "contacts_4p5A": 90,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 93.24390707910061,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "bfa6f44f033b8ba568621e1dc7aeffe20327bf0216f51cef47f779f682d5f733",
+      "runtime_sha256": "eb3713e692eae21767b3d31ce9a7b5e540e23034361a67a253124ba3b0d7d738",
+      "structure_sha256": "a3fde2c8151e9bee6ac7d0bbab2510b2b44e454e629ec0573c24b0dcb02f32a1",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 5,
+      "attempt_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:23",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/d3931eef18409b8b38ee428c",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 23,
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/d3931eef18409b8b38ee428c.json",
+      "geometry_sha256": "56cf34145960c8d2baa9856f35e7af4126ccca27a72f1f111936a7a83d5b9794",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 32
+      },
+      "contacts_4p5A": 105,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 97.47286818549037,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "359cdefcb0d1943d84e4ec19571a8af29d70e4a0098f0088bcd07ee58b54f536",
+      "runtime_sha256": "0285e7d047b463cab00c111e54aa60e177bfdc311817879a805144dc09ff1e41",
+      "structure_sha256": "4495fa673c1714214e7e04bd557196348f652e055505a48679e70be0d5e9072a",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 5,
+      "attempt_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:41",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/0ad83651d4ceff81bf3ff4d7",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 41,
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/0ad83651d4ceff81bf3ff4d7.json",
+      "geometry_sha256": "834441b440b399d9c5339060f834e39918cb98a65a75947cb379e3ac3d60ddc6",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 32
+      },
+      "contacts_4p5A": 133,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 94.59749765694141,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "e2db439c042b0007c4b0a289e99a7c1e8b6fc6f47253377248b24d1417244590",
+      "runtime_sha256": "243b4eea3b3b6bc0f4c3b70848ade75c57f16f00ab3866413e8cad0f01aa77a1",
+      "structure_sha256": "d3981cccc8511bc91c4b16344c96663b575106ade650ea0253e34680de6fdf78",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 5,
+      "attempt_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:59",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/3e9ad1d522ba6c386e7682db",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 59,
+      "lengths": {
+        "protein": 341,
+        "rna": 167
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/3e9ad1d522ba6c386e7682db.json",
+      "geometry_sha256": "65c5af3123c119a3094efa4f6878423741d29fd4576a9374ca7941ae2f63eba5",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 29
+      },
+      "contacts_4p5A": 123,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 93.50075269117951,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "a85141b9955114f5984a1768085fa6086d5ad837a051eb215301830537a2ee85",
+      "runtime_sha256": "ac1d0168cd3e9f199c281834c75107bb2c61bd0e5c00f7b1101294cae9a1f4d5",
+      "structure_sha256": "56fb563a6b2812c992e09304ab39ed71aa1ca56a2a95c652f7a5c0db357cd76b",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 5,
+      "attempt_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:17",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/0586f5931efad13ffcda75f1",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 17,
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/0586f5931efad13ffcda75f1.json",
+      "geometry_sha256": "b823fbfaa33734eb0e15616ce077b53fe9c8cd1dac16890c32638aefa836ec8c",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 25
+      },
+      "contacts_4p5A": 163,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 114.3066029548645,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "a85320e51a02e8ca10bf856cc18abf6ff759de1911a435b3922127b1be220ccc",
+      "runtime_sha256": "95d518d769ed757a5ae9ec1589b08ea25212bf0150dae7dc8cee5bb9998cc161",
+      "structure_sha256": "89113cc9bfa986ffc73490928c43a03254f559d5ee24310119d3eee0b5094bc5",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 6,
+      "attempt_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:23",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/a1e05ffdb2e84e3bdc685d5d",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 23,
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/a1e05ffdb2e84e3bdc685d5d.json",
+      "geometry_sha256": "26ce8884f6edcf30a38856e22ba363e068a7377a563acc4c40782957d73c818d",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 21
+      },
+      "contacts_4p5A": 110,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 120.74117320775986,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "ddb96da62ada5d94df9a1e42bc32f9e1ca15c57a16174e48db17cc97ad6ae6ba",
+      "runtime_sha256": "5c048a88899f68fb53893ef11fafe0a95746c5960e38a70cceef782132bee32b",
+      "structure_sha256": "477bab11ca460da0df8bdc50091cfded773fb9f425c150bde41256d0ae17ffef",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 6,
+      "attempt_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:41",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/47b1e81592d12139e3b2e2a4",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 41,
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/47b1e81592d12139e3b2e2a4.json",
+      "geometry_sha256": "bada67a766a81197a028aa167a16199a192009ec9b5306709a40932b3103b616",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 20
+      },
+      "contacts_4p5A": 148,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 111.24050502106547,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "eab13ce81d514ab435f3c9ee3da48f30f738ceec8708c207d2b4c241adab9edd",
+      "runtime_sha256": "7ecd03e1888a6ea523e502bc0cb1b7baf9caf69b8b4fbdef08bd2f27bbf87158",
+      "structure_sha256": "b21352aa3a7848c1af4aeb738d7f1ed59a81a83c1acaac68cdb9f274311bdf27",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 6,
+      "attempt_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:59",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/75fd67e17fdab22bde080191",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 59,
+      "lengths": {
+        "protein": 428,
+        "rna": 148
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/75fd67e17fdab22bde080191.json",
+      "geometry_sha256": "14f5ce5795d5e57cc1deaa961ab4a14a14228555cc0d33bd8a430a99c7667335",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 17
+      },
+      "contacts_4p5A": 146,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 111.51931501552463,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "ad778eddc7fa94a4f4423c4500454dc0e8d17ea5bca07c36285e605da8f7cad5",
+      "runtime_sha256": "b87f01976ffbcc0dc7fa06a366769a54019bfa90b9220fe252c7828e451d4d7f",
+      "structure_sha256": "b9c17f4cd0a87840a048779a9472ad75c601a9649537efe30ef480040778770a",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 6,
+      "attempt_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/e8a404610c64296759a822bf",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 17,
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/e8a404610c64296759a822bf.json",
+      "geometry_sha256": "681eca850e432c98637a8fb8572b831dac6afd0889656e4bacadbf07cfcc707f",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 25
+      },
+      "contacts_4p5A": 209,
+      "severe_interchain_clashes_1p5A": 1,
+      "native_elapsed_seconds": 157.45833464711905,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "6b96620dbc66be2588152b99cae419785f65194640a94cd0025bbec782ec4279",
+      "runtime_sha256": "7bac9c15abd65e36eb37484e06e66233ba40ebe17da0599ee5e791e5fa5d81f5",
+      "structure_sha256": "7343aa41009c64209a5b2f6500987951e40414fbe2b1b6983a8ca1eef5d0d05d",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 7,
+      "attempt_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:23",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/a10c8aee8c2eafe252d473a6",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 23,
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/a10c8aee8c2eafe252d473a6.json",
+      "geometry_sha256": "a52c94b26a35b8e5b2480dc3de43aa630f2a13ce338b79cd2cd84effe510dd25",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 43
+      },
+      "contacts_4p5A": 120,
+      "severe_interchain_clashes_1p5A": 1,
+      "native_elapsed_seconds": 169.03286887332797,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "33f89e11a1455e9d738bc66214ec9802e42487330d9b6ee1d7b6b82850d950d2",
+      "runtime_sha256": "f4bc21100756fbaf879d90f9290e586399ffeade466bd275d1a23b9396ee1a05",
+      "structure_sha256": "7bfc1bc46518641281cea412a65c8b2753c8e120746152fe78360cf0b07e25d6",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 7,
+      "attempt_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:41",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/fc91b83320c830393b1efeda",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 41,
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/fc91b83320c830393b1efeda.json",
+      "geometry_sha256": "6e2787da6200048a966bfe81e82afa776eca748588f06d165ab383972de5a522",
+      "geometry_bond_outliers": {
+        "A": 1,
+        "B": 58
+      },
+      "contacts_4p5A": 137,
+      "severe_interchain_clashes_1p5A": 1,
+      "native_elapsed_seconds": 158.48679483309388,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "f5d64f608af828e21194a7af171922fb079f87781b628099456bd9bb6a193f14",
+      "runtime_sha256": "6c5b640a02a80ac939d0e4e54e163c498736f5df52b6abb8784a7f9cef81da5f",
+      "structure_sha256": "ba0474dae6c76b1f9896b3b29bef5a46041108e278a1bc644db047697e252ace",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 7,
+      "attempt_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:59",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/5cfac691620099807008c95a",
+      "valid_sequence_record": true,
+      "mode": "joint",
+      "seed": 59,
+      "lengths": {
+        "protein": 496,
+        "rna": 197
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/5cfac691620099807008c95a.json",
+      "geometry_sha256": "8e8c555b7d7f17d2d1a86831a554962c4f088e1e65b8b3578ec0e7d0a6dffb38",
+      "geometry_bond_outliers": {
+        "A": 0,
+        "B": 53
+      },
+      "contacts_4p5A": 104,
+      "severe_interchain_clashes_1p5A": 0,
+      "native_elapsed_seconds": 158.47805182635784,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "126c2336105ffbac94be29daf19bc6e3945f74f6cd9438b33c9b05e92c7e009a",
+      "runtime_sha256": "fb4aa138ada7868c79e89a37c64268165235c424dc78fc4d3849f73a333edca3",
+      "structure_sha256": "3c84a4e8b3aa738243f92b6362e2d3a2eb0031ca7884a43bb7e3ffffef0d92ae",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 7,
+      "attempt_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/62ca5d44aa52e1f75e51e11c",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 307262394,
+      "lengths": {
+        "protein": 328
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/62ca5d44aa52e1f75e51e11c.json",
+      "geometry_sha256": "c1f209696ba75a98ea2f2b75d87de456a734b5a1fc0723d031526a929a654ac7",
+      "geometry_bond_outliers": {
+        "A": 0
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 60.086184713989496,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "815c1b82bdf828ddc82a534210bc5a118f35ecb885c93235b67e9cffc6df37b5",
+      "runtime_sha256": "773d1d018e56bc5deb1b696842f277cbbde0bc76b5459d172e246687aa92957b",
+      "structure_sha256": "05da22702ec9da16eb2ff0e4b59b9da9b4e9f42e468e2bf7ddc07fea0b5fd98e",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 8,
+      "attempt_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/6c7aadbfdfbd784cb5ef6db0",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 3165093191,
+      "lengths": {
+        "rna": 183
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/6c7aadbfdfbd784cb5ef6db0.json",
+      "geometry_sha256": "a3f2e219a17992ab44ec13b12020c9c71fcd6285c0ddf687e9af032ebc07511a",
+      "geometry_bond_outliers": {
+        "B": 24
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 57.71545137837529,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "6a833cf23cf1bc21b1187fd70302b7680e76292fc98b6c38604657e2737b8ddf",
+      "runtime_sha256": "36316f9ccf222597834da8fe3feedcd3281918cb7917b11a3a0f956f985aa2b0",
+      "structure_sha256": "c61fbe2e17283610c46c45bcdb02d2f0ab9bf016ff1be01a6d8b90e340467cd4",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 8,
+      "attempt_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/98b8ac9f72fef1f986648510",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 1270340017,
+      "lengths": {
+        "protein": 442
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/98b8ac9f72fef1f986648510.json",
+      "geometry_sha256": "fdafbd10471d10ea4ab27f491b290b059977635bc78f0215ce36e0d6f6e8805f",
+      "geometry_bond_outliers": {
+        "A": 0
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 75.65386265143752,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "b471e59cda63ead345d92a4d9f12d23ebc2521c0f8462205a341b851508adadc",
+      "runtime_sha256": "1b6604ec59085c22e208ce3b32b0992cfb6eab953799d94817b189a424d4e1ad",
+      "structure_sha256": "4f8e959208e3c90aeb962ab26ce1c8b825f72006b46bc718c5f4304becabb837",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 8,
+      "attempt_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/6ab5741769797efafe2ff0d8",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 50089123,
+      "lengths": {
+        "rna": 129
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/6ab5741769797efafe2ff0d8.json",
+      "geometry_sha256": "ac58ab6f34af963a74a9f13cff966cfadc15c7f0cc2855efdc3a88ef92fb95bf",
+      "geometry_bond_outliers": {
+        "B": 8
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 45.276720114052296,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "0f54c7587c055e54c56dcb9e8761a85db0c9fd9851495dddc855df83530a4047",
+      "runtime_sha256": "4290110141ca9645dcf6e89800ceaff073ef8386ca96304229fe2dec55c37c66",
+      "structure_sha256": "00893677a21c6f1fcc95ad60ebb6651acded5b1733a9c93fb87bf25643aa9e7f",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 8,
+      "attempt_id": "length_ac7a15b88be1175c:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/012f9f2477f3d9834351ccd5",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 866876678,
+      "lengths": {
+        "protein": 323
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/012f9f2477f3d9834351ccd5.json",
+      "geometry_sha256": "641f81c06c580feab916a9177ec055d6f361f8429316a3302994e6331457b830",
+      "geometry_bond_outliers": {
+        "A": 1
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 58.11962456256151,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "955244a9b747b551eef0fce47d95197fc2c59d36f9789ca832c682b56a29a5a7",
+      "runtime_sha256": "f39f2c9bdaabab695fd0be5a22d580363436c613946f90e65c3199dacb261170",
+      "structure_sha256": "e6ce6fbfe17f0616b0b7f55cbacf2cfa6fb5db2ec89dfb57f3e516977f5b720f",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 9,
+      "attempt_id": "length_ac7a15b88be1175c:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/05b8f23cfbdd5671eea93baa",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 1655186981,
+      "lengths": {
+        "rna": 162
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/05b8f23cfbdd5671eea93baa.json",
+      "geometry_sha256": "643b536cfea79c251f94d3e72b14eeca30d9eef0c715688f017c153090819a58",
+      "geometry_bond_outliers": {
+        "B": 6
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 60.64379459246993,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "0b9e007be0cba3d992f3b75cad60aa41b89f2b9451a52fe1170e05791a45c6b4",
+      "runtime_sha256": "ef9038116c93853b421db9e1786be4b1658f0f8a3659ee2167ed2dd3237b9646",
+      "structure_sha256": "96653899140d63744bb8d324a521fec3c5b8f1c9330dfffd09e0e4b45ecbf09f",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 9,
+      "attempt_id": "length_70f90a018237c35e:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/9fb54f93bbb9d70c70a2b22e",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 3385073839,
+      "lengths": {
+        "protein": 467
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/9fb54f93bbb9d70c70a2b22e.json",
+      "geometry_sha256": "3a4b3e049befb6de15362587d85a3b2ef989d88f59cb11ebe2d15ccbddea9463",
+      "geometry_bond_outliers": {
+        "A": 13
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 86.68957898765802,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "b631fe3d3841d0d1c5ce2693de602a993235e002a11458d63186e1ae264fa952",
+      "runtime_sha256": "8ad8a3aa9b19e0c4bd184c9f93147084fc98e2d423cbeeb70cc167e7fdc0ffca",
+      "structure_sha256": "b4e70275cb46341edf34c42ddffb4813e82d3b2b10383b9d503140b0b53ec1ea",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 9,
+      "attempt_id": "length_70f90a018237c35e:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/64fd5b7d21c390ccd4cfcabb",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 1502688389,
+      "lengths": {
+        "rna": 225
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/64fd5b7d21c390ccd4cfcabb.json",
+      "geometry_sha256": "31ab52a4fb446490f7009261e46b8343e27286a2aeeca1fbdbdc4a3088854ba9",
+      "geometry_bond_outliers": {
+        "B": 31
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 50.0903210118413,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "7361cd41561e94959857782d9b17567e726657827875843ae2eb778d5baa0abc",
+      "runtime_sha256": "dfadd62aae6e5568db01ed797ff8a2bd693a8a1669f24649fe2949be2c18d368",
+      "structure_sha256": "a99082dc818a3b6c3758718c3321369bff0c5b8bdbec30f572ac42b4b3ee6e38",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 9,
+      "attempt_id": "length_a3466609b01fd31f:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/21db4facaec6132bfad9f56d",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 1914228886,
+      "lengths": {
+        "protein": 585
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/21db4facaec6132bfad9f56d.json",
+      "geometry_sha256": "c2afe62d25613c85db2969de4ec36be6bfaf2c529cbd81816d504385edb5a26e",
+      "geometry_bond_outliers": {
+        "A": 0
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 116.63269732147455,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "7d5960653e0d244427fed063db294c8e68341cb0478ad7ad844c3bb277c18965",
+      "runtime_sha256": "ede71c0f26197eb70bfe695e076ad2f1b25fc6b0a9c060fb961e18019e21e3f5",
+      "structure_sha256": "0b0dc8080d27b5286441f0149c1f105aaffe8fe66fd629a4f7f746eeefd98926",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 10,
+      "attempt_id": "length_a3466609b01fd31f:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/930268d291cbff278de97939",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 339958075,
+      "lengths": {
+        "rna": 129
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/930268d291cbff278de97939.json",
+      "geometry_sha256": "1482efd3f8181fb307971c6745651e2b060bdc40f6f761d1a44a1dffecffed35",
+      "geometry_bond_outliers": {
+        "B": 4
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 66.24503506720066,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "86c5b3814ee70b634c1abd3a378b332d7476521edebcf4d16618c3f980685f99",
+      "runtime_sha256": "77fbd6554fa1daaedc2e21a914eef033eb3230083ebcddb21b36f64200d6f8ae",
+      "structure_sha256": "37f85b15f0cd15856a75c16a2fd2ffe7e585cabd8d16aeac9b029dceb52e1a0c",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 10,
+      "attempt_id": "length_170fdbf6934de4da:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/5655358bfa5180c13e61ef14",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 921447257,
+      "lengths": {
+        "protein": 341
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/5655358bfa5180c13e61ef14.json",
+      "geometry_sha256": "7d0ae669169ea9459219d8a53399c69ca80c5e5e8c21417456c38aff18ab94e0",
+      "geometry_bond_outliers": {
+        "A": 0
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 66.23499071598053,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "c4accafaf354940c72ccd273e57576a212ce216738c7ccc6f6fa27047f3ddb07",
+      "runtime_sha256": "d46c3b6befda809bb31ad3ab61f21685a913d42410f206adb901ab38bf80fa16",
+      "structure_sha256": "85ba4aacd5e4ee73aadaf09d155af29d014158edc310f93a42ae17ed8f7bbabe",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 10,
+      "attempt_id": "length_170fdbf6934de4da:rfd4_unchanged:independent:rna",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/7c96c1b067e73b36aa692357",
+      "valid_sequence_record": true,
+      "mode": "rna_only",
+      "seed": 4284999096,
+      "lengths": {
+        "rna": 167
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/7c96c1b067e73b36aa692357.json",
+      "geometry_sha256": "367d08c07ed5bdf348b41165487f887b298a474d878f4936ce08a88ed9345c25",
+      "geometry_bond_outliers": {
+        "B": 22
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 59.00601935759187,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "51e0320270aa351dc935b4083e2709932aa76923c87fe9122b739d4217ba12e1",
+      "runtime_sha256": "cc4553f273fa16ac92e8f1ad0dc2b504c57d12f1eed9fcdeb5b19b341f5d0be1",
+      "structure_sha256": "c8cbd942195eabcade244f451c6c076510d9b9814d6bada67996f5359b4cd6b3",
+      "all_condition_fields_free": 39
+    },
+    {
+      "chunk": 10,
+      "attempt_id": "length_b74c75b46db0913b:rfd4_unchanged:independent:protein",
+      "recorded_status": "completed",
+      "output_root": "outputs/matched-joint-draws-v1/37b04484f71dc60fdfafdf76",
+      "valid_sequence_record": true,
+      "mode": "protein_only",
+      "seed": 3416287004,
+      "lengths": {
+        "protein": 428
+      },
+      "geometry_path": "outputs/matched-rfd4-retrieval/chunks2plus-geometry/37b04484f71dc60fdfafdf76.json",
+      "geometry_sha256": "fa6c9a85c3c389154e8fd60406fe14b60f68c791002fb27dd73f55142518a566",
+      "geometry_bond_outliers": {
+        "A": 0
+      },
+      "contacts_4p5A": null,
+      "severe_interchain_clashes_1p5A": null,
+      "native_elapsed_seconds": 80.38902197405696,
+      "peak_gpu_allocated_bytes": null,
+      "peak_gpu_reserved_bytes": null,
+      "execution_sha256": "a16537ec4e8ebdf95317318470e9025fe11d578f5444bb7dbb8ff6d11caa0b61",
+      "runtime_sha256": "6306d95f2b83cdfce40142e82b29eed821a132562e445ea36e357c020f24f9b0",
+      "structure_sha256": "1ef7a0a3bbd9c07d3ec937229fa6c27781b66837724a7beb13f96d39e8b97a6e",
+      "all_condition_fields_free": 39
+    }
+  ],
+  "scope": "All new completed records retained; geometry is not retron identity or binding/function proof. No draws repeated.",
+  "geometry_aggregate_new_draws": {
+    "protein": {
+      "draws": 30,
+      "with_bond_outliers": 8,
+      "min_bond_outliers": 0,
+      "max_bond_outliers": 13
+    },
+    "RNA": {
+      "draws": 29,
+      "with_bond_outliers": 29,
+      "min_bond_outliers": 4,
+      "max_bond_outliers": 60
+    },
+    "joint": {
+      "draws": 23,
+      "with_severe_clashes": 4,
+      "max_severe_clashes": 1,
+      "contacts_min": 69,
+      "contacts_max": 213
+    }
+  }
+}

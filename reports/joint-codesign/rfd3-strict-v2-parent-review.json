@@ -1,0 +1,20 @@
+{
+  "status": "parent_verified_strict_test_failure",
+  "review_sha256": "7d61961fc5d34b8d3f2f8e0668841fc9326fbfd82e14150b07a5503c9cbb7054",
+  "raw_hashes_verified": 26,
+  "five_initializer_arrays_exact": {
+    "Q_L_init": true,
+    "C_L": true,
+    "P_LL": true,
+    "S_I": true,
+    "Z_II": true
+  },
+  "protein_changes_of80": 34,
+  "RNA_changes_of40": 1,
+  "common_atoms": 1325,
+  "coordinate_component_RMS_angstrom": 1.0052302725647009,
+  "atom_displacement_RMS_angstrom": 1.7411099053883732,
+  "maximum_coordinate_component_change_angstrom": 8.387,
+  "comparison": "Same chain/residue/atom-name intersection without superposition; not whole-structure equality.",
+  "interpretation": "Strict complete-sampler equivalence failed. Exact initializer equality and separate full-size capacity success do not reclassify this outcome. CUDA nondeterminism remains a source-supported candidate, not a traced cause."
+}

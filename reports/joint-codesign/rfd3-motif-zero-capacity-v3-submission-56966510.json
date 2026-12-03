@@ -1,5 +1,5 @@
 {
-  "status": "submitted_once",
+  "status": "completed_capacity_draw_independently_audited",
   "utc": "2026-12-02T22:18:48.489860+00:00",
   "snapshot": "outputs/source-audit/rfd3-motif-zero-capacity-v3",
   "snapshot_manifest_sha256": "4ca08515eebd5ae5a19cc1b1e6596f7a89e2f13dc213e1687b3aeb74dc21a1b0",
@@ -45,5 +45,31 @@
     "state": "PENDING",
     "reason": "Priority",
     "raw": "56966510|retro-rfd3-motif-capacity-v3|PENDING|(Priority)|0:00|30:00|8|64G|"
+  },
+  "bounded_observations": [
+    {
+      "utc": "2026-12-02T22:20:47.404089+00:00",
+      "capacity_job": 56966510,
+      "strict_equivalence_job": 56962762,
+      "squeue_states": {
+        "56966510": "PENDING/Priority",
+        "56962762": "PENDING/Priority"
+      },
+      "sacct_states": {
+        "56966510": "PENDING",
+        "56962762": "PENDING"
+      },
+      "capacity_execution_present": false,
+      "capacity_verification_present": false,
+      "strict_comparison_present": false,
+      "jobs_changed": false
+    }
+  ],
+  "terminal_status": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 127,
+    "source": "parent authoritative sacct03:56UTC Dec3",
+    "result_report": "reports/joint-codesign/rfd3-motif-zero-capacity-v3-result-56966510.json"
   }
 }

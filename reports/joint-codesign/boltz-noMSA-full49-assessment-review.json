@@ -1,0 +1,1067 @@
+{
+  "recorded_utc": "2026-12-03T03:59:46.427025+00:00",
+  "status": "full_noMSA_completed_and_independently_recomputed",
+  "condition": "single_sequence_no_MSA_comparison_only",
+  "cohort": {
+    "planned": 49,
+    "train": 33,
+    "validation": 16,
+    "native_completed": 49,
+    "assessed": 49,
+    "qualified_train": 0,
+    "qualified_validation": 0
+  },
+  "assessment_job": 56952885,
+  "assessment_exit": "0:0",
+  "fixed_policy_sha256": "9363ff8b2b2457b9f82d33c301d530f418c686ce30ac88843200f804f727e324",
+  "frozen_manifest_sha256": "fe7190f739549a27d2e76e87f06e85a6e52fc1bf241c7c5c8e471d6ba180a9ae",
+  "native_report_sha256": "df6c880b896324e752b95acc0c4994694cb090d98b263c08be694a04218abfcd",
+  "qualified_manifest_sha256": "0732dfdb080f5a7bac2e9564411d19bd0a17fc4046fe97e0c8d92b7faf7e8a65",
+  "independent_recomputation": "All49 native coordinates/confidence files and exact input sequences; original policy pass/failure reasons, sequence/backbone checks, pLDDT, directed ipTM, residue contacts and severe clashes agree. Reporter identity checks independently reproduced.",
+  "failure_reason_counts": {
+    "A:low_mean_plddt": 49,
+    "B:low_mean_plddt": 48,
+    "low_bidirectional_pair_iptm": 49,
+    "severe_interchain_clashes": 47
+  },
+  "failure_reason_counts_by_split": {
+    "train": {
+      "A:low_mean_plddt": 33,
+      "B:low_mean_plddt": 32,
+      "low_bidirectional_pair_iptm": 33,
+      "severe_interchain_clashes": 32
+    },
+    "validation": {
+      "A:low_mean_plddt": 16,
+      "B:low_mean_plddt": 16,
+      "low_bidirectional_pair_iptm": 16,
+      "severe_interchain_clashes": 15
+    }
+  },
+  "cases": [
+    {
+      "case_id": "train_1894088f541eeeab",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.37855672782874616,
+      "RNA_mean_pLDDT": 0.3487357327586207,
+      "minimum_directed_pair_ipTM": 0.11285405606031418,
+      "contacts_4p5A": 223,
+      "severe_clashes_1p5A": 5,
+      "assessment_sha256": "82d808e4f71b62524cf1e0bd94f1a8b9eddb2fbb86b27daef265c7cdbb29c9cb"
+    },
+    {
+      "case_id": "train_5013749b33b9ca71",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.33275716510903425,
+      "RNA_mean_pLDDT": 0.4326323295454546,
+      "minimum_directed_pair_ipTM": 0.09818706661462784,
+      "contacts_4p5A": 183,
+      "severe_clashes_1p5A": 9,
+      "assessment_sha256": "86f03a354bda844a2211e6c76a69411f4b0863993220b7b1ff73b7cca9bb25c0"
+    },
+    {
+      "case_id": "train_9777ef885eb2c375",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.2740121138211382,
+      "RNA_mean_pLDDT": 0.45894090225563905,
+      "minimum_directed_pair_ipTM": 0.13378967344760895,
+      "contacts_4p5A": 114,
+      "severe_clashes_1p5A": 1,
+      "assessment_sha256": "072a8d12ea53f2b5f75098f845f04b7c928d6a1c3afcf84b50cea8a17219c834"
+    },
+    {
+      "case_id": "train_57844d7b4544021f",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3332763982102908,
+      "RNA_mean_pLDDT": 0.40133229508196727,
+      "minimum_directed_pair_ipTM": 0.13187533617019653,
+      "contacts_4p5A": 178,
+      "severe_clashes_1p5A": 5,
+      "assessment_sha256": "53e8f679d0104b20a597c747a11dfad91d715d2187740f13f881817e0fe769fb"
+    },
+    {
+      "case_id": "train_3648e521799b6181",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.2774381587301587,
+      "RNA_mean_pLDDT": 0.525233988764045,
+      "minimum_directed_pair_ipTM": 0.09561187773942947,
+      "contacts_4p5A": 133,
+      "severe_clashes_1p5A": 4,
+      "assessment_sha256": "ec28cc9db9c001f8fb39e4aa7eef1dd574d3ad1832cf63fd27cb3f64c5dcfd99"
+    },
+    {
+      "case_id": "train_8eecee1bff4971a3",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.34368588424437296,
+      "RNA_mean_pLDDT": 0.5742966863905326,
+      "minimum_directed_pair_ipTM": 0.13389338552951813,
+      "contacts_4p5A": 152,
+      "severe_clashes_1p5A": 2,
+      "assessment_sha256": "762f58aabe786da195082770f0008cac155c8ab93cdf0c9d1c82a11694a0c2f5"
+    },
+    {
+      "case_id": "train_c1bfdbd83c965b78",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3506682183908046,
+      "RNA_mean_pLDDT": 0.41604818840579716,
+      "minimum_directed_pair_ipTM": 0.184651181101799,
+      "contacts_4p5A": 104,
+      "severe_clashes_1p5A": 1,
+      "assessment_sha256": "ff6b272b88b70cdab1cdcf1a3776f40f1e94c897a43f5f927305e5a8442d6ce6"
+    },
+    {
+      "case_id": "train_9a859facd81df6ad",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.33059800693240904,
+      "RNA_mean_pLDDT": 0.4443155303030304,
+      "minimum_directed_pair_ipTM": 0.1471215933561325,
+      "contacts_4p5A": 169,
+      "severe_clashes_1p5A": 6,
+      "assessment_sha256": "93a726a5cdad11102c58ec07556e34b9bdbee9908e7d3e174c8a5abd406fd92d"
+    },
+    {
+      "case_id": "train_a9d3ec82f5a81610",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm"
+      ],
+      "protein_mean_pLDDT": 0.3005948122866894,
+      "RNA_mean_pLDDT": 0.4189784210526316,
+      "minimum_directed_pair_ipTM": 0.1363791823387146,
+      "contacts_4p5A": 134,
+      "severe_clashes_1p5A": 0,
+      "assessment_sha256": "4e555145eb3eb28e3e4868e08179a2544d98758b40d2ebac9357cd5d18858467"
+    },
+    {
+      "case_id": "train_5d7ae68650149840",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.26741789308176106,
+      "RNA_mean_pLDDT": 0.4691796808510639,
+      "minimum_directed_pair_ipTM": 0.11401306092739105,
+      "contacts_4p5A": 134,
+      "severe_clashes_1p5A": 5,
+      "assessment_sha256": "bf6d7984c1494c4fb848c319b2f686d90c75f2844051464e5a20eb7f2f8d0217"
+    },
+    {
+      "case_id": "train_8d3a2d23dbed6f0d",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.33158688,
+      "RNA_mean_pLDDT": 0.49954000000000004,
+      "minimum_directed_pair_ipTM": 0.21946394443511963,
+      "contacts_4p5A": 131,
+      "severe_clashes_1p5A": 2,
+      "assessment_sha256": "5568b1c57773e5eebd25d125e09d72b64759a50e8225d5f28d977741f903e3a0"
+    },
+    {
+      "case_id": "train_697392cb63bbdcba",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.37361824451410663,
+      "RNA_mean_pLDDT": 0.49251066666666654,
+      "minimum_directed_pair_ipTM": 0.16109484434127808,
+      "contacts_4p5A": 176,
+      "severe_clashes_1p5A": 10,
+      "assessment_sha256": "ec82fb8ba2018bb68670ae8b963ab3a10dd8b064e7a3b142c96410f3c464f378"
+    },
+    {
+      "case_id": "train_5f8b5c6a60e33c2e",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.2623187925696594,
+      "RNA_mean_pLDDT": 0.5225851282051283,
+      "minimum_directed_pair_ipTM": 0.13549070060253143,
+      "contacts_4p5A": 144,
+      "severe_clashes_1p5A": 3,
+      "assessment_sha256": "63e882ccc4daee5d8be80d9fcc59d45a617269077f9d6896083d0eab9fc77344"
+    },
+    {
+      "case_id": "train_1f080e85ee850b5a",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.354162802359882,
+      "RNA_mean_pLDDT": 0.4760613043478261,
+      "minimum_directed_pair_ipTM": 0.13130877912044525,
+      "contacts_4p5A": 104,
+      "severe_clashes_1p5A": 1,
+      "assessment_sha256": "37b26b23dd327529dd3105505fe663efa7e59d0b82fc057204e742d026d70aee"
+    },
+    {
+      "case_id": "train_324d1ecd2df66f7a",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3639488372093023,
+      "RNA_mean_pLDDT": 0.5035476223776224,
+      "minimum_directed_pair_ipTM": 0.21674086153507233,
+      "contacts_4p5A": 192,
+      "severe_clashes_1p5A": 9,
+      "assessment_sha256": "69de37db0a583b48bea5248ce119bb0766b8e7b4214b0317256812cd78346cdb"
+    },
+    {
+      "case_id": "train_81a71528138c394f",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.33988442857142853,
+      "RNA_mean_pLDDT": 0.4370966494845361,
+      "minimum_directed_pair_ipTM": 0.15523631870746613,
+      "contacts_4p5A": 194,
+      "severe_clashes_1p5A": 8,
+      "assessment_sha256": "50196611394a41ee441a9e546710c98cfb9aacd5ea995aa1540d7fffefa89ad4"
+    },
+    {
+      "case_id": "train_cafc4234fef324e6",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3227536734693877,
+      "RNA_mean_pLDDT": 0.5311362941176471,
+      "minimum_directed_pair_ipTM": 0.12372534722089767,
+      "contacts_4p5A": 142,
+      "severe_clashes_1p5A": 1,
+      "assessment_sha256": "8e98493c385682ac3dcf3d1bb43859119a963e35c025c2254d65957ab772cdd1"
+    },
+    {
+      "case_id": "train_e1f090ecbee44ac5",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.28646137457044674,
+      "RNA_mean_pLDDT": 0.39707772241992884,
+      "minimum_directed_pair_ipTM": 0.1410498321056366,
+      "contacts_4p5A": 149,
+      "severe_clashes_1p5A": 4,
+      "assessment_sha256": "900079aa093435ff4ec29be01435e7d47c88b03f773ba5e35031be318e7f7fb9"
+    },
+    {
+      "case_id": "train_aba026478acf040a",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.40358664907651715,
+      "RNA_mean_pLDDT": 0.43316894308943094,
+      "minimum_directed_pair_ipTM": 0.10266314446926117,
+      "contacts_4p5A": 85,
+      "severe_clashes_1p5A": 4,
+      "assessment_sha256": "dd74906b52a96f418dd0d98262c98fcabc2be2016ef72d6ebd855ba2ad0c0c4f"
+    },
+    {
+      "case_id": "train_06ccc323d89d8db1",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.41270957711442785,
+      "RNA_mean_pLDDT": 0.5420755913978493,
+      "minimum_directed_pair_ipTM": 0.16419051587581635,
+      "contacts_4p5A": 135,
+      "severe_clashes_1p5A": 3,
+      "assessment_sha256": "562ba648c49e1324da777b3ea79f2be6b826aac30a156f8ccdeafe5b7b70bd5a"
+    },
+    {
+      "case_id": "train_859d88b010f059d2",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.383960253164557,
+      "RNA_mean_pLDDT": 0.6015261290322581,
+      "minimum_directed_pair_ipTM": 0.26098793745040894,
+      "contacts_4p5A": 106,
+      "severe_clashes_1p5A": 4,
+      "assessment_sha256": "632662de23201f5466b464e083e8ddc5abbcbd64b62991d0b8a73025033c8676"
+    },
+    {
+      "case_id": "train_dfe5b896297b206b",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.320114,
+      "RNA_mean_pLDDT": 0.5208097841726619,
+      "minimum_directed_pair_ipTM": 0.16624873876571655,
+      "contacts_4p5A": 121,
+      "severe_clashes_1p5A": 5,
+      "assessment_sha256": "f1870dae9c86adc2e9aed7919755b656286b9448b430f90ff9dac7b36d428d78"
+    },
+    {
+      "case_id": "train_82d15b39ef91fe0c",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3689542955326461,
+      "RNA_mean_pLDDT": 0.5276183916083915,
+      "minimum_directed_pair_ipTM": 0.16593508422374725,
+      "contacts_4p5A": 145,
+      "severe_clashes_1p5A": 7,
+      "assessment_sha256": "d98eb5b3c20cfa805b05760ddc3da34c3f58fcb6f33bc2ed036c84a5d4066d1f"
+    },
+    {
+      "case_id": "train_96dcac7cc8df887d",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.28434244274809156,
+      "RNA_mean_pLDDT": 0.5027788775510204,
+      "minimum_directed_pair_ipTM": 0.11763186752796173,
+      "contacts_4p5A": 229,
+      "severe_clashes_1p5A": 8,
+      "assessment_sha256": "8ae70a39258dea89696ce153473a538245a71eb6a142a1e27a6f049004e7ac5d"
+    },
+    {
+      "case_id": "train_0f5f23b7eb206eca",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.26723682864450127,
+      "RNA_mean_pLDDT": 0.4414645555555556,
+      "minimum_directed_pair_ipTM": 0.11792682111263275,
+      "contacts_4p5A": 184,
+      "severe_clashes_1p5A": 4,
+      "assessment_sha256": "d236fcb9847d9c2acc3adb9d1f9dd3d6cce6ee7de73b5be6bdeaf65c89e51ec2"
+    },
+    {
+      "case_id": "train_db287dd7bbd267b1",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.36484,
+      "RNA_mean_pLDDT": 0.4724948453608248,
+      "minimum_directed_pair_ipTM": 0.13575562834739685,
+      "contacts_4p5A": 233,
+      "severe_clashes_1p5A": 6,
+      "assessment_sha256": "9a75879e19477c5b9d29c25bcef4c4e042abbc3450708dfcc6fd7e0c836dac21"
+    },
+    {
+      "case_id": "train_c0782cf0e252dc2f",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3940521721311475,
+      "RNA_mean_pLDDT": 0.4087721428571428,
+      "minimum_directed_pair_ipTM": 0.14579254388809204,
+      "contacts_4p5A": 326,
+      "severe_clashes_1p5A": 15,
+      "assessment_sha256": "be22c31dbeaa6e69d266db91c86dbca98a2f720944367722b9d82c621c5fb2b0"
+    },
+    {
+      "case_id": "train_82009dcc1b5a7867",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.30442002178649236,
+      "RNA_mean_pLDDT": 0.4234623111111111,
+      "minimum_directed_pair_ipTM": 0.1477590948343277,
+      "contacts_4p5A": 314,
+      "severe_clashes_1p5A": 9,
+      "assessment_sha256": "821c5f8b805f87b913f0ffdc7234f5785bc866bbeeb65a7026d0e5090b69770d"
+    },
+    {
+      "case_id": "train_891527518d913ed7",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.30310696537678206,
+      "RNA_mean_pLDDT": 0.42488820175438596,
+      "minimum_directed_pair_ipTM": 0.12009517103433609,
+      "contacts_4p5A": 244,
+      "severe_clashes_1p5A": 4,
+      "assessment_sha256": "1e561ff072c4b9d01c9288e91951ac0884c54bdd5ae817b0ab90b39da4adc39d"
+    },
+    {
+      "case_id": "train_4a4353763a6e7f4d",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3243308053691275,
+      "RNA_mean_pLDDT": 0.4483423107569722,
+      "minimum_directed_pair_ipTM": 0.13545846939086914,
+      "contacts_4p5A": 241,
+      "severe_clashes_1p5A": 12,
+      "assessment_sha256": "3e76441cb68d2f7a104bcbeb87e92e72b04647f4b1ddf8341707908747d289a1"
+    },
+    {
+      "case_id": "train_c477ae4c7abf23c9",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3568442307692308,
+      "RNA_mean_pLDDT": 0.47733346456692916,
+      "minimum_directed_pair_ipTM": 0.20740477740764618,
+      "contacts_4p5A": 238,
+      "severe_clashes_1p5A": 12,
+      "assessment_sha256": "83b26b90d4fd92e52aacce23cfd5870cd7d2256763bf0d2738c8db3f3a57be17"
+    },
+    {
+      "case_id": "train_1875b5b29ef6ec61",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.36290654255319144,
+      "RNA_mean_pLDDT": 0.49322413580246915,
+      "minimum_directed_pair_ipTM": 0.14101719856262207,
+      "contacts_4p5A": 133,
+      "severe_clashes_1p5A": 2,
+      "assessment_sha256": "0a0731cadd4ae581dcddbcdeaecf5d08fb5d59fa13111d3d42dd9cf510082c53"
+    },
+    {
+      "case_id": "train_11fc923c0b8e9857",
+      "split": "train",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.27908616187989554,
+      "RNA_mean_pLDDT": 0.39692198675496687,
+      "minimum_directed_pair_ipTM": 0.1303030103445053,
+      "contacts_4p5A": 309,
+      "severe_clashes_1p5A": 13,
+      "assessment_sha256": "6b9cd301ec852273984a9390c596a919c0630f4646147ec6e2cf50a0d913fa9e"
+    },
+    {
+      "case_id": "validation_4e6325259771f0b2",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.2535560655737705,
+      "RNA_mean_pLDDT": 0.516506157635468,
+      "minimum_directed_pair_ipTM": 0.129853293299675,
+      "contacts_4p5A": 182,
+      "severe_clashes_1p5A": 11,
+      "assessment_sha256": "cb9ed5daed71791dc56ab7e4896f6941cd1ad6e1674217cfa0731adc3cc6302b"
+    },
+    {
+      "case_id": "validation_227028c0ebe3af69",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3177930909090909,
+      "RNA_mean_pLDDT": 0.4263867716535432,
+      "minimum_directed_pair_ipTM": 0.13553038239479065,
+      "contacts_4p5A": 178,
+      "severe_clashes_1p5A": 9,
+      "assessment_sha256": "23b7f6607ed996c1cdb7c863dddf884ed11dcbe9cfca6f37b085b0d980e172d6"
+    },
+    {
+      "case_id": "validation_8e8302a15da7edd9",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.34049270967741935,
+      "RNA_mean_pLDDT": 0.49253950819672127,
+      "minimum_directed_pair_ipTM": 0.1062648743391037,
+      "contacts_4p5A": 107,
+      "severe_clashes_1p5A": 1,
+      "assessment_sha256": "443cdd77758cf42aab2f98786595d7c01978c9bfc81dd61cea24d707912fe98c"
+    },
+    {
+      "case_id": "validation_4b2f7cb172fd7037",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.336894268292683,
+      "RNA_mean_pLDDT": 0.43843046875,
+      "minimum_directed_pair_ipTM": 0.14905929565429688,
+      "contacts_4p5A": 190,
+      "severe_clashes_1p5A": 6,
+      "assessment_sha256": "18a697f23d5e953125bb5532fecb83ecb0968d27bb22ed2c30e899c1c5c72210"
+    },
+    {
+      "case_id": "validation_87d2bbc4812354a1",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3367,
+      "RNA_mean_pLDDT": 0.5654849132947977,
+      "minimum_directed_pair_ipTM": 0.0948934331536293,
+      "contacts_4p5A": 96,
+      "severe_clashes_1p5A": 3,
+      "assessment_sha256": "7a5aeefe11ccede99b0d7cb61a99c91dcd9f83c0bab297a64cd8d558ec165452"
+    },
+    {
+      "case_id": "validation_4fd643ba414eafcf",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3004390519877676,
+      "RNA_mean_pLDDT": 0.5779196052631579,
+      "minimum_directed_pair_ipTM": 0.12906935811042786,
+      "contacts_4p5A": 136,
+      "severe_clashes_1p5A": 1,
+      "assessment_sha256": "b891121a4da25447d84ae0856f95d8e3ca399b99496ca91a5dc48e21b08e2abc"
+    },
+    {
+      "case_id": "validation_790ca116ad1ef1c6",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.4021638176638177,
+      "RNA_mean_pLDDT": 0.47507467153284677,
+      "minimum_directed_pair_ipTM": 0.14567938446998596,
+      "contacts_4p5A": 173,
+      "severe_clashes_1p5A": 4,
+      "assessment_sha256": "6b218d8e7f6a9c9bfd13018de2ad3496974e736dc0e516dde564935212eed7dc"
+    },
+    {
+      "case_id": "validation_a24f0871fea44ccc",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.31949929203539823,
+      "RNA_mean_pLDDT": 0.400449900990099,
+      "minimum_directed_pair_ipTM": 0.1307605355978012,
+      "contacts_4p5A": 260,
+      "severe_clashes_1p5A": 9,
+      "assessment_sha256": "fe58e9ea7db8f5dd95ed8feac08166a66db59f4cba21111495db61c8f90d8f13"
+    },
+    {
+      "case_id": "validation_44c8ce27b75daf37",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.26403520215633425,
+      "RNA_mean_pLDDT": 0.39513976377952753,
+      "minimum_directed_pair_ipTM": 0.13816145062446594,
+      "contacts_4p5A": 215,
+      "severe_clashes_1p5A": 7,
+      "assessment_sha256": "283bf40e11540a468f3848666f6b2a49ee7c8b8af5196eb049609a67766b2562"
+    },
+    {
+      "case_id": "validation_9e491140d017f693",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3101435606060606,
+      "RNA_mean_pLDDT": 0.5484001063829788,
+      "minimum_directed_pair_ipTM": 0.3910105526447296,
+      "contacts_4p5A": 165,
+      "severe_clashes_1p5A": 10,
+      "assessment_sha256": "78626882dfb3366b27459884431b5e829c94f34ad7226c868ee852a1957fe18d"
+    },
+    {
+      "case_id": "validation_32e1d8b58b5ed25e",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.25991535433070867,
+      "RNA_mean_pLDDT": 0.4817621276595745,
+      "minimum_directed_pair_ipTM": 0.10382737964391708,
+      "contacts_4p5A": 153,
+      "severe_clashes_1p5A": 6,
+      "assessment_sha256": "0fdc7821c09c66934b11b214a146928f7fd65d376e3a8cce0d8f1333bf2298cd"
+    },
+    {
+      "case_id": "validation_d5c71d17439a644a",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm"
+      ],
+      "protein_mean_pLDDT": 0.29686545685279186,
+      "RNA_mean_pLDDT": 0.4077785245901639,
+      "minimum_directed_pair_ipTM": 0.12113816291093826,
+      "contacts_4p5A": 188,
+      "severe_clashes_1p5A": 0,
+      "assessment_sha256": "3b2e93dd4832e18fe7d0dbb59259e03514665bba1a9ffc51ebc12a988e526499"
+    },
+    {
+      "case_id": "validation_b37c05ba476c0d09",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3048842076502732,
+      "RNA_mean_pLDDT": 0.4709038118811882,
+      "minimum_directed_pair_ipTM": 0.1319451630115509,
+      "contacts_4p5A": 362,
+      "severe_clashes_1p5A": 8,
+      "assessment_sha256": "f101ce42e41328a72c433a7b4ff6830cd107a263aa12d3a9c96b3f17f9ad4686"
+    },
+    {
+      "case_id": "validation_206b9643eeade444",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.34362456310679607,
+      "RNA_mean_pLDDT": 0.44380236363636366,
+      "minimum_directed_pair_ipTM": 0.1528053879737854,
+      "contacts_4p5A": 329,
+      "severe_clashes_1p5A": 10,
+      "assessment_sha256": "ac0271475fb3af6a02a62ba4e67d4025610d6cd088563c002f3063e9580ebc0a"
+    },
+    {
+      "case_id": "validation_157c2a6f761c6cf2",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.28697577367205546,
+      "RNA_mean_pLDDT": 0.46395630081300815,
+      "minimum_directed_pair_ipTM": 0.11181144416332245,
+      "contacts_4p5A": 219,
+      "severe_clashes_1p5A": 20,
+      "assessment_sha256": "ecbb22e2ee8a4886630296df5ddf8d2b095c8dc12cf6009a32ee972aa00e09d9"
+    },
+    {
+      "case_id": "validation_710ee5d145cf48e2",
+      "split": "validation",
+      "passed": false,
+      "failure_reasons": [
+        "A:low_mean_plddt",
+        "B:low_mean_plddt",
+        "low_bidirectional_pair_iptm",
+        "severe_interchain_clashes"
+      ],
+      "protein_mean_pLDDT": 0.3211044320712695,
+      "RNA_mean_pLDDT": 0.3920888888888889,
+      "minimum_directed_pair_ipTM": 0.13486002385616302,
+      "contacts_4p5A": 194,
+      "severe_clashes_1p5A": 3,
+      "assessment_sha256": "397c16662b59fe7b65cd980b5ac19150e4eb82427c557c14dbf64000ae3bf53a"
+    }
+  ],
+  "transfer_manifest": "outputs/teacher-retrieval-20261203/manifest.json",
+  "transfer_manifest_sha256": "f4860f939104a13897423137733873c9f97ff9144a2392b204f7d94fb48db8b2",
+  "verified_transfer_files": 1529,
+  "MSA_partial_progress": {
+    "new_completed": 36,
+    "reused_calibration": 1,
+    "total_completed": 37,
+    "planned": 49,
+    "quality_not_inspected": true,
+    "execution_records": [
+      {
+        "case_id": "train_06ccc323d89d8db1",
+        "execution_sha256": "a68a5290459ff9bbbd9fe9d2e1f260d2c0ac838e36f0eb0470232e2b5029553d",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_0f5f23b7eb206eca",
+        "execution_sha256": "bcabca2c6fabdb81a51d2cb1e2350ddb9959a49e81cbbe12a0223572eb80232a",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_11fc923c0b8e9857",
+        "execution_sha256": "5ffe320693a3648c9925c09f24561b6c446f03bd706f6957e70e4aee3ee3e497",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_1875b5b29ef6ec61",
+        "execution_sha256": "aaa07358964ace7f1ccbbd50c5993754468ad6ca93956921d14300dd9df84f76",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_1894088f541eeeab",
+        "execution_sha256": "132e66eb32fdb6a26be6722f9a677ac36655744c987aebdcb403ce9dabdce033",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_1f080e85ee850b5a",
+        "execution_sha256": "8ac627cca431d49d7f18d970758d431df7126878b1cb952274066bddfa2d38ae",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_324d1ecd2df66f7a",
+        "execution_sha256": "55296fb7c0255c9522884f3ca8392c707e6519135450e4689963013f2e6e5d72",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_3648e521799b6181",
+        "execution_sha256": "17f28f75ed875f8b70cc29e602e0e2dae3f46e7a0c82cf53c11331af7e494a56",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_4a4353763a6e7f4d",
+        "execution_sha256": "bd5be7078a9e29d2472ca7fabf57a9067d229c343e25fc8af412751c9a8a7543",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_5013749b33b9ca71",
+        "execution_sha256": "e8cd63f2028e286a9969623683c7e81a17a806aea322946c73867ca02808cfcf",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_57844d7b4544021f",
+        "execution_sha256": "8cd1bae9cd7cc324c6abb6557ad412145f6029b8c5531e556520afa1207a5057",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_5d7ae68650149840",
+        "execution_sha256": "e87ba91ea431a15f63eed40fb0213cda0d052eecd66e4c5397f4d3b7ca61df6a",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_5f8b5c6a60e33c2e",
+        "execution_sha256": "0afc9043c6d1a4d25e3b269110e57b8e8ac62faf7b777057ebeae6ba85648d9f",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_697392cb63bbdcba",
+        "execution_sha256": "87967999b9c8f5f740a8f667a33a7c38c9b5a7ca4d57784cfc646d73b2aaf4ae",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_81a71528138c394f",
+        "execution_sha256": "1b8a6a7df2c8853f3baf3d46d50c89cc6e93c24b2c3b36b73f537e7c47c56972",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_82009dcc1b5a7867",
+        "execution_sha256": "3f7c08f75a09e03bdc094a8d1a9ed295e843a6c64b77c69993992f2e50b95876",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_82d15b39ef91fe0c",
+        "execution_sha256": "317a9c3a9e758a57b6794bb6c9b171391c4a8a9989953e4649d07ab9f0e185e7",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_859d88b010f059d2",
+        "execution_sha256": "d7512d479cc6f5a743d15a8b674e2338001c4977095479f00916be895d12dddf",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_891527518d913ed7",
+        "execution_sha256": "b73082534f3410bc8faa0c4cca3b21fdea1e6a27f6d159500ec951ab0cb724b7",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_8d3a2d23dbed6f0d",
+        "execution_sha256": "dad01921856ae35b3012d040428a192dfd47966a11357cad8b0713490a1675f9",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_8eecee1bff4971a3",
+        "execution_sha256": "9fda28143228dc0a6c06af26c8b809e7c9adbdd285f7732b7541c739c1c566b8",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_96dcac7cc8df887d",
+        "execution_sha256": "42e3b8cba969df0f49f9b03466409dc2b92749eaf133f1960790fdce25f47152",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_9777ef885eb2c375",
+        "execution_sha256": "d1f36c55bd56f12087dacf23fd7d93838cf9130673be677d0f76ab7f70636221",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_9a859facd81df6ad",
+        "execution_sha256": "24ad69c5305bbef2808ca03e788a2275d03d37f679f023f70939b28c9bc04587",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_aba026478acf040a",
+        "execution_sha256": "1ee115622de4a83c288774e691f7c9a0a3e7100e1d0bd45c412a465e1b0cfe5d",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_c0782cf0e252dc2f",
+        "execution_sha256": "03a4e8584e9ea76934ea898fd5dbfc4f2247854135c43a185adcb6a49ab3024f",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_c1bfdbd83c965b78",
+        "execution_sha256": "67afb506683ef3602d77e8728875bb8c85219167bf57ba42163d9be924db2e90",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_c477ae4c7abf23c9",
+        "execution_sha256": "e5e85b001d7afbd8be82cc0994a602d37811782f3a71ed28fb5e474e982211ee",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_cafc4234fef324e6",
+        "execution_sha256": "837f56aba9547629594cadff1ac094409eb0cf21c7ef5eb87e18c6f41291492c",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_db287dd7bbd267b1",
+        "execution_sha256": "bc52d1b86514ed4f92b2eb89088eb091443a64994d9073827d6b7d11d0492374",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_dfe5b896297b206b",
+        "execution_sha256": "82ae41d510f7fdc83557b4c1b5873b0225b0df6f50dc20f7ab77a4067f03a74c",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "train_e1f090ecbee44ac5",
+        "execution_sha256": "22d03c679dce21d28a714a6e7f984c3e8166ded4803dec1b6917b66260eaf312",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "validation_227028c0ebe3af69",
+        "execution_sha256": "5f2738830dcd7f44d948ecb1208298aba891acbedbdd5f8c381433eb0ece70c1",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "validation_4b2f7cb172fd7037",
+        "execution_sha256": "e59e1b083111c1848ecd5c7124babca59b3d952d950c9d6a18735e79d5cfec52",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "validation_4e6325259771f0b2",
+        "execution_sha256": "c3e1bed20f79094cd9cd6b856d6046ac21f7d7acf6420db1a250b50b7d1836e8",
+        "artifact_hashes_verified": 3
+      },
+      {
+        "case_id": "validation_8e8302a15da7edd9",
+        "execution_sha256": "5ec8a7485cca27b55a02b676783f78dff08acbd1109d72101879df2f6ef2ac4a",
+        "artifact_hashes_verified": 3
+      }
+    ]
+  },
+  "interpretation": "No no-MSA predictions pass the predeclared joint pseudo-label filter. This condition is comparison-only; globally predeclared MSA teacher remains pending, with no per-case best-condition selection, relaxed thresholds or fallback. Predicted confidence is not binding/function evidence.",
+  "new_model_jobs": 0
+}

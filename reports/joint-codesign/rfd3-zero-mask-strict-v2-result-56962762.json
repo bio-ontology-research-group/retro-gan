@@ -1,0 +1,185 @@
+{
+  "status": "historical_strict_whole_sampler_criterion_failed_preserved",
+  "job": 56962762,
+  "scheduler": {
+    "source": "parent authoritative sacct03:56UTC Dec3",
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed_seconds": 114
+  },
+  "both_native_runs_completed": true,
+  "all_five_initializer_arrays_bit_exact_independently_recomputed": {
+    "Q_L_init": true,
+    "C_L": true,
+    "P_LL": true,
+    "S_I": true,
+    "Z_II": true
+  },
+  "initializer_features_global_RNG_and_weights_exact": true,
+  "shortcut_fast_calls": 1,
+  "shortcut_fallback_calls": 0,
+  "strict_comparison_unchanged_sha256": "8528a076215a4652508ebd014f7a4c1e34fc8b8689b47a023197458fbe4e6f40",
+  "raw_atom_counts": [
+    [
+      1392,
+      3
+    ],
+    [
+      1397,
+      3
+    ]
+  ],
+  "sequence_difference": {
+    "protein": {
+      "length": 80,
+      "different_residues": 34
+    },
+    "RNA": {
+      "length": 40,
+      "different_residues": 1
+    }
+  },
+  "common_atom_count": 1325,
+  "common_atom_coordinate_max_abs_angstrom": 8.387,
+  "coordinate_comparison_scope": "same chain/residue-position/atom-name intersection; no superposition; not equality of full structures",
+  "cause": "Not proven by this comparison; separate source audit identifies native CUDA index_reduce nondeterminism as a credible cause. Exact initializer proof has separate prospectively declared criterion.",
+  "raw_artifacts": [
+    {
+      "path": "logs/rfd3-zero-equivalence-v2-56962762.log",
+      "bytes": 753,
+      "sha256": "e0b691f558865ecd38108d2bcfe314215165f0a213c0f22a0e5651cb1e3d85b0"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/gpu-utilization.csv",
+      "bytes": 5064,
+      "sha256": "42b7e24b0cf84287d5bcedf58cc5893d3f6bae9d836be1b363b1e9107d2a818a"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/gpu.csv",
+      "bytes": 133,
+      "sha256": "f3d55ddffadd1eb004f65313547e8494aa8d79f2dec8ac549aeceec433c2dd64"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/launch-sha256.txt",
+      "bytes": 353,
+      "sha256": "db40197c64d2a620c1d4a6435ef9d2ba7ee9f7921711efa33de70f27a43b94ac"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/resource-time.txt",
+      "bytes": 1401,
+      "sha256": "cc455574855655ace2c65c6c06c1440e594d1e98fcafc11cc0c79c11cb842d95"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/initializer_tensors/C_L.npy",
+      "bytes": 1044608,
+      "sha256": "625dc3dd8682a6157efeca23c1f6dd976fced3278f3a9d1b66f6fb37e94dac9b"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/initializer_tensors/P_LL.npy",
+      "bytes": 266342528,
+      "sha256": "195857f5407ce981fc4bd3974a04d855e90a803d51917f4e9c21bb7fbeebed04"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/initializer_tensors/Q_L_init.npy",
+      "bytes": 1044608,
+      "sha256": "29bc965e664f7ddaa326bf2c67867f62dcf75a2a4ee30219da440cdb15f8b325"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/initializer_tensors/S_I.npy",
+      "bytes": 184448,
+      "sha256": "bd54fa0060ef5a97de05cf81fc6dde35c13b9dbde91a8cadcd6b3992d5f56276"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/initializer_tensors/Z_II.npy",
+      "bytes": 7372928,
+      "sha256": "25ab4964f98cfe19e15ca2b1dc4bafdb98be9b0840848b5d4ef7a459fe662713"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/native/input_synthetic_joint_0_model_0.cif.gz",
+      "bytes": 38383,
+      "sha256": "0b657138dace6ad19e5ed16d0c88e07f6c8e7811b38ddb59c1d46bbd5938834b"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/native/input_synthetic_joint_0_model_0.json",
+      "bytes": 1521,
+      "sha256": "bf2e4779973b9f5fddc92784a0382d4b7802e2d2c35401e33c2d7faac6e233d1"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/raw_atoms.npz",
+      "bytes": 18297,
+      "sha256": "2fb0726fda50c055071924b70abe1fae9313e51b63d85589d9f22a0dfce3b88f"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline/receipt.json",
+      "bytes": 16503,
+      "sha256": "678cbf88d44d4d2c8aceccc0ac66d191058ff87556d8a6bce2e63237b1c7d839"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/baseline.log",
+      "bytes": 2946,
+      "sha256": "17df40910041f519042a3d3b7c5359d9ef4152ce95c8b4700678a23ff86e871f"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/comparison.json",
+      "bytes": 4258,
+      "sha256": "8528a076215a4652508ebd014f7a4c1e34fc8b8689b47a023197458fbe4e6f40"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/initializer_tensors/C_L.npy",
+      "bytes": 1044608,
+      "sha256": "625dc3dd8682a6157efeca23c1f6dd976fced3278f3a9d1b66f6fb37e94dac9b"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/initializer_tensors/P_LL.npy",
+      "bytes": 266342528,
+      "sha256": "195857f5407ce981fc4bd3974a04d855e90a803d51917f4e9c21bb7fbeebed04"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/initializer_tensors/Q_L_init.npy",
+      "bytes": 1044608,
+      "sha256": "29bc965e664f7ddaa326bf2c67867f62dcf75a2a4ee30219da440cdb15f8b325"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/initializer_tensors/S_I.npy",
+      "bytes": 184448,
+      "sha256": "bd54fa0060ef5a97de05cf81fc6dde35c13b9dbde91a8cadcd6b3992d5f56276"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/initializer_tensors/Z_II.npy",
+      "bytes": 7372928,
+      "sha256": "25ab4964f98cfe19e15ca2b1dc4bafdb98be9b0840848b5d4ef7a459fe662713"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/native/input_synthetic_joint_0_model_0.cif.gz",
+      "bytes": 38880,
+      "sha256": "ccc98a3e9691e0d14d122acd7ec90a720b945f236856ad0de5472b2c86183f87"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/native/input_synthetic_joint_0_model_0.json",
+      "bytes": 1526,
+      "sha256": "418dde073151a31aa1a86ee3ce4743a53be19293202716f9922c33c4543dbba4"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/raw_atoms.npz",
+      "bytes": 18376,
+      "sha256": "4e2d06038dd1cf1980f8db394cd697de64ec60ad1ae785596ca32355c620eea1"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut/receipt.json",
+      "bytes": 17322,
+      "sha256": "a18f644e74ce18a66c01862f7410d1946793b3b2b7a7fe2aa50f61e0f1282737"
+    },
+    {
+      "path": "outputs/software-validation/rfd3-zero-mask-gpu-v2-56962762/validation/motif-shortcut.log",
+      "bytes": 2946,
+      "sha256": "5cc05e3c72f2a08f6d502b9bb7ab685f5c13059b5ecd8f85b03107a57e05b8de"
+    }
+  ],
+  "historical_result_reclassified": false,
+  "common_atom_coordinate_component_RMS_angstrom": 1.0052302725647009,
+  "common_atom_displacement_RMS_angstrom": 1.7411099053883727,
+  "RMS_definitions": {
+    "coordinate_component_RMS": "sqrt(mean(delta_xyz**2)) across all3 coordinate components of1325common atoms",
+    "atom_displacement_RMS": "sqrt(mean(sum(delta_xyz**2,axis=1))) across1325common atoms"
+  }
+}
