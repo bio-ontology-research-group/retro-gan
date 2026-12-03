@@ -1,0 +1,17 @@
+{
+  "scope": "Exact public generated-draw receipts; no model weights, private data or synthesized implementation field",
+  "files": {
+    "execution.json": {
+      "source": "outputs/joint-rfd3na-full-433033/design/execution.json",
+      "sha256": "c6f02409355e3ea49fc20be7402e342efb2b2fc7154282bd90e97fa7fce955df"
+    },
+    "resolved_runtime.json": {
+      "source": "outputs/joint-rfd3na-full-433033/design/resolved_runtime.json",
+      "sha256": "e4f3c4698274ef24b26d28f075f950c554b8350bb304ba18afcd67964c314ab9"
+    },
+    "parent_review.json": {
+      "source": "reports/joint-codesign/rfd3na-full-433033-parent-review.json",
+      "sha256": "f9a2d9994138fa55b332343a8c80e828addc87ff3100a88d1ffa803015185fa5"
+    }
+  }
+}

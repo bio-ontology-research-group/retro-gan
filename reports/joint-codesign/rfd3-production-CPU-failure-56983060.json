@@ -1,0 +1,25 @@
+{
+  "status": "software_gate_failed_before_registration_or_sampling",
+  "job_id": 56983060,
+  "scheduler_state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed_seconds": 5,
+  "CPU_seconds": 3.897,
+  "max_RSS_KiB": 2857864,
+  "failure": "KeyError implementation_sha256 in original legacy execution receipt; historical receipt lacks this field",
+  "reached": "All48 input checks and actual capacity native CIF parsing passed before original legacy identity check",
+  "retrieval": {
+    "path": "outputs/CPU-results-56983060-56982455-retrieval.json",
+    "sha256": "b3d9b873728bfed924a28974fb5e996e435fec0788ff28c6709131a20a32b738"
+  },
+  "log": {
+    "path": "outputs/joint-rfd3-production-validation-v3-review4/native-validation.log",
+    "sha256": "ff65919ae380d6a87547f99b06ac423504f7f2b5bc92bb887a5ebdadbe3d90b2"
+  },
+  "snapshot_manifest": {
+    "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/SHA256SUMS",
+    "sha256": "4cbfe9f940275a7891f78cd46941741c66d9229bd50b318a3fe37c5c3b1272fe"
+  },
+  "registrations_or_sampling": false,
+  "retry_submitted": false
+}

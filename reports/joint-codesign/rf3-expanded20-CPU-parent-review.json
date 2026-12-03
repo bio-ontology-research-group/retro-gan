@@ -1,0 +1,19 @@
+{
+  "status": "parent_verified_native_CPU_preparation",
+  "job": 56982455,
+  "case_count": 20,
+  "fixed_refold_denominator": 104,
+  "already_registered_predictions": 13,
+  "missing_candidates": 71,
+  "native_preparation": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/native_preparation.json",
+    "sha256": "db3c502abc58a477e2dbd6eac96b88547f4cf4c202d8f4c5b9466824e5fdbd0e"
+  },
+  "retrieved_inventory": {
+    "path": "outputs/RF3-expanded20-native-retrieval.json",
+    "sha256": "8df817e6811e4199db6e4105428f97c8c715d96f776bbc3d516b2bcc7d80d40e"
+  },
+  "parent_checks": "All20completed with return0;40prepared/nativeinput SHA256 checks; exact frozen source/settings and native case-identity binding; both-polymer sequences independently compared against original per-case input; components contain sequence/chain identity only, no coordinates.",
+  "GPU_prediction_completed": false,
+  "GPU_launch_mapping_review_required": true
+}

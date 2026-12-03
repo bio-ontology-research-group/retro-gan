@@ -1,0 +1,13 @@
+{
+  "status": "parent_approved_exact20_GPU_array_and_afterany_CPU_assessment",
+  "plan": {
+    "path": "configs/hpc/rf3_expanded20_array_v1.json",
+    "sha256": "63f202b0810a0e30904233217fc8041285ceacffcebe6428c250ab645b98388e"
+  },
+  "snapshot_manifest_sha256": "2710d00ae5e43c9c81a1ddfc9276c193241e6478a0d9d0743acbb493ba45495d",
+  "parent_review": "Independently validated full plan and all20native identities,40artifact hashes,both-polymer sequence equality,no predictor coordinates,13existing registrations excluded. Read unchanged dispatcher and both launchers; fixed104denominator retained. Snapshot members verified.",
+  "authorization": "Stage unchanged files, verify on target host no prior array_attempt/execution for exact20cases; submit once --array=0-19%1 on one A10080GB per task with unchanged30minute settings, plus afterany CPUassessment for wholearray.",
+  "scientific_settings_changed": false,
+  "resubmission_or_retries_authorized": false,
+  "limitation": "Exact largest-case memory has not yet been measured; fail and retain any OOM rather than retrying or substituting."
+}

@@ -1,0 +1,350 @@
+{
+  "status": "all20_native_CPU_gates_verified",
+  "job_id": 56982455,
+  "scheduler_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 353,
+  "CPU_seconds": 308.77,
+  "max_RSS_KiB": 7421272,
+  "manifest": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/manifest.json",
+    "sha256": "13450f7099c388315a744800cc3159b7a12a5e6db699346a51afdda59263480d"
+  },
+  "native_preparation": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/native_preparation.json",
+    "sha256": "db3c502abc58a477e2dbd6eac96b88547f4cf4c202d8f4c5b9466824e5fdbd0e"
+  },
+  "retrieval": {
+    "path": "outputs/RF3-expanded20-native-retrieval.json",
+    "sha256": "8df817e6811e4199db6e4105428f97c8c715d96f776bbc3d516b2bcc7d80d40e"
+  },
+  "cases": [
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:independent_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c0035d41c68f411dc3de/prepared.json",
+        "sha256": "93d49ba49c9391457472a8d696d12a8e2905df1d8e41f772e4beb0527ec008fd"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c0035d41c68f411dc3de/input.json",
+        "sha256": "88f5f8eda0f95aba2d6b002c437f7f7dc7574c30ed89fbfefda63dc06fa5ae9f"
+      },
+      "atom_count": 11173,
+      "residues": {
+        "A": 328,
+        "B": 183
+      }
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b76f2594ed8451389982/prepared.json",
+        "sha256": "eea1bd8eb23ccc08c7d79061f3d5ed1d4d9d3e0fe1a45d1265949d168ed6f99e"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b76f2594ed8451389982/input.json",
+        "sha256": "708ff6148f78752fb6a6f6faa2a221574109eac857701aefa1ec9c75415a8ca0"
+      },
+      "atom_count": 12074,
+      "residues": {
+        "A": 442,
+        "B": 129
+      }
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:independent_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b74e73d14c00b294cf32/prepared.json",
+        "sha256": "d1d0dae931235903ab2777ea21e57ff221ce3dc53ef8867538d4bb8afc0b2e3d"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b74e73d14c00b294cf32/input.json",
+        "sha256": "cb434ef4b347dcbc442554bd2331f83f53de942c42944e8f86cdc383390d9016"
+      },
+      "atom_count": 11208,
+      "residues": {
+        "A": 442,
+        "B": 129
+      }
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_861ca2f26bc606f76fa6/prepared.json",
+        "sha256": "d134c5b8655e50d11f71e3ce288a3194421af3bd5d9f0d9514604022742a1754"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_861ca2f26bc606f76fa6/input.json",
+        "sha256": "9653c94702ea4a6dcf4413391e1907ec7f81c7fedfa578c56b1c80be39e833cb"
+      },
+      "atom_count": 12065,
+      "residues": {
+        "A": 442,
+        "B": 129
+      }
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_28ec3e08e286dcef328d/prepared.json",
+        "sha256": "44efe2c0c63959793f729148378cc45126e6aee87e4ee7c1a037db9823c79fdc"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_28ec3e08e286dcef328d/input.json",
+        "sha256": "b9e73d90add46adde655bfd08a34947d6f65656b086e0a456e092a827de04963"
+      },
+      "atom_count": 11022,
+      "residues": {
+        "A": 323,
+        "B": 162
+      }
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:independent_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_61ccf32074b1075afea3/prepared.json",
+        "sha256": "e36e546a4a8d1f3bc4a080fa15abb7d60dc1692a4552abb18580a9b85c3420de"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_61ccf32074b1075afea3/input.json",
+        "sha256": "e392441d40b419695cffd715c9461ece03068273cbc74a6badf87fbcd243002b"
+      },
+      "atom_count": 10694,
+      "residues": {
+        "A": 323,
+        "B": 162
+      }
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_29fb335fb60f4a7f7910/prepared.json",
+        "sha256": "8b1246b185465778dec79f289243d3a062cf751caff1b63aee1fd74b1072e8ed"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_29fb335fb60f4a7f7910/input.json",
+        "sha256": "a2097931caa5587001a9212df7cecd7596b0845e4db7869e30a3246b669dca13"
+      },
+      "atom_count": 11053,
+      "residues": {
+        "A": 323,
+        "B": 162
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_48b0f0c5517f46addea0/prepared.json",
+        "sha256": "6b1d0d61d03ce7e4bfd320cfe18e3cbb2aa1c0d8a696694423eb428177f47230"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_48b0f0c5517f46addea0/input.json",
+        "sha256": "1c4a02ad3e458a8827e18df4cd1aae469f3b9d4af59aad722dee82b9b7519b92"
+      },
+      "atom_count": 13455,
+      "residues": {
+        "A": 467,
+        "B": 225
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_1fc5bc54f5ede791fc67/prepared.json",
+        "sha256": "d01e22e13dc1c10d518b31315e8247ea87aeed901260dcd9b0d53af33df8efb5"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_1fc5bc54f5ede791fc67/input.json",
+        "sha256": "27d0075cca971dce908f7f021ad58fd0c823c738f9a4433d202ed57dbc7165dc"
+      },
+      "atom_count": 15463,
+      "residues": {
+        "A": 467,
+        "B": 225
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd4_unchanged:independent_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d6adaba38722fcf4c180/prepared.json",
+        "sha256": "a06e14fb8f0325ea0de02919a7a89652d9f79d4ebf942c78391643136b00b9f6"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d6adaba38722fcf4c180/input.json",
+        "sha256": "ec8e1d87dba9c20130a5ee46f4bc139bfc613b08aa41a809e5e22df20bd9a9f7"
+      },
+      "atom_count": 15675,
+      "residues": {
+        "A": 467,
+        "B": 225
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d76afa9fa8de1df4a3b9/prepared.json",
+        "sha256": "39c9fa0e06bc4943770ccdaa37c792b42459297d10ede520de2d1e787d3a2abc"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d76afa9fa8de1df4a3b9/input.json",
+        "sha256": "1335ab93c0c5c5c9a98c6ac6135c84f2d1a40843263681d2f0ae471c2b6acaf3"
+      },
+      "atom_count": 15465,
+      "residues": {
+        "A": 467,
+        "B": 225
+      }
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:rfd4_unchanged:independent_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_dcf5b2a7cae28ec39926/prepared.json",
+        "sha256": "2694fe86364b37fcecf373f9d176f6c1b6a52f33243bed0043410701650c5333"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_dcf5b2a7cae28ec39926/input.json",
+        "sha256": "b162fc43bcc1ac41908c7510752b3bed1f4e498adaad06ff285aeabf5451cd49"
+      },
+      "atom_count": 12586,
+      "residues": {
+        "A": 585,
+        "B": 129
+      }
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c02682b0812f884635aa/prepared.json",
+        "sha256": "b57ef5d6fa03907ae2e404fa37d78a26707887922fc647846525e82b2f35573a"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c02682b0812f884635aa/input.json",
+        "sha256": "e3842782471a77a15f37125889c1b5d67ff592f8c3c6b05438eba092e24091e2"
+      },
+      "atom_count": 14303,
+      "residues": {
+        "A": 585,
+        "B": 129
+      }
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0b35e96eadf7cc6f3d3b/prepared.json",
+        "sha256": "17c0f9eff49347b8e7fdce7e75f6dae979696eb0200b457cd7780fc8e9876862"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0b35e96eadf7cc6f3d3b/input.json",
+        "sha256": "9b11cd65972804342831a5a6caf0d3b0fad7355f45eefc32fc0c5a400446e65f"
+      },
+      "atom_count": 11487,
+      "residues": {
+        "A": 341,
+        "B": 167
+      }
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:rfd4_unchanged:independent_pair",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b6eaa948b8aec407fd09/prepared.json",
+        "sha256": "3a97b900c8ba452184777e95c2c1ef6c46788a84aa1bb4ee587884626a5c62d7"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b6eaa948b8aec407fd09/input.json",
+        "sha256": "0d68001fc1becc5076c3ec0430994fda5eee26d33a192fddc226c83e47389cc6"
+      },
+      "atom_count": 10620,
+      "residues": {
+        "A": 341,
+        "B": 167
+      }
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e92fd7c7f0547dece898/prepared.json",
+        "sha256": "a293cb86b9968293b692103d2f5f49b5b83281601d685af20501d2f347f3d62d"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e92fd7c7f0547dece898/input.json",
+        "sha256": "74a97fc8aa185cd778fe1ba50c8bc94366b7e9a159fc4f05ab40f475c264750a"
+      },
+      "atom_count": 11506,
+      "residues": {
+        "A": 341,
+        "B": 167
+      }
+    },
+    {
+      "design_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0586f5931efad13ffcda/prepared.json",
+        "sha256": "92ae2b24528902c51576526690fa963387488e969bf87e96aa8bac0b74de23c1"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0586f5931efad13ffcda/input.json",
+        "sha256": "c844d90c6eb2dc86796adc8d9aba1a9d641e567e7d54dc0ff8fff787ee374250"
+      },
+      "atom_count": 12265,
+      "residues": {
+        "A": 428,
+        "B": 148
+      }
+    },
+    {
+      "design_id": "length_b74c75b46db0913b:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b7887fe585b2b28f9836/prepared.json",
+        "sha256": "eb9977411faf57e348b9a6b4f2b34ce931aa872dc75380a3ac9aa40f114804d6"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b7887fe585b2b28f9836/input.json",
+        "sha256": "da7ec06bc4939c22c89aa903b549a1d7d273cecbdf232c25e239bfcc33579ef1"
+      },
+      "atom_count": 12283,
+      "residues": {
+        "A": 428,
+        "B": 148
+      }
+    },
+    {
+      "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e8a404610c64296759a8/prepared.json",
+        "sha256": "5329bec433c762b83e222085935aefc0693ae4ec0c647b11c1729a84e00e6e0a"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e8a404610c64296759a8/input.json",
+        "sha256": "da9e6f0c94962a48dd3a097c394218b55b6cd817ad88faf4d90e147f6b19dc07"
+      },
+      "atom_count": 15271,
+      "residues": {
+        "A": 496,
+        "B": 197
+      }
+    },
+    {
+      "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:partner_swap",
+      "prepared": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_83f975766be65bdc579c/prepared.json",
+        "sha256": "eb205317af40be659a8c7691c9bdd1e8a4464573f5868f20df61666070097661"
+      },
+      "native_input": {
+        "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_83f975766be65bdc579c/input.json",
+        "sha256": "38ba67285b1b85889f3cc21c07ae4b915d696ca72703f626d34b957099b4bf5c"
+      },
+      "atom_count": 15255,
+      "residues": {
+        "A": 496,
+        "B": 197
+      }
+    }
+  ],
+  "ledger_counts": {
+    "unavailable_sequences": 71,
+    "existing_prediction_registered_no_new_attempt": 13,
+    "ready_for_native_CPU_preparation": 20
+  },
+  "predictions_launched": false,
+  "limitation": "Input preparation only; no new structural predictions or biological quality conclusions."
+}

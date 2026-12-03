@@ -1,0 +1,40 @@
+{
+  "status": "review5_proposal_requires_fresh_parent_approval",
+  "change": "Bind original legacy draw to immutable parent audit execution/runtime/structure plus actual upstream source/checkpoint/budget. No invented project implementation field or historical wrapper claim.",
+  "source": {
+    "path": "scripts/run_rfd3_motif_zero_production.py",
+    "sha256": "7719128ac571f5efe8c6e94e07f0496b0c8c67db305f4154cfe9d7113143448b"
+  },
+  "launcher": {
+    "path": "scripts/hpc/ibex_rfd3_production_validate_v3.sbatch",
+    "sha256": "a03b46540a6f5b1ba80c199ed2ae8937c3cf3a75de95da85687e8ead977832ac"
+  },
+  "tests": {
+    "path": "tests/test_rfd3_motif_zero_production.py",
+    "sha256": "507717957d3ece64cca46260be361dffd608767e0090a53e4fd0a0edde54e9da",
+    "result": "27 passed; real original legacy receipt fixture, altered audit/source rejection"
+  },
+  "fixture_provenance": {
+    "path": "tests/fixtures/rfd3_legacy_433033/fixture_provenance.json",
+    "sha256": "34821e4d49d5303b68dfd136a1535ea0d389d6cc202d204a1d9bee0d81a534d3"
+  },
+  "snapshot": "outputs/source-audit/rfd3-motif-zero-production-v3-review5",
+  "snapshot_manifest_sha256": "0f262a9ea13de2b95bc91ad0a2c8898b8508be62ffd9518a5a047de12d4bd56b",
+  "addendum": {
+    "path": "configs/joint_codesign/rfd3_motif_zero_runtime_addendum_v3.activation-proposal.json",
+    "sha256": "a0c3a70a39a130093c262685ac847a40e7cf9ac50c991dcf5355ebd5f5842d40"
+  },
+  "new_CPU_output": "outputs/joint-rfd3-production-validation-v3-review5",
+  "preserved_failed_jobs": [
+    56982969,
+    56983060
+  ],
+  "previous_review4_snapshot": {
+    "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/SHA256SUMS",
+    "sha256": "4cbfe9f940275a7891f78cd46941741c66d9229bd50b318a3fe37c5c3b1272fe"
+  },
+  "local_full_activate": "Not run: exact checkpoint and pinned inference runtime are unavailable locally; actual legacy gate tested against immutable original fixture, prior cluster execution had passed preceding gates.",
+  "approval_created": false,
+  "new_jobs": 0,
+  "sampling_or_registration": false
+}

@@ -1,0 +1,16 @@
+{
+  "status": "parent_approved_cpu_validation_only",
+  "addendum_sha256": "a0c3a70a39a130093c262685ac847a40e7cf9ac50c991dcf5355ebd5f5842d40",
+  "wrapper_sha256": "7719128ac571f5efe8c6e94e07f0496b0c8c67db305f4154cfe9d7113143448b",
+  "source_manifest_sha256": "0f262a9ea13de2b95bc91ad0a2c8898b8508be62ffd9518a5a047de12d4bd56b",
+  "launcher_sha256": "a03b46540a6f5b1ba80c199ed2ae8937c3cf3a75de95da85687e8ead977832ac",
+  "parent_validation": "Reviewed legacy-schema correction and exact immutable fixture regression;32production/orchestration tests pass. Independently verified new and preserved prior snapshot members; actual original/capacity source and checkpoint identities match. Missing historical project wrapper identity remains unknown, not invented. Original parent audit binds execution/runtime/structure.",
+  "authorized_action": "One fresh review5 CPU validate invocation,8CPUs32GiB20minutes,noGPU; preserve failedreview4.",
+  "sampling_authorized": false,
+  "registration_authorized": false,
+  "production_activated": false,
+  "prior_failed_jobs_preserved": [
+    56982969,
+    56983060
+  ]
+}

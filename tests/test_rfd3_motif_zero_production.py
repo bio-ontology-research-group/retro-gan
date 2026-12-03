@@ -179,3 +179,28 @@ def test_real_contextmanager_helper_provenance_unwraps_decorator():
     assert prod.imported_helper_source(prod.zero_mask_sinusoidal)==expected
     assert prod.file_sha(expected)==prod.HELPER_SHA
     assert prod.checked({'path':str(expected),'sha256':prod.HELPER_SHA}).resolve()==expected
+
+
+def test_original_legacy_real_receipts_bind_parent_audit_without_invented_field(tmp_path):
+    import shutil
+    fixture=Path(__file__).parent/'fixtures/rfd3_legacy_433033'
+    provenance=json.loads((fixture/'fixture_provenance.json').read_text())
+    for name,entry in provenance['files'].items():
+        assert prod.file_sha(fixture/name)==entry['sha256']
+        shutil.copyfile(fixture/name,tmp_path/name)
+    execution=json.loads((tmp_path/'execution.json').read_text())
+    assert 'implementation_sha256' not in execution
+    review=json.loads((tmp_path/'parent_review.json').read_text())
+    original={'execution_receipt_sha256':prod.file_sha(tmp_path/'execution.json'),
+        'structure_sha256':review['structure_sha256']}
+    result=prod.validate_original_legacy(original,tmp_path,prod.reference(tmp_path/'parent_review.json'),execution['source'],execution['checkpoint'])
+    assert result['historical_project_implementation_sha256'] is None
+    for field,bad in [('execution_sha256','0'*64),('runtime_sha256','0'*64),
+                      ('structure_sha256','0'*64),('successful_capacity_attempt',123),
+                      ('default_dense_model_path',False)]:
+        changed=copy.deepcopy(review);changed[field]=bad;write(tmp_path/'parent_review.json',changed)
+        with pytest.raises(ValueError,match='Original'):
+            prod.validate_original_legacy(original,tmp_path,prod.reference(tmp_path/'parent_review.json'),execution['source'],execution['checkpoint'])
+    shutil.copyfile(fixture/'parent_review.json',tmp_path/'parent_review.json')
+    with pytest.raises(ValueError,match='identity/budget'):
+        prod.validate_original_legacy(original,tmp_path,prod.reference(tmp_path/'parent_review.json'),{'commit':'other'},execution['checkpoint'])

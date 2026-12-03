@@ -1,0 +1,65 @@
+{
+  "adapted": false,
+  "case": {
+    "expected_polymers": {
+      "protein": 585,
+      "rna": 129
+    },
+    "kind": "synthetic_joint",
+    "parser_fixture_sha256": "4b5328104654b306f1e48e18f2305760d07f5d8ee9b798107df0760b259d5c95",
+    "scope": "Synthetic RNA/protein feasibility; not a retron or function claim",
+    "specification": {
+      "contig": "129-129R,/0,585-585",
+      "input": "parser_template.pdb",
+      "length": "714-714",
+      "select_fixed_atoms": false,
+      "select_unfixed_sequence": true
+    }
+  },
+  "checkpoint": {
+    "bytes": 2690139762,
+    "foundry_revision": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license": "BSD-3-Clause",
+    "pristine_baseline": true,
+    "sha256": "e8802fbc008cb4cf5a9a04985a331fb068288bdd9a5fcc6deb0861b09699039a",
+    "slurm_job_id": "432628",
+    "source_url": "https://files.ipd.uw.edu/pub/rfdiffusion3na/rfd3na-1190.ckpt",
+    "upstream_checksum_available": false
+  },
+  "command": [
+    "/mnt/data/u/hohndor/retro-gan/outputs/envs/rfd3na/.pixi/envs/default/bin/python",
+    "-m",
+    "retro_gan.models.joint_diffusion",
+    "_native",
+    "--source",
+    "/mnt/data/u/hohndor/retro-gan/outputs/tools/foundry-1acc43ad",
+    "--overrides",
+    "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd3na-full-433033/design/native_overrides.json",
+    "--runtime-output",
+    "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd3na-full-433033/design/resolved_runtime.json"
+  ],
+  "elapsed_seconds": 91.62747829593718,
+  "exit_code": 0,
+  "gpu_name": "NVIDIA H200",
+  "gpu_total_bytes": 150120759296,
+  "prepared_manifest": {
+    "case_sha256": "d9c49fb43fb793132c49330cd63803a16cf2901c5c586c18ea515753954ebd9a",
+    "input_sha256": "dbf7a0787e935bc5f1f625e411a1b909728331e6fd6cb2454831c4863a835f8b"
+  },
+  "samples": 1,
+  "seed": 17,
+  "software": {
+    "atomworks": "3.0.2",
+    "biotite": "1.6.0",
+    "rc-foundry": "1.0.0",
+    "torch": "2.11.0+cu128"
+  },
+  "source": {
+    "commit": "1acc43ad5dc5124988a15b0aaa5a4bc5e9082bcb",
+    "license_sha256": "2cd97cd8d0096cc2f815825c731865d8e0bd0f265020fe9c54a8615ac0ae22eb",
+    "repository": "https://github.com/RosettaCommons/foundry"
+  },
+  "started_utc": "2026-12-02T20:08:24.372482+00:00",
+  "steps": 200,
+  "task": "unchanged_joint_foundation_baseline"
+}

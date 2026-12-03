@@ -1,0 +1,1541 @@
+{
+  "fabric_precision_class": "MixedPrecision",
+  "fabric_precision_value": "bf16-mixed",
+  "parameter_dtypes": {
+    "torch.float32": 336081060
+  },
+  "peak_gpu_allocated_bytes": 102570565632,
+  "peak_gpu_reserved_bytes": 105241378816,
+  "resolved_checkpoint_config": {
+    "callbacks": {
+      "dump_validation_structures_callback": {
+        "_target_": "rfd3na.trainer.dump_validation_structures.DumpValidationStructuresCallback",
+        "align_trajectories": false,
+        "dump_denoised_trajectories_only": false,
+        "dump_every_n": 4,
+        "dump_prediction_metadata_json": true,
+        "dump_predictions": true,
+        "dump_trajectories": false,
+        "one_model_per_file": true,
+        "save_dir": "/net/scratch/raktim/training/logs/train/rfd3nana-ss_unindex/2026-03-28_12-34_JOB_8882402/val_structures",
+        "verbose": false
+      },
+      "log_af3_training_losses_callback": {
+        "_target_": "rfd3na._core.callbacks.train_logging.LogAF3TrainingLossesCallback",
+        "log_every_n": 25,
+        "log_full_batch_losses": false
+      },
+      "log_dataset_sampling_ratios_callback": {
+        "_target_": "rfd3na._core.callbacks.train_logging.LogDatasetSamplingRatiosCallback"
+      },
+      "log_design_validation_metrics_callback": {
+        "_target_": "rfd3na.callbacks.LogDesignValidationMetricsCallback"
+      },
+      "log_learning_rate_callback": {
+        "_target_": "rfd3na._core.callbacks.train_logging.LogLearningRateCallback",
+        "log_every_n": 25
+      },
+      "log_model_parameters_callback": {
+        "_target_": "rfd3na._core.callbacks.train_logging.LogModelParametersCallback"
+      },
+      "store_validation_metrics_in_df_callback": {
+        "_target_": "rfd3na._core.callbacks.metrics_logging.StoreValidationMetricsInDFCallback",
+        "metrics_to_save": "all",
+        "save_dir": "/net/scratch/raktim/training/logs/train/rfd3nana-ss_unindex/2026-03-28_12-34_JOB_8882402/val_metrics"
+      }
+    },
+    "ckpt_path": "/net/scratch/raktim/training/logs/train/rfd3nana-ss_unindex/2026-03-27_13-56_JOB_8772809/ckpt/epoch-1080.ckpt",
+    "dataloader": {
+      "train": {
+        "dataloader_params": {
+          "batch_size": 1,
+          "num_workers": 2,
+          "prefetch_factor": 6
+        },
+        "n_fallback_retries": 4
+      },
+      "val": {
+        "dataloader_params": {
+          "batch_size": 1,
+          "num_workers": 2,
+          "prefetch_factor": 6
+        },
+        "n_fallback_retries": 0
+      }
+    },
+    "datasets": {
+      "crop_size": 256,
+      "diffusion_batch_size_inference": 8,
+      "diffusion_batch_size_train": 32,
+      "global_transform_args": {
+        "add_na_pair_features": false,
+        "association_scheme": "atom23",
+        "center_option": "diffuse",
+        "central_atom": "CB",
+        "generate_conformers": true,
+        "generate_conformers_for_non_protein_only": true,
+        "ground_truth_conformer_policy": "IGNORE",
+        "keep_full_binder_in_spatial_crop": false,
+        "max_binder_length": 170,
+        "max_ppi_hotspots_frac_to_provide": 0.2,
+        "max_ss_frac_to_provide": 0.4,
+        "max_ss_island_len": 10,
+        "meta_conditioning_probabilities": {
+          "add_1d_ss_features": 0.1,
+          "add_global_is_non_loopy_feature": 0.99,
+          "add_ppi_hotspots": 0.75,
+          "calculate_NA_SS": 0.5,
+          "calculate_hbonds": 0.2,
+          "calculate_rasa": 0.6,
+          "featurize_plddt": 0.9,
+          "full_binder_crop": 0.75,
+          "hbond_subsample": 0.5,
+          "keep_protein_motif_rasa": 0.1,
+          "p_canonical_bp_filter": 0.2,
+          "p_is_nucleic_ss_example": 0.5,
+          "p_nucleic_ss_show_partial_feats": 0.7,
+          "unindex_insert_random_break": 0.1,
+          "unindex_leak_global_index": 0.1,
+          "unindex_remove_random_break": 0.1
+        },
+        "min_ss_island_len": 1,
+        "n_atoms_per_token": 14,
+        "ppi_hotspot_max_distance": 4.5,
+        "provide_elements_for_unindexed_components": true,
+        "provide_reference_conformer_when_unmasked": true,
+        "sigma_perturb": 2.0,
+        "sigma_perturb_com": 1.0,
+        "train_conditions": {
+          "island": {
+            "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+            "frequency": 10.0,
+            "island_sampling_kwargs": {
+              "island_len_max": 12,
+              "island_len_min": 1,
+              "n_islands_max": 5,
+              "n_islands_min": 2
+            },
+            "name": "island",
+            "p_diffuse_motif_sidechains": 0.8,
+            "p_diffuse_subgraph_atoms": 0.0,
+            "p_fix_motif_coordinates": 0.8,
+            "p_fix_motif_sequence": 0.2,
+            "p_unindex_motif_tokens": 0.5,
+            "subgraph_sampling_kwargs": {
+              "hetatom_n_bond_expectation": null,
+              "hetatom_p_fix_all": null,
+              "residue_n_bond_expectation": null,
+              "residue_p_fix_all": null,
+              "residue_p_seed_furthest_from_o": null
+            }
+          },
+          "ppi": {
+            "_target_": "rfd3na.transforms.training_conditions.PPICondition",
+            "frequency": 0.0
+          },
+          "sequence_design": {
+            "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+            "frequency": 0.5,
+            "island_sampling_kwargs": {
+              "island_len_max": 999999999,
+              "island_len_min": 99999,
+              "n_islands_max": 5,
+              "n_islands_min": 2
+            },
+            "name": "sequence_design",
+            "p_diffuse_motif_sidechains": 1.0,
+            "p_diffuse_subgraph_atoms": 0.0,
+            "p_fix_motif_coordinates": 0.8,
+            "p_fix_motif_sequence": 0.1,
+            "p_unindex_motif_tokens": 0.0,
+            "subgraph_sampling_kwargs": {
+              "hetatom_n_bond_expectation": null,
+              "hetatom_p_fix_all": null,
+              "residue_n_bond_expectation": null,
+              "residue_p_fix_all": null,
+              "residue_p_seed_furthest_from_o": null
+            }
+          },
+          "tipatom": {
+            "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+            "frequency": 5.0,
+            "island_sampling_kwargs": {
+              "island_len_max": 1,
+              "island_len_min": 1,
+              "n_islands_max": 12,
+              "n_islands_min": 2
+            },
+            "name": "tipatom",
+            "p_diffuse_motif_sidechains": 0.0,
+            "p_diffuse_subgraph_atoms": 1.0,
+            "p_fix_motif_coordinates": 1.0,
+            "p_fix_motif_sequence": 0.7,
+            "p_unindex_motif_tokens": 0.5,
+            "subgraph_sampling_kwargs": {
+              "hetatom_n_bond_expectation": 8,
+              "hetatom_p_fix_all": 0.5,
+              "residue_n_bond_expectation": 3.0,
+              "residue_p_fix_all": 0.05,
+              "residue_p_seed_furthest_from_o": 0.8
+            }
+          },
+          "unconditional": {
+            "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+            "frequency": 1.0,
+            "island_sampling_kwargs": {
+              "island_len_max": 0,
+              "island_len_min": 0,
+              "n_islands_max": 0,
+              "n_islands_min": 0
+            },
+            "name": "unconditional",
+            "p_diffuse_motif_sidechains": 0.0,
+            "p_diffuse_subgraph_atoms": 0.0,
+            "p_fix_motif_coordinates": 0.0,
+            "p_fix_motif_sequence": 0.0,
+            "p_unindex_motif_tokens": 0.0,
+            "subgraph_sampling_kwargs": {
+              "hetatom_n_bond_expectation": null,
+              "hetatom_p_fix_all": null,
+              "residue_n_bond_expectation": null,
+              "residue_p_fix_all": null,
+              "residue_p_seed_furthest_from_o": null
+            }
+          }
+        },
+        "use_element_for_atom_names_of_atomized_tokens": true
+      },
+      "max_atoms_in_crop": 2560,
+      "n_recycles_train": 2,
+      "n_recycles_validation": 1,
+      "pipeline_target": "rfd3na.transforms.pipelines.build_atom14_base_pipeline",
+      "train": {
+        "monomer_distillation": {
+          "dataset": {
+            "_target_": "atomworks.ml.datasets.StructuralDatasetWrapper",
+            "cif_parser_args": {
+              "cache_dir": null,
+              "load_from_cache": false,
+              "save_to_cache": false
+            },
+            "dataset": {
+              "_target_": "atomworks.ml.datasets.PandasDataset",
+              "columns_to_load": [
+                "example_id",
+                "path"
+              ],
+              "data": "/projects/ml/datahub/dfs/distillation/af2_distillation_facebook/af2_distillation_facebook.parquet",
+              "id_column": "example_id",
+              "name": "af2fb_distillation"
+            },
+            "dataset_parser": {
+              "_target_": "atomworks.ml.datasets.parsers.GenericDFParser",
+              "pn_unit_iid_colnames": null
+            },
+            "save_failed_examples_to_dir": null,
+            "transform": {
+              "_target_": "rfd3na.transforms.pipelines.build_atom14_base_pipeline",
+              "add_na_pair_features": false,
+              "allowed_types": "ALL",
+              "association_scheme": "atom23",
+              "atom_1d_features": {
+                "active_acceptor": 1,
+                "active_donor": 1,
+                "has_zero_occupancy": 1,
+                "is_atom_level_hotspot": 1,
+                "ref_atom_name_chars": 256,
+                "ref_atomwise_rasa": 3,
+                "ref_charge": 1,
+                "ref_element": 128,
+                "ref_is_motif_atom_unindexed": 1,
+                "ref_is_motif_atom_with_fixed_coord": 1,
+                "ref_mask": 1,
+                "ref_pos": 3
+              },
+              "b_factor_min": 70,
+              "center_option": "diffuse",
+              "central_atom": "CB",
+              "crop_center_cutoff_distance": 15.0,
+              "crop_contiguous_probability": 0.25,
+              "crop_size": 256,
+              "crop_spatial_probability": 0.75,
+              "diffusion_batch_size": 32,
+              "dna_contact_crop_probability": 0.0,
+              "generate_conformers": true,
+              "generate_conformers_for_non_protein_only": true,
+              "ground_truth_conformer_policy": "IGNORE",
+              "is_inference": false,
+              "keep_full_binder_in_spatial_crop": false,
+              "max_atoms_in_crop": 2560,
+              "max_binder_length": 170,
+              "max_ppi_hotspots_frac_to_provide": 0.2,
+              "max_ss_frac_to_provide": 0.4,
+              "max_ss_island_len": 10,
+              "meta_conditioning_probabilities": {
+                "add_1d_ss_features": 0.1,
+                "add_global_is_non_loopy_feature": 0.99,
+                "add_ppi_hotspots": 0.75,
+                "calculate_NA_SS": 0.5,
+                "calculate_hbonds": 0.2,
+                "calculate_rasa": 0.6,
+                "featurize_plddt": 0.9,
+                "full_binder_crop": 0.75,
+                "hbond_subsample": 0.5,
+                "keep_protein_motif_rasa": 0.1,
+                "p_canonical_bp_filter": 0.2,
+                "p_is_nucleic_ss_example": 0.5,
+                "p_nucleic_ss_show_partial_feats": 0.7,
+                "unindex_insert_random_break": 0.1,
+                "unindex_leak_global_index": 0.1,
+                "unindex_remove_random_break": 0.1
+              },
+              "min_ss_island_len": 1,
+              "n_atoms_per_token": 14,
+              "ppi_hotspot_max_distance": 4.5,
+              "provide_elements_for_unindexed_components": true,
+              "provide_reference_conformer_when_unmasked": true,
+              "residue_cache_dir": "/net/tukwila/lschaaf/datahub/MACE-Egret-3-noH/mace_embeddings",
+              "return_atom_array": false,
+              "sigma_data": 16,
+              "sigma_perturb": 2.0,
+              "sigma_perturb_com": 1.0,
+              "token_1d_features": {
+                "is_dna_token": 1,
+                "is_non_loopy": 1,
+                "is_protein_token": 1,
+                "is_rna_token": 1,
+                "ref_motif_token_type": 3,
+                "ref_plddt": 1,
+                "restype": 32
+              },
+              "token_2d_features": {
+                "bp_partners": 3
+              },
+              "train_conditions": {
+                "island": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 10.0,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 12,
+                    "island_len_min": 1,
+                    "n_islands_max": 5,
+                    "n_islands_min": 2
+                  },
+                  "name": "island",
+                  "p_diffuse_motif_sidechains": 0.8,
+                  "p_diffuse_subgraph_atoms": 0.0,
+                  "p_fix_motif_coordinates": 0.8,
+                  "p_fix_motif_sequence": 0.2,
+                  "p_unindex_motif_tokens": 0.5,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": null,
+                    "hetatom_p_fix_all": null,
+                    "residue_n_bond_expectation": null,
+                    "residue_p_fix_all": null,
+                    "residue_p_seed_furthest_from_o": null
+                  }
+                },
+                "ppi": {
+                  "_target_": "rfd3na.transforms.training_conditions.PPICondition",
+                  "frequency": 0.0
+                },
+                "sequence_design": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 0.5,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 999999999,
+                    "island_len_min": 99999,
+                    "n_islands_max": 5,
+                    "n_islands_min": 2
+                  },
+                  "name": "sequence_design",
+                  "p_diffuse_motif_sidechains": 1.0,
+                  "p_diffuse_subgraph_atoms": 0.0,
+                  "p_fix_motif_coordinates": 0.8,
+                  "p_fix_motif_sequence": 0.1,
+                  "p_unindex_motif_tokens": 0.0,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": null,
+                    "hetatom_p_fix_all": null,
+                    "residue_n_bond_expectation": null,
+                    "residue_p_fix_all": null,
+                    "residue_p_seed_furthest_from_o": null
+                  }
+                },
+                "tipatom": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 5.0,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 1,
+                    "island_len_min": 1,
+                    "n_islands_max": 12,
+                    "n_islands_min": 2
+                  },
+                  "name": "tipatom",
+                  "p_diffuse_motif_sidechains": 0.0,
+                  "p_diffuse_subgraph_atoms": 1.0,
+                  "p_fix_motif_coordinates": 1.0,
+                  "p_fix_motif_sequence": 0.7,
+                  "p_unindex_motif_tokens": 0.5,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": 8,
+                    "hetatom_p_fix_all": 0.5,
+                    "residue_n_bond_expectation": 3.0,
+                    "residue_p_fix_all": 0.05,
+                    "residue_p_seed_furthest_from_o": 0.8
+                  }
+                },
+                "unconditional": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 1.0,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 0,
+                    "island_len_min": 0,
+                    "n_islands_max": 0,
+                    "n_islands_min": 0
+                  },
+                  "name": "unconditional",
+                  "p_diffuse_motif_sidechains": 0.0,
+                  "p_diffuse_subgraph_atoms": 0.0,
+                  "p_fix_motif_coordinates": 0.0,
+                  "p_fix_motif_sequence": 0.0,
+                  "p_unindex_motif_tokens": 0.0,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": null,
+                    "hetatom_p_fix_all": null,
+                    "residue_n_bond_expectation": null,
+                    "residue_p_fix_all": null,
+                    "residue_p_seed_furthest_from_o": null
+                  }
+                }
+              },
+              "use_element_for_atom_names_of_atomized_tokens": true,
+              "zero_occ_on_exposure_after_cropping": false
+            }
+          },
+          "probability": 0.0
+        },
+        "pdb": {
+          "probability": 0.6,
+          "sub_datasets": {
+            "interface": {
+              "dataset": {
+                "_target_": "atomworks.ml.datasets.StructuralDatasetWrapper",
+                "cif_parser_args": {
+                  "cache_dir": "/net/tukwila/ncorley/cifutils/cache",
+                  "load_from_cache": true,
+                  "save_to_cache": false
+                },
+                "dataset": {
+                  "_target_": "atomworks.ml.datasets.PandasDataset",
+                  "columns_to_load": [
+                    "example_id",
+                    "pdb_id",
+                    "assembly_id",
+                    "deposition_date",
+                    "resolution",
+                    "num_polymer_pn_units",
+                    "method",
+                    "cluster",
+                    "n_prot",
+                    "n_nuc",
+                    "n_ligand",
+                    "n_peptide",
+                    "pn_unit_1_iid",
+                    "pn_unit_2_iid",
+                    "pn_unit_1_non_polymer_res_names",
+                    "pn_unit_2_non_polymer_res_names",
+                    "is_inter_molecule",
+                    "all_pn_unit_iids_after_processing",
+                    "involves_loi"
+                  ],
+                  "data": "/projects/ml/datahub/dfs/af3_splits/2024_12_16//interfaces_df_train.parquet",
+                  "filters": [
+                    "deposition_date < '2021-09-30'",
+                    "resolution < 9.0",
+                    "num_polymer_pn_units <= 300",
+                    "cluster.notnull()",
+                    "~(pn_unit_1_non_polymer_res_names.notnull() and pn_unit_1_non_polymer_res_names.str.contains('(?:^|,)\\s*(?:144|15P|1PE|2F2|2JC|3HR|3SY|7N5|7PE|9JE|AAE|ABA|ACE|ACN|ACT|ACY|AZI|BAM|BCN|BCT|BDN|BEN|BME|BO3|BTB|BTC|BU1|C8E|CAD|CAQ|CBM|CCN|CIT|CL|CLR|CM|CMO|CO3|CPT|CXS|D10|DEP|DIO|DMS|DN|DOD|DOX|EDO|EEE|EGL|EOH|EOX|EPE|ETF|FCY|FJO|FLC|FMT|FW5|GOL|GSH|GTT|GYF|HED|IHP|IHS|IMD|IOD|IPA|IPH|LDA|MB3|MEG|MES|MLA|MLI|MOH|MPD|MRD|MSE|MYR|N|NA|NH2|NH4|NHE|NO3|O4B|OHE|OLA|OLC|OMB|OME|OXA|P6G|PE3|PE4|PEG|PEO|PEP|PG0|PG4|PGE|PGR|PLM|PO4|POL|POP|PVO|SAR|SCN|SEO|SIN|SO4|SPD|SPM|SR|STE|STO|STU|TAR|TBU|TME|TRS|UNK|UNL|UNX|UPL|URE)\\s*(?:,|$)', regex=True))",
+                    "~(pn_unit_2_non_polymer_res_names.notnull() and pn_unit_2_non_polymer_res_names.str.contains('(?:^|,)\\s*(?:144|15P|1PE|2F2|2JC|3HR|3SY|7N5|7PE|9JE|AAE|ABA|ACE|ACN|ACT|ACY|AZI|BAM|BCN|BCT|BDN|BEN|BME|BO3|BTB|BTC|BU1|C8E|CAD|CAQ|CBM|CCN|CIT|CL|CLR|CM|CMO|CO3|CPT|CXS|D10|DEP|DIO|DMS|DN|DOD|DOX|EDO|EEE|EGL|EOH|EOX|EPE|ETF|FCY|FJO|FLC|FMT|FW5|GOL|GSH|GTT|GYF|HED|IHP|IHS|IMD|IOD|IPA|IPH|LDA|MB3|MEG|MES|MLA|MLI|MOH|MPD|MRD|MSE|MYR|N|NA|NH2|NH4|NHE|NO3|O4B|OHE|OLA|OLC|OMB|OME|OXA|P6G|PE3|PE4|PEG|PEO|PEP|PG0|PG4|PGE|PGR|PLM|PO4|POL|POP|PVO|SAR|SCN|SEO|SIN|SO4|SPD|SPM|SR|STE|STO|STU|TAR|TBU|TME|TRS|UNK|UNL|UNX|UPL|URE)\\s*(?:,|$)', regex=True))",
+                    "is_inter_molecule"
+                  ],
+                  "id_column": "example_id",
+                  "name": "interface"
+                },
+                "dataset_parser": {
+                  "_target_": "atomworks.ml.datasets.parsers.InterfacesDFParser",
+                  "base_dir": "/projects/ml/frozen_pdb_copies/2025_07_13_pdb"
+                },
+                "save_failed_examples_to_dir": null,
+                "transform": {
+                  "_target_": "rfd3na.transforms.pipelines.build_atom14_base_pipeline",
+                  "add_na_pair_features": false,
+                  "allowed_types": "ALL",
+                  "association_scheme": "atom23",
+                  "atom_1d_features": {
+                    "active_acceptor": 1,
+                    "active_donor": 1,
+                    "has_zero_occupancy": 1,
+                    "is_atom_level_hotspot": 1,
+                    "ref_atom_name_chars": 256,
+                    "ref_atomwise_rasa": 3,
+                    "ref_charge": 1,
+                    "ref_element": 128,
+                    "ref_is_motif_atom_unindexed": 1,
+                    "ref_is_motif_atom_with_fixed_coord": 1,
+                    "ref_mask": 1,
+                    "ref_pos": 3
+                  },
+                  "b_factor_min": null,
+                  "center_option": "diffuse",
+                  "central_atom": "CB",
+                  "crop_center_cutoff_distance": 15.0,
+                  "crop_contiguous_probability": 0.0,
+                  "crop_size": 256,
+                  "crop_spatial_probability": 1.0,
+                  "diffusion_batch_size": 32,
+                  "dna_contact_crop_probability": 0.0,
+                  "filters": [
+                    "pdb_id not in [\"7rte\", \"7m5w\", \"7n5u\"]",
+                    "pdb_id not in [\"3di3\", \"5o45\", \"1z92\", \"2gy5\", \"4zxb\"]",
+                    "pdb_id not in [\"1drz\", \"2m8k\", \"2miy\", \"3q3z\", \"4oqu\", \"4plx\", \"4znp\", \"7kd1\", \"7kga\", \"7qr4\"]",
+                    "deposition_date < '2024-12-16'",
+                    "resolution < 9.0",
+                    "num_polymer_pn_units <= 300",
+                    "cluster.notnull()",
+                    "~(pn_unit_1_non_polymer_res_names.notnull() and pn_unit_1_non_polymer_res_names.str.contains('(?:^|,)\\s*(?:144|15P|1PE|2F2|2JC|3HR|3SY|7N5|7PE|9JE|AAE|ABA|ACE|ACN|ACT|ACY|AZI|BAM|BCN|BCT|BDN|BEN|BME|BO3|BTB|BTC|BU1|C8E|CAD|CAQ|CBM|CCN|CIT|CL|CLR|CM|CMO|CO3|CPT|CXS|D10|DEP|DIO|DMS|DN|DOD|DOX|EDO|EEE|EGL|EOH|EOX|EPE|ETF|FCY|FJO|FLC|FMT|FW5|GOL|GSH|GTT|GYF|HED|IHP|IHS|IMD|IOD|IPA|IPH|LDA|MB3|MEG|MES|MLA|MLI|MOH|MPD|MRD|MSE|MYR|N|NA|NH2|NH4|NHE|NO3|O4B|OHE|OLA|OLC|OMB|OME|OXA|P6G|PE3|PE4|PEG|PEO|PEP|PG0|PG4|PGE|PGR|PLM|PO4|POL|POP|PVO|SAR|SCN|SEO|SIN|SO4|SPD|SPM|SR|STE|STO|STU|TAR|TBU|TME|TRS|UNK|UNL|UNX|UPL|URE)\\s*(?:,|$)', regex=True))",
+                    "~(pn_unit_2_non_polymer_res_names.notnull() and pn_unit_2_non_polymer_res_names.str.contains('(?:^|,)\\s*(?:144|15P|1PE|2F2|2JC|3HR|3SY|7N5|7PE|9JE|AAE|ABA|ACE|ACN|ACT|ACY|AZI|BAM|BCN|BCT|BDN|BEN|BME|BO3|BTB|BTC|BU1|C8E|CAD|CAQ|CBM|CCN|CIT|CL|CLR|CM|CMO|CO3|CPT|CXS|D10|DEP|DIO|DMS|DN|DOD|DOX|EDO|EEE|EGL|EOH|EOX|EPE|ETF|FCY|FJO|FLC|FMT|FW5|GOL|GSH|GTT|GYF|HED|IHP|IHS|IMD|IOD|IPA|IPH|LDA|MB3|MEG|MES|MLA|MLI|MOH|MPD|MRD|MSE|MYR|N|NA|NH2|NH4|NHE|NO3|O4B|OHE|OLA|OLC|OMB|OME|OXA|P6G|PE3|PE4|PEG|PEO|PEP|PG0|PG4|PGE|PGR|PLM|PO4|POL|POP|PVO|SAR|SCN|SEO|SIN|SO4|SPD|SPM|SR|STE|STO|STU|TAR|TBU|TME|TRS|UNK|UNL|UNX|UPL|URE)\\s*(?:,|$)', regex=True))",
+                    "is_inter_molecule"
+                  ],
+                  "generate_conformers": true,
+                  "generate_conformers_for_non_protein_only": true,
+                  "ground_truth_conformer_policy": "IGNORE",
+                  "is_inference": false,
+                  "keep_full_binder_in_spatial_crop": false,
+                  "max_atoms_in_crop": 2560,
+                  "max_binder_length": 170,
+                  "max_ppi_hotspots_frac_to_provide": 0.2,
+                  "max_ss_frac_to_provide": 0.4,
+                  "max_ss_island_len": 10,
+                  "meta_conditioning_probabilities": {
+                    "add_1d_ss_features": 0.1,
+                    "add_global_is_non_loopy_feature": 0.99,
+                    "add_ppi_hotspots": 0.75,
+                    "calculate_NA_SS": 0.5,
+                    "calculate_hbonds": 0.2,
+                    "calculate_rasa": 0.6,
+                    "featurize_plddt": 0.9,
+                    "full_binder_crop": 0.75,
+                    "hbond_subsample": 0.5,
+                    "keep_protein_motif_rasa": 0.1,
+                    "p_canonical_bp_filter": 0.2,
+                    "p_is_nucleic_ss_example": 0.5,
+                    "p_nucleic_ss_show_partial_feats": 0.7,
+                    "unindex_insert_random_break": 0.1,
+                    "unindex_leak_global_index": 0.1,
+                    "unindex_remove_random_break": 0.1
+                  },
+                  "min_ss_island_len": 1,
+                  "n_atoms_per_token": 14,
+                  "ppi_hotspot_max_distance": 4.5,
+                  "provide_elements_for_unindexed_components": true,
+                  "provide_reference_conformer_when_unmasked": true,
+                  "residue_cache_dir": "/net/tukwila/lschaaf/datahub/MACE-Egret-3-noH/mace_embeddings",
+                  "return_atom_array": false,
+                  "sigma_data": 16,
+                  "sigma_perturb": 2.0,
+                  "sigma_perturb_com": 1.0,
+                  "token_1d_features": {
+                    "is_dna_token": 1,
+                    "is_non_loopy": 1,
+                    "is_protein_token": 1,
+                    "is_rna_token": 1,
+                    "ref_motif_token_type": 3,
+                    "ref_plddt": 1,
+                    "restype": 32
+                  },
+                  "token_2d_features": {
+                    "bp_partners": 3
+                  },
+                  "train_conditions": {
+                    "island": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 10.0,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 12,
+                        "island_len_min": 1,
+                        "n_islands_max": 5,
+                        "n_islands_min": 2
+                      },
+                      "name": "island",
+                      "p_diffuse_motif_sidechains": 0.8,
+                      "p_diffuse_subgraph_atoms": 0.0,
+                      "p_fix_motif_coordinates": 0.8,
+                      "p_fix_motif_sequence": 0.2,
+                      "p_unindex_motif_tokens": 0.5,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": null,
+                        "hetatom_p_fix_all": null,
+                        "residue_n_bond_expectation": null,
+                        "residue_p_fix_all": null,
+                        "residue_p_seed_furthest_from_o": null
+                      }
+                    },
+                    "ppi": {
+                      "_target_": "rfd3na.transforms.training_conditions.PPICondition",
+                      "frequency": 0.0
+                    },
+                    "sequence_design": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 0.5,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 999999999,
+                        "island_len_min": 99999,
+                        "n_islands_max": 5,
+                        "n_islands_min": 2
+                      },
+                      "name": "sequence_design",
+                      "p_diffuse_motif_sidechains": 1.0,
+                      "p_diffuse_subgraph_atoms": 0.0,
+                      "p_fix_motif_coordinates": 0.8,
+                      "p_fix_motif_sequence": 0.1,
+                      "p_unindex_motif_tokens": 0.0,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": null,
+                        "hetatom_p_fix_all": null,
+                        "residue_n_bond_expectation": null,
+                        "residue_p_fix_all": null,
+                        "residue_p_seed_furthest_from_o": null
+                      }
+                    },
+                    "tipatom": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 5.0,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 1,
+                        "island_len_min": 1,
+                        "n_islands_max": 12,
+                        "n_islands_min": 2
+                      },
+                      "name": "tipatom",
+                      "p_diffuse_motif_sidechains": 0.0,
+                      "p_diffuse_subgraph_atoms": 1.0,
+                      "p_fix_motif_coordinates": 1.0,
+                      "p_fix_motif_sequence": 0.7,
+                      "p_unindex_motif_tokens": 0.5,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": 8,
+                        "hetatom_p_fix_all": 0.5,
+                        "residue_n_bond_expectation": 3.0,
+                        "residue_p_fix_all": 0.05,
+                        "residue_p_seed_furthest_from_o": 0.8
+                      }
+                    },
+                    "unconditional": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 1.0,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 0,
+                        "island_len_min": 0,
+                        "n_islands_max": 0,
+                        "n_islands_min": 0
+                      },
+                      "name": "unconditional",
+                      "p_diffuse_motif_sidechains": 0.0,
+                      "p_diffuse_subgraph_atoms": 0.0,
+                      "p_fix_motif_coordinates": 0.0,
+                      "p_fix_motif_sequence": 0.0,
+                      "p_unindex_motif_tokens": 0.0,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": null,
+                        "hetatom_p_fix_all": null,
+                        "residue_n_bond_expectation": null,
+                        "residue_p_fix_all": null,
+                        "residue_p_seed_furthest_from_o": null
+                      }
+                    }
+                  },
+                  "use_element_for_atom_names_of_atomized_tokens": true,
+                  "zero_occ_on_exposure_after_cropping": false
+                }
+              },
+              "weights": {
+                "_target_": "atomworks.ml.samplers.calculate_weights_for_pdb_dataset_df",
+                "alphas": {
+                  "a_ligand": 1.0,
+                  "a_loi": 5.0,
+                  "a_nuc": 3.0,
+                  "a_prot": 3.0
+                },
+                "beta": 0.5
+              }
+            },
+            "pn_unit": {
+              "dataset": {
+                "_target_": "atomworks.ml.datasets.StructuralDatasetWrapper",
+                "cif_parser_args": {
+                  "cache_dir": "/net/tukwila/ncorley/cifutils/cache",
+                  "load_from_cache": true,
+                  "save_to_cache": false
+                },
+                "dataset": {
+                  "_target_": "atomworks.ml.datasets.PandasDataset",
+                  "columns_to_load": [
+                    "example_id",
+                    "pdb_id",
+                    "assembly_id",
+                    "deposition_date",
+                    "resolution",
+                    "num_polymer_pn_units",
+                    "method",
+                    "cluster",
+                    "n_prot",
+                    "n_nuc",
+                    "n_ligand",
+                    "n_peptide",
+                    "total_num_atoms_in_unprocessed_assembly",
+                    "q_pn_unit_iid",
+                    "q_pn_unit_non_polymer_res_names",
+                    "all_pn_unit_iids_after_processing",
+                    "q_pn_unit_is_loi"
+                  ],
+                  "data": "/projects/ml/datahub/dfs/af3_splits/2024_12_16//pn_units_df_train.parquet",
+                  "filters": [
+                    "pdb_id not in [\"7rte\", \"7m5w\", \"7n5u\"]",
+                    "pdb_id not in [\"3di3\", \"5o45\", \"1z92\", \"2gy5\", \"4zxb\"]",
+                    "pdb_id not in [\"1drz\", \"2m8k\", \"2miy\", \"3q3z\", \"4oqu\", \"4plx\", \"4znp\", \"7kd1\", \"7kga\", \"7qr4\"]",
+                    "deposition_date < '2024-12-16'",
+                    "resolution < 9.0",
+                    "num_polymer_pn_units <= 300",
+                    "cluster.notnull()",
+                    "~(q_pn_unit_non_polymer_res_names.notnull() and q_pn_unit_non_polymer_res_names.str.contains('(?:^|,)\\s*(?:144|15P|1PE|2F2|2JC|3HR|3SY|7N5|7PE|9JE|AAE|ABA|ACE|ACN|ACT|ACY|AZI|BAM|BCN|BCT|BDN|BEN|BME|BO3|BTB|BTC|BU1|C8E|CAD|CAQ|CBM|CCN|CIT|CL|CLR|CM|CMO|CO3|CPT|CXS|D10|DEP|DIO|DMS|DN|DOD|DOX|EDO|EEE|EGL|EOH|EOX|EPE|ETF|FCY|FJO|FLC|FMT|FW5|GOL|GSH|GTT|GYF|HED|IHP|IHS|IMD|IOD|IPA|IPH|LDA|MB3|MEG|MES|MLA|MLI|MOH|MPD|MRD|MSE|MYR|N|NA|NH2|NH4|NHE|NO3|O4B|OHE|OLA|OLC|OMB|OME|OXA|P6G|PE3|PE4|PEG|PEO|PEP|PG0|PG4|PGE|PGR|PLM|PO4|POL|POP|PVO|SAR|SCN|SEO|SIN|SO4|SPD|SPM|SR|STE|STO|STU|TAR|TBU|TME|TRS|UNK|UNL|UNX|UPL|URE)\\s*(?:,|$)', regex=True))"
+                  ],
+                  "id_column": "example_id",
+                  "name": "pn_unit"
+                },
+                "dataset_parser": {
+                  "_target_": "atomworks.ml.datasets.parsers.PNUnitsDFParser",
+                  "base_dir": "/projects/ml/frozen_pdb_copies/2025_07_13_pdb"
+                },
+                "save_failed_examples_to_dir": null,
+                "transform": {
+                  "_target_": "rfd3na.transforms.pipelines.build_atom14_base_pipeline",
+                  "add_na_pair_features": false,
+                  "allowed_types": "ALL",
+                  "association_scheme": "atom23",
+                  "atom_1d_features": {
+                    "active_acceptor": 1,
+                    "active_donor": 1,
+                    "has_zero_occupancy": 1,
+                    "is_atom_level_hotspot": 1,
+                    "ref_atom_name_chars": 256,
+                    "ref_atomwise_rasa": 3,
+                    "ref_charge": 1,
+                    "ref_element": 128,
+                    "ref_is_motif_atom_unindexed": 1,
+                    "ref_is_motif_atom_with_fixed_coord": 1,
+                    "ref_mask": 1,
+                    "ref_pos": 3
+                  },
+                  "b_factor_min": null,
+                  "center_option": "diffuse",
+                  "central_atom": "CB",
+                  "crop_center_cutoff_distance": 15.0,
+                  "crop_contiguous_probability": 0.25,
+                  "crop_size": 256,
+                  "crop_spatial_probability": 0.75,
+                  "diffusion_batch_size": 32,
+                  "dna_contact_crop_probability": 0.0,
+                  "generate_conformers": true,
+                  "generate_conformers_for_non_protein_only": true,
+                  "ground_truth_conformer_policy": "IGNORE",
+                  "is_inference": false,
+                  "keep_full_binder_in_spatial_crop": false,
+                  "max_atoms_in_crop": 2560,
+                  "max_binder_length": 170,
+                  "max_ppi_hotspots_frac_to_provide": 0.2,
+                  "max_ss_frac_to_provide": 0.4,
+                  "max_ss_island_len": 10,
+                  "meta_conditioning_probabilities": {
+                    "add_1d_ss_features": 0.1,
+                    "add_global_is_non_loopy_feature": 0.99,
+                    "add_ppi_hotspots": 0.75,
+                    "calculate_NA_SS": 0.5,
+                    "calculate_hbonds": 0.2,
+                    "calculate_rasa": 0.6,
+                    "featurize_plddt": 0.9,
+                    "full_binder_crop": 0.75,
+                    "hbond_subsample": 0.5,
+                    "keep_protein_motif_rasa": 0.1,
+                    "p_canonical_bp_filter": 0.2,
+                    "p_is_nucleic_ss_example": 0.5,
+                    "p_nucleic_ss_show_partial_feats": 0.7,
+                    "unindex_insert_random_break": 0.1,
+                    "unindex_leak_global_index": 0.1,
+                    "unindex_remove_random_break": 0.1
+                  },
+                  "min_ss_island_len": 1,
+                  "n_atoms_per_token": 14,
+                  "ppi_hotspot_max_distance": 4.5,
+                  "provide_elements_for_unindexed_components": true,
+                  "provide_reference_conformer_when_unmasked": true,
+                  "residue_cache_dir": "/net/tukwila/lschaaf/datahub/MACE-Egret-3-noH/mace_embeddings",
+                  "return_atom_array": false,
+                  "sigma_data": 16,
+                  "sigma_perturb": 2.0,
+                  "sigma_perturb_com": 1.0,
+                  "token_1d_features": {
+                    "is_dna_token": 1,
+                    "is_non_loopy": 1,
+                    "is_protein_token": 1,
+                    "is_rna_token": 1,
+                    "ref_motif_token_type": 3,
+                    "ref_plddt": 1,
+                    "restype": 32
+                  },
+                  "token_2d_features": {
+                    "bp_partners": 3
+                  },
+                  "train_conditions": {
+                    "island": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 10.0,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 12,
+                        "island_len_min": 1,
+                        "n_islands_max": 5,
+                        "n_islands_min": 2
+                      },
+                      "name": "island",
+                      "p_diffuse_motif_sidechains": 0.8,
+                      "p_diffuse_subgraph_atoms": 0.0,
+                      "p_fix_motif_coordinates": 0.8,
+                      "p_fix_motif_sequence": 0.2,
+                      "p_unindex_motif_tokens": 0.5,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": null,
+                        "hetatom_p_fix_all": null,
+                        "residue_n_bond_expectation": null,
+                        "residue_p_fix_all": null,
+                        "residue_p_seed_furthest_from_o": null
+                      }
+                    },
+                    "ppi": {
+                      "_target_": "rfd3na.transforms.training_conditions.PPICondition",
+                      "frequency": 0.0
+                    },
+                    "sequence_design": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 0.5,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 999999999,
+                        "island_len_min": 99999,
+                        "n_islands_max": 5,
+                        "n_islands_min": 2
+                      },
+                      "name": "sequence_design",
+                      "p_diffuse_motif_sidechains": 1.0,
+                      "p_diffuse_subgraph_atoms": 0.0,
+                      "p_fix_motif_coordinates": 0.8,
+                      "p_fix_motif_sequence": 0.1,
+                      "p_unindex_motif_tokens": 0.0,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": null,
+                        "hetatom_p_fix_all": null,
+                        "residue_n_bond_expectation": null,
+                        "residue_p_fix_all": null,
+                        "residue_p_seed_furthest_from_o": null
+                      }
+                    },
+                    "tipatom": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 5.0,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 1,
+                        "island_len_min": 1,
+                        "n_islands_max": 12,
+                        "n_islands_min": 2
+                      },
+                      "name": "tipatom",
+                      "p_diffuse_motif_sidechains": 0.0,
+                      "p_diffuse_subgraph_atoms": 1.0,
+                      "p_fix_motif_coordinates": 1.0,
+                      "p_fix_motif_sequence": 0.7,
+                      "p_unindex_motif_tokens": 0.5,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": 8,
+                        "hetatom_p_fix_all": 0.5,
+                        "residue_n_bond_expectation": 3.0,
+                        "residue_p_fix_all": 0.05,
+                        "residue_p_seed_furthest_from_o": 0.8
+                      }
+                    },
+                    "unconditional": {
+                      "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                      "frequency": 1.0,
+                      "island_sampling_kwargs": {
+                        "island_len_max": 0,
+                        "island_len_min": 0,
+                        "n_islands_max": 0,
+                        "n_islands_min": 0
+                      },
+                      "name": "unconditional",
+                      "p_diffuse_motif_sidechains": 0.0,
+                      "p_diffuse_subgraph_atoms": 0.0,
+                      "p_fix_motif_coordinates": 0.0,
+                      "p_fix_motif_sequence": 0.0,
+                      "p_unindex_motif_tokens": 0.0,
+                      "subgraph_sampling_kwargs": {
+                        "hetatom_n_bond_expectation": null,
+                        "hetatom_p_fix_all": null,
+                        "residue_n_bond_expectation": null,
+                        "residue_p_fix_all": null,
+                        "residue_p_seed_furthest_from_o": null
+                      }
+                    }
+                  },
+                  "use_element_for_atom_names_of_atomized_tokens": true,
+                  "zero_occ_on_exposure_after_cropping": false
+                }
+              },
+              "weights": {
+                "_target_": "atomworks.ml.samplers.calculate_weights_for_pdb_dataset_df",
+                "alphas": {
+                  "a_ligand": 1.0,
+                  "a_loi": 5.0,
+                  "a_nuc": 3.0,
+                  "a_prot": 3.0
+                },
+                "beta": 0.5
+              }
+            }
+          }
+        },
+        "rna_monomer_distillation": {
+          "dataset": {
+            "_target_": "atomworks.ml.datasets.StructuralDatasetWrapper",
+            "cif_parser_args": {
+              "cache_dir": null,
+              "load_from_cache": false,
+              "save_to_cache": false
+            },
+            "dataset": {
+              "_target_": "atomworks.ml.datasets.PandasDataset",
+              "columns_to_load": [
+                "example_id",
+                "path",
+                "cluster_id",
+                "seq_hash",
+                "overall_plddt",
+                "overall_pde",
+                "overall_pae"
+              ],
+              "data": "/projects/ml/afavor/rna_distillation/rna_distillation_filtered_df.parquet",
+              "id_column": "example_id",
+              "name": "rna_monomer_distillation"
+            },
+            "dataset_parser": {
+              "_target_": "atomworks.ml.datasets.parsers.GenericDFParser",
+              "pn_unit_iid_colnames": null
+            },
+            "save_failed_examples_to_dir": null,
+            "transform": {
+              "_target_": "rfd3na.transforms.pipelines.build_atom14_base_pipeline",
+              "add_na_pair_features": false,
+              "allowed_types": "ALL",
+              "association_scheme": "atom23",
+              "atom_1d_features": {
+                "active_acceptor": 1,
+                "active_donor": 1,
+                "has_zero_occupancy": 1,
+                "is_atom_level_hotspot": 1,
+                "ref_atom_name_chars": 256,
+                "ref_atomwise_rasa": 3,
+                "ref_charge": 1,
+                "ref_element": 128,
+                "ref_is_motif_atom_unindexed": 1,
+                "ref_is_motif_atom_with_fixed_coord": 1,
+                "ref_mask": 1,
+                "ref_pos": 3
+              },
+              "b_factor_min": null,
+              "center_option": "diffuse",
+              "central_atom": "CB",
+              "crop_center_cutoff_distance": 15.0,
+              "crop_contiguous_probability": 0.67,
+              "crop_size": 256,
+              "crop_spatial_probability": 0.33,
+              "diffusion_batch_size": 32,
+              "dna_contact_crop_probability": 0.0,
+              "generate_conformers": true,
+              "generate_conformers_for_non_protein_only": true,
+              "ground_truth_conformer_policy": "IGNORE",
+              "is_inference": false,
+              "keep_full_binder_in_spatial_crop": false,
+              "max_atoms_in_crop": 2560,
+              "max_binder_length": 170,
+              "max_ppi_hotspots_frac_to_provide": 0.2,
+              "max_ss_frac_to_provide": 0.4,
+              "max_ss_island_len": 10,
+              "meta_conditioning_probabilities": {
+                "add_1d_ss_features": 0.1,
+                "add_global_is_non_loopy_feature": 0.99,
+                "add_ppi_hotspots": 0.75,
+                "calculate_NA_SS": 0.5,
+                "calculate_hbonds": 0.2,
+                "calculate_rasa": 0.6,
+                "featurize_plddt": 0.9,
+                "full_binder_crop": 0.75,
+                "hbond_subsample": 0.5,
+                "keep_protein_motif_rasa": 0.1,
+                "p_canonical_bp_filter": 0.2,
+                "p_is_nucleic_ss_example": 0.5,
+                "p_nucleic_ss_show_partial_feats": 0.7,
+                "unindex_insert_random_break": 0.1,
+                "unindex_leak_global_index": 0.1,
+                "unindex_remove_random_break": 0.1
+              },
+              "min_ss_island_len": 1,
+              "n_atoms_per_token": 14,
+              "ppi_hotspot_max_distance": 4.5,
+              "provide_elements_for_unindexed_components": true,
+              "provide_reference_conformer_when_unmasked": true,
+              "residue_cache_dir": "/net/tukwila/lschaaf/datahub/MACE-Egret-3-noH/mace_embeddings",
+              "return_atom_array": false,
+              "sigma_data": 16,
+              "sigma_perturb": 2.0,
+              "sigma_perturb_com": 1.0,
+              "token_1d_features": {
+                "is_dna_token": 1,
+                "is_non_loopy": 1,
+                "is_protein_token": 1,
+                "is_rna_token": 1,
+                "ref_motif_token_type": 3,
+                "ref_plddt": 1,
+                "restype": 32
+              },
+              "token_2d_features": {
+                "bp_partners": 3
+              },
+              "train_conditions": {
+                "island": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 10.0,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 12,
+                    "island_len_min": 1,
+                    "n_islands_max": 5,
+                    "n_islands_min": 2
+                  },
+                  "name": "island",
+                  "p_diffuse_motif_sidechains": 0.8,
+                  "p_diffuse_subgraph_atoms": 0.0,
+                  "p_fix_motif_coordinates": 0.8,
+                  "p_fix_motif_sequence": 0.2,
+                  "p_unindex_motif_tokens": 0.5,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": null,
+                    "hetatom_p_fix_all": null,
+                    "residue_n_bond_expectation": null,
+                    "residue_p_fix_all": null,
+                    "residue_p_seed_furthest_from_o": null
+                  }
+                },
+                "ppi": {
+                  "_target_": "rfd3na.transforms.training_conditions.PPICondition",
+                  "frequency": 0.0
+                },
+                "sequence_design": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 0.5,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 999999999,
+                    "island_len_min": 99999,
+                    "n_islands_max": 5,
+                    "n_islands_min": 2
+                  },
+                  "name": "sequence_design",
+                  "p_diffuse_motif_sidechains": 1.0,
+                  "p_diffuse_subgraph_atoms": 0.0,
+                  "p_fix_motif_coordinates": 0.8,
+                  "p_fix_motif_sequence": 0.1,
+                  "p_unindex_motif_tokens": 0.0,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": null,
+                    "hetatom_p_fix_all": null,
+                    "residue_n_bond_expectation": null,
+                    "residue_p_fix_all": null,
+                    "residue_p_seed_furthest_from_o": null
+                  }
+                },
+                "tipatom": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 5.0,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 1,
+                    "island_len_min": 1,
+                    "n_islands_max": 12,
+                    "n_islands_min": 2
+                  },
+                  "name": "tipatom",
+                  "p_diffuse_motif_sidechains": 0.0,
+                  "p_diffuse_subgraph_atoms": 1.0,
+                  "p_fix_motif_coordinates": 1.0,
+                  "p_fix_motif_sequence": 0.7,
+                  "p_unindex_motif_tokens": 0.5,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": 8,
+                    "hetatom_p_fix_all": 0.5,
+                    "residue_n_bond_expectation": 3.0,
+                    "residue_p_fix_all": 0.05,
+                    "residue_p_seed_furthest_from_o": 0.8
+                  }
+                },
+                "unconditional": {
+                  "_target_": "rfd3na.transforms.training_conditions.IslandCondition",
+                  "frequency": 1.0,
+                  "island_sampling_kwargs": {
+                    "island_len_max": 0,
+                    "island_len_min": 0,
+                    "n_islands_max": 0,
+                    "n_islands_min": 0
+                  },
+                  "name": "unconditional",
+                  "p_diffuse_motif_sidechains": 0.0,
+                  "p_diffuse_subgraph_atoms": 0.0,
+                  "p_fix_motif_coordinates": 0.0,
+                  "p_fix_motif_sequence": 0.0,
+                  "p_unindex_motif_tokens": 0.0,
+                  "subgraph_sampling_kwargs": {
+                    "hetatom_n_bond_expectation": null,
+                    "hetatom_p_fix_all": null,
+                    "residue_n_bond_expectation": null,
+                    "residue_p_fix_all": null,
+                    "residue_p_seed_furthest_from_o": null
+                  }
+                }
+              },
+              "use_element_for_atom_names_of_atomized_tokens": true,
+              "zero_occ_on_exposure_after_cropping": false
+            }
+          },
+          "probability": 0.4
+        }
+      },
+      "val": {
+        "pseudoknot": {
+          "dataset": {
+            "_target_": "rfd3na.inference.datasets.ContigJsonDataset",
+            "cif_parser_args": {
+              "add_missing_atoms": false,
+              "cache_dir": null,
+              "load_from_cache": false,
+              "save_to_cache": false
+            },
+            "data": "/projects/ml/aa_design/benchmarks/pseudoknot.json",
+            "eval_every_n": 5,
+            "name": "pseudoknot",
+            "subset_to_keys": null,
+            "transform": {
+              "_target_": "rfd3na.transforms.pipelines.build_atom14_base_pipeline",
+              "association_scheme": "atom23",
+              "atom_1d_features": {
+                "active_acceptor": 1,
+                "active_donor": 1,
+                "has_zero_occupancy": 1,
+                "is_atom_level_hotspot": 1,
+                "ref_atom_name_chars": 256,
+                "ref_atomwise_rasa": 3,
+                "ref_charge": 1,
+                "ref_element": 128,
+                "ref_is_motif_atom_unindexed": 1,
+                "ref_is_motif_atom_with_fixed_coord": 1,
+                "ref_mask": 1,
+                "ref_pos": 3
+              },
+              "center_option": "diffuse",
+              "central_atom": "CB",
+              "diffusion_batch_size": 32,
+              "generate_conformers": true,
+              "generate_conformers_for_non_protein_only": true,
+              "ground_truth_conformer_policy": "IGNORE",
+              "is_inference": true,
+              "n_atoms_per_token": 14,
+              "provide_elements_for_unindexed_components": true,
+              "provide_reference_conformer_when_unmasked": true,
+              "residue_cache_dir": "/net/tukwila/lschaaf/datahub/MACE-Egret-3-noH/mace_embeddings",
+              "return_atom_array": true,
+              "sigma_data": 16,
+              "token_1d_features": {
+                "is_dna_token": 1,
+                "is_non_loopy": 1,
+                "is_protein_token": 1,
+                "is_rna_token": 1,
+                "ref_motif_token_type": 3,
+                "ref_plddt": 1,
+                "restype": 32
+              },
+              "token_2d_features": {
+                "bp_partners": 3
+              },
+              "use_element_for_atom_names_of_atomized_tokens": true
+            }
+          }
+        }
+      }
+    },
+    "logger": {
+      "wandb": {
+        "_target_": "wandb.integration.lightning.fabric.WandbLogger",
+        "anonymous": null,
+        "id": null,
+        "log_model": false,
+        "name": "rfd3nana-ss_unindex",
+        "offline": false,
+        "prefix": "",
+        "project": "aa_design",
+        "resume": "never",
+        "save_dir": "/net/scratch/raktim/training/logs/train/rfd3nana-ss_unindex/2026-03-28_12-34_JOB_8882402",
+        "tags": [
+          "print-model"
+        ]
+      }
+    },
+    "model": {
+      "ema": {
+        "decay": 0.999
+      },
+      "lr_scheduler": {
+        "_target_": "rfd3na._core.training.schedulers.AF3Scheduler",
+        "base_lr": 0.0018,
+        "decay_factor": 0.95,
+        "decay_steps": 50000,
+        "warmup_steps": 1000
+      },
+      "net": {
+        "_target_": "rfd3na.model.RFD3.RFD3",
+        "c_atom": 128,
+        "c_atompair": 16,
+        "c_s": 384,
+        "c_z": 128,
+        "diffusion_module": {
+          "_target_": "rfd3na.model.RFD3_diffusion_module.RFD3DiffusionModule",
+          "atom_attention_decoder": {
+            "atom_transformer_block": {
+              "dropout": 0.1,
+              "kq_norm": true,
+              "n_head": 4,
+              "no_residual_connection_between_attention_and_transition": false
+            },
+            "downcast": {
+              "cross_attention_block": {
+                "c_model": 128,
+                "dropout": 0.0,
+                "kq_norm": true,
+                "n_head": 4
+              },
+              "method": "cross_attention"
+            },
+            "n_blocks": 3,
+            "upcast": {
+              "cross_attention_block": {
+                "c_model": 128,
+                "dropout": 0.0,
+                "kq_norm": true,
+                "n_head": 4
+              },
+              "method": "cross_attention",
+              "n_split": 3
+            }
+          },
+          "atom_attention_encoder": {
+            "atom_transformer_block": {
+              "dropout": 0.0,
+              "kq_norm": true,
+              "n_head": 4,
+              "no_residual_connection_between_attention_and_transition": false
+            },
+            "n_blocks": 3
+          },
+          "c_t_embed": 256,
+          "c_token": 768,
+          "diffusion_token_encoder": {
+            "n_pairformer_blocks": 2,
+            "pairformer_block": {
+              "attention_pair_bias": {
+                "kq_norm": true,
+                "n_head": 16
+              },
+              "use_triangle_attn": false,
+              "use_triangle_mult": false
+            },
+            "sigma_data": 16,
+            "use_distogram": true,
+            "use_self": true,
+            "use_sinusoidal_distogram_embedder": false
+          },
+          "diffusion_transformer": {
+            "diffusion_transformer_block": {
+              "dropout": 0.1,
+              "kq_norm": true,
+              "n_head": 16,
+              "no_residual_connection_between_attention_and_transition": false
+            },
+            "n_block": 18,
+            "n_keys": 128,
+            "n_local_tokens": 32,
+            "n_registers": 0
+          },
+          "downcast": {
+            "cross_attention_block": {
+              "c_model": 128,
+              "dropout": 0.0,
+              "kq_norm": true,
+              "n_head": 4
+            },
+            "method": "cross_attention"
+          },
+          "f_pred": "edm",
+          "n_attn_keys": 128,
+          "n_attn_seq_neighbours": 2,
+          "n_recycle": 2,
+          "sigma_data": 16,
+          "upcast": {
+            "cross_attention_block": {
+              "c_model": 128,
+              "dropout": 0.0,
+              "kq_norm": true,
+              "n_head": 4
+            },
+            "method": "cross_attention",
+            "n_split": 3
+          },
+          "use_local_token_attention": true
+        },
+        "inference_sampler": {
+          "allow_realignment": false,
+          "center_option": "all",
+          "cfg_features": [
+            "active_donor",
+            "active_acceptor",
+            "ref_atomwise_rasa",
+            "bp_partners"
+          ],
+          "cfg_scale": 1.5,
+          "cfg_t_max": null,
+          "gamma_0": 0.6,
+          "gamma_min": 1.0,
+          "inference_noise_scaling_factor": 1.0,
+          "kind": "default",
+          "max_t": 1,
+          "min_t": 0,
+          "noise_scale": 1.003,
+          "num_timesteps": 200,
+          "p": 7,
+          "s_jitter_origin": 0.0,
+          "s_max": 160,
+          "s_min": 0.0004,
+          "s_trans": 1.0,
+          "sigma_data": 16,
+          "solver": "af3",
+          "step_scale": 1.5,
+          "use_classifier_free_guidance": false
+        },
+        "token_initializer": {
+          "atom_1d_features": {
+            "active_acceptor": 1,
+            "active_donor": 1,
+            "has_zero_occupancy": 1,
+            "is_atom_level_hotspot": 1,
+            "ref_atom_name_chars": 256,
+            "ref_atomwise_rasa": 3,
+            "ref_charge": 1,
+            "ref_element": 128,
+            "ref_is_motif_atom_unindexed": 1,
+            "ref_is_motif_atom_with_fixed_coord": 1,
+            "ref_mask": 1,
+            "ref_pos": 3
+          },
+          "atom_transformer": {
+            "atom_transformer_block": {
+              "dropout": 0.0,
+              "kq_norm": true,
+              "n_attn_keys": 128,
+              "n_attn_seq_neighbours": 4,
+              "n_head": 4,
+              "no_residual_connection_between_attention_and_transition": false
+            },
+            "n_blocks": 0
+          },
+          "downcast": {
+            "cross_attention_block": {
+              "c_model": 128,
+              "dropout": 0.0,
+              "kq_norm": true,
+              "n_head": 4
+            },
+            "method": "cross_attention"
+          },
+          "n_pairformer_blocks": 2,
+          "pairformer_block": {
+            "attention_pair_bias": {
+              "kq_norm": true,
+              "n_head": 16
+            },
+            "use_triangle_attn": false,
+            "use_triangle_mult": false
+          },
+          "relative_position_encoding": {
+            "r_max": 32,
+            "s_max": 2
+          },
+          "token_1d_features": {
+            "is_dna_token": 1,
+            "is_non_loopy": 1,
+            "is_protein_token": 1,
+            "is_rna_token": 1,
+            "ref_motif_token_type": 3,
+            "ref_plddt": 1,
+            "restype": 32
+          },
+          "token_2d_features": {
+            "bp_partners": 3
+          }
+        }
+      },
+      "optimizer": null
+    },
+    "name": "rfd3nana-ss_unindex",
+    "paths": {
+      "data": {
+        "cif_cache_dir": "/net/tukwila/ncorley/cifutils/cache",
+        "design_benchmark_data_dir": "/projects/ml/aa_design/benchmarks",
+        "design_model_weight_dir": "/projects/ml/aa_design/models",
+        "failed_examples_dir": null,
+        "monomer_distillation_data_dir": "/squash/af2_distillation_facebook/",
+        "monomer_distillation_parquet_dir": "/projects/ml/datahub/dfs/distillation/af2_distillation_facebook",
+        "pdb_data_dir": "/projects/ml/frozen_pdb_copies/2025_07_13_pdb",
+        "pdb_parquet_dir": "/projects/ml/datahub/dfs/af3_splits/2024_12_16/",
+        "residue_cache_dir": "/net/tukwila/lschaaf/datahub/MACE-Egret-3-noH/mace_embeddings"
+      },
+      "log_dir": "/net/scratch/raktim/training/logs",
+      "output_dir": "/net/scratch/raktim/training/logs/train/rfd3nana-ss_unindex/2026-03-28_12-34_JOB_8882402",
+      "root_dir": "/mnt/home/raktim/foundry-dev",
+      "work_dir": "/mnt/home/raktim/foundry-dev/scripts/slurm"
+    },
+    "project": "aa_design",
+    "seed": 42,
+    "tags": [
+      "print-model"
+    ],
+    "task_name": "train",
+    "trainer": {
+      "_target_": "rfd3na.trainer.rfd3na.AADesignTrainer",
+      "accelerator": "gpu",
+      "allow_sequence_outputs": true,
+      "association_scheme": "atom23",
+      "checkpoint_every_n_epochs": 10,
+      "cleanup_guideposts": true,
+      "cleanup_virtual_atoms": true,
+      "clip_grad_max_norm": 10.0,
+      "compute_non_clash_metrics_for_diffused_region_only": false,
+      "devices_per_node": 1,
+      "error_if_grad_nonfinite": false,
+      "grad_accum_steps": 2,
+      "loss": null,
+      "max_epochs": 100000,
+      "metrics": {
+        "backbone_metrics": {
+          "_target_": "rfd3na.metrics.design_metrics.BackboneMetrics"
+        },
+        "general_metrics": {
+          "_target_": "rfd3na.metrics.design_metrics.AtomArrayMetrics",
+          "compute_for_diffused_region_only": true,
+          "compute_ss_adherence_if_possible": false
+        },
+        "metadata_metrics": {
+          "_target_": "rfd3na.metrics.design_metrics.MetadataMetrics"
+        },
+        "nucleic_ss_similarity": {
+          "_target_": "rfd3na.metrics.nucleic_ss_metrics.NucleicSSSimilarityMetrics",
+          "annotate_predicted_fresh": true,
+          "annotation_NA_only": false,
+          "annotation_planar_only": true,
+          "compute_for_diffused_region_only": false,
+          "restrict_to_nucleic": true
+        },
+        "rna_aptamer_contacts": {
+          "_target_": "rfd3na.metrics.rna_aptamer_metrics.LigandContactMetrics",
+          "restrict_to_nucleic": true
+        },
+        "sidechain_metrics": {
+          "_target_": "rfd3na.metrics.sidechain_metrics.SidechainMetrics",
+          "already_removed_virtual_atoms": false,
+          "central_atom": "CB",
+          "dist_threshold_max": 2.0,
+          "dist_threshold_min": 1.0
+        }
+      },
+      "n_examples_per_epoch": 2400,
+      "n_recycles_train": 2,
+      "num_nodes": 1,
+      "output_dir": "/net/scratch/raktim/training/logs/train/rfd3nana-ss_unindex/2026-03-28_12-34_JOB_8882402",
+      "output_full_json": true,
+      "precision": "bf16-mixed",
+      "prevalidate": true,
+      "read_sequence_from_sequence_head": false,
+      "seed": 17,
+      "skip_optimizer_loading": true,
+      "strategy": "ddp",
+      "validate_every_n_epochs": 5
+    }
+  },
+  "resolved_inference_config": {
+    "_target_": "rfd3na.engine.RFD3InferenceEngine",
+    "align_trajectory_structures": false,
+    "ckpt_path": "/mnt/data/u/hohndor/retro-gan/checkpoints/joint-codesign/rfd3na/rfd3na-1190.ckpt",
+    "cleanup_guideposts": true,
+    "cleanup_virtual_atoms": true,
+    "devices_per_node": 1,
+    "diffusion_batch_size": 1,
+    "dump_prediction_metadata_json": true,
+    "dump_trajectories": false,
+    "global_prefix": null,
+    "inference_sampler": {
+      "allow_realignment": false,
+      "center_option": "all",
+      "cfg_features": [
+        "active_donor",
+        "active_acceptor",
+        "ref_atomwise_rasa",
+        "bp_partners"
+      ],
+      "cfg_scale": 1.5,
+      "cfg_t_max": null,
+      "gamma_0": 0.6,
+      "gamma_min": 1.0,
+      "inference_noise_scaling_factor": 1.0,
+      "kind": "default",
+      "noise_scale": 1.003,
+      "num_timesteps": 200,
+      "p": 7,
+      "s_jitter_origin": 0.0,
+      "s_trans": 1.0,
+      "step_scale": 1.5,
+      "use_classifier_free_guidance": false
+    },
+    "inputs": "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd3na-benchmark-inputs-56941797/joint-prepared/input.json",
+    "json_keys_subset": null,
+    "low_memory_mode": false,
+    "n_batches": 1,
+    "num_nodes": 1,
+    "out_dir": "/mnt/data/u/hohndor/retro-gan/outputs/joint-rfd3na-full-433033/design/native",
+    "output_full_json": true,
+    "prevalidate_inputs": true,
+    "read_sequence_from_sequence_head": false,
+    "seed": 17,
+    "skip_existing": false,
+    "specification": {},
+    "verbose": false
+  }
+}

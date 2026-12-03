@@ -1,0 +1,2097 @@
+{
+  "status": "prepared_for_parent_review_no_submission",
+  "fixed_subset_count": 104,
+  "array_task_count": 20,
+  "array_concurrency": 1,
+  "ledger": {
+    "path": "outputs/joint-rf3-fixed104-partial-v4/refold_ledger.json",
+    "sha256": "a3fafabd0f626b765724ce8c254188f82fc1e7e6de3d43a4517f48c8105813df"
+  },
+  "CPU_ready_report": {
+    "path": "reports/joint-codesign/rf3-expanded20-CPU-ready-56982455.json",
+    "sha256": "401b5062bf76d73bfaefe4a348044613ad3e8f3c957af81af4ca3eb9b00198e8"
+  },
+  "native_worker": {
+    "path": "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+    "sha256": "cec52ac476e7b08fd4338cc8c087bce33602a526090432cc362c141b2d96ed54"
+  },
+  "settings": {
+    "path": "configs/joint_codesign/rf3_evaluation_v1.json",
+    "sha256": "90d7d007ea22f30113774029e47639ed943ea2bc7aa8ff06592beab4fca6e32a"
+  },
+  "source_plan_sha256": "45cbe50a7ce1355ac27b0658041c85310af7859485f3ab7f3dbc4099e4f6a812",
+  "cases": [
+    {
+      "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:independent_pair",
+      "ledger_row": {
+        "case_id": "length_01fe6ce53f62cc0d",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c0035d41c68f411dc3de.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_c0035d41c68f411dc3de",
+            "--name",
+            "refold_c0035d41c68f411dc3de",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c0035d41c68f411dc3de.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_c0035d41c68f411dc3de",
+            "--name",
+            "refold_c0035d41c68f411dc3de",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c0035d41c68f411dc3de.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_c0035d41c68f411dc3de",
+            "--name",
+            "refold_c0035d41c68f411dc3de",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_independent",
+        "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:independent_pair",
+        "evaluation_group": "partner_component:bf8fe3463f75ecd3bc134dc0",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c0035d41c68f411dc3de.json",
+          "sha256": "637bbc0f67a0521651eaf79e1bfd0036c3e3c723ba4b55095615eaca17a2dd9a"
+        },
+        "mode": "independent_pair",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "033f3667c9c216acb5169f7caa2bc92a975e2a59cae71215ed4173c25ebb9a0e",
+          "rt": "8e0caa1056b2d8f857d6ad8a721c6be3267aae24b785c4f69c891b1e60f426a9"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_01fe6ce53f62cc0d:rfd4_unchanged:independent_pair",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c0035d41c68f411dc3de/prepared.json",
+          "sha256": "93d49ba49c9391457472a8d696d12a8e2905df1d8e41f772e4beb0527ec008fd"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c0035d41c68f411dc3de/input.json",
+          "sha256": "88f5f8eda0f95aba2d6b002c437f7f7dc7574c30ed89fbfefda63dc06fa5ae9f"
+        },
+        "atom_count": 11173,
+        "residues": {
+          "A": 328,
+          "B": 183
+        }
+      }
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+      "ledger_row": {
+        "case_id": "length_44f12d3e47dd2dcc",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b76f2594ed8451389982.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b76f2594ed8451389982",
+            "--name",
+            "refold_b76f2594ed8451389982",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess",
+            "--reference-structure",
+            "outputs/matched-joint-draws-v1/b76f2594ed845138998262e2/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "--reference-protein-chain",
+            "A",
+            "--reference-rna-chain",
+            "B",
+            "--reference-protein-offset",
+            "0",
+            "--reference-rna-offset",
+            "0"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b76f2594ed8451389982.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b76f2594ed8451389982",
+            "--name",
+            "refold_b76f2594ed8451389982",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b76f2594ed8451389982.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b76f2594ed8451389982",
+            "--name",
+            "refold_b76f2594ed8451389982",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged",
+        "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+        "evaluation_group": "partner_component:5bb86926951b9372bd3e92cc",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b76f2594ed8451389982.json",
+          "sha256": "533fc0234143945e95d4556ec5ab5505990eb45298c48b916e0128c1f5d9d430"
+        },
+        "mode": "joint",
+        "reference": {
+          "protein_chain": "A",
+          "protein_offset": 0,
+          "rna_chain": "B",
+          "rna_offset": 0,
+          "scope": "generated_scaffold_self_consistency_only_not_experimental_accuracy",
+          "structure": {
+            "path": "outputs/matched-joint-draws-v1/b76f2594ed845138998262e2/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "sha256": "ad00268d704ffbf68fd80547258a14a0c15bbd57991b2e5b4a33f635f1809110"
+          }
+        },
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "4ea7d408a239cd2da8b1397444ef46327de6a7a4adc00141e6552678035f1ba0",
+          "rt": "302e3572a4a5eebc0c745b6f9a7ef70338cf752c87586913a60687660d95ff29"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:joint:17",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b76f2594ed8451389982/prepared.json",
+          "sha256": "eea1bd8eb23ccc08c7d79061f3d5ed1d4d9d3e0fe1a45d1265949d168ed6f99e"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b76f2594ed8451389982/input.json",
+          "sha256": "708ff6148f78752fb6a6f6faa2a221574109eac857701aefa1ec9c75415a8ca0"
+        },
+        "atom_count": 12074,
+        "residues": {
+          "A": 442,
+          "B": 129
+        }
+      }
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:independent_pair",
+      "ledger_row": {
+        "case_id": "length_44f12d3e47dd2dcc",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b74e73d14c00b294cf32.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b74e73d14c00b294cf32",
+            "--name",
+            "refold_b74e73d14c00b294cf32",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b74e73d14c00b294cf32.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b74e73d14c00b294cf32",
+            "--name",
+            "refold_b74e73d14c00b294cf32",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b74e73d14c00b294cf32.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b74e73d14c00b294cf32",
+            "--name",
+            "refold_b74e73d14c00b294cf32",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_independent",
+        "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:independent_pair",
+        "evaluation_group": "partner_component:5bb86926951b9372bd3e92cc",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b74e73d14c00b294cf32.json",
+          "sha256": "7b3bdd698d01df582b84f5936f74c673ac3a2576ba2c8d7a7bf889bc3c99b38a"
+        },
+        "mode": "independent_pair",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "a8e8112675e1f71162c7ee5c0604f718c329a93d6af0330275fe0169dffbd49d",
+          "rt": "3a88b79cb5a85ca8cf52e0430dc86acb2c7ec06cb536d3acf99a2b896746b853"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:independent_pair",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b74e73d14c00b294cf32/prepared.json",
+          "sha256": "d1d0dae931235903ab2777ea21e57ff221ce3dc53ef8867538d4bb8afc0b2e3d"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b74e73d14c00b294cf32/input.json",
+          "sha256": "cb434ef4b347dcbc442554bd2331f83f53de942c42944e8f86cdc383390d9016"
+        },
+        "atom_count": 11208,
+        "residues": {
+          "A": 442,
+          "B": 129
+        }
+      }
+    },
+    {
+      "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:partner_swap",
+      "ledger_row": {
+        "case_id": "length_44f12d3e47dd2dcc",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_861ca2f26bc606f76fa6.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_861ca2f26bc606f76fa6",
+            "--name",
+            "refold_861ca2f26bc606f76fa6",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_861ca2f26bc606f76fa6.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_861ca2f26bc606f76fa6",
+            "--name",
+            "refold_861ca2f26bc606f76fa6",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_861ca2f26bc606f76fa6.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_861ca2f26bc606f76fa6",
+            "--name",
+            "refold_861ca2f26bc606f76fa6",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_swapped",
+        "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:partner_swap",
+        "evaluation_group": "partner_component:5bb86926951b9372bd3e92cc",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_861ca2f26bc606f76fa6.json",
+          "sha256": "38fab87b36ca51ab843350b812f2717b0444a0c3c627f9ccc00eab93424bdc08"
+        },
+        "mode": "partner_swap",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "e30b5bfa5ffe8f8bd66a032edbe878c1091024bd9258608507cbd7ed8b37b3ee",
+          "rt": "302e3572a4a5eebc0c745b6f9a7ef70338cf752c87586913a60687660d95ff29"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_44f12d3e47dd2dcc:rfd4_unchanged:partner_swap",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_861ca2f26bc606f76fa6/prepared.json",
+          "sha256": "d134c5b8655e50d11f71e3ce288a3194421af3bd5d9f0d9514604022742a1754"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_861ca2f26bc606f76fa6/input.json",
+          "sha256": "9653c94702ea4a6dcf4413391e1907ec7f81c7fedfa578c56b1c80be39e833cb"
+        },
+        "atom_count": 12065,
+        "residues": {
+          "A": 442,
+          "B": 129
+        }
+      }
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+      "ledger_row": {
+        "case_id": "length_ac7a15b88be1175c",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_28ec3e08e286dcef328d.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_28ec3e08e286dcef328d",
+            "--name",
+            "refold_28ec3e08e286dcef328d",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess",
+            "--reference-structure",
+            "outputs/matched-joint-draws-v1/28ec3e08e286dcef328d395a/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "--reference-protein-chain",
+            "A",
+            "--reference-rna-chain",
+            "B",
+            "--reference-protein-offset",
+            "0",
+            "--reference-rna-offset",
+            "0"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_28ec3e08e286dcef328d.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_28ec3e08e286dcef328d",
+            "--name",
+            "refold_28ec3e08e286dcef328d",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_28ec3e08e286dcef328d.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_28ec3e08e286dcef328d",
+            "--name",
+            "refold_28ec3e08e286dcef328d",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged",
+        "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+        "evaluation_group": "partner_component:9530fa94bd175829f71620d9",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_28ec3e08e286dcef328d.json",
+          "sha256": "39bcae95f7291c67042da71d60b6f076756e5d4a77a6ff869fa3783260e9c6d7"
+        },
+        "mode": "joint",
+        "reference": {
+          "protein_chain": "A",
+          "protein_offset": 0,
+          "rna_chain": "B",
+          "rna_offset": 0,
+          "scope": "generated_scaffold_self_consistency_only_not_experimental_accuracy",
+          "structure": {
+            "path": "outputs/matched-joint-draws-v1/28ec3e08e286dcef328d395a/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "sha256": "9e5eb110dd232eabd4ab802da5917a820f432a54afe04190b2cc4fc8c2c2ae62"
+          }
+        },
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "ab548e30f740eb2573c85a536816e3380b8e905f52cb0c31a3ce133819d85662",
+          "rt": "7198a16ed2cfa37f21698e5316eeaa4d14a8dc5421f8d8b4a415f862800239ae"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:joint:17",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_28ec3e08e286dcef328d/prepared.json",
+          "sha256": "44efe2c0c63959793f729148378cc45126e6aee87e4ee7c1a037db9823c79fdc"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_28ec3e08e286dcef328d/input.json",
+          "sha256": "b9e73d90add46adde655bfd08a34947d6f65656b086e0a456e092a827de04963"
+        },
+        "atom_count": 11022,
+        "residues": {
+          "A": 323,
+          "B": 162
+        }
+      }
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:independent_pair",
+      "ledger_row": {
+        "case_id": "length_ac7a15b88be1175c",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_61ccf32074b1075afea3.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_61ccf32074b1075afea3",
+            "--name",
+            "refold_61ccf32074b1075afea3",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_61ccf32074b1075afea3.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_61ccf32074b1075afea3",
+            "--name",
+            "refold_61ccf32074b1075afea3",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_61ccf32074b1075afea3.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_61ccf32074b1075afea3",
+            "--name",
+            "refold_61ccf32074b1075afea3",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_independent",
+        "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:independent_pair",
+        "evaluation_group": "partner_component:9530fa94bd175829f71620d9",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_61ccf32074b1075afea3.json",
+          "sha256": "3b3eb307f05c4f205515be71d7cacd29ec137693cbc1c5674091269b66348141"
+        },
+        "mode": "independent_pair",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "9d520b55423ac44076dad3467dabb69be2af5a8a87d2d8dcc573f279363d837c",
+          "rt": "abcadb6e75976dc3d5efc36b8df0f91c7f90694d9c57c428ea85c2d7c10ddb73"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:independent_pair",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_61ccf32074b1075afea3/prepared.json",
+          "sha256": "e36e546a4a8d1f3bc4a080fa15abb7d60dc1692a4552abb18580a9b85c3420de"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_61ccf32074b1075afea3/input.json",
+          "sha256": "e392441d40b419695cffd715c9461ece03068273cbc74a6badf87fbcd243002b"
+        },
+        "atom_count": 10694,
+        "residues": {
+          "A": 323,
+          "B": 162
+        }
+      }
+    },
+    {
+      "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:partner_swap",
+      "ledger_row": {
+        "case_id": "length_ac7a15b88be1175c",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_29fb335fb60f4a7f7910.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_29fb335fb60f4a7f7910",
+            "--name",
+            "refold_29fb335fb60f4a7f7910",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_29fb335fb60f4a7f7910.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_29fb335fb60f4a7f7910",
+            "--name",
+            "refold_29fb335fb60f4a7f7910",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_29fb335fb60f4a7f7910.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_29fb335fb60f4a7f7910",
+            "--name",
+            "refold_29fb335fb60f4a7f7910",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_swapped",
+        "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:partner_swap",
+        "evaluation_group": "partner_component:9530fa94bd175829f71620d9",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_29fb335fb60f4a7f7910.json",
+          "sha256": "a4aa534db1d63bc85aad6f687c6c1f7a9e6d1d621d24376fdc83e355b32b6678"
+        },
+        "mode": "partner_swap",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "eaa11d05ad63d1efa72e1f707d4e7561e727530ce3709d21e3de2bb7431299eb",
+          "rt": "7198a16ed2cfa37f21698e5316eeaa4d14a8dc5421f8d8b4a415f862800239ae"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_ac7a15b88be1175c:rfd4_unchanged:partner_swap",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_29fb335fb60f4a7f7910/prepared.json",
+          "sha256": "8b1246b185465778dec79f289243d3a062cf751caff1b63aee1fd74b1072e8ed"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_29fb335fb60f4a7f7910/input.json",
+          "sha256": "a2097931caa5587001a9212df7cecd7596b0845e4db7869e30a3246b669dca13"
+        },
+        "atom_count": 11053,
+        "residues": {
+          "A": 323,
+          "B": 162
+        }
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+      "ledger_row": {
+        "case_id": "length_70f90a018237c35e",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_48b0f0c5517f46addea0.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_48b0f0c5517f46addea0",
+            "--name",
+            "refold_48b0f0c5517f46addea0",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess",
+            "--reference-structure",
+            "outputs/joint-rfd3-motif-zero-capacity-v3/design/native/input_synthetic_joint_0_model_0.cif.gz",
+            "--reference-protein-chain",
+            "B",
+            "--reference-rna-chain",
+            "A",
+            "--reference-protein-offset",
+            "0",
+            "--reference-rna-offset",
+            "0"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_48b0f0c5517f46addea0.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_48b0f0c5517f46addea0",
+            "--name",
+            "refold_48b0f0c5517f46addea0",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_48b0f0c5517f46addea0.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_48b0f0c5517f46addea0",
+            "--name",
+            "refold_48b0f0c5517f46addea0",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd3na_unchanged",
+        "design_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+        "evaluation_group": "partner_component:a6b28bf501a102c0dda05150",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_48b0f0c5517f46addea0.json",
+          "sha256": "8562165bcbadf66b3b02b2c43102ca82ab6090f28272bc86ecd5ddc82a2c96f7"
+        },
+        "mode": "joint",
+        "reference": {
+          "protein_chain": "B",
+          "protein_offset": 0,
+          "rna_chain": "A",
+          "rna_offset": 0,
+          "scope": "generated_scaffold_self_consistency_only_not_experimental_accuracy",
+          "structure": {
+            "path": "outputs/joint-rfd3-motif-zero-capacity-v3/design/native/input_synthetic_joint_0_model_0.cif.gz",
+            "sha256": "a7e659dafc900de4e339be95994b9e436b8f1c0d3ba8f95143fb0365ce5f0787"
+          }
+        },
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "83d15fa23d367f3ded2861c0bb4c508181bbf3831e1a1c0f62a7e1df6e7b240a",
+          "rt": "f0bf767ff5654cec9d4427cc280e726de9724db19f8ffa769434d17ce96358a4"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_70f90a018237c35e:rfd3na_unchanged:joint:17",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_48b0f0c5517f46addea0/prepared.json",
+          "sha256": "6b1d0d61d03ce7e4bfd320cfe18e3cbb2aa1c0d8a696694423eb428177f47230"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_48b0f0c5517f46addea0/input.json",
+          "sha256": "1c4a02ad3e458a8827e18df4cd1aae469f3b9d4af59aad722dee82b9b7519b92"
+        },
+        "atom_count": 13455,
+        "residues": {
+          "A": 467,
+          "B": 225
+        }
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+      "ledger_row": {
+        "case_id": "length_70f90a018237c35e",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_1fc5bc54f5ede791fc67.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_1fc5bc54f5ede791fc67",
+            "--name",
+            "refold_1fc5bc54f5ede791fc67",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess",
+            "--reference-structure",
+            "outputs/matched-joint-draws-v1/1fc5bc54f5ede791fc67cf47/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "--reference-protein-chain",
+            "A",
+            "--reference-rna-chain",
+            "B",
+            "--reference-protein-offset",
+            "0",
+            "--reference-rna-offset",
+            "0"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_1fc5bc54f5ede791fc67.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_1fc5bc54f5ede791fc67",
+            "--name",
+            "refold_1fc5bc54f5ede791fc67",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_1fc5bc54f5ede791fc67.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_1fc5bc54f5ede791fc67",
+            "--name",
+            "refold_1fc5bc54f5ede791fc67",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged",
+        "design_id": "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+        "evaluation_group": "partner_component:a6b28bf501a102c0dda05150",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_1fc5bc54f5ede791fc67.json",
+          "sha256": "c820771cc9e4f4073a6bf7ea83eadfa4c5557ac07d7f04bfb194190296bad731"
+        },
+        "mode": "joint",
+        "reference": {
+          "protein_chain": "A",
+          "protein_offset": 0,
+          "rna_chain": "B",
+          "rna_offset": 0,
+          "scope": "generated_scaffold_self_consistency_only_not_experimental_accuracy",
+          "structure": {
+            "path": "outputs/matched-joint-draws-v1/1fc5bc54f5ede791fc67cf47/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "sha256": "39602943cefb093eadfb2e2e5e6dbcef5036ae7134ccdd0fa9b25af825a38244"
+          }
+        },
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "13a9144eb6a81b3ddb9148597f06d3b021971a24311ef4b79423cf9f7e245db6",
+          "rt": "041bc798279dc7135761c337a5b1e85865dfd5b21f2a17ad99975d5e255878b1"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_70f90a018237c35e:rfd4_unchanged:joint:17",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_1fc5bc54f5ede791fc67/prepared.json",
+          "sha256": "d01e22e13dc1c10d518b31315e8247ea87aeed901260dcd9b0d53af33df8efb5"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_1fc5bc54f5ede791fc67/input.json",
+          "sha256": "27d0075cca971dce908f7f021ad58fd0c823c738f9a4433d202ed57dbc7165dc"
+        },
+        "atom_count": 15463,
+        "residues": {
+          "A": 467,
+          "B": 225
+        }
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd4_unchanged:independent_pair",
+      "ledger_row": {
+        "case_id": "length_70f90a018237c35e",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d6adaba38722fcf4c180.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_d6adaba38722fcf4c180",
+            "--name",
+            "refold_d6adaba38722fcf4c180",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d6adaba38722fcf4c180.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_d6adaba38722fcf4c180",
+            "--name",
+            "refold_d6adaba38722fcf4c180",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d6adaba38722fcf4c180.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_d6adaba38722fcf4c180",
+            "--name",
+            "refold_d6adaba38722fcf4c180",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_independent",
+        "design_id": "length_70f90a018237c35e:rfd4_unchanged:independent_pair",
+        "evaluation_group": "partner_component:a6b28bf501a102c0dda05150",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d6adaba38722fcf4c180.json",
+          "sha256": "65eb31600370736665dd3b01894afc99b5dd79d0c2172082f8323ad35adf4e3f"
+        },
+        "mode": "independent_pair",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "4aac603de9ba606dba2406405f0f36f0cedcd92a8307658f6316e71405d4f480",
+          "rt": "203be8d40bca35591c6535a0d5fb44c83793bed390588557b94d18b0d77b7b29"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_70f90a018237c35e:rfd4_unchanged:independent_pair",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d6adaba38722fcf4c180/prepared.json",
+          "sha256": "a06e14fb8f0325ea0de02919a7a89652d9f79d4ebf942c78391643136b00b9f6"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d6adaba38722fcf4c180/input.json",
+          "sha256": "ec8e1d87dba9c20130a5ee46f4bc139bfc613b08aa41a809e5e22df20bd9a9f7"
+        },
+        "atom_count": 15675,
+        "residues": {
+          "A": 467,
+          "B": 225
+        }
+      }
+    },
+    {
+      "design_id": "length_70f90a018237c35e:rfd4_unchanged:partner_swap",
+      "ledger_row": {
+        "case_id": "length_70f90a018237c35e",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d76afa9fa8de1df4a3b9.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_d76afa9fa8de1df4a3b9",
+            "--name",
+            "refold_d76afa9fa8de1df4a3b9",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d76afa9fa8de1df4a3b9.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_d76afa9fa8de1df4a3b9",
+            "--name",
+            "refold_d76afa9fa8de1df4a3b9",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d76afa9fa8de1df4a3b9.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_d76afa9fa8de1df4a3b9",
+            "--name",
+            "refold_d76afa9fa8de1df4a3b9",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_swapped",
+        "design_id": "length_70f90a018237c35e:rfd4_unchanged:partner_swap",
+        "evaluation_group": "partner_component:a6b28bf501a102c0dda05150",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_d76afa9fa8de1df4a3b9.json",
+          "sha256": "0e9b08dca8589b737d1b6bd3d5918b9f4671b6065b1f063363bff01a4ac6050b"
+        },
+        "mode": "partner_swap",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "9db5c9dec836a58e1ce2e623f0b5c1296f7c1027d72a8b3381b72bbefd43c8dd",
+          "rt": "041bc798279dc7135761c337a5b1e85865dfd5b21f2a17ad99975d5e255878b1"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_70f90a018237c35e:rfd4_unchanged:partner_swap",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d76afa9fa8de1df4a3b9/prepared.json",
+          "sha256": "39c9fa0e06bc4943770ccdaa37c792b42459297d10ede520de2d1e787d3a2abc"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_d76afa9fa8de1df4a3b9/input.json",
+          "sha256": "1335ab93c0c5c5c9a98c6ac6135c84f2d1a40843263681d2f0ae471c2b6acaf3"
+        },
+        "atom_count": 15465,
+        "residues": {
+          "A": 467,
+          "B": 225
+        }
+      }
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:rfd4_unchanged:independent_pair",
+      "ledger_row": {
+        "case_id": "length_a3466609b01fd31f",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_dcf5b2a7cae28ec39926.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_dcf5b2a7cae28ec39926",
+            "--name",
+            "refold_dcf5b2a7cae28ec39926",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_dcf5b2a7cae28ec39926.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_dcf5b2a7cae28ec39926",
+            "--name",
+            "refold_dcf5b2a7cae28ec39926",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_dcf5b2a7cae28ec39926.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_dcf5b2a7cae28ec39926",
+            "--name",
+            "refold_dcf5b2a7cae28ec39926",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_independent",
+        "design_id": "length_a3466609b01fd31f:rfd4_unchanged:independent_pair",
+        "evaluation_group": "partner_component:b8e3be2a9ea9b3ec8bfc1df7",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_dcf5b2a7cae28ec39926.json",
+          "sha256": "6faa1121062d6fad80d891e3d68f177338ccd59f83ff86227e77a0fb7793712b"
+        },
+        "mode": "independent_pair",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "f7a9d9640e1a81928d64732e45d18085cd7731cfc25783103ef8f60db1196666",
+          "rt": "72d4a6da49bf79b738d314fad898c434fbde033a9cb621ba52485fbca30780da"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_a3466609b01fd31f:rfd4_unchanged:independent_pair",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_dcf5b2a7cae28ec39926/prepared.json",
+          "sha256": "2694fe86364b37fcecf373f9d176f6c1b6a52f33243bed0043410701650c5333"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_dcf5b2a7cae28ec39926/input.json",
+          "sha256": "b162fc43bcc1ac41908c7510752b3bed1f4e498adaad06ff285aeabf5451cd49"
+        },
+        "atom_count": 12586,
+        "residues": {
+          "A": 585,
+          "B": 129
+        }
+      }
+    },
+    {
+      "design_id": "length_a3466609b01fd31f:rfd4_unchanged:partner_swap",
+      "ledger_row": {
+        "case_id": "length_a3466609b01fd31f",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c02682b0812f884635aa.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_c02682b0812f884635aa",
+            "--name",
+            "refold_c02682b0812f884635aa",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c02682b0812f884635aa.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_c02682b0812f884635aa",
+            "--name",
+            "refold_c02682b0812f884635aa",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c02682b0812f884635aa.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_c02682b0812f884635aa",
+            "--name",
+            "refold_c02682b0812f884635aa",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_swapped",
+        "design_id": "length_a3466609b01fd31f:rfd4_unchanged:partner_swap",
+        "evaluation_group": "partner_component:b8e3be2a9ea9b3ec8bfc1df7",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_c02682b0812f884635aa.json",
+          "sha256": "978226120e739087f8d6943c5a816e664e633ccdf4f211a08ef40eb90900d950"
+        },
+        "mode": "partner_swap",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "e14b8548a3da7e1720c3f8598ee8b1412313f3df0a66cdd07adcb29e1c3b55f2",
+          "rt": "52723d2f0837be0978a12027aa3a809e835dc206007355ba0a40dddedab5febc"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_a3466609b01fd31f:rfd4_unchanged:partner_swap",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c02682b0812f884635aa/prepared.json",
+          "sha256": "b57ef5d6fa03907ae2e404fa37d78a26707887922fc647846525e82b2f35573a"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_c02682b0812f884635aa/input.json",
+          "sha256": "e3842782471a77a15f37125889c1b5d67ff592f8c3c6b05438eba092e24091e2"
+        },
+        "atom_count": 14303,
+        "residues": {
+          "A": 585,
+          "B": 129
+        }
+      }
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:17",
+      "ledger_row": {
+        "case_id": "length_170fdbf6934de4da",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0b35e96eadf7cc6f3d3b.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_0b35e96eadf7cc6f3d3b",
+            "--name",
+            "refold_0b35e96eadf7cc6f3d3b",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess",
+            "--reference-structure",
+            "outputs/matched-joint-draws-v1/0b35e96eadf7cc6f3d3b5440/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "--reference-protein-chain",
+            "A",
+            "--reference-rna-chain",
+            "B",
+            "--reference-protein-offset",
+            "0",
+            "--reference-rna-offset",
+            "0"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0b35e96eadf7cc6f3d3b.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_0b35e96eadf7cc6f3d3b",
+            "--name",
+            "refold_0b35e96eadf7cc6f3d3b",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0b35e96eadf7cc6f3d3b.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_0b35e96eadf7cc6f3d3b",
+            "--name",
+            "refold_0b35e96eadf7cc6f3d3b",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged",
+        "design_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:17",
+        "evaluation_group": "partner_component:c9b2fc6a2736f5a41555e0ea",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0b35e96eadf7cc6f3d3b.json",
+          "sha256": "efa53c80439812e1376774925071e87743b31fed09fc918266cf3acb141abc31"
+        },
+        "mode": "joint",
+        "reference": {
+          "protein_chain": "A",
+          "protein_offset": 0,
+          "rna_chain": "B",
+          "rna_offset": 0,
+          "scope": "generated_scaffold_self_consistency_only_not_experimental_accuracy",
+          "structure": {
+            "path": "outputs/matched-joint-draws-v1/0b35e96eadf7cc6f3d3b5440/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "sha256": "a3fde2c8151e9bee6ac7d0bbab2510b2b44e454e629ec0573c24b0dcb02f32a1"
+          }
+        },
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "b5e951d73c81d6fbd14f67df76de2d74537342316ae787805fe5f16fa479e8e7",
+          "rt": "9270bf2e0c65a3a235fec872e7e224f80ea35729b7faa5d9713aaca098645fd2"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_170fdbf6934de4da:rfd4_unchanged:joint:17",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0b35e96eadf7cc6f3d3b/prepared.json",
+          "sha256": "17c0f9eff49347b8e7fdce7e75f6dae979696eb0200b457cd7780fc8e9876862"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0b35e96eadf7cc6f3d3b/input.json",
+          "sha256": "9b11cd65972804342831a5a6caf0d3b0fad7355f45eefc32fc0c5a400446e65f"
+        },
+        "atom_count": 11487,
+        "residues": {
+          "A": 341,
+          "B": 167
+        }
+      }
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:rfd4_unchanged:independent_pair",
+      "ledger_row": {
+        "case_id": "length_170fdbf6934de4da",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b6eaa948b8aec407fd09.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b6eaa948b8aec407fd09",
+            "--name",
+            "refold_b6eaa948b8aec407fd09",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b6eaa948b8aec407fd09.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b6eaa948b8aec407fd09",
+            "--name",
+            "refold_b6eaa948b8aec407fd09",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b6eaa948b8aec407fd09.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b6eaa948b8aec407fd09",
+            "--name",
+            "refold_b6eaa948b8aec407fd09",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_independent",
+        "design_id": "length_170fdbf6934de4da:rfd4_unchanged:independent_pair",
+        "evaluation_group": "partner_component:c9b2fc6a2736f5a41555e0ea",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b6eaa948b8aec407fd09.json",
+          "sha256": "ddf37ee3318e8714f947455c9dd3f67067a96aa789c9189c5c80409d5368eec9"
+        },
+        "mode": "independent_pair",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "fa113b6ff79b10a67ee7b3e7de413591fd52a22a2be40d186904502a2ecebcd6",
+          "rt": "e1a3b848c87315c0f4a3c17c601d2db49d3db9eae4f5004a4f7d709eb14dcf26"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_170fdbf6934de4da:rfd4_unchanged:independent_pair",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b6eaa948b8aec407fd09/prepared.json",
+          "sha256": "3a97b900c8ba452184777e95c2c1ef6c46788a84aa1bb4ee587884626a5c62d7"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b6eaa948b8aec407fd09/input.json",
+          "sha256": "0d68001fc1becc5076c3ec0430994fda5eee26d33a192fddc226c83e47389cc6"
+        },
+        "atom_count": 10620,
+        "residues": {
+          "A": 341,
+          "B": 167
+        }
+      }
+    },
+    {
+      "design_id": "length_170fdbf6934de4da:rfd4_unchanged:partner_swap",
+      "ledger_row": {
+        "case_id": "length_170fdbf6934de4da",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e92fd7c7f0547dece898.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_e92fd7c7f0547dece898",
+            "--name",
+            "refold_e92fd7c7f0547dece898",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e92fd7c7f0547dece898.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_e92fd7c7f0547dece898",
+            "--name",
+            "refold_e92fd7c7f0547dece898",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e92fd7c7f0547dece898.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_e92fd7c7f0547dece898",
+            "--name",
+            "refold_e92fd7c7f0547dece898",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_swapped",
+        "design_id": "length_170fdbf6934de4da:rfd4_unchanged:partner_swap",
+        "evaluation_group": "partner_component:c9b2fc6a2736f5a41555e0ea",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e92fd7c7f0547dece898.json",
+          "sha256": "d1cb3c6fc49dc32d81238a9c48011a43e59487059bee95bbfb57891341347746"
+        },
+        "mode": "partner_swap",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "ed7047fca809fa4ea78c991c5949de2aca8868e476308a3b7317d938bc3b1d58",
+          "rt": "9270bf2e0c65a3a235fec872e7e224f80ea35729b7faa5d9713aaca098645fd2"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_170fdbf6934de4da:rfd4_unchanged:partner_swap",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e92fd7c7f0547dece898/prepared.json",
+          "sha256": "a293cb86b9968293b692103d2f5f49b5b83281601d685af20501d2f347f3d62d"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e92fd7c7f0547dece898/input.json",
+          "sha256": "74a97fc8aa185cd778fe1ba50c8bc94366b7e9a159fc4f05ab40f475c264750a"
+        },
+        "atom_count": 11506,
+        "residues": {
+          "A": 341,
+          "B": 167
+        }
+      }
+    },
+    {
+      "design_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:17",
+      "ledger_row": {
+        "case_id": "length_b74c75b46db0913b",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0586f5931efad13ffcda.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_0586f5931efad13ffcda",
+            "--name",
+            "refold_0586f5931efad13ffcda",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess",
+            "--reference-structure",
+            "outputs/matched-joint-draws-v1/0586f5931efad13ffcda75f1/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "--reference-protein-chain",
+            "A",
+            "--reference-rna-chain",
+            "B",
+            "--reference-protein-offset",
+            "0",
+            "--reference-rna-offset",
+            "0"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0586f5931efad13ffcda.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_0586f5931efad13ffcda",
+            "--name",
+            "refold_0586f5931efad13ffcda",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0586f5931efad13ffcda.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_0586f5931efad13ffcda",
+            "--name",
+            "refold_0586f5931efad13ffcda",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged",
+        "design_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:17",
+        "evaluation_group": "partner_component:434467513c3eef4e4aaf284b",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_0586f5931efad13ffcda.json",
+          "sha256": "bdf14a6b52cd958417dfceacdb03ca485574848ac00040bbcda8993d49c6496d"
+        },
+        "mode": "joint",
+        "reference": {
+          "protein_chain": "A",
+          "protein_offset": 0,
+          "rna_chain": "B",
+          "rna_offset": 0,
+          "scope": "generated_scaffold_self_consistency_only_not_experimental_accuracy",
+          "structure": {
+            "path": "outputs/matched-joint-draws-v1/0586f5931efad13ffcda75f1/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "sha256": "89113cc9bfa986ffc73490928c43a03254f559d5ee24310119d3eee0b5094bc5"
+          }
+        },
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "8a8ade142ea660f623a740e254e4bde8c61eec415939fc3b1eee9198df896070",
+          "rt": "789f7c0d463bbb4d6e9e08edd99a57f43da9b9eba8137ba28986b5456659b1ea"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_b74c75b46db0913b:rfd4_unchanged:joint:17",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0586f5931efad13ffcda/prepared.json",
+          "sha256": "92ae2b24528902c51576526690fa963387488e969bf87e96aa8bac0b74de23c1"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_0586f5931efad13ffcda/input.json",
+          "sha256": "c844d90c6eb2dc86796adc8d9aba1a9d641e567e7d54dc0ff8fff787ee374250"
+        },
+        "atom_count": 12265,
+        "residues": {
+          "A": 428,
+          "B": 148
+        }
+      }
+    },
+    {
+      "design_id": "length_b74c75b46db0913b:rfd4_unchanged:partner_swap",
+      "ledger_row": {
+        "case_id": "length_b74c75b46db0913b",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b7887fe585b2b28f9836.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b7887fe585b2b28f9836",
+            "--name",
+            "refold_b7887fe585b2b28f9836",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b7887fe585b2b28f9836.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b7887fe585b2b28f9836",
+            "--name",
+            "refold_b7887fe585b2b28f9836",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b7887fe585b2b28f9836.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_b7887fe585b2b28f9836",
+            "--name",
+            "refold_b7887fe585b2b28f9836",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_swapped",
+        "design_id": "length_b74c75b46db0913b:rfd4_unchanged:partner_swap",
+        "evaluation_group": "partner_component:434467513c3eef4e4aaf284b",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_b7887fe585b2b28f9836.json",
+          "sha256": "893d76b90349adec0cbfa722fa144ded93978a950dbd275201aa265ddaebd57c"
+        },
+        "mode": "partner_swap",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "3327fc2240a84841861e1f851a206721da27f698eb413c2c3e21de26a57ea804",
+          "rt": "789f7c0d463bbb4d6e9e08edd99a57f43da9b9eba8137ba28986b5456659b1ea"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_b74c75b46db0913b:rfd4_unchanged:partner_swap",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b7887fe585b2b28f9836/prepared.json",
+          "sha256": "eb9977411faf57e348b9a6b4f2b34ce931aa872dc75380a3ac9aa40f114804d6"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_b7887fe585b2b28f9836/input.json",
+          "sha256": "da7ec06bc4939c22c89aa903b549a1d7d273cecbdf232c25e239bfcc33579ef1"
+        },
+        "atom_count": 12283,
+        "residues": {
+          "A": 428,
+          "B": 148
+        }
+      }
+    },
+    {
+      "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17",
+      "ledger_row": {
+        "case_id": "length_6c8372ee7e98b3a6",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e8a404610c64296759a8.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_e8a404610c64296759a8",
+            "--name",
+            "refold_e8a404610c64296759a8",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess",
+            "--reference-structure",
+            "outputs/matched-joint-draws-v1/e8a404610c64296759a822bf/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "--reference-protein-chain",
+            "A",
+            "--reference-rna-chain",
+            "B",
+            "--reference-protein-offset",
+            "0",
+            "--reference-rna-offset",
+            "0"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e8a404610c64296759a8.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_e8a404610c64296759a8",
+            "--name",
+            "refold_e8a404610c64296759a8",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e8a404610c64296759a8.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_e8a404610c64296759a8",
+            "--name",
+            "refold_e8a404610c64296759a8",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged",
+        "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17",
+        "evaluation_group": "partner_component:3e0c798469b4f098877c15fb",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_e8a404610c64296759a8.json",
+          "sha256": "6af4ac2eee7cff4d2da5cc7a9f342fde8385c2618424ed58252887af9b328bf4"
+        },
+        "mode": "joint",
+        "reference": {
+          "protein_chain": "A",
+          "protein_offset": 0,
+          "rna_chain": "B",
+          "rna_offset": 0,
+          "scope": "generated_scaffold_self_consistency_only_not_experimental_accuracy",
+          "structure": {
+            "path": "outputs/matched-joint-draws-v1/e8a404610c64296759a822bf/native_attempt/run/native/inference_samples/input/input_generated.cif",
+            "sha256": "7343aa41009c64209a5b2f6500987951e40414fbe2b1b6983a8ca1eef5d0d05d"
+          }
+        },
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "0d441b615913a9dbecd3370d0d7963dd501e7792e167ce48212330e41f30ff41",
+          "rt": "c92c8e758ed77223a76d9def8c8eeefcddee8dbda267cf29aae43affcd5035da"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:joint:17",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e8a404610c64296759a8/prepared.json",
+          "sha256": "5329bec433c762b83e222085935aefc0693ae4ec0c647b11c1729a84e00e6e0a"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_e8a404610c64296759a8/input.json",
+          "sha256": "da9e6f0c94962a48dd3a097c394218b55b6cd817ad88faf4d90e147f6b19dc07"
+        },
+        "atom_count": 15271,
+        "residues": {
+          "A": 496,
+          "B": 197
+        }
+      }
+    },
+    {
+      "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:partner_swap",
+      "ledger_row": {
+        "case_id": "length_6c8372ee7e98b3a6",
+        "commands": {
+          "assess": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_83f975766be65bdc579c.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_83f975766be65bdc579c",
+            "--name",
+            "refold_83f975766be65bdc579c",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "assess"
+          ],
+          "predict": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_83f975766be65bdc579c.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_83f975766be65bdc579c",
+            "--name",
+            "refold_83f975766be65bdc579c",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "predict"
+          ],
+          "prepare": [
+            "outputs/source-audit/rf3-transfer-controls-54e03bfd/scripts/run_rf3_evaluator.py",
+            "--source",
+            "outputs/tools/foundry-1acc43ad",
+            "--bundle",
+            "checkpoints/joint-codesign/rf3",
+            "--input",
+            "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_83f975766be65bdc579c.json",
+            "--output",
+            "outputs/joint-rf3-fixed104-predictions-v1/refold_83f975766be65bdc579c",
+            "--name",
+            "refold_83f975766be65bdc579c",
+            "--settings",
+            "configs/joint_codesign/rf3_evaluation_v1.json",
+            "--phase",
+            "prepare"
+          ]
+        },
+        "condition": "rfd4_unchanged_swapped",
+        "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:partner_swap",
+        "evaluation_group": "partner_component:3e0c798469b4f098877c15fb",
+        "input": {
+          "path": "outputs/joint-rf3-fixed104-partial-v4/inputs/refold_83f975766be65bdc579c.json",
+          "sha256": "1ea3597fc4dfb6a1030c8806944e99bb09024de4e4016131bf7cea7fe73421a3"
+        },
+        "mode": "partner_swap",
+        "reference": null,
+        "reused_prediction": null,
+        "sequence_hashes": {
+          "rna": "fba0f2a30754617ef365a7dcfa2f13ccc6effe49d7a45b620a95f1a3f57f56e6",
+          "rt": "c92c8e758ed77223a76d9def8c8eeefcddee8dbda267cf29aae43affcd5035da"
+        },
+        "source_failure_reasons": [],
+        "source_valid": true,
+        "status": "ready_for_native_CPU_preparation",
+        "unavailable_reasons": []
+      },
+      "native_gate": {
+        "design_id": "length_6c8372ee7e98b3a6:rfd4_unchanged:partner_swap",
+        "prepared": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_83f975766be65bdc579c/prepared.json",
+          "sha256": "eb205317af40be659a8c7691c9bdd1e8a4464573f5868f20df61666070097661"
+        },
+        "native_input": {
+          "path": "outputs/joint-rf3-fixed104-predictions-v1/refold_83f975766be65bdc579c/input.json",
+          "sha256": "38ba67285b1b85889f3cc21c07ae4b915d696ca72703f626d34b957099b4bf5c"
+        },
+        "atom_count": 15255,
+        "residues": {
+          "A": 496,
+          "B": 197
+        }
+      }
+    }
+  ],
+  "excluded_existing_prediction": {
+    "design_id": "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+    "GPU_job_id": "56959892"
+  },
+  "resources_per_GPU_task": {
+    "GPU": "one verified A10080GB",
+    "node": "gpu108-09-l",
+    "minimum_actual_GPU_bytes": 75000000000,
+    "CPUs": 8,
+    "RAM_GiB": 64,
+    "wall_minutes": 30
+  },
+  "CPU_assessment": {
+    "dependency": "afterany:<entire_array>",
+    "CPUs": 8,
+    "RAM_GiB": 16,
+    "wall_minutes": 30,
+    "all_planned_attempts_accounted": true,
+    "output": "outputs/joint-rf3-expanded20-assessment-v1"
+  },
+  "resource_evidence": {
+    "largest_previous_native_control": "Eco2_Ec67",
+    "native_residues": 658,
+    "peak_allocated_bytes": 21163840000,
+    "peak_reserved_bytes": 25589448704,
+    "native_seconds": 103.69,
+    "largest_new_case_residues": 714,
+    "limitation": "80GB provides substantial headroom; exact full-size capacity remains unmeasured. Failures retained without smaller-case substitution.",
+    "new_native_atom_counts": [
+      11173,
+      12074,
+      11208,
+      12065,
+      11022,
+      10694,
+      11053,
+      13455,
+      15463,
+      15675,
+      15465,
+      12586,
+      14303,
+      11487,
+      10620,
+      11506,
+      12265,
+      12283,
+      15271,
+      15255
+    ],
+    "largest_new_atom_count": 15675
+  },
+  "settings_unchanged": true,
+  "samples_per_case": 1,
+  "quality_selection_or_retry": false,
+  "joint_reference_only_in_CPU_assessment": true,
+  "existing_registered_predictions_excluded": [
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:joint:17",
+    "length_01fe6ce53f62cc0d:rfd4_unchanged:partner_swap",
+    "length_01fe6ce53f62cc0d:native_genomic_pair",
+    "length_44f12d3e47dd2dcc:native_genomic_pair",
+    "length_ac7a15b88be1175c:native_genomic_pair",
+    "length_70f90a018237c35e:native_genomic_pair",
+    "length_a3466609b01fd31f:rfd3na_unchanged:joint:17",
+    "length_a3466609b01fd31f:rfd4_unchanged:joint:17",
+    "length_a3466609b01fd31f:rfd3na_ligandmpnn:joint:17",
+    "length_a3466609b01fd31f:native_genomic_pair",
+    "length_170fdbf6934de4da:native_genomic_pair",
+    "length_b74c75b46db0913b:native_genomic_pair",
+    "length_6c8372ee7e98b3a6:native_genomic_pair"
+  ],
+  "required_sbatch_array": "0-19%1"
+}

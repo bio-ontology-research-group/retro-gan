@@ -162,6 +162,36 @@ def validate_capacity(refs,row,source,checkpoint,runtime):
     return record
 
 
+
+def validate_original_legacy(original,run,parent_review_ref,source,checkpoint):
+    """Bind the original legacy draw without inventing a missing wrapper field.
+
+    Its historical execution has only upstream source identity. The separately
+    frozen parent audit and runtime-policy file hashes bind the actual draw;
+    this does not claim that today's imported wrapper proves historical code.
+    """
+    execution=read(run/'execution.json');review=read(checked(parent_review_ref))
+    required={'execution_sha256':file_sha(run/'execution.json'),
+        'runtime_sha256':file_sha(run/'resolved_runtime.json'),
+        'structure_sha256':original['structure_sha256']}
+    if (review.get('status')!='parent_verified_full_size_RFD3NA_generation'
+            or any(review.get(k)!=v for k,v in required.items())
+            or original['execution_receipt_sha256']!=required['execution_sha256']):
+        raise ValueError('Original legacy draw is not bound to its historical parent audit')
+    expected={'source':source,'checkpoint':checkpoint,'adapted':False,'exit_code':0,
+        'steps':200,'seed':17,'samples':1}
+    if any(execution.get(k)!=v for k,v in expected.items()):
+        raise ValueError('Original legacy execution identity/budget differs')
+    if (review.get('default_dense_model_path') is not True or review.get('low_memory_mode') is not False
+            or any(review.get(k)!=expected[k] for k in ['steps','seed','samples'])
+            or review.get('actual_lengths')!={'protein':585,'RNA':129}
+            or review.get('successful_capacity_attempt')!=433033):
+        raise ValueError('Original historical audit scope differs')
+    return {'schema':'legacy_upstream_source_without_project_implementation_field',
+        'historical_project_implementation_sha256':None,
+        'historical_parent_review':parent_review_ref,**required}
+
+
 def activate(addendum_path,addendum_sha,activation_path,*,validation_only=False):
     if file_sha(addendum_path)!=addendum_sha:raise ValueError('Addendum hash mismatch')
     add=read(addendum_path)
@@ -229,12 +259,11 @@ def activate(addendum_path,addendum_sha,activation_path,*,validation_only=False)
     original_gate=backend['reused_pilot'];run=Path(original_gate['run_directory'])
     for name,h in original_gate['files'].items():
         if file_sha(run/name)!=h:raise ValueError('Original H200 receipt changed')
-    if original['execution_receipt_sha256']!=file_sha(run/'execution.json') or read(run/'execution.json')['implementation_sha256']!=BASELINE_PROJECT_SHA:
-        raise ValueError('Original implementation identity cannot be relabeled optimized')
+    original_identity=validate_original_legacy(original,run,add['original_parent_review'],source,checkpoint)
     if file_sha(Path(original['structure_path']))!=original['structure_sha256']:raise ValueError('Original H200 structure changed')
     return {'addendum':add,'rows':rows,'plan':plan,'backend':backend,'runtime':runtime,'source':source,
         'checkpoint':checkpoint,'proof':proof,'inputs':inputs,'capacity_software':capacity_software,
-        'validation_only':validation_only,'reused':{ORIGINAL_ID:original,CAPACITY_ID:capacity_record},
+        'original_legacy_identity':original_identity,'validation_only':validation_only,'reused':{ORIGINAL_ID:original,CAPACITY_ID:capacity_record},
         'addendum_sha256':addendum_sha,'activation_sha256':file_sha(activation_path)}
 
 

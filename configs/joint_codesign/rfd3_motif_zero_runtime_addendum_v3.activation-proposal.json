@@ -5,27 +5,27 @@
   "runtime_variant": "motif_empty_mask_boundary_v3",
   "refs": {
     "wrapper": {
-      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/scripts/run_rfd3_motif_zero_production.py",
-      "sha256": "0ea45cc2f47cb85586af9efb798413026c5624f341ba9e268e3bccd8bee618a4"
+      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review5/scripts/run_rfd3_motif_zero_production.py",
+      "sha256": "7719128ac571f5efe8c6e94e07f0496b0c8c67db305f4154cfe9d7113143448b"
     },
     "capacity_wrapper": {
-      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/scripts/run_rfd3_motif_zero_capacity.py",
+      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review5/scripts/run_rfd3_motif_zero_capacity.py",
       "sha256": "ffd631fa66f625509cf0d864e6f3dc0d49c419d0fa533be0d943eeaf9af3cf5f"
     },
     "helper": {
-      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/src/retro_gan/models/rfd3_zero_mask.py",
+      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review5/src/retro_gan/models/rfd3_zero_mask.py",
       "sha256": "d318e3acb4c15aaa4b41bc9d583beda832b467c5c088f59c64aa5f7047852824"
     },
     "baseline_project_reference": {
-      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/src/retro_gan/models/joint_diffusion.py",
+      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review5/src/retro_gan/models/joint_diffusion.py",
       "sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f"
     },
     "benchmark_records": {
-      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/src/retro_gan/models/joint_benchmark.py",
+      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review5/src/retro_gan/models/joint_benchmark.py",
       "sha256": "0986122b98009666b43195a6c2354cfab04c665c19996ea999aad32fb8f2a045"
     },
     "proof_validator": {
-      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/scripts/smoke_rfd3_initializer_boundary.py",
+      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review5/scripts/smoke_rfd3_initializer_boundary.py",
       "sha256": "ca2a3024655c7819fe9fa36593dfc5a55ae15baadc1aaf126fc570157efb142d"
     },
     "proof": {
@@ -45,7 +45,7 @@
       "sha256": "cb44dcd0830b3792b252ef8618fa15fa1bf02f4b24849c2537d79445f0e9a367"
     },
     "common_protocol": {
-      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review4/configs/joint_codesign/matched_benchmark_v1.common.json",
+      "path": "outputs/source-audit/rfd3-motif-zero-production-v3-review5/configs/joint_codesign/matched_benchmark_v1.common.json",
       "sha256": "99d0e89362f0b5dc084c983a563b7b85f14db5ca1e7ae88a804dc971a979fcae"
     }
   },
@@ -108,5 +108,9 @@
     "maximum_token_pair_area_ratio": 1.064594540412309,
     "rationale": "Prospective40GB eligibility from measured25.279GB reservation at maximum expanded-atom case; maximum714tokens vs692capacity gives6.46% token-pair-area increase. This is conservative headroom reasoning, not measured40GB success. SameA100/SM80/nativeprecision/settings; anyOOM remains failedplannedattempt without retry."
   },
-  "proposal_only_until_independent_approval": "Candidate active bytes only; no approval receipt created. CPU-only approval cannot register/sample; parent production approval must independently bind finaladdendum+wrapper."
+  "proposal_only_until_independent_approval": "Candidate active bytes only; no approval receipt created. CPU-only approval cannot register/sample; parent production approval must independently bind finaladdendum+wrapper.",
+  "original_parent_review": {
+    "path": "reports/joint-codesign/rfd3na-full-433033-parent-review.json",
+    "sha256": "f9a2d9994138fa55b332343a8c80e828addc87ff3100a88d1ffa803015185fa5"
+  }
 }
