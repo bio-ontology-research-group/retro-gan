@@ -1,0 +1,10 @@
+# Benchmark handoff, 3 December 2026
+
+At 05:51 UTC, the two new IBEX jobs were pending scheduler priority with no estimated start. The ORIX packed test was pending the account CPU limit.
+
+- IBEX **56987688** was submitted once at 05:50:55 UTC for array index 0 only, covering the first four optimized RFD3 draws. The request was one A100 with at least 40 GB of device memory, eight CPU cores, 64 GiB of host RAM and 20 minutes. The requested `batch` partition was routed to the site's GPU queue set. The exact chunk mapping SHA256 is `c4f5d618ffcc07c58ef5b587ea84822e0c706b135bb80ec304d1c3b1ef9dc966`. The 42 other draws await review of this chunk's software, outputs and resource measurements. [Launch approval](rfd3-review5-first4-parent-launch-approval.json)
+- IBEX **56987094** was submitted once at 05:50:04 UTC for the remaining nine supplementary dense RFD3 draws on one verified 80 GB A100. Retrieve all nine outcomes and resources, retain failures and audit sequences, geometry and exact draw settings before extending the paired assessment. [Submission record](experimental-generation-rfd3-remaining-56987094-submission.json)
+- IBEX **56986476** completed at 05:40:49 UTC in 84 seconds on `gpu4`, node `gpu101-16-l`. The valid first supplementary draw is already counted and fully archived. [Independent review](experimental-rfd3-56986476-parent-review.json)
+- ORIX **435004** was submitted at 05:38:04 UTC. Review the short continuation, both pristine draws and measured GPU utilization before any further training allocation. Final adapter selection and the held-out native-loss comparison remain pending. [Packed test submission](experimental-rfd4-packed-submission-435004.json)
+
+The full Boltz comparison is complete, and neither condition yielded a qualified catalog training structure. The existing 33 RF3 predictions and their dependent assessments still need terminal checks. Remaining supplementary pristine and adapted draws, the fixed refolding panel and combined analysis depend on their respective execution and selection gates.

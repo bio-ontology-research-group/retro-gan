@@ -1,6 +1,6 @@
 # Retron RT–RNA modeling study
 
-Status: computational modeling and evaluation are complete across all three prescribed training runs, including independent sequence and numerical checks. All findings below concern computational association, not measured biochemical binding.
+The earlier recognition and protein-conditioned RNA study completed all three prescribed training runs with independent sequence and numerical checks. Its findings concern computational association. The current joint sequence and structure study is tracked in the [joint-design results](joint-codesign-control-results.md).
 
 Protein-conditioned RNA generation already has a published precedent in [RNAtranslator](https://pmc.ncbi.nlm.nih.gov/articles/PMC12510665/), whose released checkpoint is adapted here. [retDNN code and data](https://github.com/Shipman-Lab/retron_ncRNA_ML_libraries/tree/master) address retron RNA activity with a fixed RT; that endpoint is kept separate from cross-RT partner recognition. Verified model choices and other relevant approaches are documented in [the model proposal](../docs/phase2-model-proposal.md). The separate literature archive in the sibling `gspa/retron-literature` directory contains saved full text for 41 of 45 indexed references; its README documents the four unsuccessful retrievals and the private-correspondence boundary.
 

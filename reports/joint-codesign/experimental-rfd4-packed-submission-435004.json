@@ -1,0 +1,35 @@
+{
+  "job_id": 435004,
+  "cluster": "ORIX",
+  "submitted_utc": "2026-12-03T05:38:04Z",
+  "submission_count": 1,
+  "one_shot_remote_reservation": "work/experimental-fragments/packed/submission-6cb8272736cd",
+  "state_at_first_check": "PENDING",
+  "reason_at_first_check": "MaxCpuPerAccount",
+  "estimated_start": null,
+  "plan": {
+    "path": "configs/hpc/experimental_rfd4_orix_packed_v1.active.json",
+    "sha256": "6cb8272736cdba822c2feb1de5ceeb63c0b61c1db4650288c95f69c665d2a3d4"
+  },
+  "resources": {
+    "partition": "pi-hohndor",
+    "account": "pi-hohndor",
+    "qos": "pi-hohndor",
+    "H200": 1,
+    "CPUs": 16,
+    "host_memory_GiB": 64,
+    "wall_minutes": 10
+  },
+  "verified_stage_files": 23,
+  "native_validate_only_passed": true,
+  "native_imports_release_software_verified": true,
+  "all_three_expected_output_paths_unused_at_submit": true,
+  "native_validation_sha256": "17f7b857c6bf7fa81a87280afe2a146ab34dc2a5f7e8d263a802be694bbfac36",
+  "outputs": {
+    "training": "outputs/experimental-rfd4-fragments-v1-train-continuation",
+    "pristine_seed17": "outputs/experimental-generation-draws-v1/e6c9d414f7d6cdbb1318",
+    "pristine_seed23": "outputs/experimental-generation-draws-v1/51b4183133903e2fda16",
+    "scheduler_log": "logs/experimental-packed-435004.log"
+  },
+  "automatic_resubmission": false
+}

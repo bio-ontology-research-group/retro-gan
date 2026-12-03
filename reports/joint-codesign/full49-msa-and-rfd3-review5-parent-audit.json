@@ -1,0 +1,22 @@
+{
+  "status": "parent_independent_assessment_receipt_review_passed",
+  "MSA_cases": 49,
+  "assessment_receipt_hashes_verified": 98,
+  "qualified_train": 0,
+  "qualified_validation": 0,
+  "per_case_sequence_hashes_and_confidence_verified": true,
+  "all_nine_metric_split_means_recomputed": true,
+  "limitations": "Assessment receipts reviewed; atomic coordinates were not independently re-scored in this review. No evidence of binding or function. Main pseudo-label training remains ineligible.",
+  "sources": {
+    "work/primary-cohort-56958712-56983899/outputs/joint-boltz-full49-training-msa-v1/paired_noMSA_vs_MSA.json": "69b3b6afb38181a3bf3df579a2d2a990714c1b7ffcdfebbe2dbd93d7fb07b020",
+    "work/primary-cohort-56958712-56983899/outputs/joint-boltz-full49-training-msa-v1/derived_condition_manifest.json": "8042dea12d0cef20bdbdb24695159c6e0f0db58c59e45f8ced06fa8852097d49",
+    "work/primary-cohort-56958712-56983899/outputs/joint-boltz-full49-training-msa-v1/qualified_all_manifest.json": "ff84423d6e49d53ed18853538f490e10fde3aec089255e82eaeec4e82b1126d4",
+    "work/primary-cohort-56958712-56983899/outputs/joint-rfd3-production-validation-v3-review5/validation.json": "2320c3560d9ce22712958a873d86cc077046e6219c79bb6e14d239cf3b84630a"
+  },
+  "RFD3_review5": {
+    "actual_cpu_validation_passed": true,
+    "remaining_eligible": 46,
+    "production_authorized": false,
+    "next": "Review exact first-four runtime activation before submission."
+  }
+}

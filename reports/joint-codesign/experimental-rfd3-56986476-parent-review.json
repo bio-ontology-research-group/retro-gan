@@ -1,0 +1,45 @@
+{
+  "status": "parent_verified_first_supplementary_RFD3_execution_and_CIF",
+  "job": "56986476",
+  "artifact_hashes_verified": 9,
+  "attempt_sha256": "4a378e714a5fa0dd20abf9bd470ec0b8b1d131f50f1e36efd3cd84dc6d1dd9c7",
+  "execution_sha256": "49c926221aacb050e4fcc1a34eccdd800f324e09e07389cfbfc1022bc52382f7",
+  "structure_sha256": "03b182c29bb6fdc89cca801c788a62fec562f445ae13e8fc6246fc313c30c874",
+  "draw": "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco8:joint:17",
+  "lengths": {
+    "protein": 368,
+    "RNA": 65
+  },
+  "geometry": {
+    "interpretation": "geometry_only_not_binding_or_activity",
+    "interchain_clash_cutoff_angstrom": 1.5,
+    "RNA_RT_distinct_residue_contacts_4p5A": 69,
+    "interchain_heavy_atom_pairs_below_1p5A": 0,
+    "minimum_interchain_heavy_atom_distance_angstrom": 1.5059731073296099,
+    "other_chains": []
+  },
+  "bond_outliers": {
+    "A": 0,
+    "B": 0
+  },
+  "protein_composition": {
+    "A": 161,
+    "E": 6,
+    "N": 45,
+    "T": 88,
+    "S": 12,
+    "D": 7,
+    "Q": 14,
+    "G": 25,
+    "F": 7,
+    "H": 2,
+    "Y": 1
+  },
+  "protein_entropy_bits": 2.368473214952848,
+  "peak_allocated_bytes": 37320371712,
+  "peak_reserved_bytes": 38356910080,
+  "sequence_output_mode": {
+    "read_sequence_from_sequence_head": false
+  },
+  "interpretation": "Successful planned computational execution only. Strongly low-complexity protein is not evidence of RT identity, binding or function. No best-draw selection or additional sample authorized by quality."
+}

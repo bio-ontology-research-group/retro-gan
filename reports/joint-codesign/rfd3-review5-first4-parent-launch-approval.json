@@ -1,0 +1,26 @@
+{
+  "status": "parent_approved_first_four_RFD3_production_draws",
+  "mapping_sha256": "c4f5d618ffcc07c58ef5b587ea84822e0c706b135bb80ec304d1c3b1ef9dc966",
+  "activation_sha256": "254f13255a22a561a8bfe5ea28330349df48f023f8005b35e240d66d7e49f985",
+  "runtime_bindings_sha256": "2504af4f3377cf84b63ba1f07507ddc0b1afff3a0ebba713da91178241a68040",
+  "cpu_validation_sha256": "2320c3560d9ce22712958a873d86cc077046e6219c79bb6e14d239cf3b84630a",
+  "initial_chunk": 0,
+  "initial_attempts": [
+    "length_70f90a018237c35e:rfd3na_unchanged:joint:23",
+    "length_a3466609b01fd31f:rfd3na_unchanged:joint:23",
+    "length_a3466609b01fd31f:rfd3na_unchanged:independent:protein",
+    "length_70f90a018237c35e:rfd3na_unchanged:independent:rna"
+  ],
+  "later_chunks_authorized": false,
+  "resources": {
+    "GPU": "gpu:a100:1",
+    "minimum_GPU_bytes": 40000000000,
+    "node_constraint": null,
+    "CPU_cores": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 20,
+    "requeue": false,
+    "requested_partition": "batch"
+  },
+  "basis": "Actual successful review5 CPU gate and exact registration/map hashes checked. First4 fixed plan membership verified, 46 unique remaining draws; previous code review unchanged. A10040GB is a resource test, not a previously measured success. No automatic redraw or resubmission."
+}

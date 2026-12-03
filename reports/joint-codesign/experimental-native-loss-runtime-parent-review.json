@@ -1,0 +1,9 @@
+{
+  "status": "parent_reviewed_and_staged_evaluation_runtime_not_activated",
+  "plan_sha256": "1f5c78510972dd9e1ece24a47f9feef073a5e294749ed27799d1314055591d17",
+  "source_snapshot_manifest_sha256": "2b0cbf412e777ee94e4b3fa6094eacd3c298930f973856f480a7647972d9db7a",
+  "verification": "Parent read full runtime and batch launcher; 11 native-loss evaluator tests pass, batch syntax passes, snapshot members independently hash-verified. Remote CPU verify-only resolved exact prepared five cases.",
+  "evaluation_authorized": false,
+  "requires": "Final training receipt, validation-only adapter selection, parent selected-state audit; then separate evaluation activation.",
+  "limitation": "No held-out loss evaluated and no GPU runtime measured for this evaluator yet."
+}

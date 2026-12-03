@@ -1,0 +1,68 @@
+{
+  "status": "parent_approved_production",
+  "wrapper_sha256": "7719128ac571f5efe8c6e94e07f0496b0c8c67db305f4154cfe9d7113143448b",
+  "addendum_sha256": "a0c3a70a39a130093c262685ac847a40e7cf9ac50c991dcf5355ebd5f5842d40",
+  "actual_CPU_validation": {
+    "path": "outputs/joint-rfd3-production-validation-v3-review5/validation.json",
+    "sha256": "2320c3560d9ce22712958a873d86cc077046e6219c79bb6e14d239cf3b84630a"
+  },
+  "actual_CPU_validation_job_id": "56983899",
+  "CPU_only_parent_approval": {
+    "path": "reports/joint-codesign/rfd3-production-CPU-review5-parent-approval.json",
+    "sha256": "710c6f11202666da3f5e02652fb67e6af3b2a8507091b7b0475f6ce4dc8f24f7"
+  },
+  "runtime_bindings": {
+    "path": "configs/hpc/rfd3_production_review5_runtime_bindings_v1.candidate.json",
+    "sha256": "2504af4f3377cf84b63ba1f07507ddc0b1afff3a0ebba713da91178241a68040"
+  },
+  "orchestration_snapshot_manifest": {
+    "path": "outputs/source-audit/rfd3-production-array-v3-first4/SHA256SUMS",
+    "sha256": "b2dcd65f1ab59b7d41744fc797ef38003f94f6fd8fcd0b1c83322bc656a289a4"
+  },
+  "orchestration": {
+    "path": "outputs/source-audit/rfd3-production-array-v3-first4/scripts/hpc/run_matched_rfd3_chunk.py",
+    "sha256": "8316adc89b39ad92db6b99004aee08f99f5e3a1040209a6c59ace71e2cdfde8d"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/rfd3-production-array-v3-first4/scripts/hpc/ibex_matched_rfd3_array.sbatch",
+    "sha256": "5ec945a2c2a482459726c3baf7e2033fcc828784e45ac06948e524d8cec23b8b"
+  },
+  "dispatch": {
+    "path": "outputs/matched-joint-dispatch-final-v1/dispatch.json",
+    "sha256": "b1e46e860ed711a69c9af652085b931c06067eeec47e32ff2c404853df1fe305"
+  },
+  "initial_chunk_index": 0,
+  "initial_array_request": "0%1",
+  "initial_attempt_ids": [
+    "length_70f90a018237c35e:rfd3na_unchanged:joint:23",
+    "length_a3466609b01fd31f:rfd3na_unchanged:joint:23",
+    "length_a3466609b01fd31f:rfd3na_unchanged:independent:protein",
+    "length_70f90a018237c35e:rfd3na_unchanged:independent:rna"
+  ],
+  "initial_attempt_seeds": [
+    23,
+    23,
+    1914228886,
+    1502688389
+  ],
+  "resources": {
+    "GPU": "gpu:a100:1",
+    "minimum_GPU_bytes": 40000000000,
+    "node_constraint": null,
+    "CPU_cores": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 20,
+    "requeue": false,
+    "requested_partition": "batch"
+  },
+  "sampling": {
+    "steps": 200,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "registered_mapping_path": "outputs/matched-joint-rfd3-production-v3/remaining_draws.json",
+  "generated_chunk_mapping_path": "outputs/matched-rfd3-production-array-v3/chunks.json",
+  "prelaunch": "After explicit registration approval, use the frozen review5 wrapper to register the two existing draws once without sampling, then build and verify the actual immutable mapping on IBEX. Submit only array index zero after parent review of that exact mapping.",
+  "status_of_authorization": "Candidate bytes for parent review. Production registration and GPU submission are pending.",
+  "later_chunks_authorized": false
+}

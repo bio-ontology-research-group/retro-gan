@@ -1,0 +1,56 @@
+{
+  "status": "submitted_pending_priority",
+  "job_id": "56987094",
+  "submitted_utc": "2026-12-03T05:50:04Z",
+  "activation": {
+    "path": "configs/hpc/experimental_generation_rfd3_remaining_v1.candidate.json",
+    "sha256": "e5baf86ce51c7c11363c05a7686ea10a58201575fa67c07f11d61c45d9a8c88b"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/experimental-generation-rfd3-remaining-v1/scripts/hpc/ibex_experimental_generation_rfd3_remaining.sbatch",
+    "sha256": "1794925c23ee01ff5f5bdbd68411c074f58312ab0cf223ba303961ea75e5177b"
+  },
+  "approved_attempt_ids": [
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Ec83_development:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Ec83_development:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco7_Ec78:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco7_Ec78:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:ATPase_associated_IA:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:ATPase_associated_IA:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Kva2_IX:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Kva2_IX:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco8:joint:23"
+  ],
+  "completed_capacity_draw": {
+    "path": "outputs/experimental-generation-draws-v1/7b038bf89b82674de081/attempt.json",
+    "sha256": "4a378e714a5fa0dd20abf9bd470ec0b8b1d131f50f1e36efd3cd84dc6d1dd9c7"
+  },
+  "sampling": {
+    "RFD4_steps": 60,
+    "RFD4_network_passes": 180,
+    "RFD3NA_steps": 200,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "resources": {
+    "cluster": "IBEX",
+    "partition": "batch",
+    "account": "pi-hohndor",
+    "node": "gpu101-16-l",
+    "GPU": "A10080GB",
+    "minimum_GPU_bytes": 80000000000,
+    "CPUs": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 20
+  },
+  "scheduler_pending_partitions": [
+    "gpu",
+    "gpu1",
+    "gpu4",
+    "gpu24",
+    "gpu72"
+  ],
+  "log": "logs/experimental-generation-rfd3-remaining-56987094.log",
+  "resource_artifacts": "work/experimental-generation-rfd3-remaining/56987094",
+  "approval": "Parent reviewed exact activation, launcher, frozen membership and four CPU input receipts, and approved one submission. The prior completed draw and unused remaining output locations were verified immediately before submission."
+}

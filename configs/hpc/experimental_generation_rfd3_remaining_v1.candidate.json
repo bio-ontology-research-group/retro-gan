@@ -1,0 +1,168 @@
+{
+  "status": "parent_approved_supplementary_generation",
+  "study_id": "experimental_fragments_v1",
+  "generation_plan_sha256": "766989f49b75a29699a956ad635a2e2b4607da2c25b323b53dcd30e6f16c2259",
+  "approved_models": [
+    "released_RFD3NA_with_separately_declared_approved_compute_variant"
+  ],
+  "approved_attempt_ids": [
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Ec83_development:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Ec83_development:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco7_Ec78:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco7_Ec78:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:ATPase_associated_IA:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:ATPase_associated_IA:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Kva2_IX:joint:17",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Kva2_IX:joint:23",
+    "experimental_fragments_v1:released_RFD3NA_with_separately_declared_approved_compute_variant:Eco8:joint:23"
+  ],
+  "sampling": {
+    "RFD4_steps": 60,
+    "RFD4_network_passes": 180,
+    "RFD3NA_steps": 200,
+    "samples": 1,
+    "low_memory_mode": false
+  },
+  "prepared_inputs": {
+    "rfd3na-306protein-38rna": {
+      "prepared": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-306protein-38rna/input",
+      "receipt": {
+        "path": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-306protein-38rna/preflight/receipt.json",
+        "sha256": "1ed38c006921a08631d1b8529eff5d462fbfd178838c15a986740ea61e3a1697"
+      }
+    },
+    "rfd3na-308protein-41rna": {
+      "prepared": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-308protein-41rna/input",
+      "receipt": {
+        "path": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-308protein-41rna/preflight/receipt.json",
+        "sha256": "e23421a099631b837c3f4e2f1bcbff9d292dded30f60802c4ed9659704c0ac03"
+      }
+    },
+    "rfd3na-327protein-37rna": {
+      "prepared": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-327protein-37rna/input",
+      "receipt": {
+        "path": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-327protein-37rna/preflight/receipt.json",
+        "sha256": "0fc1cd708811848ec34d77f4166dece6b043136f75b7966ab0797a61c07cc5d7"
+      }
+    },
+    "rfd3na-368protein-65rna": {
+      "prepared": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-368protein-65rna/input",
+      "receipt": {
+        "path": "outputs/experimental-generation-inputs-v1/inputs/rfd3na-368protein-65rna/preflight/receipt.json",
+        "sha256": "b3bbb18806d1ae52852344ac32c34c72f3b1ef4956668fc64090c408ed2cb588"
+      }
+    }
+  },
+  "backends": {
+    "rfd3na": {
+      "source_snapshot": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2",
+      "pinned_files": [
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/scripts/hpc/ibex_experimental_generation_rfd3_capacity.sbatch",
+          "sha256": "466522d90009bf3995da3ec047ebdec2b451ee0d88f4ab02d3520994e619065e"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/scripts/run_experimental_generation.py",
+          "sha256": "4b965d33bdf3961b5a89db7b1109a087e2e69f275af2f01a4f22ac690f5c702a"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/scripts/prepare_experimental_generation.py",
+          "sha256": "37f6a8513354d6e923c2b8de0870cc999924b3d94a3b10087808ae3af507b8e5"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/scripts/experimental_rfd4_selection.py",
+          "sha256": "4c3cc34f373683e926adb62ad7bd875cbe3b962646f581546c9223408274f991"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/__init__.py",
+          "sha256": "fd6f464e2cb861908c4c7a30c99525eb206d2c89f180c900d91c98140de07dd1"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/__init__.py",
+          "sha256": "46048ec38e0281139113f9e8b2e9b2c94824bdcb9bd5c7ac48a823fa7a6e6524"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/experimental_rfd4_training.py",
+          "sha256": "32dbc75089397f578dda6ac75caff1292fd59be07e059097d3532a8d0a756d48"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/joint_benchmark.py",
+          "sha256": "0986122b98009666b43195a6c2354cfab04c665c19996ea999aad32fb8f2a045"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/joint_cascade_policy.py",
+          "sha256": "5cc6b6a5fcbc17553817e3f6bec3a973073b8f6d74701bfdc2cea7e3a6d33eea"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/joint_diffusion.py",
+          "sha256": "bb607af9a8c16a0bcd7944090dbbec8208f5eaf98c52fca121abfcd83965106f"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/joint_rfd4.py",
+          "sha256": "35dccaa30f5f0bbdb5eda86650d8e8b821ad0102faa28f731dd7556bba82899d"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/joint_rfd4_run.py",
+          "sha256": "40e097c8df143aa5a5e5b62518dcd95baaef06563a1e162ecdb0d543cca67e51"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/src/retro_gan/models/joint_rfd4_training.py",
+          "sha256": "218e8306136b25c08b85ff47d1b29ebf426fea6ead673919f4598d777505ae60"
+        },
+        {
+          "path": "/ibex/project/c2014/retro-gan/outputs/source-audit/experimental-generation-rfd3-capacity-v2/SHA256SUMS",
+          "sha256": "1f10c77a23c0c7dd25f98059f42c1a3a4da3aebc03c9b7c83b59c9557d33e54c"
+        },
+        {
+          "path": "reports/joint-codesign/experimental-generation-inputs-434922-parent-review.json",
+          "sha256": "cf9167a6ad0aaf9c510cf960a7f8f5f7630a90bedffb7c9c7e54be14d5b155cd"
+        },
+        {
+          "path": "reports/joint-codesign/experimental-rfd3-56986476-parent-review.json",
+          "sha256": "df414acfbb44e4248476fc18ea18c0a43d342a87819421d8bf535ac313f721f2"
+        },
+        {
+          "path": "outputs/source-audit/experimental-generation-rfd3-remaining-v1/scripts/hpc/ibex_experimental_generation_rfd3_remaining.sbatch",
+          "sha256": "1794925c23ee01ff5f5bdbd68411c074f58312ab0cf223ba303961ea75e5177b"
+        }
+      ],
+      "source": "outputs/tools/foundry-1acc43ad",
+      "checkpoint": "checkpoints/joint-codesign/rfd3na/rfd3na-1190.ckpt",
+      "checkpoint_receipt": {
+        "path": "checkpoints/joint-codesign/rfd3na/manifest.json",
+        "sha256": "597131eb6ad0277e5cb1b693c997f51fe0febd8931907445d2de612720f6d923"
+      },
+      "minimum_GPU_bytes": 80000000000,
+      "runtime_variant": "original_native_default_dense_no_optimization"
+    }
+  },
+  "output_root": "outputs/experimental-generation-draws-v1",
+  "resources": {
+    "cluster": "IBEX",
+    "partition": "batch",
+    "account": "pi-hohndor",
+    "node": "gpu101-16-l",
+    "GPU": "A10080GB",
+    "minimum_GPU_bytes": 80000000000,
+    "CPUs": 8,
+    "host_memory_GiB": 64,
+    "wall_minutes": 20
+  },
+  "cpu_input_parent_review": {
+    "path": "reports/joint-codesign/experimental-generation-inputs-434922-parent-review.json",
+    "sha256": "cf9167a6ad0aaf9c510cf960a7f8f5f7630a90bedffb7c9c7e54be14d5b155cd"
+  },
+  "completed_capacity_draw": {
+    "path": "outputs/experimental-generation-draws-v1/7b038bf89b82674de081/attempt.json",
+    "sha256": "4a378e714a5fa0dd20abf9bd470ec0b8b1d131f50f1e36efd3cd84dc6d1dd9c7"
+  },
+  "capacity_parent_review": {
+    "path": "reports/joint-codesign/experimental-rfd3-56986476-parent-review.json",
+    "sha256": "df414acfbb44e4248476fc18ea18c0a43d342a87819421d8bf535ac313f721f2"
+  },
+  "launcher": {
+    "path": "outputs/source-audit/experimental-generation-rfd3-remaining-v1/scripts/hpc/ibex_experimental_generation_rfd3_remaining.sbatch",
+    "sha256": "1794925c23ee01ff5f5bdbd68411c074f58312ab0cf223ba303961ea75e5177b"
+  },
+  "status_of_authorization": "Candidate for parent review. Only the nine frozen remaining draws, in order; GPU submission pending."
+}
