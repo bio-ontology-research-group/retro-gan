@@ -1,0 +1,13 @@
+{
+  "status": "parent_approved_cpu_validation_only",
+  "addendum_sha256": "57f4b645abb5d317c1023be4e205e8b24994382b9b25ffa153f6c2bcb5860f9b",
+  "wrapper_sha256": "f6fe8a02424b41cb871134280a11f403b01d87f138b595bdac08800d4c7a65c7",
+  "source_manifest_sha256": "f036c92b728378f03a92e06df0eb039047b4ceec041d5b53db3c97f91e52fec0",
+  "launcher_sha256": "45ffa2224309dd0fdb88721ff5c022d8b70332119d4019ee9320838a4e6b3357",
+  "proposal_sha256": "089284c01e0869093aebd4136d60fa19616d0710a506a92916b9cf1c3f85016e",
+  "parent_validation": "Parent reviewed complete native runner, gates, monomer semantics, reuse reservations, imported source bindings and launcher; independently ran25focused tests successfully. Separate read-only agent review found no correctness blocker. Every final snapshot and referenced artifact hash verified.",
+  "authorized_action": "One CPU-only validate invocation using approved immutable snapshot;8CPUs32GiB20minutes, noGPU.",
+  "sampling_authorized": false,
+  "registration_authorized": false,
+  "production_activated": false
+}

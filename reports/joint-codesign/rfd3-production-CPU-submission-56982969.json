@@ -1,0 +1,37 @@
+{
+  "status": "submitted_pending",
+  "recorded_utc": "2026-12-03T04:11:56.768082+00:00",
+  "job_id": "56982969",
+  "resources": {
+    "CPU": 8,
+    "memory_GiB": 32,
+    "walltime_minutes": 20,
+    "GPU": 0,
+    "requeue": false
+  },
+  "scope": "One actual CPU-only native validation; no draw registration or sampling",
+  "source_manifest_sha256": "f036c92b728378f03a92e06df0eb039047b4ceec041d5b53db3c97f91e52fec0",
+  "addendum_sha256": "57f4b645abb5d317c1023be4e205e8b24994382b9b25ffa153f6c2bcb5860f9b",
+  "wrapper_sha256": "f6fe8a02424b41cb871134280a11f403b01d87f138b595bdac08800d4c7a65c7",
+  "launcher_sha256": "45ffa2224309dd0fdb88721ff5c022d8b70332119d4019ee9320838a4e6b3357",
+  "approval": {
+    "path": "reports/joint-codesign/rfd3-production-v3-CPU-parent-approval.json",
+    "sha256": "da428374a5b6327ba0801d0056c0fd31729e42d1171d737dd951362424f98d92"
+  },
+  "stage": {
+    "path": "outputs/rfd3-production-CPU-staging-v3.json",
+    "sha256": "47372bd1cd4b58bb3f7dbc56a23c8d3c4202edca9e61391bbaf14dfb6dfede5f",
+    "files_verified": 76,
+    "previously_present_identical": 17,
+    "new_files_staged": 59,
+    "overwrites": 0,
+    "production_and_reservation_outputs_absent": true
+  },
+  "submission_receipt": {
+    "path": "outputs/rfd3-production-CPU-submission-v3.json",
+    "sha256": "99ff2d6a25916cd462b053986fc7e66e5942c1300f477fd4dfd960f8bffc3d78"
+  },
+  "actual_result_pending": true,
+  "registration_authorized": false,
+  "sampling_authorized": false
+}

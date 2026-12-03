@@ -1,0 +1,50 @@
+{
+  "status": "proposal_ready_for_parent_review_no_submission",
+  "files": {
+    "scripts/run_rfd3_motif_zero_production.py": "f6fe8a02424b41cb871134280a11f403b01d87f138b595bdac08800d4c7a65c7",
+    "tests/test_rfd3_motif_zero_production.py": "5c9248db7c21e2c385256f5b4740d1960f21bed9ebba8db0691b6d41429b9896",
+    "scripts/hpc/ibex_rfd3_production_validate_v3.sbatch": "45ffa2224309dd0fdb88721ff5c022d8b70332119d4019ee9320838a4e6b3357",
+    "configs/joint_codesign/rfd3_motif_zero_runtime_addendum_v3.pending.json": "52c75cd115629076c05498c2b87d09fecbb9be01937dbffa0dd250dc7374336f",
+    "configs/joint_codesign/rfd3_motif_zero_runtime_addendum_v3.activation-proposal.json": "57f4b645abb5d317c1023be4e205e8b24994382b9b25ffa153f6c2bcb5860f9b"
+  },
+  "snapshot": "outputs/source-audit/rfd3-motif-zero-production-v3-review3",
+  "snapshot_manifest_sha256": "f036c92b728378f03a92e06df0eb039047b4ceec041d5b53db3c97f91e52fec0",
+  "software_exact_capacity": {
+    "torch": "2.11.0+cu128",
+    "atomworks": "3.0.2",
+    "rc-foundry": "1.0.0",
+    "lightning": "2.6.6",
+    "biotite": "1.6.0"
+  },
+  "production_resource_allowance": {
+    "GPU_family": "A100",
+    "minimum_GPU_bytes": 40000000000,
+    "40GB_success_measured": false,
+    "capacity_GPU_bytes": 85095874560,
+    "capacity_peak_allocated_bytes": 21479137280,
+    "capacity_peak_reserved_bytes": 25279070208,
+    "maximum_expanded_atoms_all48": 11713,
+    "capacity_tokens": 692,
+    "maximum_tokens_all48": 714,
+    "maximum_token_pair_area_ratio": 1.064594540412309,
+    "rationale": "Prospective40GB eligibility from measured25.279GB reservation at maximum expanded-atom case; maximum714tokens vs692capacity gives6.46% token-pair-area increase. This is conservative headroom reasoning, not measured40GB success. SameA100/SM80/nativeprecision/settings; anyOOM remains failedplannedattempt without retry."
+  },
+  "tests": "25 focused tests passed; native mode/input/seed/status/software/version/memory/activation/reservation rejection paths; shell syntax passed. All local48 original native-input gates and final snapshot/reference hashes verified.",
+  "CPU_proposal": {
+    "cluster": "IBEX",
+    "GPU": 0,
+    "CPU": 8,
+    "memory_GiB": 32,
+    "walltime_minutes": 20,
+    "action": "validate",
+    "output": "outputs/joint-rfd3-production-validation-v3/validation.json",
+    "checks": "Exact native capacity CIF parsing, all48 input gates, source/helper/proof/import paths, original/capacity reuse evidence, checkpoint hash, complete software dict",
+    "side_effects": "Validation output only; no draw registrations, production activation, model sampling or GPU requests",
+    "approval_required": "Separate parent_approved_cpu_validation_only receipt bound to final addendum+wrapper; absent now"
+  },
+  "future_registration": "After successful CPU gate and separate parent production approval, register two actual draws and emit fixed46 mapping. No registration or sampling approval is created by this proposal.",
+  "snapshot_references": "All imported wrapper/helper/baseline/capacity/proof-validator/record helpers reference snapshot paths; separate external SHA256SUMS binding prevents circular addendum/activation hashes.",
+  "new_jobs": 0,
+  "approval_receipt_created": false,
+  "historical_queued_sources_unchanged": true
+}
